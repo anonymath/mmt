@@ -1,0 +1,1612 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppName" xml:space="preserve"><value>M.U.G.E.N Master-Tool</value></data>
+  <data name="Menu_File" xml:space="preserve"><value>文件</value></data>
+  <data name="Menu_Edit" xml:space="preserve"><value>编辑</value></data>
+  <data name="Menu_View" xml:space="preserve"><value>视图</value></data>
+  <data name="Menu_Match" xml:space="preserve"><value>对战</value></data>
+  <data name="Menu_Settings" xml:space="preserve"><value>设置</value></data>
+  <data name="Menu_Help" xml:space="preserve"><value>帮助</value></data>
+  <data name="Help_Manual" xml:space="preserve"><value>使用说明书</value></data>
+  <data name="Menu_Exit" xml:space="preserve"><value>退出</value></data>
+  <data name="Tool_Open" xml:space="preserve"><value>打开</value></data>
+  <data name="Tool_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Tool_Undo" xml:space="preserve"><value>撤销</value></data>
+  <data name="Tool_QuickVs" xml:space="preserve"><value>快速对战</value></data>
+  <data name="Tool_SaveRematch" xml:space="preserve"><value>保存并重赛</value></data>
+  <data name="NotBuilt" xml:space="preserve"><value>尚未制作</value></data>
+  <data name="Tabs_None" xml:space="preserve"><value>没有打开角色</value></data>
+  <data name="Screen_def" xml:space="preserve"><value>定义</value></data>
+  <data name="Screen_spr" xml:space="preserve"><value>精灵图</value></data>
+  <data name="Screen_pal" xml:space="preserve"><value>调色板</value></data>
+  <data name="Screen_air" xml:space="preserve"><value>动画</value></data>
+  <data name="Screen_code" xml:space="preserve"><value>状态</value></data>
+  <data name="Screen_cmd" xml:space="preserve"><value>指令</value></data>
+  <data name="Screen_snd" xml:space="preserve"><value>声音</value></data>
+  <data name="Screen_run" xml:space="preserve"><value>对战设置</value></data>
+  <data name="Screen_dbg" xml:space="preserve"><value>调试</value></data>
+  <data name="Screen_err" xml:space="preserve"><value>错误分析</value></data>
+  <data name="Panel_Items" xml:space="preserve"><value>项目</value></data>
+  <data name="Panel_FormFields" xml:space="preserve"><value>输入栏</value></data>
+  <data name="Panel_Appearance" xml:space="preserve"><value>外观</value></data>
+  <data name="Panel_Text" xml:space="preserve"><value>正文</value></data>
+  <data name="Panel_Checks" xml:space="preserve"><value>检查</value></data>
+  <data name="Panel_DefChecks" xml:space="preserve"><value>检查</value></data>
+  <data name="Panel_Sprites" xml:space="preserve"><value>精灵图</value></data>
+  <data name="Panel_Preview" xml:space="preserve"><value>图像</value></data>
+  <data name="Panel_Numbers" xml:space="preserve"><value>编号和轴</value></data>
+  <data name="Panel_Palettes" xml:space="preserve"><value>调色板列表</value></data>
+  <data name="Panel_Adjust" xml:space="preserve"><value>调整颜色</value></data>
+  <data name="Panel_Colors" xml:space="preserve"><value>256 色</value></data>
+  <data name="Panel_Anims" xml:space="preserve"><value>动画</value></data>
+  <data name="Panel_Anim" xml:space="preserve"><value>动画</value></data>
+  <data name="Panel_Frames" xml:space="preserve"><value>帧</value></data>
+  <data name="Panel_Boxes" xml:space="preserve"><value>帧和判定框</value></data>
+  <data name="Panel_States" xml:space="preserve"><value>状态</value></data>
+  <data name="Panel_Code" xml:space="preserve"><value>代码</value></data>
+  <data name="Panel_Controllers" xml:space="preserve"><value>控制器</value></data>
+  <data name="Panel_Problems" xml:space="preserve"><value>问题和工具</value></data>
+  <data name="Panel_Commands" xml:space="preserve"><value>指令列表</value></data>
+  <data name="Panel_Input" xml:space="preserve"><value>输入</value></data>
+  <data name="Panel_Priority" xml:space="preserve"><value>招式优先级</value></data>
+  <data name="Panel_SoundList" xml:space="preserve"><value>声音列表</value></data>
+  <data name="Panel_Wave" xml:space="preserve"><value>波形</value></data>
+  <data name="Panel_UsedIn" xml:space="preserve"><value>使用位置</value></data>
+  <data name="Panel_QuickVs" xml:space="preserve"><value>快速对战</value></data>
+  <data name="Panel_AutoMatch" xml:space="preserve"><value>自动对战</value></data>
+  <data name="Panel_Results" xml:space="preserve"><value>结果</value></data>
+  <data name="Panel_Lists" xml:space="preserve"><value>列表</value></data>
+  <data name="Panel_Match" xml:space="preserve"><value>对战</value></data>
+  <data name="Panel_Variables" xml:space="preserve"><value>变量</value></data>
+  <data name="Panel_MatchLog" xml:space="preserve"><value>对战日志</value></data>
+  <data name="Panel_Errors" xml:space="preserve"><value>发现的错误</value></data>
+  <data name="Panel_Location" xml:space="preserve"><value>位置</value></data>
+  <data name="Panel_Before" xml:space="preserve"><value>出错前的情况</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>语言</value></data>
+  <data name="Settings_LanguageNote" xml:space="preserve"><value>更改会立即显示。角色文件中的名称和注释不会被翻译。</value></data>
+  <data name="Settings_Engines" xml:space="preserve"><value>M.U.G.E.N 文件夹</value></data>
+  <data name="Settings_AddEngine" xml:space="preserve"><value>添加 M.U.G.E.N</value></data>
+  <data name="Settings_Remove" xml:space="preserve"><value>移除</value></data>
+  <data name="Settings_NoEngine" xml:space="preserve"><value>尚未登记。请选择 Winmugen.exe。</value></data>
+  <data name="Settings_EngineSupported" xml:space="preserve"><value>支持</value></data>
+  <data name="Settings_EngineUnknown" xml:space="preserve"><value>只能启动和观看</value></data>
+  <data name="Settings_EngineUnknownNote" xml:space="preserve"><value>无法识别此版本，因此不能显示数值。</value></data>
+  <data name="Settings_EngineMissing" xml:space="preserve"><value>未找到</value></data>
+  <data name="Settings_EngineFilter" xml:space="preserve"><value>程序</value></data>
+  <data name="Settings_Recording" xml:space="preserve"><value>对战录制</value></data>
+  <data name="Settings_RecData" xml:space="preserve"><value>重现式</value></data>
+  <data name="Settings_RecFull" xml:space="preserve"><value>录像式</value></data>
+  <data name="Settings_RecNote" xml:space="preserve"><value>对战中也可以更改。两种方式都会保存每一帧的变量、状态等数值。超过上限时，先删除没有错误的旧录制。录制时会作为调试器连接到 MUGEN。</value></data>
+  <data name="Settings_Close" xml:space="preserve"><value>关闭</value></data>
+  <data name="Settings_SaveFailed" xml:space="preserve"><value>无法保存设置：{0}</value></data>
+  <data name="Setup_Search" xml:space="preserve"><value>搜索角色</value></data>
+  <data name="Setup_Color" xml:space="preserve"><value>颜色</value></data>
+  <data name="Setup_Control" xml:space="preserve"><value>操作</value></data>
+  <data name="Setup_Human" xml:space="preserve"><value>玩家</value></data>
+  <data name="Setup_Ai" xml:space="preserve"><value>AI</value></data>
+  <data name="Setup_Life" xml:space="preserve"><value>体力</value></data>
+  <data name="Setup_Power" xml:space="preserve"><value>气量</value></data>
+  <data name="Setup_Stage" xml:space="preserve"><value>场景</value></data>
+  <data name="Setup_Rounds" xml:space="preserve"><value>获胜所需回合</value></data>
+  <data name="Setup_RoundsDefault" xml:space="preserve"><value>未指定（一直进行到手动结束）</value></data>
+  <data name="Setup_Default" xml:space="preserve"><value>默认</value></data>
+  <data name="Setup_Start" xml:space="preserve"><value>以此设置开始</value></data>
+  <data name="Setup_Loading" xml:space="preserve"><value>正在查找角色…</value></data>
+  <data name="Setup_NeedEngine" xml:space="preserve"><value>请先在设置中登记 M.U.G.E.N。</value></data>
+  <data name="Setup_OpenSettings" xml:space="preserve"><value>打开设置</value></data>
+  <data name="Setup_NeedChoice" xml:space="preserve"><value>请选择两个角色和一个场景。</value></data>
+  <data name="Setup_BadNumber" xml:space="preserve"><value>体力必须是 1 以上的数字，气量必须是 0 以上的数字。</value></data>
+  <data name="Setup_ReadFailed" xml:space="preserve"><value>无法读取角色：{0}</value></data>
+  <data name="Match_Idle" xml:space="preserve"><value>M.U.G.E.N 没有运行。按“启动 M.U.G.E.N”后，可在标题画面选择模式。</value></data>
+  <data name="Match_Launch" xml:space="preserve"><value>启动 M.U.G.E.N</value></data>
+  <data name="Match_Before" xml:space="preserve"><value>对战前</value></data>
+  <data name="Match_Starting" xml:space="preserve"><value>正在启动 M.U.G.E.N…</value></data>
+  <data name="Match_Running" xml:space="preserve"><value>运行中</value></data>
+  <data name="Match_Error" xml:space="preserve"><value>错误</value></data>
+  <data name="Match_Focused" xml:space="preserve"><value>键盘正在操作 M.U.G.E.N。点击其他位置即可返回。</value></data>
+  <data name="Match_ClickToPlay" xml:space="preserve"><value>点击画面后，可用键盘操作 M.U.G.E.N。</value></data>
+  <data name="Match_Stop" xml:space="preserve"><value>结束 M.U.G.E.N</value></data>
+  <data name="Match_Again" xml:space="preserve"><value>重复上次的快速对战</value></data>
+  <data name="Match_Ended" xml:space="preserve"><value>M.U.G.E.N 已结束。</value></data>
+  <data name="Match_Crashed" xml:space="preserve"><value>M.U.G.E.N 崩溃了（退出代码 {0:X8}）。</value></data>
+  <data name="Match_Dialog" xml:space="preserve"><value>M.U.G.E.N 报告了错误：{0}</value></data>
+  <data name="Match_StartFailed" xml:space="preserve"><value>无法启动 M.U.G.E.N：{0}</value></data>
+  <data name="Match_ReadFailed" xml:space="preserve"><value>无法读取数值：{0}</value></data>
+  <data name="Status_Frame" xml:space="preserve"><value>第 {0} 帧   P1 stateno {1}</value></data>
+  <data name="Status_Engine" xml:space="preserve"><value>目标：{0}</value></data>
+  <data name="Status_NoEngine" xml:space="preserve"><value>目标：无</value></data>
+  <data name="Error_Unexpected" xml:space="preserve"><value>发生了意外的错误：{0}</value></data>
+  <data name="Match_Pause" xml:space="preserve"><value>暂停</value></data>
+  <data name="Match_Resume" xml:space="preserve"><value>继续</value></data>
+  <data name="Match_Paused" xml:space="preserve"><value>已暂停</value></data>
+  <data name="Match_Step" xml:space="preserve"><value>+1F</value></data>
+  <data name="Match_Speed" xml:space="preserve"><value>速度</value></data>
+  <data name="Match_DebugText" xml:space="preserve"><value>调试文字</value></data>
+  <data name="Match_Boxes" xml:space="preserve"><value>显示判定框</value></data>
+  <data name="Match_ControlFailed" xml:space="preserve"><value>无法控制 M.U.G.E.N：{0}</value></data>
+  <data name="Speed_Fast" xml:space="preserve"><value>高速</value></data>
+  <data name="Speed_Normal" xml:space="preserve"><value>等速</value></data>
+  <data name="Speed_Quarter" xml:space="preserve"><value>每 0.25 秒 1F</value></data>
+  <data name="Speed_Half" xml:space="preserve"><value>每 0.5 秒 1F</value></data>
+  <data name="Speed_Second" xml:space="preserve"><value>每 1 秒 1F</value></data>
+  <data name="Lists_Player" xml:space="preserve"><value>player</value></data>
+  <data name="Lists_Explod" xml:space="preserve"><value>explod</value></data>
+  <data name="Lists_Projectile" xml:space="preserve"><value>projectile</value></data>
+  <data name="Lists_Conditions" xml:space="preserve"><value>停止条件</value></data>
+  <data name="Lists_ParentId" xml:space="preserve"><value>父 id</value></data>
+  <data name="Lists_Name" xml:space="preserve"><value>名称</value></data>
+  <data name="Lists_Remaining" xml:space="preserve"><value>剩余</value></data>
+  <data name="Lists_NoMatch" xml:space="preserve"><value>对战开始后显示。</value></data>
+  <data name="Lists_Empty" xml:space="preserve"><value>此帧没有内容。</value></data>
+  <data name="Cond_None" xml:space="preserve"><value>没有条件。添加条件后，条件成立的瞬间会停止对战。</value></data>
+  <data name="Cond_Target" xml:space="preserve"><value>目标</value></data>
+  <data name="Cond_Trigger" xml:space="preserve"><value>值</value></data>
+  <data name="Cond_Compare" xml:space="preserve"><value>比较</value></data>
+  <data name="Cond_Add" xml:space="preserve"><value>添加条件</value></data>
+  <data name="Cond_Remove" xml:space="preserve"><value>删除</value></data>
+  <data name="Cond_Bad" xml:space="preserve"><value>请输入正确的条件。“&amp;”需要整数，大于和小于需要数字。</value></data>
+  <data name="Cond_Note" xml:space="preserve"><value>以 (0) 结尾的值，请改写其中的数字。command 与指令名（QCF_x）比较，hitdefattr 与属性（S, NA）比较。“&amp;”在指定的位中有任意一个为 1 时成立。</value></data>
+  <data name="Vars_All" xml:space="preserve"><value>全部</value></data>
+  <data name="Vars_Watch" xml:space="preserve"><value>监视</value></data>
+  <data name="Vars_WatchAdd" xml:space="preserve"><value>添加到监视</value></data>
+  <data name="Vars_WatchRemove" xml:space="preserve"><value>从监视中移除</value></data>
+  <data name="Vars_WatchNone" xml:space="preserve"><value>请在上方选择一个值，或输入 numhelper(4242) 之类的值再添加。也可以右键点击其他列表中的值。</value></data>
+  <data name="Vars_WatchNote" xml:space="preserve"><value>以 (0) 结尾的值，请改写其中的数字。右键点击可移除。</value></data>
+  <data name="Cond_BadName" xml:space="preserve"><value>无法监视“{0}”。请从列表中选择名称，或输入 numhelper(4242) 之类的值。</value></data>
+  <data name="Vars_Used" xml:space="preserve"><value>使用中</value></data>
+  <data name="Vars_Changed" xml:space="preserve"><value>有变化</value></data>
+  <data name="Vars_Binary" xml:space="preserve"><value>二进制</value></data>
+  <data name="Log_Launched" xml:space="preserve"><value>已启动 M.U.G.E.N。</value></data>
+  <data name="Log_Match" xml:space="preserve"><value>对战开始：{0} vs {1}</value></data>
+  <data name="Log_Round" xml:space="preserve"><value>第 {0} 回合开始</value></data>
+  <data name="Log_RoundEnd" xml:space="preserve"><value>{0}F   第 {1} 回合结束   P1 体力 {2}   P2 体力 {3}</value></data>
+  <data name="Log_Damage" xml:space="preserve"><value>{0}F   {1} 击中 {2}   伤害 {3}（体力 {4} 到 {5}）</value></data>
+  <data name="Log_DamageUnknown" xml:space="preserve"><value>{0}F   {1} 受到伤害 {2}（体力 {3} 到 {4}）</value></data>
+  <data name="Log_Stopped" xml:space="preserve"><value>{0}F   已停止：{1}</value></data>
+  <data name="Log_LastState" xml:space="preserve"><value>最后的状态   {0}F   {1}   stateno {2}（之前 {3}）   anim {4}</value></data>
+  <data name="Panel_Cause" xml:space="preserve"><value>原因</value></data>
+  <data name="Panel_Others" xml:space="preserve"><value>引擎消息和候选</value></data>
+  <data name="Settings_Errors" xml:space="preserve"><value>查找错误</value></data>
+  <data name="Settings_FindErrors" xml:space="preserve"><value>MUGEN 崩溃或卡死时，找出引起问题的状态和行</value></data>
+  <data name="Settings_FindErrorsNote" xml:space="preserve"><value>会作为调试器连接到 MUGEN。要使用 x32dbg 等其他调试器时，请关闭此项。</value></data>
+  <data name="Match_ShowError" xml:space="preserve"><value>查看原因</value></data>
+  <data name="Match_WatchFailed" xml:space="preserve"><value>无法查找错误，也无法使用停止条件。请关闭其他调试器：{0}</value></data>
+  <data name="Err_Crash" xml:space="preserve"><value>崩溃</value></data>
+  <data name="Err_ErrorDialog" xml:space="preserve"><value>错误对话框</value></data>
+  <data name="Err_LoadError" xml:space="preserve"><value>读取错误</value></data>
+  <data name="Err_Freeze" xml:space="preserve"><value>卡死</value></data>
+  <data name="Err_QuietExit" xml:space="preserve"><value>意外退出</value></data>
+  <data name="Err_Warning" xml:space="preserve"><value>警告</value></data>
+  <data name="Err_When" xml:space="preserve"><value>第 {0} 次启动，第 {1} 帧</value></data>
+  <data name="Err_WhenLoading" xml:space="preserve"><value>第 {0} 次启动，对战前</value></data>
+  <data name="Err_Times" xml:space="preserve"><value>，{0} 次</value></data>
+  <data name="Err_Certain" xml:space="preserve"><value>已定位</value></data>
+  <data name="Err_Unknown" xml:space="preserve"><value>不明</value></data>
+  <data name="Err_Candidates" xml:space="preserve"><value>候选：{0}</value></data>
+  <data name="Err_NoSite" xml:space="preserve"><value>位置不明</value></data>
+  <data name="Err_Place" xml:space="preserve"><value>{0}，第 {1} 行</value></data>
+  <data name="Err_Line" xml:space="preserve"><value>第 {0} 行</value></data>
+  <data name="Err_Nth" xml:space="preserve"><value>第 {0} 个：{1}</value></data>
+  <data name="Err_Character" xml:space="preserve"><value>角色</value></data>
+  <data name="Err_State" xml:space="preserve"><value>状态</value></data>
+  <data name="Err_Controller" xml:space="preserve"><value>控制器</value></data>
+  <data name="Err_Header" xml:space="preserve"><value>标题</value></data>
+  <data name="Err_Actor" xml:space="preserve"><value>执行者</value></data>
+  <data name="Err_Fix" xml:space="preserve"><value>修正方法</value></data>
+  <data name="Err_Clear" xml:space="preserve"><value>清除</value></data>
+  <data name="Err_ShowWarnings" xml:space="preserve"><value>显示警告</value></data>
+  <data name="Err_Empty" xml:space="preserve"><value>还没有错误。崩溃、卡死和引擎的错误会显示在这里。</value></data>
+  <data name="Err_NotSelected" xml:space="preserve"><value>请选择错误</value></data>
+  <data name="Err_OpenLine" xml:space="preserve"><value>打开此行</value></data>
+  <data name="Err_OpenFolder" xml:space="preserve"><value>在文件夹中显示</value></data>
+  <data name="Err_Replay" xml:space="preserve"><value>观看出错前的情况</value></data>
+  <data name="Err_Precise" xml:space="preserve"><value>以精密模式重试</value></data>
+  <data name="Err_PreciseNote" xml:space="preserve"><value>记录每个控制器执行时的位置。速度会变慢，但再次崩溃时大多能找到准确的行。</value></data>
+  <data name="Err_Copy" xml:space="preserve"><value>复制详细信息</value></data>
+  <data name="Err_CopyFailed" xml:space="preserve"><value>无法复制：{0}</value></data>
+  <data name="Err_CandidateNote" xml:space="preserve"><value>崩溃留下的痕迹已损坏，无法确定是哪一行。这些候选来自有风险的写法和最后的状态。</value></data>
+  <data name="Err_CandidateLoading" xml:space="preserve"><value>例如有多个相同的标题时，无法将位置缩小到一处。可能性最高的候选排在前面。</value></data>
+  <data name="Err_Borrowed" xml:space="preserve"><value>执行者正在运行对手的状态。原因在拥有该状态的角色的文件中。</value></data>
+  <data name="Err_Frame" xml:space="preserve"><value>帧</value></data>
+  <data name="Err_Event" xml:space="preserve"><value>事件</value></data>
+  <data name="Err_And" xml:space="preserve"><value>、</value></data>
+  <data name="Err_BeforeMatch" xml:space="preserve"><value>发生在对战开始之前</value></data>
+  <data name="Err_NoHistory" xml:space="preserve"><value>没有历史</value></data>
+  <data name="Err_StateChanged" xml:space="preserve"><value>状态 {0} → {1}</value></data>
+  <data name="Err_StateTaken" xml:space="preserve"><value>状态被对手夺取</value></data>
+  <data name="Err_StateReturned" xml:space="preserve"><value>回到自己的状态</value></data>
+  <data name="Err_NoLine" xml:space="preserve"><value>不是某一行的问题。原因在整个文件，或文件中缺少的内容。</value></data>
+  <data name="Err_FileChanged" xml:space="preserve"><value>该行已不存在。出错之后文件有改动。</value></data>
+  <data name="Err_EngineText" xml:space="preserve"><value>引擎消息</value></data>
+  <data name="Err_AllCandidates" xml:space="preserve"><value>候选</value></data>
+  <data name="Err_Related" xml:space="preserve"><value>相关位置</value></data>
+  <data name="Why_def.missing" xml:space="preserve"><value>缺少 {0}。</value></data>
+  <data name="Fix_def.missing" xml:space="preserve"><value>请在 DEF 文件中添加 {0}。</value></data>
+  <data name="Why_def.quote" xml:space="preserve"><value>{0} 的值没有加引号。</value></data>
+  <data name="Fix_def.quote" xml:space="preserve"><value>请给值加上引号。</value></data>
+  <data name="Why_def.number" xml:space="preserve"><value>{0} 不是以数字开头。</value></data>
+  <data name="Fix_def.number" xml:space="preserve"><value>请用半角数字书写。</value></data>
+  <data name="Why_file.missing" xml:space="preserve"><value>找不到 {0}。</value></data>
+  <data name="Fix_file.missing" xml:space="preserve"><value>请检查文件名和文件夹。如果不使用，请删除该行。</value></data>
+  <data name="Why_air.empty" xml:space="preserve"><value>动画 {0} 没有任何帧。使用它会使引擎崩溃。</value></data>
+  <data name="Fix_air.empty" xml:space="preserve"><value>请至少添加一帧。要使其不可见，请使用精灵图编号 -1。</value></data>
+  <data name="Why_line.long" xml:space="preserve"><value>此行有 {0} 个字符。第 256 个字符之后的内容会被忽略。</value></data>
+  <data name="Fix_line.long" xml:space="preserve"><value>请分成多行。</value></data>
+  <data name="Why_head.long" xml:space="preserve"><value>[Statedef] 标题有 {0} 个字符。超过 64 个的部分会改写引擎的内存。</value></data>
+  <data name="Fix_head.long" xml:space="preserve"><value>请将标题缩短到 64 个字符以内。</value></data>
+  <data name="Why_cmd.many" xml:space="preserve"><value>不同的指令名过多（{0} 个）。</value></data>
+  <data name="Fix_cmd.many" xml:space="preserve"><value>请删除不用的指令，或合并为同一个名称。</value></data>
+  <data name="Why_state.many" xml:space="preserve"><value>状态 {0} 的控制器超过 512 个。</value></data>
+  <data name="Fix_state.many" xml:space="preserve"><value>请减少控制器，或拆分到其他状态。</value></data>
+  <data name="Why_state.dup" xml:space="preserve"><value>{1} 的第 {2} 行也有状态 {0}，因此这里的会被忽略。</value></data>
+  <data name="Fix_state.dup" xml:space="preserve"><value>请删除其中一个，或更改编号。</value></data>
+  <data name="Why_state.52" xml:space="preserve"><value>状态 52 的 physics = A，会不断着地而卡死。</value></data>
+  <data name="Fix_state.52" xml:space="preserve"><value>请使用 physics = S 或 N。</value></data>
+  <data name="Why_state.140" xml:space="preserve"><value>状态 140 的 type = L，会不断重复而卡死。</value></data>
+  <data name="Fix_state.140" xml:space="preserve"><value>请使用 type = U、S 或 C。</value></data>
+  <data name="Why_anim.missing" xml:space="preserve"><value>动画 {0} 不存在。</value></data>
+  <data name="Fix_anim.missing" xml:space="preserve"><value>请检查编号，或制作该动画。对手的动画请使用 ChangeAnim2。</value></data>
+  <data name="Why_need.attr" xml:space="preserve"><value>{0} 没有 {1}。不会报错，但永远不会命中。</value></data>
+  <data name="Fix_need.attr" xml:space="preserve"><value>请添加 {1}。</value></data>
+  <data name="Why_need" xml:space="preserve"><value>{0} 没有 {1}。</value></data>
+  <data name="Fix_need" xml:space="preserve"><value>请添加 {1}。</value></data>
+  <data name="Why_need.v" xml:space="preserve"><value>{0} 没有 v 或 fv，因此 value 会被忽略。</value></data>
+  <data name="Fix_need.v" xml:space="preserve"><value>请添加 v = 编号 或 fv = 编号。</value></data>
+  <data name="Why_gone" xml:space="preserve"><value>第 {1} 行的 DestroySelf 移除 helper 之后，又执行了 {0}。</value></data>
+  <data name="Fix_gone" xml:space="preserve"><value>请把 DestroySelf 移到状态的最后。</value></data>
+  <data name="Why_target" xml:space="preserve"><value>持有两个以上 target 时重定向到 target，处理永远不会结束。</value></data>
+  <data name="Fix_target" xml:space="preserve"><value>请在触发条件中加入 NumTarget = 1，或先把值存入变量。</value></data>
+  <data name="Why_redirect" xml:space="preserve"><value>{0} 的重定向的 ( ) 中写了数字以外的内容。引擎为省略的参数再次读取该值时会崩溃。</value></data>
+  <data name="Fix_redirect" xml:space="preserve"><value>请在 ( ) 中使用数字或变量，或者把 {1} 也写上。</value></data>
+  <data name="Why_redirect.fixed" xml:space="preserve"><value>{0} 的重定向的 ( ) 中写了数字以外的内容。</value></data>
+  <data name="Fix_redirect.fixed" xml:space="preserve"><value>请在 ( ) 中使用数字或变量。</value></data>
+  <data name="Why_snap" xml:space="preserve"><value>snap 中有表达式，按 Shift+F4 时引擎会卡死。</value></data>
+  <data name="Fix_snap" xml:space="preserve"><value>请直接写数字。</value></data>
+  <data name="Why_team" xml:space="preserve"><value>TeamMode 的值后面紧跟着运算符。</value></data>
+  <data name="Fix_team" xml:space="preserve"><value>请在值后面加一个空格。</value></data>
+  <data name="Why_elem" xml:space="preserve"><value>不能写 AnimElemTime(0)。元素从 1 开始计数。</value></data>
+  <data name="Fix_elem" xml:space="preserve"><value>请使用 1 以上的元素编号。</value></data>
+  <data name="Why_proj" xml:space="preserve"><value>ProjContact、ProjHit 或 ProjGuarded 后面没有比较。</value></data>
+  <data name="Fix_proj" xml:space="preserve"><value>请在后面加上 = 1。</value></data>
+  <data name="Why_mod" xml:space="preserve"><value>对小数使用了 %。</value></data>
+  <data name="Fix_mod" xml:space="preserve"><value>请先转换为整数，例如 floor(值) % 2。</value></data>
+  <data name="Why_var.case" xml:space="preserve"><value>以大写字母开头的 var( ) 和 fvar( ) 无法读取。</value></data>
+  <data name="Fix_var.case" xml:space="preserve"><value>请用小写字母写 var 或 fvar。</value></data>
+  <data name="Why_mem" xml:space="preserve"><value>%n 会写入引擎的内存。</value></data>
+  <data name="Fix_mem" xml:space="preserve"><value>如果不是有意为之，请删除。</value></data>
+  <data name="Why_fmt.s" xml:space="preserve"><value>把数字传给了 %s。%s 用于文字，引擎会把该数字当作地址而崩溃。</value></data>
+  <data name="Fix_fmt.s" xml:space="preserve"><value>整数请用 %d，小数请用 %f。</value></data>
+  <data name="Why_fmt.wide" xml:space="preserve"><value>宽度过大，会改写引擎的内存。</value></data>
+  <data name="Fix_fmt.wide" xml:space="preserve"><value>请使用较小的宽度。</value></data>
+  <data name="Why_fmt.close" xml:space="preserve"><value>文字没有用引号正确结束。</value></data>
+  <data name="Fix_fmt.close" xml:space="preserve"><value>请用引号括住文字，并且不要在结尾的引号前直接写 \\。</value></data>
+  <data name="Why_fmt.few" xml:space="preserve"><value>text 中有 {0} 个 % 占位符，但 params 只有 {1} 个值。</value></data>
+  <data name="Fix_fmt.few" xml:space="preserve"><value>请在 params 中写 {0} 个值。要显示 % 本身，请写 %%。</value></data>
+  <data name="Why_loop" xml:space="preserve"><value>状态 {0} 在一帧之内不断转到 {1} 又回来。</value></data>
+  <data name="Fix_loop" xml:space="preserve"><value>请在其中一个 ChangeState 中加入 Time &gt; 0 之类的触发条件。</value></data>
+  <data name="Why_run.crash" xml:space="preserve"><value>引擎在执行此 {0} 时崩溃。没有发现已知的错误写法。</value></data>
+  <data name="Fix_run.crash" xml:space="preserve"><value>请检查表达式、动画编号和状态编号，以及重定向的对象是否存在。</value></data>
+  <data name="Why_run.error" xml:space="preserve"><value>引擎在执行此 {0} 时报告了错误。</value></data>
+  <data name="Fix_run.error" xml:space="preserve"><value>请检查引擎消息和数值。</value></data>
+  <data name="Why_run.freeze" xml:space="preserve"><value>引擎一直没有结束此 {0} 的执行。</value></data>
+  <data name="Fix_run.freeze" xml:space="preserve"><value>请检查表达式和重定向。</value></data>
+  <data name="Why_type.unknown" xml:space="preserve"><value>没有名为 {0} 的控制器。</value></data>
+  <data name="Fix_type.unknown" xml:space="preserve"><value>请检查 type 的拼写。</value></data>
+  <data name="Why_trigger.unknown" xml:space="preserve"><value>没有名为 {0} 的触发器。</value></data>
+  <data name="Fix_trigger.unknown" xml:space="preserve"><value>请检查拼写。</value></data>
+  <data name="Why_parenthesis" xml:space="preserve"><value>缺少右括号：{0}</value></data>
+  <data name="Fix_parenthesis" xml:space="preserve"><value>请使 ( 和 ) 的数量一致。</value></data>
+  <data name="Why_value.invalid" xml:space="preserve"><value>{0} 不能作为这里的值。</value></data>
+  <data name="Fix_value.invalid" xml:space="preserve"><value>请检查此项目可以使用的值。</value></data>
+  <data name="Why_expression" xml:space="preserve"><value>无法计算表达式。</value></data>
+  <data name="Fix_expression" xml:space="preserve"><value>请检查括号和运算符。</value></data>
+  <data name="Why_array" xml:space="preserve"><value>引擎访问超出了内部数组的末尾。</value></data>
+  <data name="Fix_array" xml:space="preserve"><value>请检查是否有过大的编号或数量。</value></data>
+  <data name="Why_cache" xml:space="preserve"><value>不同角色的数量超过了引擎设置的读取上限。</value></data>
+  <data name="Fix_cache" xml:space="preserve"><value>请增大 data\mugen.cfg 中的 PlayerCache。</value></data>
+  <data name="Why_memory" xml:space="preserve"><value>引擎内存不足。这不是文件写法的错误。</value></data>
+  <data name="Fix_memory" xml:space="preserve"><value>请减少精灵图很大的角色和场景，或使用打过 4GB 补丁的 Winmugen.exe。</value></data>
+  <data name="Why_char.missing" xml:space="preserve"><value>找不到 {0}。</value></data>
+  <data name="Fix_char.missing" xml:space="preserve"><value>请检查文件夹名称和其中 DEF 文件的名称。</value></data>
+  <data name="Why_load.crash" xml:space="preserve"><value>引擎在读取此部分时崩溃。</value></data>
+  <data name="Fix_load.crash" xml:space="preserve"><value>请检查此部分的写法。</value></data>
+  <data name="Why_unreadable" xml:space="preserve"><value>无法读取此 {0}。</value></data>
+  <data name="Fix_unreadable" xml:space="preserve"><value>请检查项目的名称和值。</value></data>
+  <data name="Why_unknown" xml:space="preserve"><value>无法确定原因。</value></data>
+  <data name="Fix_unknown" xml:space="preserve"><value>请以引擎消息和最后的状态作为线索。</value></data>
+  <data name="Why_warn.redirect" xml:space="preserve"><value>重定向到了不存在的对象：{0}。值会变为 0。</value></data>
+  <data name="Fix_warn.redirect" xml:space="preserve"><value>请在前面添加 NumHelper(ID) &gt; 0 或 NumTarget &gt; 0 之类的触发条件，确认对象存在。</value></data>
+  <data name="Why_warn.state" xml:space="preserve"><value>状态 {0} 不存在。</value></data>
+  <data name="Fix_warn.state" xml:space="preserve"><value>请检查编号，或制作该状态。</value></data>
+  <data name="Why_warn.zero" xml:space="preserve"><value>除以了 0。</value></data>
+  <data name="Fix_warn.zero" xml:space="preserve"><value>请在前面添加触发条件，确认除数不是 0。</value></data>
+  <data name="Why_warn.var" xml:space="preserve"><value>变量编号超出范围。</value></data>
+  <data name="Fix_warn.var" xml:space="preserve"><value>var 为 0-59，fvar 为 0-39，sysvar 和 sysfvar 为 0-4。</value></data>
+  <data name="Why_warn.truncated" xml:space="preserve"><value>需要整数的地方写了小数。小数部分会被舍去。</value></data>
+  <data name="Fix_warn.truncated" xml:space="preserve"><value>请用 floor( ) 或 ceil( ) 转换。</value></data>
+  <data name="Why_warn.negative" xml:space="preserve"><value>这里不能使用负数。</value></data>
+  <data name="Fix_warn.negative" xml:space="preserve"><value>请使用 0 以上的值。</value></data>
+  <data name="Why_warn.illegal" xml:space="preserve"><value>不能使用此值。</value></data>
+  <data name="Fix_warn.illegal" xml:space="preserve"><value>请检查此项目可以使用的值。</value></data>
+  <data name="Why_warn.other" xml:space="preserve"><value>引擎报告了警告。</value></data>
+  <data name="Fix_warn.other" xml:space="preserve"><value>请检查引擎消息。</value></data>
+  <data name="Panel_Recordings" xml:space="preserve"><value>对战录制列表</value></data>
+  <data name="Replay_Play" xml:space="preserve"><value>播放</value></data>
+  <data name="Replay_Stop" xml:space="preserve"><value>停止</value></data>
+  <data name="Replay_Back" xml:space="preserve"><value>后退 1F</value></data>
+  <data name="Replay_Close" xml:space="preserve"><value>关闭回放</value></data>
+  <data name="Replay_Choose" xml:space="preserve"><value>选择录制</value></data>
+  <data name="Replay_StopAndWatch" xml:space="preserve"><value>暂停并观看录制</value></data>
+  <data name="Replay_WatchLast" xml:space="preserve"><value>观看上一场对战</value></data>
+  <data name="Replay_GoTo" xml:space="preserve"><value>输入帧号并按 Enter</value></data>
+  <data name="Replay_Length" xml:space="preserve"><value>/ {0}F ({1}:{2:00})</value></data>
+  <data name="Replay_Analyzing" xml:space="preserve"><value>正在查找命中和状态变化…</value></data>
+  <data name="Replay_Legend" xml:space="preserve"><value>色带：所选角色的状态。红：命中。绿：helper 出现。橙：错误。点击变量可显示图表。滚轮缩放，按住右键拖动或 Shift+滚轮可左右移动。</value></data>
+  <data name="Replay_ProblemFrame" xml:space="preserve"><value>出错瞬间的数值。此帧尚未处理完，因此画面是前一帧的。</value></data>
+  <data name="Replay_NoScreens" xml:space="preserve"><value>此录制是用旧版本以“仅数值”方式保存的，没有画面。</value></data>
+  <data name="Replay_NoScreenYet" xml:space="preserve"><value>此帧没有录下画面。</value></data>
+  <data name="Replay_OpenFailed" xml:space="preserve"><value>无法打开录制：{0}</value></data>
+  <data name="Find_Hit" xml:space="preserve"><value>命中</value></data>
+  <data name="Find_State" xml:space="preserve"><value>状态变化</value></data>
+  <data name="Find_Helper" xml:space="preserve"><value>helper 出现</value></data>
+  <data name="Find_Problem" xml:space="preserve"><value>错误</value></data>
+  <data name="Find_Condition" xml:space="preserve"><value>“按条件查找”的结果</value></data>
+  <data name="Find_Variable" xml:space="preserve"><value>图表中的变量变化</value></data>
+  <data name="Find_Previous" xml:space="preserve"><value>查找上一个</value></data>
+  <data name="Find_Next" xml:space="preserve"><value>查找下一个</value></data>
+  <data name="Find_None" xml:space="preserve"><value>没有找到。</value></data>
+  <data name="Find_NoCondition" xml:space="preserve"><value>请先在“按条件查找”面板中搜索。</value></data>
+  <data name="Find_NoVariable" xml:space="preserve"><value>请先点击变量以显示图表。</value></data>
+  <data name="Rec_Watch" xml:space="preserve"><value>观看</value></data>
+  <data name="Rec_Keep" xml:space="preserve"><value>保留</value></data>
+  <data name="Rec_Unkeep" xml:space="preserve"><value>取消保留</value></data>
+  <data name="Rec_KeepNote" xml:space="preserve"><value>标记为保留的录制不会被自动删除</value></data>
+  <data name="Rec_Kept" xml:space="preserve"><value>保留</value></data>
+  <data name="Rec_Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="Rec_OpenFile" xml:space="preserve"><value>打开文件…</value></data>
+  <data name="Rec_OpenFolder" xml:space="preserve"><value>打开文件夹</value></data>
+  <data name="Rec_Empty" xml:space="preserve"><value>还没有录制。在对战中按“录制”或 {0}，就会显示在这里。要从头录制每场对战，请在上方选择方式。</value></data>
+  <data name="Rec_Usage" xml:space="preserve"><value>已使用 {0:0.0} / {1} MB。超过上限时，先删除没有错误的旧录制。可在设置中更改上限或全部删除。</value></data>
+  <data name="Rec_ValuesOnly" xml:space="preserve"><value>仅数值</value></data>
+  <data name="Rec_ConfirmDelete" xml:space="preserve"><value>要删除此录制吗？此操作无法撤销。
+
+{0}
+{1}</value></data>
+  <data name="Rec_DeleteFailed" xml:space="preserve"><value>无法删除。如果该对战仍在录制，请先关闭 MUGEN。</value></data>
+  <data name="Rec_Filter" xml:space="preserve"><value>对战录制</value></data>
+  <data name="Rec_StateOff" xml:space="preserve"><value>未录制（按 {0} 也可开始）</value></data>
+  <data name="Rec_StateWaiting" xml:space="preserve"><value>对战开始后录制</value></data>
+  <data name="Rec_DiskLow" xml:space="preserve"><value>磁盘剩余空间不足 1 GB，已停止录制。之前录制的内容会保留。</value></data>
+  <data name="Rec_WriteFailed" xml:space="preserve"><value>无法写入，已停止录制。之前录制的内容会保留：{0}</value></data>
+  <data name="Err_ReplayNote" xml:space="preserve"><value>打开此对战的录制并跳到出错处。没有录制时无法使用：请在启动前于对战面板中选择录制方式。</value></data>
+  <data name="Settings_RecLimit" xml:space="preserve"><value>容量上限</value></data>
+  <data name="Settings_RecPlace" xml:space="preserve"><value>文件夹</value></data>
+  <data name="Settings_RecChange" xml:space="preserve"><value>更改…</value></data>
+  <data name="Rec_ChooseNone" xml:space="preserve"><value>不录制</value></data>
+  <data name="Rec_ChooseValues" xml:space="preserve"><value>重现式</value></data>
+  <data name="Rec_ChooseFull" xml:space="preserve"><value>录像式(仅对战)</value></data>
+  <data name="Rec_StateOn" xml:space="preserve"><value>正在录制（按 {0} 也可停止）</value></data>
+  <data name="Match_NeedsFront" xml:space="preserve"><value>M.U.G.E.N 需要在最前面显示一次才能完成读取。请点击此窗口继续。</value></data>
+  <data name="Tool_SaveRematchNote" xml:space="preserve"><value>保存所有更改过的文件，重新启动 MUGEN，再次进行上次的快速对战</value></data>
+  <data name="Code_Empty" xml:space="preserve"><value>打开角色后，代码会显示在这里。</value></data>
+  <data name="Code_OpenCharacter" xml:space="preserve"><value>打开角色</value></data>
+  <data name="Code_CloseCharacter" xml:space="preserve"><value>关闭角色</value></data>
+  <data name="Code_Filter" xml:space="preserve"><value>角色定义</value></data>
+  <data name="Code_Reading" xml:space="preserve"><value>正在读取…</value></data>
+  <data name="Code_Find" xml:space="preserve"><value>查找</value></data>
+  <data name="Code_Replace" xml:space="preserve"><value>替换为</value></data>
+  <data name="Code_Previous" xml:space="preserve"><value>查找上一个</value></data>
+  <data name="Code_Next" xml:space="preserve"><value>查找下一个</value></data>
+  <data name="Code_ReplaceOne" xml:space="preserve"><value>替换一个</value></data>
+  <data name="Code_ReplaceAll" xml:space="preserve"><value>全部替换</value></data>
+  <data name="Code_AllFiles" xml:space="preserve"><value>所有文件</value></data>
+  <data name="Code_Found" xml:space="preserve"><value>找到 {0} 处</value></data>
+  <data name="Code_FoundMany" xml:space="preserve"><value>{0} 处以上</value></data>
+  <data name="Code_Replaced" xml:space="preserve"><value>已替换 {0} 处</value></data>
+  <data name="Code_ConfirmReplace" xml:space="preserve"><value>要替换 {0} 个文件中的 {1} 处吗？保存之前文件不会改变。</value></data>
+  <data name="Code_Follow" xml:space="preserve"><value>跟随正在执行的状态</value></data>
+  <data name="Code_FollowNote" xml:space="preserve"><value>移动到正在执行或正在回放的状态。点击代码或输入文字后会关闭。</value></data>
+  <data name="Code_Shared" xml:space="preserve"><value>这是 MUGEN 的 data 文件夹中与其他角色共用的文件，不能在这里更改。</value></data>
+  <data name="Code_OpenFailed" xml:space="preserve"><value>无法打开 {0}：{1}</value></data>
+  <data name="Code_SaveFailed" xml:space="preserve"><value>无法保存 {0}。原文件没有改变：{1}</value></data>
+  <data name="Code_CannotEncode" xml:space="preserve"><value>{0} 第 {1} 行的“{2}”无法以 {3} 保存。请选择其他编码，或关闭此窗口并修改该行。</value></data>
+  <data name="Code_ConfirmOverwrite" xml:space="preserve"><value>{0} 在打开之后被其他程序更改过。要覆盖吗？当前的文件会作为备份保留。</value></data>
+  <data name="Code_ConfirmReload" xml:space="preserve"><value>{0} 被其他程序更改过。要重新读取吗？在这里做的更改可用“撤销”恢复。</value></data>
+  <data name="Code_ConfirmClose" xml:space="preserve"><value>有未保存的更改：{0}
+
+要保存吗？</value></data>
+  <data name="Code_FoldAll" xml:space="preserve"><value>折叠所有状态</value></data>
+  <data name="Code_FoldOthers" xml:space="preserve"><value>折叠其他状态</value></data>
+  <data name="Code_Unfold" xml:space="preserve"><value>全部展开</value></data>
+  <data name="Edit_Redo" xml:space="preserve"><value>重做</value></data>
+  <data name="Edit_Cut" xml:space="preserve"><value>剪切</value></data>
+  <data name="Edit_Copy" xml:space="preserve"><value>复制</value></data>
+  <data name="Edit_Paste" xml:space="preserve"><value>粘贴</value></data>
+  <data name="Edit_SelectAll" xml:space="preserve"><value>全选</value></data>
+  <data name="Edit_Find" xml:space="preserve"><value>查找和替换</value></data>
+  <data name="Edit_Comment" xml:space="preserve"><value>切换注释</value></data>
+  <data name="States_Filter" xml:space="preserve"><value>筛选</value></data>
+  <data name="States_Ignored" xml:space="preserve"><value>因为先读取了相同编号的状态，所以不会使用。</value></data>
+  <data name="States_InMatch" xml:space="preserve"><value>MUGEN 已读取</value></data>
+  <data name="States_Recent" xml:space="preserve"><value>最近的角色</value></data>
+  <data name="Aid_Template" xml:space="preserve"><value>插入模板</value></data>
+  <data name="Aid_Variables" xml:space="preserve"><value>使用中的变量</value></data>
+  <data name="Aid_References" xml:space="preserve"><value>查找引用</value></data>
+  <data name="Aid_PalFx" xml:space="preserve"><value>编辑 PalFX</value></data>
+  <data name="Aid_Throw" xml:space="preserve"><value>制作投技</value></data>
+  <data name="Aid_NeedsSprites" xml:space="preserve"><value>需要图像。将与精灵图画面一起制作</value></data>
+  <data name="Aid_Checking" xml:space="preserve"><value>正在检查…</value></data>
+  <data name="Aid_Summary" xml:space="preserve"><value>错误 {0}，注意 {1}</value></data>
+  <data name="Aid_OnlyErrors" xml:space="preserve"><value>仅错误</value></data>
+  <data name="Aid_OnlyErrorsNote" xml:space="preserve"><value>正常运行的角色也常有“注意”</value></data>
+  <data name="Template_Number" xml:space="preserve"><value>状态编号</value></data>
+  <data name="Template_Insert" xml:space="preserve"><value>插入</value></data>
+  <data name="Template_Name" xml:space="preserve"><value>模板名称</value></data>
+  <data name="Template_Register" xml:space="preserve"><value>将所选内容存为模板</value></data>
+  <data name="Template_NeedSelection" xml:space="preserve"><value>请先在编辑器中选择要保存的文字</value></data>
+  <data name="Template_Remove" xml:space="preserve"><value>移除模板</value></data>
+  <data name="Template_ConfirmRemove" xml:space="preserve"><value>要移除“{0}”吗？</value></data>
+  <data name="Template_State" xml:space="preserve"><value>新状态</value></data>
+  <data name="Template_Attack" xml:space="preserve"><value>攻击 (HitDef)</value></data>
+  <data name="Template_Projectile" xml:space="preserve"><value>飞行道具</value></data>
+  <data name="Template_Helper" xml:space="preserve"><value>Helper</value></data>
+  <data name="Template_Throw" xml:space="preserve"><value>投技</value></data>
+  <data name="Template_Super" xml:space="preserve"><value>超必杀技演出</value></data>
+  <data name="Vars_NameLabel" xml:space="preserve"><value>名称</value></data>
+  <data name="Vars_Free" xml:space="preserve"><value>空闲  var：{0}  fvar：{1}</value></data>
+  <data name="Refs_NumberNote" xml:space="preserve"><value>编号。图像和声音也可以写成“组, 编号”</value></data>
+  <data name="Refs_State" xml:space="preserve"><value>状态</value></data>
+  <data name="Refs_Anim" xml:space="preserve"><value>动画</value></data>
+  <data name="Refs_Sprite" xml:space="preserve"><value>精灵图</value></data>
+  <data name="Refs_Sound" xml:space="preserve"><value>声音</value></data>
+  <data name="Refs_Note" xml:space="preserve"><value>只查找直接写成数字的编号。由表达式得出的编号无法找到。</value></data>
+  <data name="Status_Code" xml:space="preserve"><value>第 {0} 行，第 {1} 列</value></data>
+  <data name="Panel_Sprite" xml:space="preserve"><value>正在编辑的图像</value></data>
+  <data name="Panel_SpriteList" xml:space="preserve"><value>精灵图</value></data>
+  <data name="Visual_None" xml:space="preserve"><value>打开角色后会显示在这里。</value></data>
+  <data name="Visual_Missing" xml:space="preserve"><value>找不到 DEF 中写的文件：{0}</value></data>
+  <data name="Visual_NewVersion" xml:space="preserve"><value>{0} 是 MUGEN 1.0 以后格式的 SFF。目前只能编辑 WinMUGEN 格式。</value></data>
+  <data name="Visual_NotSprites" xml:space="preserve"><value>{0} 无法作为 SFF 读取。</value></data>
+  <data name="Stage_Axis" xml:space="preserve"><value>轴线</value></data>
+  <data name="Stage_Onion" xml:space="preserve"><value>洋葱皮</value></data>
+  <data name="Stage_Loupe" xml:space="preserve"><value>放大镜</value></data>
+  <data name="Stage_Back" xml:space="preserve"><value>背景颜色</value></data>
+  <data name="Stage_BackPicture" xml:space="preserve"><value>背景图片</value></data>
+  <data name="Stage_Center" xml:space="preserve"><value>回到中央</value></data>
+  <data name="Stage_Larger" xml:space="preserve"><value>放大</value></data>
+  <data name="Stage_Smaller" xml:space="preserve"><value>缩小</value></data>
+  <data name="Spr_Jump" xml:space="preserve"><value>转到编号（200 或 5000,1）</value></data>
+  <data name="Spr_Count" xml:space="preserve"><value>{0} 张（其中 {1} 张由 pal1-12 换色）</value></data>
+  <data name="Spr_ActNone" xml:space="preserve"><value>SFF 中的颜色</value></data>
+  <data name="Spr_Act" xml:space="preserve"><value>{0} 的颜色</value></data>
+  <data name="Spr_Group" xml:space="preserve"><value>组</value></data>
+  <data name="Spr_Number" xml:space="preserve"><value>编号</value></data>
+  <data name="Spr_NumberNote" xml:space="preserve"><value>从输入的数字开始，依次给所选的图像编号。方向键可使全部编号增减相同的量。</value></data>
+  <data name="Spr_Axis" xml:space="preserve"><value>轴</value></data>
+  <data name="Spr_X" xml:space="preserve"><value>X</value></data>
+  <data name="Spr_Y" xml:space="preserve"><value>Y</value></data>
+  <data name="Spr_AxisQuick" xml:space="preserve"><value>将轴放到这里</value></data>
+  <data name="Spr_Size" xml:space="preserve"><value>大小 {0}×{1}   已选 {2} 张</value></data>
+  <data name="Spr_Broken" xml:space="preserve"><value>此图像已损坏，无法读取</value></data>
+  <data name="Spr_Tidy" xml:space="preserve"><value>整理</value></data>
+  <data name="Spr_Import" xml:space="preserve"><value>从角色导入</value></data>
+  <data name="Spr_ImportNote" xml:space="preserve"><value>以组为单位，从其他角色的 SFF 导入图像</value></data>
+  <data name="Spr_Check" xml:space="preserve"><value>检查 SFF</value></data>
+  <data name="Spr_Regroup" xml:space="preserve"><value>更改组</value></data>
+  <data name="Spr_Sort" xml:space="preserve"><value>按编号排序</value></data>
+  <data name="Spr_AddPictures" xml:space="preserve"><value>图片</value></data>
+  <data name="Spr_AddLast" xml:space="preserve"><value>添加到最后</value></data>
+  <data name="Spr_AddHere" xml:space="preserve"><value>插入到这里</value></data>
+  <data name="Spr_ReplacePicture" xml:space="preserve"><value>替换图像</value></data>
+  <data name="Spr_ReplaceNote" xml:space="preserve"><value>保留编号和轴，只更换图像</value></data>
+  <data name="Spr_ReplaceGroup" xml:space="preserve"><value>替换整组</value></data>
+  <data name="Spr_ReplaceGroupNote" xml:space="preserve"><value>依次替换当前组的图像。多出的图片会添加在后面。</value></data>
+  <data name="Spr_Export" xml:space="preserve"><value>导出图片</value></data>
+  <data name="Spr_ExportMany" xml:space="preserve"><value>{0} 张图片的导出位置，文件名为“组-编号”</value></data>
+  <data name="Spr_ExportOver" xml:space="preserve"><value>已有 {0} 个同名文件。要覆盖吗？</value></data>
+  <data name="Spr_Pictures" xml:space="preserve"><value>图片</value></data>
+  <data name="Spr_LoadFailed" xml:space="preserve"><value>无法作为图片读取：{0}</value></data>
+  <data name="Spr_Palette" xml:space="preserve"><value>调色板</value></data>
+  <data name="Spr_IsShared" xml:space="preserve"><value>共用：与前一张颜色相同</value></data>
+  <data name="Spr_IsOwn" xml:space="preserve"><value>独立：此图像自带颜色</value></data>
+  <data name="Spr_IsCopy" xml:space="preserve"><value>副本：指向列表前面的同一图像</value></data>
+  <data name="Spr_Changes" xml:space="preserve"><value>由 pal1-12 换色</value></data>
+  <data name="Spr_Stays" xml:space="preserve"><value>不受 pal1-12 影响</value></data>
+  <data name="Spr_Share" xml:space="preserve"><value>共用</value></data>
+  <data name="Spr_ShareNote" xml:space="preserve"><value>使用前一张的颜色。像素的值不变，因此为其他颜色制作的图像看起来会不同。</value></data>
+  <data name="Spr_Unify" xml:space="preserve"><value>匹配</value></data>
+  <data name="Spr_UnifyNote" xml:space="preserve"><value>先把各颜色换成前一张中最接近的颜色，再共用</value></data>
+  <data name="Spr_Own" xml:space="preserve"><value>独立</value></data>
+  <data name="Spr_OwnNote" xml:space="preserve"><value>使其自带颜色。之后不再由 pal1-12 换色。</value></data>
+  <data name="Spr_LoadAct" xml:space="preserve"><value>使用 ACT</value></data>
+  <data name="Spr_LoadActNote" xml:space="preserve"><value>把 ACT 文件的颜色用于此图像和所有共用其颜色的图像</value></data>
+  <data name="Spr_SaveAct" xml:space="preserve"><value>存为 ACT</value></data>
+  <data name="Spr_NothingBefore" xml:space="preserve"><value>前面没有可以共用颜色的图像。</value></data>
+  <data name="Spr_Paste" xml:space="preserve"><value>粘贴到下方</value></data>
+  <data name="Spr_PasteOver" xml:space="preserve"><value>粘贴并覆盖</value></data>
+  <data name="Spr_PasteImage" xml:space="preserve"><value>只粘贴图像</value></data>
+  <data name="Spr_Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="Spr_SelectAll" xml:space="preserve"><value>全选</value></data>
+  <data name="Spr_SelectGroup" xml:space="preserve"><value>选择同组</value></data>
+  <data name="Spr_SelectShared" xml:space="preserve"><value>选择共用颜色的图像</value></data>
+  <data name="Spr_SelectSame" xml:space="preserve"><value>选择同一图像的副本</value></data>
+  <data name="Spr_ToAnim" xml:space="preserve"><value>添加到当前动画</value></data>
+  <data name="Spr_WhereUsed" xml:space="preserve"><value>使用位置</value></data>
+  <data name="Spr_Crop" xml:space="preserve"><value>裁剪</value></data>
+  <data name="Spr_CropNote" xml:space="preserve"><value>去掉周围的透明部分。图像位置不变。</value></data>
+  <data name="Spr_FlipX" xml:space="preserve"><value>水平翻转</value></data>
+  <data name="Spr_FlipY" xml:space="preserve"><value>垂直翻转</value></data>
+  <data name="Check_SameNumber" xml:space="preserve"><value>相同编号</value></data>
+  <data name="Check_SameNumberNote" xml:space="preserve"><value>编号重复时，只使用第一张。</value></data>
+  <data name="Check_Renumber" xml:space="preserve"><value>重新编号</value></data>
+  <data name="Check_SamePicture" xml:space="preserve"><value>相同图像</value></data>
+  <data name="Check_SamePictureNote" xml:space="preserve"><value>合并相同的图像可减小文件。编号和轴会保留。</value></data>
+  <data name="Check_Merge" xml:space="preserve"><value>合并</value></data>
+  <data name="Check_Unused" xml:space="preserve"><value>没有动画使用</value></data>
+  <data name="Check_UnusedNote" xml:space="preserve"><value>这不代表可以删除，请在列表中确认。头像和对手投技使用的 5000 号段不包括在内。</value></data>
+  <data name="Check_Nothing" xml:space="preserve"><value>无</value></data>
+  <data name="Check_Found" xml:space="preserve"><value>{0}：{1}</value></data>
+  <data name="Check_Show" xml:space="preserve"><value>在列表中选择</value></data>
+  <data name="Regroup_From" xml:space="preserve"><value>当前的组</value></data>
+  <data name="Regroup_To" xml:space="preserve"><value>新的组</value></data>
+  <data name="Regroup_Anims" xml:space="preserve"><value>同时更改动画</value></data>
+  <data name="Regroup_AnimsNote" xml:space="preserve"><value>精灵图和动画可以分别在各自的画面中撤销</value></data>
+  <data name="Regroup_Count" xml:space="preserve"><value>{0} 张图像，{1} 个动画帧</value></data>
+  <data name="Regroup_Do" xml:space="preserve"><value>更改</value></data>
+  <data name="Regroup_Overlap" xml:space="preserve"><value>组 {0} 中已有相同编号的图像。要继续吗？</value></data>
+  <data name="Import_Count" xml:space="preserve"><value>{0} 张</value></data>
+  <data name="Import_Options" xml:space="preserve"><value>选项</value></data>
+  <data name="Import_Unify" xml:space="preserve"><value>匹配此角色的颜色</value></data>
+  <data name="Import_UnifyNote" xml:space="preserve"><value>使用 (0,0) 中最接近的颜色。要保留原来的颜色时请关闭。</value></data>
+  <data name="Import_Anims" xml:space="preserve"><value>导入使用它们的动画</value></data>
+  <data name="Import_AnimsNote" xml:space="preserve"><value>如果图像编号改变，动画也会相应调整</value></data>
+  <data name="Import_Clash" xml:space="preserve"><value>编号已被占用时</value></data>
+  <data name="Import_Free" xml:space="preserve"><value>使用空闲编号</value></data>
+  <data name="Import_Replace" xml:space="preserve"><value>替换</value></data>
+  <data name="Import_Skip" xml:space="preserve"><value>跳过</value></data>
+  <data name="Import_Do" xml:space="preserve"><value>导入</value></data>
+  <data name="Import_Result" xml:space="preserve"><value>添加了 {0} 张图像，替换了 {1} 张。添加了 {2} 个动画。</value></data>
+  <data name="Air_Filter" xml:space="preserve"><value>按编号或名称筛选</value></data>
+  <data name="Air_Number" xml:space="preserve"><value>编号</value></data>
+  <data name="Air_Add" xml:space="preserve"><value>添加</value></data>
+  <data name="Air_AddNote" xml:space="preserve"><value>用所选的图像在当前动画下方制作一个动画</value></data>
+  <data name="Air_Duplicate" xml:space="preserve"><value>复制</value></data>
+  <data name="Air_Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="Air_ConfirmDelete" xml:space="preserve"><value>要删除动画 {0} 吗？</value></data>
+  <data name="Air_Required" xml:space="preserve"><value>检查必需动画</value></data>
+  <data name="Air_Gif" xml:space="preserve"><value>存为 GIF</value></data>
+  <data name="Air_WhereUsed" xml:space="preserve"><value>使用位置</value></data>
+  <data name="Air_Text" xml:space="preserve"><value>打开文本</value></data>
+  <data name="Air_NoSuch" xml:space="preserve"><value>此角色的 AIR 中没有动画 {0}。</value></data>
+  <data name="Air_Play" xml:space="preserve"><value>播放</value></data>
+  <data name="Air_Stop" xml:space="preserve"><value>停止</value></data>
+  <data name="Air_Time" xml:space="preserve"><value>第 {0}/{1} 帧   时间 {2}</value></data>
+  <data name="Air_ShowAttack" xml:space="preserve"><value>攻击框</value></data>
+  <data name="Air_ShowHurt" xml:space="preserve"><value>受击框</value></data>
+  <data name="Air_Trail" xml:space="preserve"><value>残影</value></data>
+  <data name="Air_Angle" xml:space="preserve"><value>角度</value></data>
+  <data name="Air_LookNote" xml:space="preserve"><value>只用于确认外观，不会写入文件</value></data>
+  <data name="Air_AddFrame" xml:space="preserve"><value>添加帧</value></data>
+  <data name="Air_AddFrameNote" xml:space="preserve"><value>在下方添加所选帧的副本</value></data>
+  <data name="Air_DeleteFrame" xml:space="preserve"><value>删除帧</value></data>
+  <data name="Air_Earlier" xml:space="preserve"><value>前移</value></data>
+  <data name="Air_Later" xml:space="preserve"><value>后移</value></data>
+  <data name="Air_FrameNote" xml:space="preserve"><value>双击可在精灵图列表中选择其图像</value></data>
+  <data name="Air_Sprite" xml:space="preserve"><value>精灵图</value></data>
+  <data name="Air_Place" xml:space="preserve"><value>偏移</value></data>
+  <data name="Air_Length" xml:space="preserve"><value>时间</value></data>
+  <data name="Air_TimeNote" xml:space="preserve"><value>1 为 1/60 秒。-1 为一直显示。</value></data>
+  <data name="Air_FlipX" xml:space="preserve"><value>水平翻转</value></data>
+  <data name="Air_FlipY" xml:space="preserve"><value>垂直翻转</value></data>
+  <data name="Air_Loop" xml:space="preserve"><value>从此处循环</value></data>
+  <data name="Air_LoopNote" xml:space="preserve"><value>动画重复时回到此帧</value></data>
+  <data name="Air_Blend" xml:space="preserve"><value>混合</value></data>
+  <data name="Air_AddAttack" xml:space="preserve"><value>添加攻击框</value></data>
+  <data name="Air_AddHurt" xml:space="preserve"><value>添加受击框</value></data>
+  <data name="Air_CopyBefore" xml:space="preserve"><value>从前一帧复制框</value></data>
+  <data name="Air_CopyAll" xml:space="preserve"><value>复制到所有帧</value></data>
+  <data name="Air_CopyAllNote" xml:space="preserve"><value>把此帧的框用于所有帧。选中框时，只复制该种类。</value></data>
+  <data name="Air_Box" xml:space="preserve"><value>判定框</value></data>
+  <data name="Air_Grow" xml:space="preserve"><value>变大</value></data>
+  <data name="Air_Shrink" xml:space="preserve"><value>变小</value></data>
+  <data name="Air_Turn" xml:space="preserve"><value>旋转 90°</value></data>
+  <data name="Air_DeleteBox" xml:space="preserve"><value>删除框</value></data>
+  <data name="Air_BoxCount" xml:space="preserve"><value>攻击框 {0} 个，受击框 {1} 个。点击框可选择。</value></data>
+  <data name="Air_IsAttack" xml:space="preserve"><value>已选择攻击框</value></data>
+  <data name="Air_IsHurt" xml:space="preserve"><value>已选择受击框</value></data>
+  <data name="Blend_None" xml:space="preserve"><value>无</value></data>
+  <data name="Blend_Add" xml:space="preserve"><value>加算 (A)</value></data>
+  <data name="Blend_Half" xml:space="preserve"><value>半加算 (A1)</value></data>
+  <data name="Blend_Sub" xml:space="preserve"><value>减算 (S)</value></data>
+  <data name="Blend_Custom" xml:space="preserve"><value>自定义</value></data>
+  <data name="Blend_Note" xml:space="preserve"><value>图像和背景的比例，0 到 256。输入时画面会随之改变</value></data>
+  <data name="Blend_Source" xml:space="preserve"><value>图像比例</value></data>
+  <data name="Blend_Below" xml:space="preserve"><value>背景比例</value></data>
+  <data name="Gif_Scale" xml:space="preserve"><value>倍率</value></data>
+  <data name="Gif_Back" xml:space="preserve"><value>背景</value></data>
+  <data name="Gif_Clear" xml:space="preserve"><value>透明</value></data>
+  <data name="Gif_Colored" xml:space="preserve"><value>工作区的颜色</value></data>
+  <data name="Gif_Boxes" xml:space="preserve"><value>包含判定框</value></data>
+  <data name="Gif_Loop" xml:space="preserve"><value>循环</value></data>
+  <data name="Gif_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Req_Note" xml:space="preserve"><value>MUGEN 在固定场合使用的动画。缺少时角色会消失或出现警告。新制作的动画会以站立的第一帧开始。</value></data>
+  <data name="Req_Count" xml:space="preserve"><value>缺少 {0} 个，需要修正 {1} 个</value></data>
+  <data name="Req_Missing" xml:space="preserve"><value>缺少</value></data>
+  <data name="Req_Empty" xml:space="preserve"><value>没有帧</value></data>
+  <data name="Req_NoPicture" xml:space="preserve"><value>{0} 帧没有图像</value></data>
+  <data name="Req_Make" xml:space="preserve"><value>制作缺少的动画</value></data>
+  <data name="Req_Stand" xml:space="preserve"><value>站立</value></data>
+  <data name="Req_Turn" xml:space="preserve"><value>转身（5 站立，6 蹲下）</value></data>
+  <data name="Req_Crouch" xml:space="preserve"><value>蹲下（10 下蹲，11 保持，12 起身）</value></data>
+  <data name="Req_Walk" xml:space="preserve"><value>行走（20 前进，21 后退）</value></data>
+  <data name="Req_Jump" xml:space="preserve"><value>跳跃</value></data>
+  <data name="Req_Land" xml:space="preserve"><value>着地</value></data>
+  <data name="Req_Run" xml:space="preserve"><value>跑步</value></data>
+  <data name="Req_Hop" xml:space="preserve"><value>后跳</value></data>
+  <data name="Req_GuardStart" xml:space="preserve"><value>开始防御（站立、蹲下、空中）</value></data>
+  <data name="Req_Guard" xml:space="preserve"><value>防御中</value></data>
+  <data name="Req_GuardEnd" xml:space="preserve"><value>防御结束</value></data>
+  <data name="Req_GuardHit" xml:space="preserve"><value>防御受击</value></data>
+  <data name="Req_HitHigh" xml:space="preserve"><value>上段受击（轻、中、重）</value></data>
+  <data name="Req_RecoverHigh" xml:space="preserve"><value>从上段受击恢复</value></data>
+  <data name="Req_HitLow" xml:space="preserve"><value>下段受击</value></data>
+  <data name="Req_RecoverLow" xml:space="preserve"><value>从下段受击恢复</value></data>
+  <data name="Req_HitCrouch" xml:space="preserve"><value>蹲下受击</value></data>
+  <data name="Req_RecoverCrouch" xml:space="preserve"><value>从蹲下受击恢复</value></data>
+  <data name="Req_HitBack" xml:space="preserve"><value>被打飞</value></data>
+  <data name="Req_AirRecover" xml:space="preserve"><value>空中恢复</value></data>
+  <data name="Req_Fall" xml:space="preserve"><value>坠落</value></data>
+  <data name="Req_Tripped" xml:space="preserve"><value>被绊倒</value></data>
+  <data name="Req_LieHit" xml:space="preserve"><value>倒地受击</value></data>
+  <data name="Req_LieBounce" xml:space="preserve"><value>倒地受击并弹起</value></data>
+  <data name="Req_GroundBounce" xml:space="preserve"><value>撞到地面</value></data>
+  <data name="Req_Lie" xml:space="preserve"><value>倒地</value></data>
+  <data name="Req_GetUp" xml:space="preserve"><value>起身</value></data>
+  <data name="Req_Bounce" xml:space="preserve"><value>从地面弹起</value></data>
+  <data name="Req_TripBounce" xml:space="preserve"><value>绊倒后弹起</value></data>
+  <data name="Req_FallRecover" xml:space="preserve"><value>地面附近受身</value></data>
+  <data name="Req_AirFallRecover" xml:space="preserve"><value>坠落时空中受身</value></data>
+  <data name="Req_Dizzy" xml:space="preserve"><value>眩晕</value></data>
+  <data name="Fx_Kind" xml:space="preserve"><value>写法</value></data>
+  <data name="Fx_Time" xml:space="preserve"><value>时间</value></data>
+  <data name="Fx_Add" xml:space="preserve"><value>加算</value></data>
+  <data name="Fx_Mul" xml:space="preserve"><value>乘算（256 = 不变）</value></data>
+  <data name="Fx_Sin" xml:space="preserve"><value>波动和周期</value></data>
+  <data name="Fx_Color" xml:space="preserve"><value>色彩浓度（0 = 灰色）</value></data>
+  <data name="Fx_Invert" xml:space="preserve"><value>反转颜色</value></data>
+  <data name="Throw_Anim" xml:space="preserve"><value>投技动画</value></data>
+  <data name="Throw_State" xml:space="preserve"><value>状态编号</value></data>
+  <data name="Throw_Release" xml:space="preserve"><value>放开的帧</value></data>
+  <data name="Throw_Damage" xml:space="preserve"><value>伤害</value></data>
+  <data name="Throw_Facing" xml:space="preserve"><value>对手面向自己</value></data>
+  <data name="Throw_Victim" xml:space="preserve"><value>对手的图像</value></data>
+  <data name="Throw_CopyNext" xml:space="preserve"><value>复制到后续帧</value></data>
+  <data name="Throw_CopyNextNote" xml:space="preserve"><value>把此图像和位置用于之后的所有帧</value></data>
+  <data name="Throw_Make" xml:space="preserve"><value>制作</value></data>
+  <data name="Throw_NeedStates" xml:space="preserve"><value>请先在编辑器中打开要写入的状态文件（CNS 或 ST）。</value></data>
+  <data name="Code_ShowPicture" xml:space="preserve"><value>显示此动画或图像</value></data>
+  <data name="Code_NoPicture" xml:space="preserve"><value>此行没有直接写成数字的动画或图像编号。</value></data>
+  <data name="Pal_Duplicate" xml:space="preserve"><value>复制为新调色板</value></data>
+  <data name="Pal_DuplicateNote" xml:space="preserve"><value>用当前颜色制作新的 ACT 并添加到 DEF。保存时才会写入文件。</value></data>
+  <data name="Pal_AddFile" xml:space="preserve"><value>添加 ACT</value></data>
+  <data name="Pal_AddFileNote" xml:space="preserve"><value>把已有的 ACT 添加到空闲编号。角色文件夹外的文件会被复制进来。</value></data>
+  <data name="Pal_Remove" xml:space="preserve"><value>移除</value></data>
+  <data name="Pal_RemoveNote" xml:space="preserve"><value>从 DEF 中移除。ACT 文件会保留。</value></data>
+  <data name="Pal_Up" xml:space="preserve"><value>移到前一个编号</value></data>
+  <data name="Pal_Down" xml:space="preserve"><value>移到后一个编号</value></data>
+  <data name="Pal_NotSaved" xml:space="preserve"><value>新建 - 尚未保存</value></data>
+  <data name="Pal_BadFile" xml:space="preserve"><value>{0} 为空，或不是 ACT 文件。</value></data>
+  <data name="Pal_None" xml:space="preserve"><value>DEF 中没有写调色板。游戏会使用 SFF 中的颜色。</value></data>
+  <data name="Pal_Count" xml:space="preserve"><value>{0} / 12</value></data>
+  <data name="Pal_Full" xml:space="preserve"><value>12 个编号都已使用。请先移除一个。</value></data>
+  <data name="Pal_New" xml:space="preserve"><value>新调色板</value></data>
+  <data name="Pal_Make" xml:space="preserve"><value>制作</value></data>
+  <data name="Pal_Number" xml:space="preserve"><value>编号</value></data>
+  <data name="Pal_FileName" xml:space="preserve"><value>文件名</value></data>
+  <data name="Pal_NewNote" xml:space="preserve"><value>会复制当前的颜色。保存之前不会写入任何内容；DEF 中会增加一行。</value></data>
+  <data name="Pal_BadName" xml:space="preserve"><value>不能使用此文件名。请使用不含空格和符号的名称。</value></data>
+  <data name="Pal_NameTaken" xml:space="preserve"><value>{0} 已存在。请选择其他名称。</value></data>
+  <data name="Pal_NoColors" xml:space="preserve"><value>{0} 超过 256 色，因此没有调色板。</value></data>
+  <data name="Pal_IsOpen" xml:space="preserve"><value>{0} 正在这里编辑。请使用“保存”，或选择其他名称。</value></data>
+  <data name="Pal_ColorFiles" xml:space="preserve"><value>ACT 和图片</value></data>
+  <data name="Pal_ModeOne" xml:space="preserve"><value>单张</value></data>
+  <data name="Pal_ModeAll" xml:space="preserve"><value>全部比较</value></data>
+  <data name="Pal_ModePlay" xml:space="preserve"><value>动画</value></data>
+  <data name="Pal_Sprite" xml:space="preserve"><value>精灵图</value></data>
+  <data name="Pal_Anim" xml:space="preserve"><value>动画</value></data>
+  <data name="Pal_Previous" xml:space="preserve"><value>上一张</value></data>
+  <data name="Pal_Next" xml:space="preserve"><value>下一张</value></data>
+  <data name="Pal_Mark" xml:space="preserve"><value>突出所选颜色</value></data>
+  <data name="Pal_MarkNote" xml:space="preserve"><value>使未选择的颜色变暗。</value></data>
+  <data name="Pal_PickNote" xml:space="preserve"><value>点击图像可取色。拖动可选取经过的所有颜色。Ctrl 追加，Shift 选择范围。</value></data>
+  <data name="Pal_AllNote" xml:space="preserve"><value>点击可编辑该调色板。</value></data>
+  <data name="Pal_FixedSprite" xml:space="preserve"><value>此图像自带颜色，不会随调色板改变。</value></data>
+  <data name="Pal_NoAnim" xml:space="preserve"><value>没有该动画，或缺少其图像。</value></data>
+  <data name="Pal_GridNote" xml:space="preserve"><value>颜色 0 为透明。圆点表示示例图像使用的颜色。</value></data>
+  <data name="Pal_OwnCount" xml:space="preserve"><value>{0} 张自带颜色的图像不受影响。</value></data>
+  <data name="Pal_Rgb" xml:space="preserve"><value>RGB</value></data>
+  <data name="Pal_Hue" xml:space="preserve"><value>色相</value></data>
+  <data name="Pal_Vivid" xml:space="preserve"><value>饱和度</value></data>
+  <data name="Pal_Light" xml:space="preserve"><value>亮度</value></data>
+  <data name="Pal_Red" xml:space="preserve"><value>红</value></data>
+  <data name="Pal_Green" xml:space="preserve"><value>绿</value></data>
+  <data name="Pal_Blue" xml:space="preserve"><value>蓝</value></data>
+  <data name="Pal_OneHue" xml:space="preserve"><value>统一色相</value></data>
+  <data name="Pal_OneHueNote" xml:space="preserve"><value>把所选的所有颜色统一为其中最鲜艳颜色的色相。适合给灰色上色。</value></data>
+  <data name="Pal_Blend" xml:space="preserve"><value>制作渐变</value></data>
+  <data name="Pal_BlendNote" xml:space="preserve"><value>从所选的第一个颜色到最后一个颜色填充平滑的渐变。请选择三个以上。</value></data>
+  <data name="Pal_Reverse" xml:space="preserve"><value>反转顺序</value></data>
+  <data name="Pal_CopyNote" xml:space="preserve"><value>复制所选的颜色。可以粘贴到其他调色板或角色。</value></data>
+  <data name="Pal_PasteNote" xml:space="preserve"><value>一个颜色会填满整个选择范围。多个颜色则依次粘贴。</value></data>
+  <data name="Pal_FromOther" xml:space="preserve"><value>从以下位置复制所选颜色</value></data>
+  <data name="Pal_SffColors" xml:space="preserve"><value>SFF 中的颜色</value></data>
+  <data name="Pal_Parts" xml:space="preserve"><value>选择部位</value></data>
+  <data name="Pal_SelectUsed" xml:space="preserve"><value>图像使用的颜色</value></data>
+  <data name="Pal_SelectAll" xml:space="preserve"><value>全部</value></data>
+  <data name="Pal_NamePart" xml:space="preserve"><value>给此部位命名</value></data>
+  <data name="Pal_NamePartNote" xml:space="preserve"><value>给所选的颜色命名保存，之后可在任何调色板中再次选择。</value></data>
+  <data name="Pal_PartName" xml:space="preserve"><value>名称</value></data>
+  <data name="Pal_PartExample" xml:space="preserve"><value>例如：皮肤、衣服、头发</value></data>
+  <data name="Pal_Name" xml:space="preserve"><value>保存</value></data>
+  <data name="Pal_PartNote" xml:space="preserve"><value>点击选择。右键点击可删除名称。</value></data>
+  <data name="Pal_RemovePart" xml:space="preserve"><value>删除此名称</value></data>
+  <data name="Pal_One" xml:space="preserve"><value>颜色 {0}</value></data>
+  <data name="Pal_IsClear" xml:space="preserve"><value>颜色 {0}（透明）</value></data>
+  <data name="Pal_Many" xml:space="preserve"><value>{0} 色
+{1}</value></data>
+  <data name="Pal_File" xml:space="preserve"><value>文件</value></data>
+  <data name="Pal_Import" xml:space="preserve"><value>读取颜色</value></data>
+  <data name="Pal_ImportNote" xml:space="preserve"><value>用 ACT 或图片的颜色替换全部 256 色。</value></data>
+  <data name="Pal_Export" xml:space="preserve"><value>另存为 ACT 副本</value></data>
+  <data name="Pal_ExportNote" xml:space="preserve"><value>把当前的颜色写入其他文件。</value></data>
+  <data name="Def_Info" xml:space="preserve"><value>基本信息</value></data>
+  <data name="Def_States" xml:space="preserve"><value>状态文件</value></data>
+  <data name="Def_Files" xml:space="preserve"><value>其他文件</value></data>
+  <data name="Def_Arcade" xml:space="preserve"><value>开场和结局</value></data>
+  <data name="Def_name" xml:space="preserve"><value>名称</value></data>
+  <data name="Def_displayname" xml:space="preserve"><value>显示名称</value></data>
+  <data name="Def_author" xml:space="preserve"><value>作者</value></data>
+  <data name="Def_versiondate" xml:space="preserve"><value>制作日期</value></data>
+  <data name="Def_mugenversion" xml:space="preserve"><value>适用版本</value></data>
+  <data name="Def_pal.defaults" xml:space="preserve"><value>默认调色板</value></data>
+  <data name="Def_cmd" xml:space="preserve"><value>指令</value></data>
+  <data name="Def_cns" xml:space="preserve"><value>常数</value></data>
+  <data name="Def_stcommon" xml:space="preserve"><value>通用状态</value></data>
+  <data name="Def_sprite" xml:space="preserve"><value>精灵图</value></data>
+  <data name="Def_anim" xml:space="preserve"><value>动画</value></data>
+  <data name="Def_sound" xml:space="preserve"><value>声音</value></data>
+  <data name="Def_ai" xml:space="preserve"><value>AI</value></data>
+  <data name="Def_intro.storyboard" xml:space="preserve"><value>开场</value></data>
+  <data name="Def_ending.storyboard" xml:space="preserve"><value>结局</value></data>
+  <data name="Def_StateCount" xml:space="preserve"><value>{0} / {1}。两个文件有相同的状态编号时，使用列表中靠上的文件。</value></data>
+  <data name="Def_AddState" xml:space="preserve"><value>添加状态文件</value></data>
+  <data name="Def_AddStateNote" xml:space="preserve"><value>输入新名称，可制作含有一个状态的文件。</value></data>
+  <data name="Def_RemoveNote" xml:space="preserve"><value>从 DEF 中移除。文件会保留。</value></data>
+  <data name="Def_Choose" xml:space="preserve"><value>选择</value></data>
+  <data name="Def_Needed" xml:space="preserve"><value>必需</value></data>
+  <data name="Def_Missing" xml:space="preserve"><value>未找到</value></data>
+  <data name="Def_Found" xml:space="preserve"><value>文件存在</value></data>
+  <data name="Def_Space" xml:space="preserve"><value>含有空格</value></data>
+  <data name="Def_SpaceNote" xml:space="preserve"><value>M.U.G.E.N 只读取文件名中第一个空格之前的部分。</value></data>
+  <data name="Def_ConfirmCopy" xml:space="preserve"><value>{0} 在角色文件夹之外。要复制进来吗？</value></data>
+  <data name="Def_ConfirmNew" xml:space="preserve"><value>{0} 不存在。要制作含有一个状态的新文件吗？</value></data>
+  <data name="Def_NoPortrait" xml:space="preserve"><value>没有图像：{0}</value></data>
+  <data name="Def_EditColors" xml:space="preserve"><value>编辑颜色</value></data>
+  <data name="Def_CheckCount" xml:space="preserve"><value>DEF 中发现 {0} 项</value></data>
+  <data name="Def_Line" xml:space="preserve"><value>第 {0} 行</value></data>
+  <data name="Def_OtherChecks" xml:space="preserve"><value>检查其他文件</value></data>
+  <data name="Def_OtherChecksNote" xml:space="preserve"><value>打开状态画面，其中列出所有文件的检查结果。</value></data>
+  <data name="Def_Empty" xml:space="preserve"><value>没有状态</value></data>
+  <data name="Why_file.empty" xml:space="preserve"><value>{0} 中没有 [Statedef]。M.U.G.E.N 会当作文件缺失而停止。</value></data>
+  <data name="Fix_file.empty" xml:space="preserve"><value>请写入至少含有一个控制器的状态，或从 DEF 中删除该行。</value></data>
+  <data name="Panel_CommandText" xml:space="preserve"><value>正文</value></data>
+  <data name="Panel_Conditions" xml:space="preserve"><value>招式的条件</value></data>
+  <data name="Cmd_Add" xml:space="preserve"><value>添加</value></data>
+  <data name="Cmd_Copy" xml:space="preserve"><value>添加其他输入</value></data>
+  <data name="Cmd_CopyNote" xml:space="preserve"><value>添加一个同名的指令。任一输入都能发动招式。</value></data>
+  <data name="Cmd_Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="Cmd_Count" xml:space="preserve"><value>{0} 个指令，名称 {1} / {2} 个。灰色的名称没有被 [Statedef -1] 以下的招式使用。</value></data>
+  <data name="Cmd_NoFile" xml:space="preserve"><value>找不到 DEF 中写的 CMD 文件。</value></data>
+  <data name="Cmd_Name" xml:space="preserve"><value>名称</value></data>
+  <data name="Cmd_Time" xml:space="preserve"><value>输入时间</value></data>
+  <data name="Cmd_Buffer" xml:space="preserve"><value>缓冲时间</value></data>
+  <data name="Cmd_DeleteKey" xml:space="preserve"><value>删除一个</value></data>
+  <data name="Cmd_Together" xml:space="preserve"><value>同时按</value></data>
+  <data name="Cmd_TogetherNote" xml:space="preserve"><value>下一个按键与所选按键同时按，而不是排在后面。</value></data>
+  <data name="Cmd_Release" xml:space="preserve"><value>松开</value></data>
+  <data name="Cmd_ReleaseNote" xml:space="preserve"><value>松开按键时生效 (~)。</value></data>
+  <data name="Cmd_Charge" xml:space="preserve"><value>蓄力</value></data>
+  <data name="Cmd_ChargeMark" xml:space="preserve"><value>蓄力 {0}F</value></data>
+  <data name="Cmd_Hold" xml:space="preserve"><value>按住</value></data>
+  <data name="Cmd_HoldNote" xml:space="preserve"><value>按住期间生效 (/)。</value></data>
+  <data name="Cmd_Wide" xml:space="preserve"><value>包括斜方向</value></data>
+  <data name="Cmd_WideNote" xml:space="preserve"><value>↓ 也接受 ↙ 和 ↘ ($)。</value></data>
+  <data name="Cmd_Strict" xml:space="preserve"><value>中间不可有其他输入</value></data>
+  <data name="Cmd_StrictNote" xml:space="preserve"><value>与前一个按键之间不能有其他按键 (&gt;)。</value></data>
+  <data name="Cmd_InputNote" xml:space="preserve"><value>按键会添加到最后。点击上方的按键，可在其后插入或进行更改。</value></data>
+  <data name="Cmd_PartNote" xml:space="preserve"><value>按键会添加在所选按键之后。再次点击可取消选择。</value></data>
+  <data name="Cmd_Odd" xml:space="preserve"><value>M.U.G.E.N 可能无法启动，或忽略其中一部分：{0}</value></data>
+  <data name="Cmd_Empty" xml:space="preserve"><value>还没有按键。请依次按上方的按键。</value></data>
+  <data name="Cmd_Full" xml:space="preserve"><value>M.U.G.E.N 最多接受 {0} 个不同的名称。请删除一个，或使用已有的名称。</value></data>
+  <data name="Cmd_Renamed" xml:space="preserve"><value>同时更改了 {0} 个条件中的名称（{1}）。</value></data>
+  <data name="Cmd_ConfirmRequired" xml:space="preserve"><value>{0} 是 M.U.G.E.N 自身使用的名称。仍要更改吗？</value></data>
+  <data name="Cmd_ConfirmDelete" xml:space="preserve"><value>{0} 被 {1} 个条件使用（{2}）。缺少它时 M.U.G.E.N 无法启动。仍要删除吗？</value></data>
+  <data name="Cmd_OrderNote" xml:space="preserve"><value>越靠上的招式越优先。拖动可更改顺序。</value></data>
+  <data name="Cmd_NoMinusOne" xml:space="preserve"><value>CMD 中没有 [Statedef -1]。添加招式后会自动制作。</value></data>
+  <data name="Cmd_OtherFile" xml:space="preserve"><value>{0} 中也有 [Statedef -1] 并且先被读取，因此不会使用这里的招式。</value></data>
+  <data name="Cmd_AddMove" xml:space="preserve"><value>添加招式</value></data>
+  <data name="Cmd_AddMoveNote" xml:space="preserve"><value>在所选招式的下方，添加使用所选指令的招式。</value></data>
+  <data name="Cmd_DeleteMove" xml:space="preserve"><value>删除</value></data>
+  <data name="Cmd_Up" xml:space="preserve"><value>提高优先级</value></data>
+  <data name="Cmd_Down" xml:space="preserve"><value>降低优先级</value></data>
+  <data name="Cmd_Value" xml:space="preserve"><value>转到的状态</value></data>
+  <data name="Cmd_OpenState" xml:space="preserve"><value>打开代码</value></data>
+  <data name="Cmd_NoState" xml:space="preserve"><value>状态 {0} 不存在。</value></data>
+  <data name="Cmd_AddIf" xml:space="preserve"><value>添加条件</value></data>
+  <data name="Cmd_DeleteIf" xml:space="preserve"><value>删除此条件</value></data>
+  <data name="Cmd_IfCommand" xml:space="preserve"><value>所选的指令</value></data>
+  <data name="Cmd_IfCommandNote" xml:space="preserve"><value>仅在输入了左侧所选的指令时。</value></data>
+  <data name="Cmd_IfGround" xml:space="preserve"><value>在地面</value></data>
+  <data name="Cmd_IfGroundNote" xml:space="preserve"><value>站立或蹲下时。</value></data>
+  <data name="Cmd_IfCrouch" xml:space="preserve"><value>蹲下</value></data>
+  <data name="Cmd_IfCrouchNote" xml:space="preserve"><value>仅在蹲下时。</value></data>
+  <data name="Cmd_IfAir" xml:space="preserve"><value>在空中</value></data>
+  <data name="Cmd_IfAirNote" xml:space="preserve"><value>仅在空中时。</value></data>
+  <data name="Cmd_IfPower" xml:space="preserve"><value>气量</value></data>
+  <data name="Cmd_IfPowerNote" xml:space="preserve"><value>仅在气量为 1000 以上时。添加后请修改数字。</value></data>
+  <data name="Cmd_IfFree" xml:space="preserve"><value>可行动</value></data>
+  <data name="Cmd_IfFreeNote" xml:space="preserve"><value>仅在可以操作角色时。</value></data>
+  <data name="Cmd_IfHit" xml:space="preserve"><value>命中后取消</value></data>
+  <data name="Cmd_IfHitNote" xml:space="preserve"><value>另一种发动方式：在状态 200-299 中，攻击接触对手之后。添加后请修改数字。</value></data>
+  <data name="Cmd_IfOther" xml:space="preserve"><value>其他</value></data>
+  <data name="Cmd_IfOtherNote" xml:space="preserve"><value>添加一行始终成立的条件。请自行改写。</value></data>
+  <data name="Cmd_NeedTrigger1" xml:space="preserve"><value>需要 trigger1。</value></data>
+  <data name="Cmd_EmptyTrigger" xml:space="preserve"><value>有空的条件。</value></data>
+  <data name="Cmd_Undefined" xml:space="preserve"><value>没有名为 {0} 的指令。M.U.G.E.N 将无法启动。</value></data>
+  <data name="Snd_Add" xml:space="preserve"><value>添加</value></data>
+  <data name="Snd_AddNote" xml:space="preserve"><value>在所选声音之后添加 WAV 文件。也可以拖放到列表中。5_0.wav 之类的文件名会用作编号。</value></data>
+  <data name="Snd_Replace" xml:space="preserve"><value>替换</value></data>
+  <data name="Snd_Export" xml:space="preserve"><value>导出 WAV</value></data>
+  <data name="Snd_Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="Snd_Play" xml:space="preserve"><value>播放</value></data>
+  <data name="Snd_PlayNote" xml:space="preserve"><value>双击声音，或按空格键。</value></data>
+  <data name="Snd_Stop" xml:space="preserve"><value>停止</value></data>
+  <data name="Snd_Volume" xml:space="preserve"><value>试听音量</value></data>
+  <data name="Snd_Number" xml:space="preserve"><value>组, 编号</value></data>
+  <data name="Snd_Count" xml:space="preserve"><value>{0} 个声音。灰色的声音没有在代码中使用。</value></data>
+  <data name="Snd_NoFile" xml:space="preserve"><value>DEF 中没有写声音文件。</value></data>
+  <data name="Snd_NotSounds" xml:space="preserve"><value>{0} 不是 SND 文件。</value></data>
+  <data name="Snd_Info" xml:space="preserve"><value>{0}    {1} Hz  {2} 位  {3}  {4} 秒  {5} KB</value></data>
+  <data name="Snd_Mono" xml:space="preserve"><value>单声道</value></data>
+  <data name="Snd_Stereo" xml:space="preserve"><value>立体声</value></data>
+  <data name="Snd_NotWave" xml:space="preserve"><value>这不是 WAV 声音。</value></data>
+  <data name="Snd_UsedCount" xml:space="preserve"><value>在 {0} 处使用。点击可打开。</value></data>
+  <data name="Snd_KnockOut" xml:space="preserve"><value>KO 语音</value></data>
+  <data name="Snd_KnockOutNote" xml:space="preserve"><value>角色被击倒时，M.U.G.E.N 会自动播放。</value></data>
+  <data name="Snd_NotUsed" xml:space="preserve"><value>没有在代码中使用。</value></data>
+  <data name="Snd_Unreadable" xml:space="preserve"><value>{0}：M.U.G.E.N 无法读取此格式，将无法启动。</value></data>
+  <data name="Snd_Second" xml:space="preserve"><value>{0} 出现了两次。只会播放第一个。</value></data>
+  <data name="Snd_Missing" xml:space="preserve"><value>状态 {0} 播放的 {1} 不在 SND 中，因此没有声音（{2}）。</value></data>
+  <data name="Snd_Unused" xml:space="preserve"><value>{0} 个声音没有在代码中使用。</value></data>
+  <data name="Snd_Unknown" xml:space="preserve"><value>有 {0} 处用表达式决定声音，因此灰色的声音也可能被使用。</value></data>
+  <data name="Snd_AllGood" xml:space="preserve"><value>没有发现问题。</value></data>
+  <data name="Snd_CannotPlay" xml:space="preserve"><value>无法播放声音。{0}</value></data>
+  <data name="Snd_BadWave" xml:space="preserve"><value>以下不是可用的 WAV 文件：{0}
+请先转换为未压缩的 WAV。</value></data>
+  <data name="Snd_Converted" xml:space="preserve"><value>已转换为 M.U.G.E.N 能读取的 16 位：{0}</value></data>
+  <data name="Snd_ConfirmOverwrite" xml:space="preserve"><value>已有 {0} 个同名文件。要覆盖吗？</value></data>
+  <data name="Screen_story" xml:space="preserve"><value>剧情</value></data>
+  <data name="Panel_Story" xml:space="preserve"><value>开场和结局</value></data>
+  <data name="Panel_Scene" xml:space="preserve"><value>所选的场面</value></data>
+  <data name="Panel_StoryText" xml:space="preserve"><value>正文</value></data>
+  <data name="Panel_StoryChecks" xml:space="preserve"><value>检查</value></data>
+  <data name="Def_EditScenes" xml:space="preserve"><value>编辑场面</value></data>
+  <data name="Story_Add" xml:space="preserve"><value>添加场面</value></data>
+  <data name="Story_Copy" xml:space="preserve"><value>复制</value></data>
+  <data name="Story_Delete" xml:space="preserve"><value>删除场面</value></data>
+  <data name="Story_Make" xml:space="preserve"><value>制作</value></data>
+  <data name="Story_ChooseNote" xml:space="preserve"><value>更换精灵图文件 (SFF)。</value></data>
+  <data name="Story_ConfirmMake" xml:space="preserve"><value>要制作 {0} 并写入 DEF 吗？开始时会使用角色的 SFF。</value></data>
+  <data name="Story_NoFile" xml:space="preserve"><value>此角色还没有。</value></data>
+  <data name="Story_NoScenes" xml:space="preserve"><value>没有场面。请从“添加场面”开始。</value></data>
+  <data name="Story_Sprites" xml:space="preserve"><value>精灵图文件：{0}（{1} 张）</value></data>
+  <data name="Story_Time" xml:space="preserve"><value>场面内的时间</value></data>
+  <data name="Story_Now" xml:space="preserve"><value>{0} / {1}F   共 {2}F</value></data>
+  <data name="Story_Scene" xml:space="preserve"><value>场面 {0}</value></data>
+  <data name="Story_HasBack" xml:space="preserve"><value>此场面还使用了背景 (bg.name = {0})。这里不会绘制。</value></data>
+  <data name="Story_Length" xml:space="preserve"><value>长度</value></data>
+  <data name="Story_FadeIn" xml:space="preserve"><value>淡入</value></data>
+  <data name="Story_FadeOut" xml:space="preserve"><value>淡出</value></data>
+  <data name="Story_Black" xml:space="preserve"><value>黑</value></data>
+  <data name="Story_White" xml:space="preserve"><value>白</value></data>
+  <data name="Story_Back" xml:space="preserve"><value>背景颜色</value></data>
+  <data name="Story_Position" xml:space="preserve"><value>基准位置</value></data>
+  <data name="Story_PositionNote" xml:space="preserve"><value>会加到所有图像的位置上。之后的场面在自行指定之前都沿用此值。</value></data>
+  <data name="Story_Music" xml:space="preserve"><value>音乐</value></data>
+  <data name="Story_Layers" xml:space="preserve"><value>图像（最多 10 个，越靠下越在前面）</value></data>
+  <data name="Story_Anim" xml:space="preserve"><value>动画</value></data>
+  <data name="Story_LayerX" xml:space="preserve"><value>X</value></data>
+  <data name="Story_LayerY" xml:space="preserve"><value>Y</value></data>
+  <data name="Story_Start" xml:space="preserve"><value>开始</value></data>
+  <data name="Story_StartNote" xml:space="preserve"><value>从场面开始到图像出现的帧数</value></data>
+  <data name="Story_AddLayer" xml:space="preserve"><value>添加图像</value></data>
+  <data name="Story_SwapNote" xml:space="preserve"><value>使用其他图像</value></data>
+  <data name="Story_DeleteLayer" xml:space="preserve"><value>移除此图像</value></data>
+  <data name="Story_OpenAnim" xml:space="preserve"><value>转到动画文本</value></data>
+  <data name="Story_OpenAnimNote" xml:space="preserve"><value>在下方的正文中编辑所选图像的帧。</value></data>
+  <data name="Story_PickAnim" xml:space="preserve"><value>此文件中的动画</value></data>
+  <data name="Story_PickSprite" xml:space="preserve"><value>精灵图文件中的图像</value></data>
+  <data name="Story_Use" xml:space="preserve"><value>使用</value></data>
+  <data name="Story_NoProblem" xml:space="preserve"><value>没有发现问题</value></data>
+  <data name="Story_CheckCount" xml:space="preserve"><value>发现 {0} 项</value></data>
+  <data name="Story_NoSprites" xml:space="preserve"><value>没有写精灵图文件 (spr)。不会显示任何场面。</value></data>
+  <data name="Story_BadStart" xml:space="preserve"><value>没有 startscene = {0} 的场面。请使用 0 到 {1}。MUGEN 会停止。</value></data>
+  <data name="Story_NoLength" xml:space="preserve"><value>场面 {0} 没有 end.time。包括其他场面在内，都不会显示。</value></data>
+  <data name="Story_BadLength" xml:space="preserve"><value>end.time 不是数字：“{0}”。MUGEN 会停止。</value></data>
+  <data name="Story_NotNumber" xml:space="preserve"><value>{0} 不是数字：“{1}”。MUGEN 会崩溃。</value></data>
+  <data name="Story_Twice" xml:space="preserve"><value>{0} 写了两次。会使用第 {1} 行先写的内容。</value></data>
+  <data name="Story_TooManyLayers" xml:space="preserve"><value>{0} 不会使用。只显示 layer0 到 layer9。</value></data>
+  <data name="Story_NoAnim" xml:space="preserve"><value>layer{0} 的动画 {1} 不存在。图像不会出现。</value></data>
+  <data name="Story_EmptyAnim" xml:space="preserve"><value>动画 {0} 没有帧。可能会显示其他动画。</value></data>
+  <data name="Story_NoPicture" xml:space="preserve"><value>动画 {0} 中的图像 {1},{2} 不在精灵图文件中。该段时间不会显示任何内容。</value></data>
+  <data name="Story_NoBack" xml:space="preserve"><value>背景 {0} 没有定义（[{0}Def]）。不会显示任何场面。</value></data>
+  <data name="Setup_Presets" xml:space="preserve"><value>已保存的设置</value></data>
+  <data name="Setup_PresetSave" xml:space="preserve"><value>另存为</value></data>
+  <data name="Setup_PresetSaveNote" xml:space="preserve"><value>给当前的对战设置命名，以便之后选择</value></data>
+  <data name="Setup_PresetRemove" xml:space="preserve"><value>删除</value></data>
+  <data name="Setup_PresetName" xml:space="preserve"><value>名称（同名的设置会被替换）</value></data>
+  <data name="Setup_PresetConfirm" xml:space="preserve"><value>要删除已保存的设置“{0}”吗？</value></data>
+  <data name="Setup_Team" xml:space="preserve"><value>队伍</value></data>
+  <data name="Setup_Single" xml:space="preserve"><value>1 对 1</value></data>
+  <data name="Setup_Tag" xml:space="preserve"><value>组队（P1 和 P3 对 P2 和 P4）</value></data>
+  <data name="Setup_Time" xml:space="preserve"><value>时间限制（秒）</value></data>
+  <data name="Setup_TimeDefault" xml:space="preserve"><value>使用 M.U.G.E.N 的设置</value></data>
+  <data name="Setup_TimeNone" xml:space="preserve"><value>无限制</value></data>
+  <data name="Setup_NeedPartner" xml:space="preserve"><value>请同时选择搭档 P3 和 P4。</value></data>
+  <data name="League_Count" xml:space="preserve"><value>{0}场对战</value></data>
+  <data name="League_Retry" xml:space="preserve"><value>崩溃后重试一次</value></data>
+  <data name="League_Fast" xml:space="preserve"><value>高速进行</value></data>
+  <data name="League_Limit" xml:space="preserve"><value>中断卡住的对战</value></data>
+  <data name="League_Minutes" xml:space="preserve"><value>{0} 分钟后</value></data>
+  <data name="League_NoLimit" xml:space="preserve"><value>不中断</value></data>
+  <data name="League_Note" xml:space="preserve"><value>按列表从上到下依次进行。没有指定先取局数的对战按1局进行。崩溃的对战会留下原因说明；如果正在录制，还会留下崩溃之前的录制。</value></data>
+  <data name="League_Start" xml:space="preserve"><value>开始</value></data>
+  <data name="League_Resume" xml:space="preserve"><value>继续</value></data>
+  <data name="League_Stop" xml:space="preserve"><value>停止</value></data>
+  <data name="League_StopNote" xml:space="preserve"><value>停止当前的对战。之后可以从该场继续</value></data>
+  <data name="League_Export" xml:space="preserve"><value>保存结果</value></data>
+  <data name="League_ConfirmStart" xml:space="preserve"><value>有未完成的自动对战。要放弃其结果并重新开始吗？</value></data>
+  <data name="League_Empty" xml:space="preserve"><value>还没有对战</value></data>
+  <data name="League_Progress" xml:space="preserve"><value>完成 {0} / {1} 场，崩溃 {2} 场</value></data>
+  <data name="League_Now" xml:space="preserve"><value>对战中</value></data>
+  <data name="League_Waiting" xml:space="preserve"><value>等待中</value></data>
+  <data name="League_Won" xml:space="preserve"><value>{0} 获胜（{1}）</value></data>
+  <data name="League_Draw" xml:space="preserve"><value>平局（{0}）</value></data>
+  <data name="League_Failed" xml:space="preserve"><value>崩溃</value></data>
+  <data name="League_Cut" xml:space="preserve"><value>已中断</value></data>
+  <data name="League_Unknown" xml:space="preserve"><value>未分胜负即结束</value></data>
+  <data name="League_Failures" xml:space="preserve"><value>崩溃 {0} 次</value></data>
+  <data name="League_Cause" xml:space="preserve"><value>查看原因</value></data>
+  <data name="League_Watch" xml:space="preserve"><value>观看</value></data>
+  <data name="League_CauseText" xml:space="preserve"><value>{0} - {1}
+
+{2}</value></data>
+  <data name="League_Columns" xml:space="preserve"><value>No,P1,P2,结果,比分,崩溃次数,错误</value></data>
+  <data name="Unsaved_NotRestored" xml:space="preserve"><value>无法恢复上次未保存的更改：{0}
+
+原文件不存在或无法读取。内容保留在这里：
+{1}</value></data>
+  <data name="Setup_TooManyKinds" xml:space="preserve"><value>选择了 {0} 个不同的角色，但 M.U.G.E.N 的设置最多读取 {1} 个。请重复使用同一角色，或将 data\mugen.cfg 中的 PlayerCache 设为 {2} 以上。</value></data>
+  <data name="Panel_Elsewhere" xml:space="preserve"><value>此面板正在其他位置使用。</value></data>
+  <data name="Panel_Here" xml:space="preserve"><value>在这里显示</value></data>
+  <data name="Settings_Storage" xml:space="preserve"><value>累积的数据</value></data>
+  <data name="Settings_WithKept" xml:space="preserve"><value>删除时，也删除标记为“保留”的录制</value></data>
+  <data name="Settings_ClearAll" xml:space="preserve"><value>全部删除</value></data>
+  <data name="Settings_StorageNote" xml:space="preserve"><value>对战结束或保存角色时，超过上限的部分会从最旧的开始删除。如果降低上限会删除数据，按“确定”或“应用”时会先显示数量并询问。最新的一个始终保留。“删除”会立即生效，“取消”无法恢复。</value></data>
+  <data name="Store_Recordings" xml:space="preserve"><value>对战录制</value></data>
+  <data name="Store_RecordingsNote" xml:space="preserve"><value>对战的录制。标记为“保留”的即使超过上限也会保留</value></data>
+  <data name="Store_Backups" xml:space="preserve"><value>角色备份</value></data>
+  <data name="Store_BackupsNote" xml:space="preserve"><value>整个角色的备份、每次保存前的文件，以及无法恢复的内容。各自最新的一份即使超过上限也会保留</value></data>
+  <data name="Store_League" xml:space="preserve"><value>自动对战结果</value></data>
+  <data name="Store_LeagueNote" xml:space="preserve"><value>上次自动对战的结果和错误说明</value></data>
+  <data name="Store_Screen" xml:space="preserve"><value>画面上的日志</value></data>
+  <data name="Store_ScreenNote" xml:space="preserve"><value>对战日志和错误列表。关闭软件后会消失</value></data>
+  <data name="Store_Count" xml:space="preserve"><value>{0} 项</value></data>
+  <data name="Store_Clear" xml:space="preserve"><value>删除</value></data>
+  <data name="Store_Confirm" xml:space="preserve"><value>要删除“{0}”吗？此操作无法撤销。</value></data>
+  <data name="Store_ConfirmAll" xml:space="preserve"><value>要删除所有对战录制、角色备份、操作历史、自动对战结果和画面上的日志吗？此操作无法撤销。
+
+角色文件、设置和未保存的更改不会被删除。</value></data>
+  <data name="Store_KeptStay" xml:space="preserve"><value>标记为“保留”的录制不会被删除。</value></data>
+  <data name="Store_KeptToo" xml:space="preserve"><value>标记为“保留”的录制也会被删除。</value></data>
+  <data name="Store_Left" xml:space="preserve"><value>{0} 项正在使用，无法删除。</value></data>
+  <data name="Store_Limit" xml:space="preserve"><value>上限</value></data>
+  <data name="Spr_Layers" xml:space="preserve"><value>叠加</value></data>
+  <data name="Over_Note" xml:space="preserve"><value>越靠上越在前面。% 为不透明度</value></data>
+  <data name="Over_Current" xml:space="preserve"><value>正在编辑的图像</value></data>
+  <data name="Over_CurrentFrame" xml:space="preserve"><value>正在编辑的帧</value></data>
+  <data name="Over_Before" xml:space="preserve"><value>前 {0}</value></data>
+  <data name="Over_After" xml:space="preserve"><value>后 {0}</value></data>
+  <data name="Over_Frame" xml:space="preserve"><value>动画 {0}，第 {1} 帧</value></data>
+  <data name="Over_AddBefore" xml:space="preserve"><value>+ 前一个</value></data>
+  <data name="Over_AddAfter" xml:space="preserve"><value>+ 后一个</value></data>
+  <data name="Over_AddSprites" xml:space="preserve"><value>+ 所选</value></data>
+  <data name="Over_AddFrames" xml:space="preserve"><value>+ 所选</value></data>
+  <data name="Over_AddChosenNote" xml:space="preserve"><value>按编号叠加列表中所选的内容。移动到其他图像时仍会保留</value></data>
+  <data name="Over_Front" xml:space="preserve"><value>前移</value></data>
+  <data name="Over_Back" xml:space="preserve"><value>后移</value></data>
+  <data name="Over_Remove" xml:space="preserve"><value>从叠加中移除</value></data>
+  <data name="Over_Opacity" xml:space="preserve"><value>不透明度</value></data>
+  <data name="Over_OpacityNote" xml:space="preserve"><value>100 为完全不透明，0 为不可见。不会写入文件</value></data>
+  <data name="Over_Visible" xml:space="preserve"><value>显示</value></data>
+  <data name="Over_Missing" xml:space="preserve"><value>现在不显示（不存在，或是正在编辑的图像）</value></data>
+  <data name="Screen_rep" xml:space="preserve"><value>回放</value></data>
+  <data name="Panel_Replay" xml:space="preserve"><value>播放</value></data>
+  <data name="Replay_Pick" xml:space="preserve"><value>在左侧选择录制并按“观看”，对战会在这里播放。</value></data>
+  <data name="Replay_OpenState" xml:space="preserve"><value>打开此状态</value></data>
+  <data name="Replay_OpenStateNote" xml:space="preserve"><value>打开所选角色当前状态的代码</value></data>
+  <data name="Replay_NotOpened" xml:space="preserve"><value>此录制中没有 {0} 的文件位置。请先打开该角色，然后重试。</value></data>
+  <data name="Code_SplitRight" xml:space="preserve"><value>向右拆分编辑器</value></data>
+  <data name="Code_SplitBelow" xml:space="preserve"><value>向下拆分编辑器</value></data>
+  <data name="Code_CloseSplit" xml:space="preserve"><value>关闭此编辑器</value></data>
+  <data name="Pane_Window" xml:space="preserve"><value>将此画面的面板合为一个窗口</value></data>
+  <data name="His_Open" xml:space="preserve"><value>历史</value></data>
+  <data name="His_Note" xml:space="preserve"><value>打开操作历史，可回到任意时点</value></data>
+  <data name="His_Title" xml:space="preserve"><value>操作历史</value></data>
+  <data name="His_Return" xml:space="preserve"><value>回到此处</value></data>
+  <data name="His_WindowNote" xml:space="preserve"><value>当前画面中的操作。“回到此处”也会被记录，因此随时可以恢复。</value></data>
+  <data name="His_None" xml:space="preserve"><value>此画面中还没有进行过编辑。</value></data>
+  <data name="His_Now" xml:space="preserve"><value>当前</value></data>
+  <data name="His_Saved" xml:space="preserve"><value>已保存</value></data>
+  <data name="His_File" xml:space="preserve"><value>以前保存的版本</value></data>
+  <data name="His_FileNote" xml:space="preserve"><value>{0:#,0.#} KB</value></data>
+  <data name="His_Opened" xml:space="preserve"><value>已打开</value></data>
+  <data name="His_Text" xml:space="preserve"><value>第 {0} 行 {1} {2}</value></data>
+  <data name="His_Undo" xml:space="preserve"><value>撤销 / 重做 {1}</value></data>
+  <data name="His_Returned" xml:space="preserve"><value>回到了 {0}</value></data>
+  <data name="His_Restored" xml:space="preserve"><value>从上次继续</value></data>
+  <data name="His_Reloaded" xml:space="preserve"><value>读取了其他程序的更改</value></data>
+  <data name="His_Order" xml:space="preserve"><value>更改了顺序</value></data>
+  <data name="His_Added" xml:space="preserve"><value>添加了{0}：{1}</value></data>
+  <data name="His_Removed" xml:space="preserve"><value>删除了{0}：{1}</value></data>
+  <data name="His_Changed" xml:space="preserve"><value>更改了{0}：{1}</value></data>
+  <data name="His_Renumbered" xml:space="preserve"><value>更改了{0}的编号：{1}</value></data>
+  <data name="His_Image" xml:space="preserve"><value>更改了{0}的图像：{1}</value></data>
+  <data name="His_Axis" xml:space="preserve"><value>移动了{0}的轴：{1}</value></data>
+  <data name="His_Palette" xml:space="preserve"><value>更改了{0}的颜色：{1}</value></data>
+  <data name="His_Colors" xml:space="preserve"><value>更改了 {0} 个颜色</value></data>
+  <data name="Code_FindBar" xml:space="preserve"><value>显示或隐藏查找、替换和状态跟随的一行</value></data>
+  <data name="Panel_Menu" xml:space="preserve"><value>要显示的面板</value></data>
+  <data name="Panel_Hide" xml:space="preserve"><value>隐藏此面板</value></data>
+  <data name="Panel_Show" xml:space="preserve"><value>在原来的位置显示此面板</value></data>
+  <data name="Panel_Reset" xml:space="preserve"><value>还原此画面的面板</value></data>
+  <data name="First_Engine" xml:space="preserve"><value>选择要使用的 M.U.G.E.N</value></data>
+  <data name="First_EngineNote" xml:space="preserve"><value>MMT 会启动在这里选择的 M.U.G.E.N 并读取其数值。请选择 M.U.G.E.N 文件夹中的程序（WinMUGEN 为 Winmugen.exe）。之后可以在设置中更改或添加。</value></data>
+  <data name="First_Choose" xml:space="preserve"><value>选择 M.U.G.E.N…</value></data>
+  <data name="First_Later" xml:space="preserve"><value>以后再决定</value></data>
+  <data name="First_Start" xml:space="preserve"><value>开始</value></data>
+  <data name="Panel_Out" xml:space="preserve"><value>将此面板变为窗口</value></data>
+  <data name="Panel_Return" xml:space="preserve"><value>在窗口或其他画面中。点击可放回原处</value></data>
+  <data name="Panel_Search" xml:space="preserve"><value>按条件查找</value></data>
+  <data name="Search_Go" xml:space="preserve"><value>查找</value></data>
+  <data name="Search_Note" xml:space="preserve"><value>选择目标和条件后按“查找”，会列出条件成立的帧。</value></data>
+  <data name="Search_NoReplay" xml:space="preserve"><value>打开录制后可以使用。</value></data>
+  <data name="Search_Busy" xml:space="preserve"><value>正在查找…</value></data>
+  <data name="Search_Count" xml:space="preserve"><value>找到 {0} 处。点击可转到该帧。</value></data>
+  <data name="Search_Passed" xml:space="preserve"><value>经过 {0} → {1}</value></data>
+  <data name="Search_Frames" xml:space="preserve"><value>帧</value></data>
+  <data name="Search_Value" xml:space="preserve"><value>值</value></data>
+  <data name="Search_Player" xml:space="preserve"><value>playerid</value></data>
+  <data name="Menu_Gather" xml:space="preserve"><value>将所有窗口移到中央</value></data>
+  <data name="Color_Title" xml:space="preserve"><value>颜色</value></data>
+  <data name="Color_Window" xml:space="preserve"><value>窗口</value></data>
+  <data name="Color_Tabs" xml:space="preserve"><value>标签和画面按钮</value></data>
+  <data name="Color_Editor" xml:space="preserve"><value>编辑器</value></data>
+  <data name="Color_Code" xml:space="preserve"><value>编辑器文字</value></data>
+  <data name="Color_Frame" xml:space="preserve"><value>边框和标题栏</value></data>
+  <data name="Color_FrameText" xml:space="preserve"><value>标题文字</value></data>
+  <data name="Color_Around" xml:space="preserve"><value>面板周围</value></data>
+  <data name="Color_PanelHead" xml:space="preserve"><value>面板标题</value></data>
+  <data name="Color_PanelText" xml:space="preserve"><value>面板标题文字</value></data>
+  <data name="Color_PanelLine" xml:space="preserve"><value>面板边框</value></data>
+  <data name="Color_TabBack" xml:space="preserve"><value>标签</value></data>
+  <data name="Color_TabText" xml:space="preserve"><value>标签文字</value></data>
+  <data name="Color_TabSelected" xml:space="preserve"><value>所选标签</value></data>
+  <data name="Color_TabSelectedText" xml:space="preserve"><value>所选标签文字</value></data>
+  <data name="Color_EditBack" xml:space="preserve"><value>背景</value></data>
+  <data name="Color_LineNumber" xml:space="preserve"><value>行号</value></data>
+  <data name="Color_CurrentLine" xml:space="preserve"><value>当前行</value></data>
+  <data name="Color_Selection" xml:space="preserve"><value>选择范围</value></data>
+  <data name="Color_Found" xml:space="preserve"><value>搜索结果</value></data>
+  <data name="Color_RunningBack" xml:space="preserve"><value>执行中状态的行</value></data>
+  <data name="Color_CauseBack" xml:space="preserve"><value>错误原因的行</value></data>
+  <data name="Color_EditText" xml:space="preserve"><value>普通文字</value></data>
+  <data name="Color_Header" xml:space="preserve"><value>标题 [State]</value></data>
+  <data name="Color_Key" xml:space="preserve"><value>项目名（= 的左侧）</value></data>
+  <data name="Color_Controller" xml:space="preserve"><value>状态控制器</value></data>
+  <data name="Color_Trigger" xml:space="preserve"><value>触发器</value></data>
+  <data name="Color_Number" xml:space="preserve"><value>数字</value></data>
+  <data name="Color_Text" xml:space="preserve"><value>字符串 "x"</value></data>
+  <data name="Color_Comment" xml:space="preserve"><value>注释（; 之后）</value></data>
+  <data name="Color_Code16" xml:space="preserve"><value>颜色代码</value></data>
+  <data name="Color_Reset" xml:space="preserve"><value>还原此颜色</value></data>
+  <data name="Color_ResetAll" xml:space="preserve"><value>全部还原</value></data>
+  <data name="Color_Sample" xml:space="preserve"><value>示例</value></data>
+  <data name="Color_Note" xml:space="preserve"><value>更改会立即反映到所有画面，按“取消”可还原。每种模式各有自己的颜色。边框和标题栏的颜色需要 Windows 11。</value></data>
+  <data name="Air_SpriteNumber" xml:space="preserve"><value>精灵图</value></data>
+  <data name="Air_SpriteNumberNote" xml:space="preserve"><value>组和编号。输入后按 Enter，可更改所选帧的图像。上下键每次增减 1。</value></data>
+  <data name="Tab_Left" xml:space="preserve"><value>左移</value></data>
+  <data name="Tab_Right" xml:space="preserve"><value>右移</value></data>
+  <data name="Tab_Reset" xml:space="preserve"><value>还原顺序</value></data>
+  <data name="Panel_Back" xml:space="preserve"><value>放回原处</value></data>
+  <data name="Enc_932" xml:space="preserve"><value>Shift_JIS（日语）</value></data>
+  <data name="Enc_936" xml:space="preserve"><value>GBK（简体中文）</value></data>
+  <data name="Enc_950" xml:space="preserve"><value>Big5（繁体中文）</value></data>
+  <data name="Enc_949" xml:space="preserve"><value>EUC-KR（韩语）</value></data>
+  <data name="Enc_1252" xml:space="preserve"><value>Windows-1252（英语、西欧）</value></data>
+  <data name="Enc_1250" xml:space="preserve"><value>Windows-1250（中欧）</value></data>
+  <data name="Enc_1251" xml:space="preserve"><value>Windows-1251（西里尔文）</value></data>
+  <data name="Enc_1254" xml:space="preserve"><value>Windows-1254（土耳其语）</value></data>
+  <data name="Enc_874" xml:space="preserve"><value>Windows-874（泰语）</value></data>
+  <data name="Enc_65001" xml:space="preserve"><value>UTF-8</value></data>
+  <data name="Enc_Title" xml:space="preserve"><value>保存时的编码</value></data>
+  <data name="Enc_Note" xml:space="preserve"><value>请为每个文件选择编码。已预先选择当前的编码。关闭此窗口会取消保存。</value></data>
+  <data name="Enc_Same" xml:space="preserve"><value>字节与当前文件相同，不会改变。</value></data>
+  <data name="Enc_Change" xml:space="preserve"><value>文件会变为其他编码。</value></data>
+  <data name="Enc_Lines" xml:space="preserve"><value>{0} 行的字节会改变（第一处是第 {1} 行）。DisplayToClipboard 的文字等把字符当作字节使用的行，如果不使用制作时的编码就会损坏。</value></data>
+  <data name="Enc_Ask" xml:space="preserve"><value>保存时询问编码</value></data>
+  <data name="Enc_Button" xml:space="preserve"><value>文件的编码。文字乱码时，按此可重新读取</value></data>
+  <data name="Enc_Reread" xml:space="preserve"><value>以其他编码重新读取（不改变文件）</value></data>
+  <data name="Enc_RereadLater" xml:space="preserve"><value>要重新读取，请先保存或撤销更改</value></data>
+  <data name="Enc_ConfirmReread" xml:space="preserve"><value>以其他编码重新读取 {0} 时，会清除其操作历史。以前保存的版本会保留。要继续吗？</value></data>
+  <data name="Settings_Encoding" xml:space="preserve"><value>文字编码</value></data>
+  <data name="Settings_CodePage" xml:space="preserve"><value>常用编码</value></data>
+  <data name="Settings_EncodingNote" xml:space="preserve"><value>之后打开的非 UTF-8 文件会用常用编码读取。请与运行 M.U.G.E.N 的电脑的语言一致。</value></data>
+  <data name="Store_History" xml:space="preserve"><value>操作历史</value></data>
+  <data name="Store_HistoryNote" xml:space="preserve"><value>每个角色文件的操作历史。关闭软件后仍会保留</value></data>
+  <data name="Rec_StateUnknown" xml:space="preserve"><value>此版本的 M.U.G.E.N 无法录制</value></data>
+  <data name="Rec_NoPlace" xml:space="preserve"><value>无法打开录制用的文件夹。请在设置中检查：{0}</value></data>
+  <data name="Rec_StateNext" xml:space="preserve"><value>下次启动 M.U.G.E.N 时录制</value></data>
+  <data name="Rec_AboutValues" xml:space="preserve"><value>只保存数值。观看时，MMT 会用角色和场景的图像重新绘制画面。
+优点：非常小（通常每分钟约 2 MB；有数千个 helper 和 explod 时接近 20 MB），画质没有损失，对战中负担小。
+缺点：需要与录制时相同的角色和场景文件；更改图像后，画面也会改变。旋转图像的边缘可能略有不同。不显示调试文字和判定框。</value></data>
+  <data name="Rec_AboutFull" xml:space="preserve"><value>保存数值和 MUGEN 画面的录像。
+优点：与当时看到的画面相同，即使没有角色和场景文件，或文件已更改，也能观看。
+缺点：较大（每分钟约 5-15 MB，使用硬件编码时偏大）。录制结束后会在后台转换为视频，转换前每分钟约占 110 MB。转换期间也可以观看。</value></data>
+  <data name="Settings_SceneFolders" xml:space="preserve"><value>查找角色和场景的文件夹（重现式）。始终会查找 MUGEN 的文件夹</value></data>
+  <data name="Settings_SceneAdd" xml:space="preserve"><value>添加文件夹…</value></data>
+  <data name="Replay_Missing" xml:space="preserve"><value>缺少图像或声音文件，或与录制时不同：{0}。图像以白框代替，声音则不播放。可以在设置的“对战录制”中添加要查找的文件夹。</value></data>
+  <data name="Store_Shrink" xml:space="preserve"><value>将“{0}”的上限设为 {1} MB 时，会从最旧的开始删除 {2:0.0} MB。此操作无法撤销。要更改上限吗？</value></data>
+  <data name="Store_Excess" xml:space="preserve"><value>- {0}：当前 {1:0.0} MB，将删除 {2:0.0} MB</value></data>
+  <data name="Store_AdoptLimits" xml:space="preserve"><value>累积数据的默认上限现在各为 {0} MB。使用此上限时，会从最旧的开始删除以下数据。此操作无法撤销。
+
+{1}
+
+要使用此上限吗？选择“否”会保持当前的上限，不删除任何数据。上限可以随时在设置中更改。</value></data>
+  <data name="Settings_EnginesNote" xml:space="preserve"><value>用于对战和查找角色的 M.U.G.E.N。可以登记多个并选择要使用的一个。</value></data>
+  <data name="Settings_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Settings_Apply" xml:space="preserve"><value>应用</value></data>
+  <data name="Store_BadLimit" xml:space="preserve"><value>上限请输入 1 到 1000000 之间的数字。</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>深色模式</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>浅色模式</value></data>
+  <data name="Theme_ToDark" xml:space="preserve"><value>切换到深色模式</value></data>
+  <data name="Theme_ToLight" xml:space="preserve"><value>切换到浅色模式</value></data>
+  <data name="Color_Mode" xml:space="preserve"><value>模式</value></data>
+  <data name="Color_Main" xml:space="preserve"><value>主要按钮（强调色）</value></data>
+  <data name="Color_Go" xml:space="preserve"><value>按钮</value></data>
+  <data name="Color_GoText" xml:space="preserve"><value>按钮文字</value></data>
+  <data name="Color_MainSample" xml:space="preserve"><value>主要按钮</value></data>
+  <data name="Color_Base" xml:space="preserve"><value>整个窗口</value></data>
+  <data name="Color_Back" xml:space="preserve"><value>凹陷部分的背景</value></data>
+  <data name="Color_PanelBack" xml:space="preserve"><value>面板背景</value></data>
+  <data name="Color_Raise" xml:space="preserve"><value>按钮和输入栏</value></data>
+  <data name="Color_Line" xml:space="preserve"><value>分隔线</value></data>
+  <data name="Color_Fore" xml:space="preserve"><value>文字</value></data>
+  <data name="Color_SubFore" xml:space="preserve"><value>辅助文字</value></data>
+  <data name="Color_Accent" xml:space="preserve"><value>焦点框和标记</value></data>
+  <data name="Color_Selected" xml:space="preserve"><value>所选的行</value></data>
+  <data name="Color_Green" xml:space="preserve"><value>正常标记</value></data>
+  <data name="Color_Run" xml:space="preserve"><value>注意标记</value></data>
+  <data name="Color_Red" xml:space="preserve"><value>错误标记</value></data>
+  <data name="Preset_Title" xml:space="preserve"><value>预设</value></data>
+  <data name="Preset_None" xml:space="preserve"><value>还没有保存。</value></data>
+  <data name="Preset_Name" xml:space="preserve"><value>名称</value></data>
+  <data name="Preset_Characters" xml:space="preserve"><value>角色</value></data>
+  <data name="Preset_Engine" xml:space="preserve"><value>M.U.G.E.N</value></data>
+  <data name="Preset_Use" xml:space="preserve"><value>读取</value></data>
+  <data name="Preset_Remove" xml:space="preserve"><value>删除</value></data>
+  <data name="Preset_SaveNow" xml:space="preserve"><value>保存当前状态</value></data>
+  <data name="Preset_NameHint" xml:space="preserve"><value>预设名称</value></data>
+  <data name="Preset_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Preset_Note" xml:space="preserve"><value>包括打开的角色、M.U.G.E.N 文件夹、面板和窗口的布局、颜色，以及对战录制的方式和位置。不包括角色文件的内容和容量上限。</value></data>
+  <data name="Preset_ConfirmRemove" xml:space="preserve"><value>要删除预设“{0}”吗？</value></data>
+  <data name="Preset_ConfirmReplace" xml:space="preserve"><value>预设“{0}”已存在。要用当前状态替换吗？</value></data>
+  <data name="Preset_Missing" xml:space="preserve"><value>有些文件没有找到。其余内容已读取。
+
+{0}</value></data>
+  <data name="Bak_Menu" xml:space="preserve"><value>角色备份...</value></data>
+  <data name="Bak_Title" xml:space="preserve"><value>角色备份</value></data>
+  <data name="Bak_Opened" xml:space="preserve"><value>已打开 {0}。</value></data>
+  <data name="Bak_Question" xml:space="preserve"><value>要把角色现在的状态保存为备份吗？</value></data>
+  <data name="Bak_Last" xml:space="preserve"><value>上次备份：{0}   之后更改的文件：{1}</value></data>
+  <data name="Bak_First" xml:space="preserve"><value>还没有备份。</value></data>
+  <data name="Bak_Size" xml:space="preserve"><value>此角色：{0} 个文件，{1:0.0} MB（压缩保存）</value></data>
+  <data name="Bak_Never" xml:space="preserve"><value>不再询问（可在设置中更改）</value></data>
+  <data name="Bak_Yes" xml:space="preserve"><value>保存</value></data>
+  <data name="Bak_No" xml:space="preserve"><value>不保存</value></data>
+  <data name="Bak_Character" xml:space="preserve"><value>角色</value></data>
+  <data name="Bak_ShowFiles" xml:space="preserve"><value>同时显示每次保存前的文件</value></data>
+  <data name="Bak_None" xml:space="preserve"><value>还没有备份。</value></data>
+  <data name="Bak_SaveNow" xml:space="preserve"><value>立即备份</value></data>
+  <data name="Bak_TakeOut" xml:space="preserve"><value>取出到其他文件夹</value></data>
+  <data name="Bak_TakeOutNote" xml:space="preserve"><value>把所选的备份写入新的文件夹。角色本身不会改变</value></data>
+  <data name="Bak_Return" xml:space="preserve"><value>还原到原处</value></data>
+  <data name="Bak_ReturnNote" xml:space="preserve"><value>先备份当前状态，再把角色还原为所选的备份</value></data>
+  <data name="Bak_Folder" xml:space="preserve"><value>打开保存文件夹</value></data>
+  <data name="Bak_FolderNote" xml:space="preserve"><value>存放备份文件的文件夹。只有 MMT 能读取</value></data>
+  <data name="Bak_Whole" xml:space="preserve"><value>整个角色</value></data>
+  <data name="Bak_BeforeSave" xml:space="preserve"><value>{0} 保存前</value></data>
+  <data name="Bak_Changed" xml:space="preserve"><value>更改：{0}</value></data>
+  <data name="Bak_Count" xml:space="preserve"><value>{0} 个文件   {1:0.0} MB</value></data>
+  <data name="Bak_More" xml:space="preserve"><value> 等另外 {0} 个</value></data>
+  <data name="Bak_Saving" xml:space="preserve"><value>正在备份 {0}...</value></data>
+  <data name="Bak_Saved" xml:space="preserve"><value>已备份 {0}。</value></data>
+  <data name="Bak_Same" xml:space="preserve"><value>{0} 与上次备份相同。</value></data>
+  <data name="Bak_Working" xml:space="preserve"><value>正在读取备份...</value></data>
+  <data name="Bak_TakenOut" xml:space="preserve"><value>已取出到 {0}</value></data>
+  <data name="Bak_NothingToPutBack" xml:space="preserve"><value>角色已经相同，无需还原。</value></data>
+  <data name="Bak_ConfirmPutBack" xml:space="preserve"><value>要还原 {0} 的备份吗？
+
+文件夹：{1}
+要还原的文件：{2}
+
+会先备份当前状态。此备份中没有的文件保持不变。</value></data>
+  <data name="Bak_PutBack" xml:space="preserve"><value>已还原 {0} 个文件。</value></data>
+  <data name="Bak_Failed" xml:space="preserve"><value>无法备份 {0}。
+
+{1}</value></data>
+  <data name="Bak_ReadFailed" xml:space="preserve"><value>无法读取备份。
+
+{0}</value></data>
+  <data name="Bak_PutBackFailed" xml:space="preserve"><value>备份没有完全还原。如果还原前的状态已备份，会显示在列表最上方。
+
+{0}</value></data>
+  <data name="Bak_ClosesLater" xml:space="preserve"><value>备份完成后关闭...</value></data>
+  <data name="Settings_AskBackup" xml:space="preserve"><value>打开角色时询问是否备份</value></data>
+  <data name="Panel_SpritePalette" xml:space="preserve"><value>调色板</value></data>
+  <data name="Panel_Angle" xml:space="preserve"><value>AngleDraw</value></data>
+  <data name="Pal_Hsv" xml:space="preserve"><value>HSV</value></data>
+  <data name="Pal_HowRgb" xml:space="preserve"><value>颜色值（0-255）</value></data>
+  <data name="Pal_HowHsv" xml:space="preserve"><value>颜色值（色相 0-359，其他 0-100）</value></data>
+  <data name="Pal_HowMany" xml:space="preserve"><value>对所选的全部颜色进行加减</value></data>
+  <data name="Pal_Target" xml:space="preserve"><value>要更改的颜色</value></data>
+  <data name="Pal_SharedCount" xml:space="preserve"><value>会更改使用这些颜色的 {0} 张图像。</value></data>
+  <data name="Pal_InMatch" xml:space="preserve"><value>对战中会使用 pal1-12 代替。</value></data>
+  <data name="Pal_Places" xml:space="preserve"><value>颜色位置</value></data>
+  <data name="Pal_Place" xml:space="preserve"><value>目标编号</value></data>
+  <data name="Pal_MoveTo" xml:space="preserve"><value>移动</value></data>
+  <data name="Pal_MoveToNote" xml:space="preserve"><value>把所选的颜色放到此编号开始的位置，并移动其间的颜色。图像外观不变。</value></data>
+  <data name="Pal_Swap" xml:space="preserve"><value>交换</value></data>
+  <data name="Pal_SwapNote" xml:space="preserve"><value>把所选的颜色与此编号开始的相同数量的颜色交换。图像外观不变。</value></data>
+  <data name="Pal_CannotSwap" xml:space="preserve"><value>无法交换：范围重叠，或超过 255。</value></data>
+  <data name="Pal_Merge" xml:space="preserve"><value>合并相同颜色</value></data>
+  <data name="Pal_MergeNote" xml:space="preserve"><value>同一颜色有多个编号时，图像只使用其中一个。在 pal1-12 的任意一个中颜色不同的编号保持不变。</value></data>
+  <data name="Pal_Merged" xml:space="preserve"><value>已把 {0} 个编号合并到相同的颜色。</value></data>
+  <data name="Pal_MergedNone" xml:space="preserve"><value>没有可合并的相同颜色。</value></data>
+  <data name="Pal_Clear" xml:space="preserve"><value>清除未使用的颜色</value></data>
+  <data name="Pal_ClearNote" xml:space="preserve"><value>把没有任何图像使用的编号变为黑色。</value></data>
+  <data name="Pal_Cleared" xml:space="preserve"><value>已把 {0} 个未使用的颜色变为黑色。</value></data>
+  <data name="Pal_ClearedNone" xml:space="preserve"><value>没有可清除的颜色。</value></data>
+  <data name="Draw_Move" xml:space="preserve"><value>移动轴</value></data>
+  <data name="Draw_Pen" xml:space="preserve"><value>画笔</value></data>
+  <data name="Draw_Box" xml:space="preserve"><value>矩形</value></data>
+  <data name="Draw_Fill" xml:space="preserve"><value>填充</value></data>
+  <data name="Draw_Pick" xml:space="preserve"><value>取色</value></data>
+  <data name="Draw_MoveNote" xml:space="preserve"><value>拖动图像来设置轴。</value></data>
+  <data name="Draw_Note" xml:space="preserve"><value>右键点击也可取色。按住右键拖动可移动视图。</value></data>
+  <data name="Draw_InkNote" xml:space="preserve"><value>绘制使用的颜色，即“调色板”面板中所选的颜色。编号 0 为透明。</value></data>
+  <data name="Draw_Copies" xml:space="preserve"><value>同时绘制到相同图像</value></data>
+  <data name="Draw_CopiesNote" xml:space="preserve"><value>使用同一图像的其他编号也会改变。关闭时，只有此编号成为单独的图像。</value></data>
+  <data name="Draw_NotWhileAngle" xml:space="preserve"><value>确认 AngleDraw 时不能绘制。请先按“还原”。</value></data>
+  <data name="Angle_X" xml:space="preserve"><value>宽度倍率</value></data>
+  <data name="Angle_Y" xml:space="preserve"><value>高度倍率</value></data>
+  <data name="Angle_New" xml:space="preserve"><value>添加为新图像</value></data>
+  <data name="Angle_NewNote" xml:space="preserve"><value>添加到同组的空闲编号。</value></data>
+  <data name="Angle_Replace" xml:space="preserve"><value>替换此图像</value></data>
+  <data name="Angle_ReplaceNote" xml:space="preserve"><value>保留编号，把所选的图像替换为此形状。可以撤销。</value></data>
+  <data name="Angle_Reset" xml:space="preserve"><value>还原</value></data>
+  <data name="Angle_Note" xml:space="preserve"><value>按下按钮后，会把此角度和大小的图像放入 SFF。在此之前只改变外观。</value></data>
+  <data name="Angle_TooBig" xml:space="preserve"><value>图像 {0} 会变得过大。</value></data>
+  <data name="His_ColorPlaces" xml:space="preserve"><value>移动了颜色</value></data>
+  <data name="His_ColorsMerged" xml:space="preserve"><value>合并了相同颜色</value></data>
+  <data name="His_ColorsCleared" xml:space="preserve"><value>清除了未使用的颜色</value></data>
+  <data name="Pane_AllBack" xml:space="preserve"><value>把所有窗口和移动过的面板放回原处</value></data>
+  <data name="Panel_CloseFile" xml:space="preserve"><value>关闭此文件的窗口</value></data>
+  <data name="Panel_AllOut" xml:space="preserve"><value>此画面的面板全部在其他位置。还原布局即可恢复。</value></data>
+  <data name="Float_Pin" xml:space="preserve"><value>保持在其他窗口前面</value></data>
+  <data name="Float_Store" xml:space="preserve"><value>收起。可用下方的按钮重新显示</value></data>
+  <data name="Float_Back" xml:space="preserve"><value>放回原处</value></data>
+  <data name="Float_Bring" xml:space="preserve"><value>重新显示此窗口</value></data>
+  <data name="Code_FileWindow" xml:space="preserve"><value>在单独的窗口中打开此文件</value></data>
+  <data name="Rec_StatePaused" xml:space="preserve"><value>对战继续后开始录制</value></data>
+  <data name="Rec_Start" xml:space="preserve"><value>● 录制</value></data>
+  <data name="Rec_On" xml:space="preserve"><value>● 录制中</value></data>
+  <data name="Rec_Armed" xml:space="preserve"><value>● 等待录制</value></data>
+  <data name="Rec_StartNote" xml:space="preserve"><value>点击开始录制（{0}）</value></data>
+  <data name="Rec_OnNote" xml:space="preserve"><value>点击停止录制（{0}）</value></data>
+  <data name="Rec_ArmedNote" xml:space="preserve"><value>点击取消（{0}）</value></data>
+  <data name="Rec_StartTitle" xml:space="preserve"><value>开始录制</value></data>
+  <data name="Rec_StartOk" xml:space="preserve"><value>开始</value></data>
+  <data name="Rec_StopTitle" xml:space="preserve"><value>停止录制</value></data>
+  <data name="Rec_StopOk" xml:space="preserve"><value>停止</value></data>
+  <data name="Rec_AskStop" xml:space="preserve"><value>要停止录制吗？到目前为止的对战会保留在录制列表中。</value></data>
+  <data name="Rec_Held" xml:space="preserve"><value>选择期间 M.U.G.E.N 会暂停。关闭此窗口后继续。</value></data>
+  <data name="Key_Record" xml:space="preserve"><value>开始和停止录制</value></data>
+  <data name="Key_Suggest" xml:space="preserve"><value>显示输入候选</value></data>
+  <data name="Key_Taken" xml:space="preserve"><value>{0} 已被其他软件使用，因此在操作 M.U.G.E.N 时不能用它控制录制。可以在设置的“快捷键”中更改。</value></data>
+  <data name="Settings_Keys" xml:space="preserve"><value>快捷键</value></data>
+  <data name="Settings_KeysNote" xml:space="preserve"><value>点击按键后，按下想使用的键。Esc 取消。录制的按键在操作 M.U.G.E.N 窗口时也有效。</value></data>
+  <data name="Settings_KeyPress" xml:space="preserve"><value>请按键…</value></data>
+  <data name="Settings_KeyReset" xml:space="preserve"><value>还原</value></data>
+  <data name="Settings_KeysReset" xml:space="preserve"><value>全部还原</value></data>
+  <data name="Settings_KeyBad" xml:space="preserve"><value>不能使用 {0}。请选择功能键，或 Ctrl、Alt 与字母、数字、符号的组合。Ctrl+C、X、V、A 用于编辑，不能更改。</value></data>
+  <data name="Settings_KeyUsed" xml:space="preserve"><value>{0} 已用于“{1}”。请先更改该项。</value></data>
+  <data name="Settings_KeyOfEngine" xml:space="preserve"><value>{0} 也是 M.U.G.E.N 的调试键。在 M.U.G.E.N 窗口中，两者都会起作用。</value></data>
+  <data name="Settings_AskRecording" xml:space="preserve"><value>开始和停止录制前询问</value></data>
+  <data name="Spr_Shape" xml:space="preserve"><value>形状</value></data>
+  <data name="Spr_Pad" xml:space="preserve"><value>添加边距</value></data>
+  <data name="Spr_PadNote" xml:space="preserve"><value>在图像周围添加透明部分。图像位置不变。</value></data>
+  <data name="Spr_Resize" xml:space="preserve"><value>更改大小</value></data>
+  <data name="Spr_ResizeNote" xml:space="preserve"><value>不增加颜色地放大或缩小图像。轴也会随之移动。</value></data>
+  <data name="Spr_ResizeWay" xml:space="preserve"><value>以相同比例更改所选的 {0} 张图像。此图像变为 {1}×{2}。</value></data>
+  <data name="Spr_Width" xml:space="preserve"><value>宽</value></data>
+  <data name="Spr_Height" xml:space="preserve"><value>高</value></data>
+  <data name="Spr_KeepRatio" xml:space="preserve"><value>保持比例</value></data>
+  <data name="Spr_Apply" xml:space="preserve"><value>应用</value></data>
+  <data name="Spr_Left" xml:space="preserve"><value>左</value></data>
+  <data name="Spr_Top" xml:space="preserve"><value>上</value></data>
+  <data name="Spr_Right" xml:space="preserve"><value>右</value></data>
+  <data name="Spr_Bottom" xml:space="preserve"><value>下</value></data>
+  <data name="Spr_TurnLeft" xml:space="preserve"><value>向左旋转</value></data>
+  <data name="Spr_TurnRight" xml:space="preserve"><value>向右旋转</value></data>
+  <data name="Spr_ExportSame" xml:space="preserve"><value>以统一大小导出</value></data>
+  <data name="Spr_ExportSameNote" xml:space="preserve"><value>给所选的图像添加边距，使大小和轴一致后导出。SFF 中的图像不变。</value></data>
+  <data name="Spr_ExportTable" xml:space="preserve"><value>全部导出并附 CSV</value></data>
+  <data name="Spr_ExportTableNote" xml:space="preserve"><value>把所有图像存为 PNG，并附上编号、轴和调色板的 CSV 表</value></data>
+  <data name="Spr_Build" xml:space="preserve"><value>从 CSV 制作</value></data>
+  <data name="Spr_BuildNote" xml:space="preserve"><value>用导出的 CSV 及其图片替换此 SFF 的所有图像。可以撤销。</value></data>
+  <data name="Spr_TableBad" xml:space="preserve"><value>无法读取 CSV 的第 {0} 行：{1}
+
+SFF 没有改变。</value></data>
+  <data name="Spr_TableEmpty" xml:space="preserve"><value>此 CSV 中没有图像的行。SFF 没有改变。</value></data>
+  <data name="Spr_TooBig" xml:space="preserve"><value>统一大小后图像会过大，无法导出。请排除轴离得很远的图像。</value></data>
+  <data name="Spr_PasteColors" xml:space="preserve"><value>只粘贴调色板</value></data>
+  <data name="Spr_NextOwn" xml:space="preserve"><value>下一张自带调色板的图像</value></data>
+  <data name="Spr_SortChosen" xml:space="preserve"><value>排序所选的图像</value></data>
+  <data name="Spr_SortNumbers" xml:space="preserve"><value>只排序所选图像的编号</value></data>
+  <data name="Check_Extra" xml:space="preserve"><value>多余的调色板</value></data>
+  <data name="Check_ExtraNote" xml:space="preserve"><value>这些图像带有与前一张完全相同的调色板。共用后文件会变小，外观不变。</value></data>
+  <data name="Check_Share" xml:space="preserve"><value>共用</value></data>
+  <data name="Check_Loose" xml:space="preserve"><value>多余的数据</value></data>
+  <data name="Check_LooseNote" xml:space="preserve"><value>这些图像带有未使用的数据，或没有压缩。重建会重新压缩所有图像。外观不变。</value></data>
+  <data name="Check_Rebuild" xml:space="preserve"><value>重建</value></data>
+  <data name="Check_Broken" xml:space="preserve"><value>无法读取的图像</value></data>
+  <data name="Check_BrokenNote" xml:space="preserve"><value>数据已损坏。请删除，或替换为其他图片。</value></data>
+  <data name="Check_Spread" xml:space="preserve"><value>全部图像展开后：约 {0} MB（对战中内存用量的参考）</value></data>
+  <data name="His_Rebuilt" xml:space="preserve"><value>重建了数据</value></data>
+  <data name="Box_Move" xml:space="preserve"><value>选择和移动</value></data>
+  <data name="Box_MoveNote" xml:space="preserve"><value>拖动框或图像。按住 Ctrl 点击可选择多个框。</value></data>
+  <data name="Box_DrawAttack" xml:space="preserve"><value>绘制攻击框</value></data>
+  <data name="Box_DrawHurt" xml:space="preserve"><value>绘制受击框</value></data>
+  <data name="Box_DrawNote" xml:space="preserve"><value>拖出的矩形会成为所有所选帧的框。</value></data>
+  <data name="Box_WithPicture" xml:space="preserve"><value>框随图像移动</value></data>
+  <data name="Box_WithPictureNote" xml:space="preserve"><value>拖动图像时，该帧的攻击框和受击框也移动相同的量</value></data>
+  <data name="Box_Fill" xml:space="preserve"><value>框的填充</value></data>
+  <data name="Box_Light" xml:space="preserve"><value>淡</value></data>
+  <data name="Box_Solid" xml:space="preserve"><value>浓</value></data>
+  <data name="Box_Line" xml:space="preserve"><value>仅边线</value></data>
+  <data name="Box_Scope" xml:space="preserve"><value>要更改的框</value></data>
+  <data name="Box_Picked" xml:space="preserve"><value>所选的框</value></data>
+  <data name="Box_Frame" xml:space="preserve"><value>此帧的所有框</value></data>
+  <data name="Box_Frames" xml:space="preserve"><value>所选帧的所有框</value></data>
+  <data name="Box_ScopeNote" xml:space="preserve"><value>移动、放大、缩小、旋转和删除的对象。隐藏的种类不会改变。拖动角或输入数字时，只更改所选的框。</value></data>
+  <data name="Box_PickedMany" xml:space="preserve"><value>已选择 {0} 个框</value></data>
+  <data name="Box_Reshape" xml:space="preserve"><value>缩放和旋转…</value></data>
+  <data name="Box_ReshapeNote" xml:space="preserve"><value>用于使判定框与 AngleDraw 改变后的图像一致。判定框不能倾斜，因此会变为包围旋转后形状的矩形。</value></data>
+  <data name="Box_Around" xml:space="preserve"><value>中心</value></data>
+  <data name="Box_AroundAxis" xml:space="preserve"><value>轴</value></data>
+  <data name="Box_AroundSelf" xml:space="preserve"><value>各框的中央</value></data>
+  <data name="Box_Copy" xml:space="preserve"><value>复制框</value></data>
+  <data name="Box_CopyNote" xml:space="preserve"><value>复制所选的框。没有选择框时，复制所选帧的所有框。</value></data>
+  <data name="Box_Paste" xml:space="preserve"><value>粘贴框</value></data>
+  <data name="Box_PasteNote" xml:space="preserve"><value>添加到所选的帧，已有的框会保留</value></data>
+  <data name="Box_PasteOver" xml:space="preserve"><value>粘贴并替换框</value></data>
+  <data name="Box_PasteOverNote" xml:space="preserve"><value>先删除所选帧的框</value></data>
+  <data name="Air_Sort" xml:space="preserve"><value>按编号排序</value></data>
+  <data name="Air_SortNote" xml:space="preserve"><value>按编号排序 AIR 中的动画。紧接在动画上方的注释会一起移动。</value></data>
+  <data name="Look_More" xml:space="preserve"><value>显示</value></data>
+  <data name="Look_MoreNote" xml:space="preserve"><value>线的样式、背景图片的位置、透明色、混合，以及保存当前画面</value></data>
+  <data name="Line_Solid" xml:space="preserve"><value>轴：实线</value></data>
+  <data name="Line_Dash" xml:space="preserve"><value>轴：虚线</value></data>
+  <data name="Line_Floor" xml:space="preserve"><value>轴：仅地面</value></data>
+  <data name="Line_Mark" xml:space="preserve"><value>轴：小十字</value></data>
+  <data name="Back_Center" xml:space="preserve"><value>背景图片：放在图像后方中央</value></data>
+  <data name="Back_Axis" xml:space="preserve"><value>背景图片：左上角对齐轴</value></data>
+  <data name="Back_Tile" xml:space="preserve"><value>背景图片：平铺</value></data>
+  <data name="Back_Half" xml:space="preserve"><value>以一半大小显示背景图片</value></data>
+  <data name="Back_Front" xml:space="preserve"><value>把背景图片显示在前面（纯黑为透明）</value></data>
+  <data name="Look_Clear" xml:space="preserve"><value>显示透明色 (0)</value></data>
+  <data name="Look_Blend" xml:space="preserve"><value>显示混合（加算和减算）</value></data>
+  <data name="Look_Save" xml:space="preserve"><value>把当前画面存为图片…</value></data>
+  <data name="Air_TrailLink" xml:space="preserve"><value>残影从结尾连到开头</value></data>
+  <data name="Snd_WaveNote" xml:space="preserve"><value>在波形上拖动可选择，点击可放置标记，双击播放。滚轮缩放，按住右键拖动可左右移动。</value></data>
+  <data name="Snd_Range" xml:space="preserve"><value>已选择：{0} 到 {1} 秒（{2} 秒）</value></data>
+  <data name="Snd_Mark" xml:space="preserve"><value>标记：{0} 秒。从这里开始播放。</value></data>
+  <data name="Snd_Erase" xml:space="preserve"><value>删除所选部分</value></data>
+  <data name="Snd_EraseNote" xml:space="preserve"><value>删除波形中所选的部分并接合前后</value></data>
+  <data name="Snd_Split" xml:space="preserve"><value>在标记处拆分</value></data>
+  <data name="Snd_SplitNote" xml:space="preserve"><value>标记之后的部分成为新的声音，使用同组中下一个空闲编号</value></data>
+  <data name="Snd_Convert" xml:space="preserve"><value>转换…</value></data>
+  <data name="Snd_ConvertNote" xml:space="preserve"><value>更改所选声音的采样率、位数、声道和音量</value></data>
+  <data name="Snd_SameRate" xml:space="preserve"><value>不变</value></data>
+  <data name="Snd_Rate" xml:space="preserve"><value>采样率</value></data>
+  <data name="Snd_ToByte" xml:space="preserve"><value>8 位</value></data>
+  <data name="Snd_ToMono" xml:space="preserve"><value>单声道</value></data>
+  <data name="Snd_ChangeVolume" xml:space="preserve"><value>音量 (%)</value></data>
+  <data name="Snd_ConvertSize" xml:space="preserve"><value>所选 {0} 个声音：{1} KB → {2} KB</value></data>
+  <data name="Snd_ConvertWhy" xml:space="preserve"><value>语音通常用 22050 Hz、8 位单声道就足够。不会转换为更高的格式，因此不会变大。</value></data>
+  <data name="Snd_Join" xml:space="preserve"><value>连接</value></data>
+  <data name="Snd_JoinNote" xml:space="preserve"><value>按列表顺序连接所选的声音，使用第一个的编号。其余的会从列表中移除。</value></data>
+  <data name="Snd_JoinDifferent" xml:space="preserve"><value>只能连接采样率、位数和声道相同的声音。请先用“转换”统一。</value></data>
+  <data name="Snd_Tidy" xml:space="preserve"><value>重新编号</value></data>
+  <data name="Snd_TidyNote" xml:space="preserve"><value>在各组内，从第一个编号开始依次给所选的声音编号。状态中写的编号不会改变。</value></data>
+  <data name="Snd_Sort" xml:space="preserve"><value>按编号排序</value></data>
+  <data name="Snd_ReplaceNote" xml:space="preserve"><value>保留编号，替换声音。选择多个时，从上到下按文件名顺序使用。</value></data>
+  <data name="Rec_Converting" xml:space="preserve"><value>正在转换为视频 {0:P0}</value></data>
+  <data name="Rec_Raw" xml:space="preserve"><value>尚未转换</value></data>
+  <data name="Layout_Reset" xml:space="preserve"><value>还原此画面的布局</value></data>
+  <data name="Layout_ResetAll" xml:space="preserve"><value>还原全部布局…</value></data>
+  <data name="Layout_ConfirmAll" xml:space="preserve"><value>所有面板、窗口和画面按钮都会回到最初的位置。
+打开的文件和未保存的编辑会保留。</value></data>
+  <data name="Settings_AskLimit" xml:space="preserve"><value>录制即将超过上限时，暂停对战并询问</value></data>
+  <data name="Settings_Hardware" xml:space="preserve"><value>录像式的硬件编码</value></data>
+  <data name="Settings_HardwareAuto" xml:space="preserve"><value>自动（可用时使用）</value></data>
+  <data name="Settings_HardwareOff" xml:space="preserve"><value>不使用</value></data>
+  <data name="Settings_HardwareFound" xml:space="preserve"><value>此电脑可使用：{0}</value></data>
+  <data name="Settings_HardwareNone" xml:space="preserve"><value>此电脑没有可用的硬件，将使用 CPU。</value></data>
+  <data name="Settings_HardwareNote" xml:space="preserve"><value>使用后，转换为视频更快，CPU 负担也更小。快速移动的画面会略微模糊，大小约为用 CPU 制作时的 1.5 倍。</value></data>
+  <data name="Rec_LimitTitle" xml:space="preserve"><value>录制的上限</value></data>
+  <data name="Rec_AskLimit" xml:space="preserve"><value>这样下去，数据会超过上限。要继续录制吗？
+（继续并保存时，会删除旧的数据。）</value></data>
+  <data name="Rec_AskLimitNote" xml:space="preserve"><value>标记为“保留”的录制不会被删除。停止时，已录制的内容会保留，对战继续进行。上限可在设置的“累积的数据”中更改。</value></data>
+  <data name="Rec_LimitGoOn" xml:space="preserve"><value>继续录制</value></data>
+  <data name="Replay_RangeHint" xml:space="preserve"><value>在此拖动，选择要保存的区间</value></data>
+  <data name="Replay_Range" xml:space="preserve"><value>{0}-{1}F（{3:0.0} 秒）</value></data>
+  <data name="Replay_NoRange" xml:space="preserve"><value>无区间（AVI 为全部）</value></data>
+  <data name="Replay_RangeClear" xml:space="preserve"><value>取消</value></data>
+  <data name="Movie_Gif" xml:space="preserve"><value>存为 GIF…</value></data>
+  <data name="Movie_GifNote" xml:space="preserve"><value>在时间轴下方的条上拖动选择区间后，可存为 GIF 动画</value></data>
+  <data name="Movie_Avi" xml:space="preserve"><value>存为 AVI…</value></data>
+  <data name="Movie_GifTitle" xml:space="preserve"><value>存为 GIF 动画</value></data>
+  <data name="Movie_AviTitle" xml:space="preserve"><value>存为 AVI</value></data>
+  <data name="Movie_Save" xml:space="preserve"><value>保存…</value></data>
+  <data name="Movie_Part" xml:space="preserve"><value>第 {0}-{1} 帧（{2} 帧，{3:0.0} 秒）</value></data>
+  <data name="Movie_Size" xml:space="preserve"><value>大小</value></data>
+  <data name="Movie_Speed" xml:space="preserve"><value>流畅度</value></data>
+  <data name="Movie_Speed30" xml:space="preserve"><value>30 fps，实际速度</value></data>
+  <data name="Movie_Speed50" xml:space="preserve"><value>50 fps，实际速度</value></data>
+  <data name="Movie_Speed15" xml:space="preserve"><value>15 fps，实际速度（较小）</value></data>
+  <data name="Movie_SpeedAll" xml:space="preserve"><value>所有帧（50 fps，稍慢）</value></data>
+  <data name="Movie_Kind" xml:space="preserve"><value>画质</value></data>
+  <data name="Movie_Small" xml:space="preserve"><value>压缩 (Motion JPEG)</value></data>
+  <data name="Movie_Raw" xml:space="preserve"><value>无损（不压缩，非常大）</value></data>
+  <data name="Movie_GifAbout" xml:space="preserve"><value>GIF 最多 50 fps，因此 60 fps 的对战会丢掉一些帧，或播放得稍慢。每帧最多 255 色。</value></data>
+  <data name="Movie_AviAbout" xml:space="preserve"><value>没有声音（录制文件中不含声音）。压缩后颜色模糊时，请选择 200% 或无损。文件在达到 2 GB 前会自动分割。</value></data>
+  <data name="Movie_Working" xml:space="preserve"><value>正在导出 {0:P0}</value></data>
+  <data name="Movie_WorkTitle" xml:space="preserve"><value>导出</value></data>
+  <data name="Movie_NoPicture" xml:space="preserve"><value>此录制没有画面，也无法重新绘制，因此不能导出。</value></data>
+  <data name="Replay_NoBar" xml:space="preserve"><value>观看录制时，播放条和操作按钮会显示在这里。</value></data>
+  <data name="Panel_ReplayBar" xml:space="preserve"><value>播放控制</value></data>
+  <data name="Replay_Volume" xml:space="preserve"><value>音量</value></data>
+  <data name="Replay_VolumeNote" xml:space="preserve"><value>音效和语音的音量。最左端为静音。β12 以后的录制有声音。不包含背景音乐。</value></data>
+  <data name="Key_ZoomIn" xml:space="preserve"><value>放大播放条（鼠标在其上时）</value></data>
+  <data name="Key_ZoomOut" xml:space="preserve"><value>缩小播放条（鼠标在其上时）</value></data>
+  <data name="Rec_ChooseWhole" xml:space="preserve"><value>录像式(含选人画面)</value></data>
+  <data name="Rec_AboutWhole" xml:space="preserve"><value>从按下“录制”的那一刻起，到停止录制或关闭 MUGEN 为止，将画面保存为一个录像。标题、选人画面、剧情和对战之间的画面也包括在内。
+在对战之外，变量、状态等数值为空。连续进行的对战都会放在同一个录制中。其他与录像式相同。</value></data>
+  <data name="Rec_NoMatch" xml:space="preserve"><value>没有对战</value></data>
+  <data name="Rec_Ready" xml:space="preserve"><value>已转换（下次启动时切换）</value></data>
+  <data name="Settings_Compress" xml:space="preserve"><value>录制后压缩录像数据</value></data>
+  <data name="Settings_Replace" xml:space="preserve"><value>在 MMT 运行期间也切换为压缩后的数据并删除原始数据</value></data>
+  <data name="Settings_CompressNote" xml:space="preserve"><value>不压缩时画质没有损失，但每分钟约占 110 MB。
+如果不在运行期间切换，则只先完成压缩，下次启动 MMT 时再切换并删除原始数据。在此之前两者都会占用空间。想一直保留原始数据时，请关闭压缩。</value></data>
+  <data name="Store_CountLimit" xml:space="preserve"><value>对战日志和错误列表各自的项数上限</value></data>
+  <data name="Store_Each" xml:space="preserve"><value>项（各）</value></data>
+  <data name="Store_ShrinkCount" xml:space="preserve"><value>将“{0}”的上限设为各 {1} 项时，会从最旧的开始删除 {2} 项。此操作无法撤销。要更改上限吗？</value></data>
+  <data name="Air_PasteOver" xml:space="preserve"><value>只替换帧并粘贴（保留编号）</value></data>
+  <data name="Air_Tidy" xml:space="preserve"><value>按顺序重新编号</value></data>
+  <data name="Air_ConfirmDeleteMany" xml:space="preserve"><value>要删除所选的 {0} 个动画吗？</value></data>
+  <data name="Snd_PasteOver" xml:space="preserve"><value>只替换声音并粘贴（保留编号）</value></data>
+  <data name="Warn_Title" xml:space="preserve"><value>颜色可能会出错</value></data>
+  <data name="Warn_Reduced" xml:space="preserve"><value>要插入的图片中有 {0} 张包含调色板里没有的颜色。这些颜色会换成相近的颜色，因此与原图不同。</value></data>
+  <data name="Warn_Alone" xml:space="preserve"><value>要插入的图中有 {0} 张在对战中不会换成 pal1～pal12 的颜色。使用 2P 等配色时，只有这些图保持原来的颜色。</value></data>
+  <data name="Warn_Changed" xml:space="preserve"><value>已登记的图中有 {0} 张，是否换成 pal1～pal12 颜色的设定会改变。对战中颜色可能会显示错误。</value></data>
+  <data name="Warn_Ask" xml:space="preserve"><value>要继续插入吗？之后可以用“撤销”取消。</value></data>
+  <data name="Warn_Go" xml:space="preserve"><value>插入</value></data>
+  <data name="Warn_On" xml:space="preserve"><value>插入图片可能导致颜色出错时发出警告</value></data>
+  <data name="Warn_Note" xml:space="preserve"><value>在添加或替换图片、粘贴以及从其他角色导入时检查。</value></data>
+  <data name="Pad_All" xml:space="preserve"><value>四边相同</value></data>
+  <data name="Pad_Before" xml:space="preserve"><value>现在的边距：左 {0}，上 {1}，右 {2}，下 {3}（大小 {4}×{5}）</value></data>
+  <data name="Pad_After" xml:space="preserve"><value>添加之后：左 {0}，上 {1}，右 {2}，下 {3}（大小 {4}×{5}）</value></data>
+  <data name="Pad_Lines" xml:space="preserve"><value>实线是现在的图边缘，虚线是添加后的边缘，点线是看得见的部分。带颜色的区域是要添加的边距。</value></data>
+  <data name="Pad_Many" xml:space="preserve"><value>会给所选的 {0} 张全部添加同样的边距。预览显示的是当前这张。</value></data>
+  <data name="Settings_Text" xml:space="preserve"><value>文字</value></data>
+  <data name="Font_Screen" xml:space="preserve"><value>界面文字</value></data>
+  <data name="Font_Code" xml:space="preserve"><value>代码文字</value></data>
+  <data name="Font_Family" xml:space="preserve"><value>字体</value></data>
+  <data name="Font_Usual" xml:space="preserve"><value>默认字体</value></data>
+  <data name="Font_Size" xml:space="preserve"><value>大小</value></data>
+  <data name="Font_Weight" xml:space="preserve"><value>粗细</value></data>
+  <data name="Font_Thin" xml:space="preserve"><value>细</value></data>
+  <data name="Font_Regular" xml:space="preserve"><value>标准</value></data>
+  <data name="Font_Semi" xml:space="preserve"><value>较粗</value></data>
+  <data name="Font_Bold" xml:space="preserve"><value>粗</value></data>
+  <data name="Font_Italic" xml:space="preserve"><value>斜体</value></data>
+  <data name="Font_Reset" xml:space="preserve"><value>恢复默认</value></data>
+  <data name="Font_Note" xml:space="preserve"><value>选择后会立即显示在打开的界面上。按“取消”会恢复原样。如果字体没有该粗细，会使用相近的粗细。</value></data>
+  <data name="Settings_RecHow" xml:space="preserve"><value>录制方式</value></data>
+  <data name="Settings_AutoRecord" xml:space="preserve"><value>自动开始录制</value></data>
+  <data name="Settings_AutoRecordNote" xml:space="preserve"><value>开启时，启动MUGEN后会以选定的方式开始录制。关闭时，在按下“录制”按钮或快捷键之前不会录制。</value></data>
+  <data name="Setup_Source" xml:space="preserve"><value>角色列表</value></data>
+  <data name="Setup_FromChars" xml:space="preserve"><value>chars中的全部角色</value></data>
+  <data name="Setup_FromSelect" xml:space="preserve"><value>从select.def读取</value></data>
+  <data name="Setup_FromOwn" xml:space="preserve"><value>自行添加</value></data>
+  <data name="Setup_SourceNote" xml:space="preserve"><value>选择P1和P2列表中显示的角色。每种列表分别记住各自的排序和删除。不会更改chars中的文件和select.def</value></data>
+  <data name="Setup_NoRegistered" xml:space="preserve"><value>在select.def中没有找到可用的角色。</value></data>
+  <data name="Setup_AddCharacters" xml:space="preserve"><value>添加角色…</value></data>
+  <data name="Setup_AddChosen" xml:space="preserve"><value>添加所选</value></data>
+  <data name="Setup_AddNote" xml:space="preserve"><value>按住拖动，或按住Shift、Ctrl点击，可以选择多个。</value></data>
+  <data name="Setup_ResetList" xml:space="preserve"><value>恢复原列表</value></data>
+  <data name="Setup_ResetListNote" xml:space="preserve"><value>取消排序和删除，恢复最初的列表</value></data>
+  <data name="Setup_OpenPlayer" xml:space="preserve"><value>打开P{0}的角色数据 ({1})</value></data>
+  <data name="Setup_OpenPicked" xml:space="preserve"><value>打开所选角色的数据</value></data>
+  <data name="Setup_RemovePicked" xml:space="preserve"><value>从列表中删除</value></data>
+  <data name="League_AddRobin" xml:space="preserve"><value>将所选角色的循环赛添加到自动对战</value></data>
+  <data name="League_AddOne" xml:space="preserve"><value>将P1对所选角色添加到自动对战</value></data>
+  <data name="League_Add" xml:space="preserve"><value>添加快速对战的内容</value></data>
+  <data name="League_AddNote" xml:space="preserve"><value>将快速对战栏中设定的P1、P2、场景等作为一场对战添加到列表末尾</value></data>
+  <data name="League_Replace" xml:space="preserve"><value>替换</value></data>
+  <data name="League_ReplaceNote" xml:space="preserve"><value>将所选对战替换为快速对战的内容</value></data>
+  <data name="League_Load" xml:space="preserve"><value>读入快速对战</value></data>
+  <data name="League_Duplicate" xml:space="preserve"><value>复制一份</value></data>
+  <data name="League_Remove" xml:space="preserve"><value>从列表中删除</value></data>
+  <data name="League_Clear" xml:space="preserve"><value>全部清除</value></data>
+  <data name="League_ConfirmClear" xml:space="preserve"><value>要清除列表中的全部{0}场对战吗？</value></data>
+  <data name="League_NoMatches" xml:space="preserve"><value>在快速对战栏中选好P1和P2，按“添加快速对战的内容”，即可逐场添加对战。</value></data>
+  <data name="League_RowDetail" xml:space="preserve"><value>{0}  /  先取{1}局  /  颜色 {2}</value></data>
+  <data name="League_RowTime" xml:space="preserve"><value>/  {0}秒</value></data>
+  <data name="League_RowNoTime" xml:space="preserve"><value>/  无时间限制</value></data>
+  <data name="League_Human" xml:space="preserve"><value>玩家</value></data>
+  <data name="League_Restart" xml:space="preserve"><value>自动对战时每场结束后都重新启动MUGEN</value></data>
+  <data name="League_RestartNote" xml:space="preserve"><value>关闭后，会在同一个MUGEN中继续下一场对战。速度更快，但长时间连续运行可能不稳定。崩溃或无法继续时，即使关闭也会重新启动。</value></data>
+  <data name="League_Shutdown" xml:space="preserve"><value>全部自动对战结束后关闭Windows</value></data>
+  <data name="League_ShutdownNote" xml:space="preserve"><value>最后一场对战结束后显示60秒倒计时，如不取消则关机。中途停止时不会关机。关闭MMT后会恢复为关闭状态。</value></data>
+  <data name="Off_Counting" xml:space="preserve"><value>自动对战已全部结束。将在{0}秒后关闭Windows。</value></data>
+  <data name="Off_Now" xml:space="preserve"><value>立即关机</value></data>
+  <data name="Off_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Off_Failed" xml:space="preserve"><value>无法关机: {0}</value></data>
+  <data name="Help_Terms" xml:space="preserve"><value>使用条款与作者</value></data>
+  <data name="Terms_Title" xml:space="preserve"><value>使用条款</value></data>
+  <data name="Terms_Body" xml:space="preserve"><value>• 请自行承担使用风险。因使用本工具造成的电脑或数据损坏，作者概不负责。
+• 为防止他人安装假冒版本，请不要再分发本工具。
+• 允许分发经过修改的版本，例如复制后添加了功能的版本。此时，请写明制作该版本的人的名字，而不是我的名字，并自行承担责任。</value></data>
+  <data name="Terms_AuthorTitle" xml:space="preserve"><value>作者</value></data>
+  <data name="Terms_Author" xml:space="preserve"><value>作者：anonymath
+联系方式：X 的 コンコン @Unknown37564
+作者是日本人。英文和中文由 AI 制作，不保证准确性。</value></data>
+  <data name="Terms_Ok" xml:space="preserve"><value>我已阅读</value></data>
+</root>

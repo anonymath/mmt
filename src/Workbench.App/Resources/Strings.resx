@@ -1,0 +1,1612 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppName" xml:space="preserve"><value>M.U.G.E.N Master-Tool</value></data>
+  <data name="Menu_File" xml:space="preserve"><value>File</value></data>
+  <data name="Menu_Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Menu_View" xml:space="preserve"><value>View</value></data>
+  <data name="Menu_Match" xml:space="preserve"><value>Match</value></data>
+  <data name="Menu_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Menu_Help" xml:space="preserve"><value>Help</value></data>
+  <data name="Help_Manual" xml:space="preserve"><value>Manual</value></data>
+  <data name="Menu_Exit" xml:space="preserve"><value>Exit</value></data>
+  <data name="Tool_Open" xml:space="preserve"><value>Open</value></data>
+  <data name="Tool_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Tool_Undo" xml:space="preserve"><value>Undo</value></data>
+  <data name="Tool_QuickVs" xml:space="preserve"><value>Quick VS</value></data>
+  <data name="Tool_SaveRematch" xml:space="preserve"><value>Save &amp; Rematch</value></data>
+  <data name="NotBuilt" xml:space="preserve"><value>Not built yet</value></data>
+  <data name="Tabs_None" xml:space="preserve"><value>No character is open</value></data>
+  <data name="Screen_def" xml:space="preserve"><value>Definition</value></data>
+  <data name="Screen_spr" xml:space="preserve"><value>Sprites</value></data>
+  <data name="Screen_pal" xml:space="preserve"><value>Palettes</value></data>
+  <data name="Screen_air" xml:space="preserve"><value>Animations</value></data>
+  <data name="Screen_code" xml:space="preserve"><value>States</value></data>
+  <data name="Screen_cmd" xml:space="preserve"><value>Commands</value></data>
+  <data name="Screen_snd" xml:space="preserve"><value>Sounds</value></data>
+  <data name="Screen_run" xml:space="preserve"><value>Match Setup</value></data>
+  <data name="Screen_dbg" xml:space="preserve"><value>Debug</value></data>
+  <data name="Screen_err" xml:space="preserve"><value>Errors</value></data>
+  <data name="Panel_Items" xml:space="preserve"><value>Items</value></data>
+  <data name="Panel_FormFields" xml:space="preserve"><value>Fields</value></data>
+  <data name="Panel_Appearance" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Panel_Text" xml:space="preserve"><value>Text</value></data>
+  <data name="Panel_Checks" xml:space="preserve"><value>Checks</value></data>
+  <data name="Panel_DefChecks" xml:space="preserve"><value>Checks</value></data>
+  <data name="Panel_Sprites" xml:space="preserve"><value>Sprites</value></data>
+  <data name="Panel_Preview" xml:space="preserve"><value>Sprite</value></data>
+  <data name="Panel_Numbers" xml:space="preserve"><value>Number and axis</value></data>
+  <data name="Panel_Palettes" xml:space="preserve"><value>Palette list</value></data>
+  <data name="Panel_Adjust" xml:space="preserve"><value>Adjust colors</value></data>
+  <data name="Panel_Colors" xml:space="preserve"><value>256 colors</value></data>
+  <data name="Panel_Anims" xml:space="preserve"><value>Animations</value></data>
+  <data name="Panel_Anim" xml:space="preserve"><value>Animation</value></data>
+  <data name="Panel_Frames" xml:space="preserve"><value>Frames</value></data>
+  <data name="Panel_Boxes" xml:space="preserve"><value>Frame &amp; boxes</value></data>
+  <data name="Panel_States" xml:space="preserve"><value>States</value></data>
+  <data name="Panel_Code" xml:space="preserve"><value>Code</value></data>
+  <data name="Panel_Controllers" xml:space="preserve"><value>Controllers</value></data>
+  <data name="Panel_Problems" xml:space="preserve"><value>Problems &amp; Tools</value></data>
+  <data name="Panel_Commands" xml:space="preserve"><value>Command list</value></data>
+  <data name="Panel_Input" xml:space="preserve"><value>Input</value></data>
+  <data name="Panel_Priority" xml:space="preserve"><value>Move priority</value></data>
+  <data name="Panel_SoundList" xml:space="preserve"><value>Sound list</value></data>
+  <data name="Panel_Wave" xml:space="preserve"><value>Waveform</value></data>
+  <data name="Panel_UsedIn" xml:space="preserve"><value>Used in</value></data>
+  <data name="Panel_QuickVs" xml:space="preserve"><value>Quick VS</value></data>
+  <data name="Panel_AutoMatch" xml:space="preserve"><value>Auto matches</value></data>
+  <data name="Panel_Results" xml:space="preserve"><value>Results</value></data>
+  <data name="Panel_Lists" xml:space="preserve"><value>Lists</value></data>
+  <data name="Panel_Match" xml:space="preserve"><value>Match</value></data>
+  <data name="Panel_Variables" xml:space="preserve"><value>Variables</value></data>
+  <data name="Panel_MatchLog" xml:space="preserve"><value>Match log</value></data>
+  <data name="Panel_Errors" xml:space="preserve"><value>Errors found</value></data>
+  <data name="Panel_Location" xml:space="preserve"><value>Location</value></data>
+  <data name="Panel_Before" xml:space="preserve"><value>Just before the error</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>Language</value></data>
+  <data name="Settings_LanguageNote" xml:space="preserve"><value>You can see the change right away. Names and comments inside character files are not translated.</value></data>
+  <data name="Settings_Engines" xml:space="preserve"><value>M.U.G.E.N folder</value></data>
+  <data name="Settings_AddEngine" xml:space="preserve"><value>Add M.U.G.E.N</value></data>
+  <data name="Settings_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Settings_NoEngine" xml:space="preserve"><value>None registered yet. Choose Winmugen.exe.</value></data>
+  <data name="Settings_EngineSupported" xml:space="preserve"><value>Supported</value></data>
+  <data name="Settings_EngineUnknown" xml:space="preserve"><value>Launch and view only</value></data>
+  <data name="Settings_EngineUnknownNote" xml:space="preserve"><value>This version is unknown, so values cannot be shown.</value></data>
+  <data name="Settings_EngineMissing" xml:space="preserve"><value>Not found</value></data>
+  <data name="Settings_EngineFilter" xml:space="preserve"><value>Programs</value></data>
+  <data name="Settings_Recording" xml:space="preserve"><value>Match recording</value></data>
+  <data name="Settings_RecData" xml:space="preserve"><value>Reconstruction</value></data>
+  <data name="Settings_RecFull" xml:space="preserve"><value>Video</value></data>
+  <data name="Settings_RecNote" xml:space="preserve"><value>You can change this even during a match. Both kinds keep variables, states and other values for every frame. Over the limit, old recordings without errors are deleted first. Recording attaches to MUGEN as a debugger.</value></data>
+  <data name="Settings_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Settings_SaveFailed" xml:space="preserve"><value>Could not save the settings: {0}</value></data>
+  <data name="Setup_Search" xml:space="preserve"><value>Search characters</value></data>
+  <data name="Setup_Color" xml:space="preserve"><value>Color</value></data>
+  <data name="Setup_Control" xml:space="preserve"><value>Control</value></data>
+  <data name="Setup_Human" xml:space="preserve"><value>Human</value></data>
+  <data name="Setup_Ai" xml:space="preserve"><value>AI</value></data>
+  <data name="Setup_Life" xml:space="preserve"><value>Life</value></data>
+  <data name="Setup_Power" xml:space="preserve"><value>Power</value></data>
+  <data name="Setup_Stage" xml:space="preserve"><value>Stage</value></data>
+  <data name="Setup_Rounds" xml:space="preserve"><value>Rounds to win</value></data>
+  <data name="Setup_RoundsDefault" xml:space="preserve"><value>Not set (goes on until ended)</value></data>
+  <data name="Setup_Default" xml:space="preserve"><value>Default</value></data>
+  <data name="Setup_Start" xml:space="preserve"><value>Start with these settings</value></data>
+  <data name="Setup_Loading" xml:space="preserve"><value>Looking for characters…</value></data>
+  <data name="Setup_NeedEngine" xml:space="preserve"><value>First, register your M.U.G.E.N in Settings.</value></data>
+  <data name="Setup_OpenSettings" xml:space="preserve"><value>Open Settings</value></data>
+  <data name="Setup_NeedChoice" xml:space="preserve"><value>Choose two characters and a stage.</value></data>
+  <data name="Setup_BadNumber" xml:space="preserve"><value>Life must be a number of 1 or more, and power 0 or more.</value></data>
+  <data name="Setup_ReadFailed" xml:space="preserve"><value>Could not read the characters: {0}</value></data>
+  <data name="Match_Idle" xml:space="preserve"><value>M.U.G.E.N is not running. Press Launch M.U.G.E.N to choose a mode from its title screen.</value></data>
+  <data name="Match_Launch" xml:space="preserve"><value>Launch M.U.G.E.N</value></data>
+  <data name="Match_Before" xml:space="preserve"><value>Before match</value></data>
+  <data name="Match_Starting" xml:space="preserve"><value>Starting M.U.G.E.N…</value></data>
+  <data name="Match_Running" xml:space="preserve"><value>Running</value></data>
+  <data name="Match_Error" xml:space="preserve"><value>Error</value></data>
+  <data name="Match_Focused" xml:space="preserve"><value>The keyboard controls M.U.G.E.N. Click elsewhere to return.</value></data>
+  <data name="Match_ClickToPlay" xml:space="preserve"><value>Click the picture to control M.U.G.E.N with the keyboard.</value></data>
+  <data name="Match_Stop" xml:space="preserve"><value>Quit M.U.G.E.N</value></data>
+  <data name="Match_Again" xml:space="preserve"><value>Repeat last Quick VS</value></data>
+  <data name="Match_Ended" xml:space="preserve"><value>M.U.G.E.N has closed.</value></data>
+  <data name="Match_Crashed" xml:space="preserve"><value>M.U.G.E.N crashed (exit code {0:X8}).</value></data>
+  <data name="Match_Dialog" xml:space="preserve"><value>M.U.G.E.N reported an error: {0}</value></data>
+  <data name="Match_StartFailed" xml:space="preserve"><value>Could not start M.U.G.E.N: {0}</value></data>
+  <data name="Match_ReadFailed" xml:space="preserve"><value>Values cannot be read: {0}</value></data>
+  <data name="Status_Frame" xml:space="preserve"><value>Frame {0}   P1 stateno {1}</value></data>
+  <data name="Status_Engine" xml:space="preserve"><value>Target: {0}</value></data>
+  <data name="Status_NoEngine" xml:space="preserve"><value>Target: none</value></data>
+  <data name="Error_Unexpected" xml:space="preserve"><value>Something unexpected went wrong: {0}</value></data>
+  <data name="Match_Pause" xml:space="preserve"><value>Pause</value></data>
+  <data name="Match_Resume" xml:space="preserve"><value>Resume</value></data>
+  <data name="Match_Paused" xml:space="preserve"><value>Paused</value></data>
+  <data name="Match_Step" xml:space="preserve"><value>+1F</value></data>
+  <data name="Match_Speed" xml:space="preserve"><value>Speed</value></data>
+  <data name="Match_DebugText" xml:space="preserve"><value>Debug text</value></data>
+  <data name="Match_Boxes" xml:space="preserve"><value>Show boxes</value></data>
+  <data name="Match_ControlFailed" xml:space="preserve"><value>M.U.G.E.N cannot be controlled: {0}</value></data>
+  <data name="Speed_Fast" xml:space="preserve"><value>Fast</value></data>
+  <data name="Speed_Normal" xml:space="preserve"><value>1x</value></data>
+  <data name="Speed_Quarter" xml:space="preserve"><value>1F every 0.25 s</value></data>
+  <data name="Speed_Half" xml:space="preserve"><value>1F every 0.5 s</value></data>
+  <data name="Speed_Second" xml:space="preserve"><value>1F every 1 s</value></data>
+  <data name="Lists_Player" xml:space="preserve"><value>player</value></data>
+  <data name="Lists_Explod" xml:space="preserve"><value>explod</value></data>
+  <data name="Lists_Projectile" xml:space="preserve"><value>projectile</value></data>
+  <data name="Lists_Conditions" xml:space="preserve"><value>Stop when</value></data>
+  <data name="Lists_ParentId" xml:space="preserve"><value>parent id</value></data>
+  <data name="Lists_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Lists_Remaining" xml:space="preserve"><value>Left</value></data>
+  <data name="Lists_NoMatch" xml:space="preserve"><value>Shown once a match starts.</value></data>
+  <data name="Lists_Empty" xml:space="preserve"><value>None on this frame.</value></data>
+  <data name="Cond_None" xml:space="preserve"><value>No conditions. The match stops the moment a condition you add becomes true.</value></data>
+  <data name="Cond_Target" xml:space="preserve"><value>Target</value></data>
+  <data name="Cond_Trigger" xml:space="preserve"><value>Value</value></data>
+  <data name="Cond_Compare" xml:space="preserve"><value>Compare</value></data>
+  <data name="Cond_Add" xml:space="preserve"><value>Add condition</value></data>
+  <data name="Cond_Remove" xml:space="preserve"><value>Delete</value></data>
+  <data name="Cond_Bad" xml:space="preserve"><value>Enter a valid condition. "&amp;" needs an integer; larger/smaller need a number.</value></data>
+  <data name="Cond_Note" xml:space="preserve"><value>Replace the number in values ending in (0). Compare command with a command name (QCF_x) and hitdefattr with an attribute (S, NA). "&amp;" is true when any of the given bits is set.</value></data>
+  <data name="Vars_All" xml:space="preserve"><value>All</value></data>
+  <data name="Vars_Watch" xml:space="preserve"><value>Watch</value></data>
+  <data name="Vars_WatchAdd" xml:space="preserve"><value>Add to watch</value></data>
+  <data name="Vars_WatchRemove" xml:space="preserve"><value>Remove from watch</value></data>
+  <data name="Vars_WatchNone" xml:space="preserve"><value>Pick a value above, or type one such as numhelper(4242), and add it. You can also right-click any value in the other lists.</value></data>
+  <data name="Vars_WatchNote" xml:space="preserve"><value>Replace the number in values ending in (0). Right-click a value to remove it.</value></data>
+  <data name="Cond_BadName" xml:space="preserve"><value>"{0}" cannot be watched. Pick a name from the list, or type one such as numhelper(4242).</value></data>
+  <data name="Vars_Used" xml:space="preserve"><value>In use</value></data>
+  <data name="Vars_Changed" xml:space="preserve"><value>Changed</value></data>
+  <data name="Vars_Binary" xml:space="preserve"><value>Binary</value></data>
+  <data name="Log_Launched" xml:space="preserve"><value>M.U.G.E.N launched.</value></data>
+  <data name="Log_Match" xml:space="preserve"><value>Match started: {0} vs {1}</value></data>
+  <data name="Log_Round" xml:space="preserve"><value>Round {0} started</value></data>
+  <data name="Log_RoundEnd" xml:space="preserve"><value>{0}F   Round {1} over   P1 life {2}   P2 life {3}</value></data>
+  <data name="Log_Damage" xml:space="preserve"><value>{0}F   {1} hit {2}   damage {3} (life {4} to {5})</value></data>
+  <data name="Log_DamageUnknown" xml:space="preserve"><value>{0}F   {1} took damage {2} (life {3} to {4})</value></data>
+  <data name="Log_Stopped" xml:space="preserve"><value>{0}F   Stopped: {1}</value></data>
+  <data name="Log_LastState" xml:space="preserve"><value>Last seen   {0}F   {1}   stateno {2} (was {3})   anim {4}</value></data>
+  <data name="Panel_Cause" xml:space="preserve"><value>Cause</value></data>
+  <data name="Panel_Others" xml:space="preserve"><value>Engine message and candidates</value></data>
+  <data name="Settings_Errors" xml:space="preserve"><value>Finding errors</value></data>
+  <data name="Settings_FindErrors" xml:space="preserve"><value>When MUGEN crashes or freezes, find the state and line that caused it</value></data>
+  <data name="Settings_FindErrorsNote" xml:space="preserve"><value>Attaches to MUGEN as a debugger. Turn this off to use another debugger such as x32dbg.</value></data>
+  <data name="Match_ShowError" xml:space="preserve"><value>Show cause</value></data>
+  <data name="Match_WatchFailed" xml:space="preserve"><value>Error finding and stop conditions are unavailable. Close any other debugger: {0}</value></data>
+  <data name="Err_Crash" xml:space="preserve"><value>Crash</value></data>
+  <data name="Err_ErrorDialog" xml:space="preserve"><value>Error dialog</value></data>
+  <data name="Err_LoadError" xml:space="preserve"><value>Loading error</value></data>
+  <data name="Err_Freeze" xml:space="preserve"><value>Freeze</value></data>
+  <data name="Err_QuietExit" xml:space="preserve"><value>Unexpected exit</value></data>
+  <data name="Err_Warning" xml:space="preserve"><value>Warning</value></data>
+  <data name="Err_When" xml:space="preserve"><value>Launch {0}, frame {1}</value></data>
+  <data name="Err_WhenLoading" xml:space="preserve"><value>Launch {0}, before the match</value></data>
+  <data name="Err_Times" xml:space="preserve"><value>, {0} times</value></data>
+  <data name="Err_Certain" xml:space="preserve"><value>Located</value></data>
+  <data name="Err_Unknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="Err_Candidates" xml:space="preserve"><value>Candidates: {0}</value></data>
+  <data name="Err_NoSite" xml:space="preserve"><value>Location unknown</value></data>
+  <data name="Err_Place" xml:space="preserve"><value>{0}, line {1}</value></data>
+  <data name="Err_Line" xml:space="preserve"><value>Line {0}</value></data>
+  <data name="Err_Nth" xml:space="preserve"><value>No. {0}: {1}</value></data>
+  <data name="Err_Character" xml:space="preserve"><value>Character</value></data>
+  <data name="Err_State" xml:space="preserve"><value>State</value></data>
+  <data name="Err_Controller" xml:space="preserve"><value>Controller</value></data>
+  <data name="Err_Header" xml:space="preserve"><value>Heading</value></data>
+  <data name="Err_Actor" xml:space="preserve"><value>Running player</value></data>
+  <data name="Err_Fix" xml:space="preserve"><value>How to fix</value></data>
+  <data name="Err_Clear" xml:space="preserve"><value>Clear</value></data>
+  <data name="Err_ShowWarnings" xml:space="preserve"><value>Show warnings</value></data>
+  <data name="Err_Empty" xml:space="preserve"><value>No errors yet. Crashes, freezes and engine errors will appear here.</value></data>
+  <data name="Err_NotSelected" xml:space="preserve"><value>Select an error</value></data>
+  <data name="Err_OpenLine" xml:space="preserve"><value>Open this line</value></data>
+  <data name="Err_OpenFolder" xml:space="preserve"><value>Show in folder</value></data>
+  <data name="Err_Replay" xml:space="preserve"><value>Watch the last moments</value></data>
+  <data name="Err_Precise" xml:space="preserve"><value>Repeat in precise mode</value></data>
+  <data name="Err_PreciseNote" xml:space="preserve"><value>Records the location of every controller as it runs. Slower, but if it crashes again the exact line can usually be found.</value></data>
+  <data name="Err_Copy" xml:space="preserve"><value>Copy details</value></data>
+  <data name="Err_CopyFailed" xml:space="preserve"><value>Could not copy: {0}</value></data>
+  <data name="Err_CandidateNote" xml:space="preserve"><value>The traces left by the crash are damaged, so the line cannot be pinned down. These candidates come from risky code and the last states.</value></data>
+  <data name="Err_CandidateLoading" xml:space="preserve"><value>The location cannot be narrowed to one, for example because several headings are identical. The most likely candidates come first.</value></data>
+  <data name="Err_Borrowed" xml:space="preserve"><value>The player was running the opponent's state. The cause is in the file of the character that owns the state.</value></data>
+  <data name="Err_Frame" xml:space="preserve"><value>Frame</value></data>
+  <data name="Err_Event" xml:space="preserve"><value>Event</value></data>
+  <data name="Err_And" xml:space="preserve"><value>, </value></data>
+  <data name="Err_BeforeMatch" xml:space="preserve"><value>This happened before the match started</value></data>
+  <data name="Err_NoHistory" xml:space="preserve"><value>No history</value></data>
+  <data name="Err_StateChanged" xml:space="preserve"><value>State {0} → {1}</value></data>
+  <data name="Err_StateTaken" xml:space="preserve"><value>State taken by opponent</value></data>
+  <data name="Err_StateReturned" xml:space="preserve"><value>Returned to own states</value></data>
+  <data name="Err_NoLine" xml:space="preserve"><value>There is no single line. The cause is the file as a whole, or something missing from it.</value></data>
+  <data name="Err_FileChanged" xml:space="preserve"><value>That line no longer exists. The file has changed since the error.</value></data>
+  <data name="Err_EngineText" xml:space="preserve"><value>Engine message</value></data>
+  <data name="Err_AllCandidates" xml:space="preserve"><value>Candidates</value></data>
+  <data name="Err_Related" xml:space="preserve"><value>Related locations</value></data>
+  <data name="Why_def.missing" xml:space="preserve"><value>{0} is missing.</value></data>
+  <data name="Fix_def.missing" xml:space="preserve"><value>Add {0} to the DEF file.</value></data>
+  <data name="Why_def.quote" xml:space="preserve"><value>The value of {0} is not in quotes.</value></data>
+  <data name="Fix_def.quote" xml:space="preserve"><value>Put the value in quotes.</value></data>
+  <data name="Why_def.number" xml:space="preserve"><value>{0} does not start with a digit.</value></data>
+  <data name="Fix_def.number" xml:space="preserve"><value>Write it with ASCII digits.</value></data>
+  <data name="Why_file.missing" xml:space="preserve"><value>{0} cannot be found.</value></data>
+  <data name="Fix_file.missing" xml:space="preserve"><value>Check the file name and folder, or remove the line if it is not used.</value></data>
+  <data name="Why_air.empty" xml:space="preserve"><value>Animation {0} has no frames. Using it crashes the engine.</value></data>
+  <data name="Fix_air.empty" xml:space="preserve"><value>Add at least one frame. Use sprite number -1 for an invisible one.</value></data>
+  <data name="Why_line.long" xml:space="preserve"><value>This line is {0} characters long. Everything from the 256th on is ignored.</value></data>
+  <data name="Fix_line.long" xml:space="preserve"><value>Split it into several lines.</value></data>
+  <data name="Why_head.long" xml:space="preserve"><value>This [Statedef] heading is {0} characters long. Anything over 64 overwrites engine memory.</value></data>
+  <data name="Fix_head.long" xml:space="preserve"><value>Shorten the heading to 64 characters or less.</value></data>
+  <data name="Why_cmd.many" xml:space="preserve"><value>Too many different command names ({0}).</value></data>
+  <data name="Fix_cmd.many" xml:space="preserve"><value>Remove unused commands or merge them under one name.</value></data>
+  <data name="Why_state.many" xml:space="preserve"><value>State {0} has more than 512 controllers.</value></data>
+  <data name="Fix_state.many" xml:space="preserve"><value>Reduce the controllers or split them into another state.</value></data>
+  <data name="Why_state.dup" xml:space="preserve"><value>State {0} also exists in {1}, line {2}, so this one is ignored.</value></data>
+  <data name="Fix_state.dup" xml:space="preserve"><value>Remove one of them or change its number.</value></data>
+  <data name="Why_state.52" xml:space="preserve"><value>State 52 has physics = A, so it lands forever and freezes.</value></data>
+  <data name="Fix_state.52" xml:space="preserve"><value>Use physics = S or N.</value></data>
+  <data name="Why_state.140" xml:space="preserve"><value>State 140 has type = L, so it repeats forever and freezes.</value></data>
+  <data name="Fix_state.140" xml:space="preserve"><value>Use type = U, S or C.</value></data>
+  <data name="Why_anim.missing" xml:space="preserve"><value>Animation {0} does not exist.</value></data>
+  <data name="Fix_anim.missing" xml:space="preserve"><value>Check the number or create the animation. Use ChangeAnim2 for the opponent's animations.</value></data>
+  <data name="Why_need.attr" xml:space="preserve"><value>{0} has no {1}. There is no error, but it never hits.</value></data>
+  <data name="Fix_need.attr" xml:space="preserve"><value>Add {1}.</value></data>
+  <data name="Why_need" xml:space="preserve"><value>{0} has no {1}.</value></data>
+  <data name="Fix_need" xml:space="preserve"><value>Add {1}.</value></data>
+  <data name="Why_need.v" xml:space="preserve"><value>{0} has no v or fv, so value is ignored.</value></data>
+  <data name="Fix_need.v" xml:space="preserve"><value>Add v = number or fv = number.</value></data>
+  <data name="Why_gone" xml:space="preserve"><value>{0} runs after the helper was removed by the DestroySelf in line {1}.</value></data>
+  <data name="Fix_gone" xml:space="preserve"><value>Move DestroySelf to the end of the state.</value></data>
+  <data name="Why_target" xml:space="preserve"><value>Redirecting to target while holding two or more targets never finishes.</value></data>
+  <data name="Fix_target" xml:space="preserve"><value>Add NumTarget = 1 to the triggers, or store the value in a variable first.</value></data>
+  <data name="Why_redirect" xml:space="preserve"><value>The redirection in {0} has something other than a number in ( ). The engine crashes when it reads the value again for an omitted parameter.</value></data>
+  <data name="Fix_redirect" xml:space="preserve"><value>Use a number or variable in ( ), or also write {1}.</value></data>
+  <data name="Why_redirect.fixed" xml:space="preserve"><value>The redirection in {0} has something other than a number in ( ).</value></data>
+  <data name="Fix_redirect.fixed" xml:space="preserve"><value>Use a number or variable in ( ).</value></data>
+  <data name="Why_snap" xml:space="preserve"><value>snap contains an expression, so pressing Shift+F4 freezes the engine.</value></data>
+  <data name="Fix_snap" xml:space="preserve"><value>Use plain numbers.</value></data>
+  <data name="Why_team" xml:space="preserve"><value>There is an operator directly after the TeamMode value.</value></data>
+  <data name="Fix_team" xml:space="preserve"><value>Put a space after the value.</value></data>
+  <data name="Why_elem" xml:space="preserve"><value>AnimElemTime(0) is not allowed. Elements are counted from 1.</value></data>
+  <data name="Fix_elem" xml:space="preserve"><value>Use an element number of 1 or more.</value></data>
+  <data name="Why_proj" xml:space="preserve"><value>ProjContact, ProjHit or ProjGuarded has no comparison after it.</value></data>
+  <data name="Fix_proj" xml:space="preserve"><value>Add = 1 after it.</value></data>
+  <data name="Why_mod" xml:space="preserve"><value>% is used with a decimal number.</value></data>
+  <data name="Fix_mod" xml:space="preserve"><value>Convert it to an integer first, for example floor(value) % 2.</value></data>
+  <data name="Why_var.case" xml:space="preserve"><value>var( ) and fvar( ) cannot be read when they start with a capital letter.</value></data>
+  <data name="Fix_var.case" xml:space="preserve"><value>Write var or fvar in lower case.</value></data>
+  <data name="Why_mem" xml:space="preserve"><value>%n writes to engine memory.</value></data>
+  <data name="Fix_mem" xml:space="preserve"><value>Remove it unless it is intended.</value></data>
+  <data name="Why_fmt.s" xml:space="preserve"><value>%s is given a number. %s is for text, so the engine treats the number as an address and crashes.</value></data>
+  <data name="Fix_fmt.s" xml:space="preserve"><value>Use %d for integers or %f for decimals.</value></data>
+  <data name="Why_fmt.wide" xml:space="preserve"><value>The width is too large and overwrites engine memory.</value></data>
+  <data name="Fix_fmt.wide" xml:space="preserve"><value>Use a smaller width.</value></data>
+  <data name="Why_fmt.close" xml:space="preserve"><value>The text is not closed properly with a quotation mark.</value></data>
+  <data name="Fix_fmt.close" xml:space="preserve"><value>Put the text in quotes, with no \\ directly before the closing quote.</value></data>
+  <data name="Why_fmt.few" xml:space="preserve"><value>text has {0} % placeholders but params has {1} values.</value></data>
+  <data name="Fix_fmt.few" xml:space="preserve"><value>Give {0} values in params. Write %% for a literal %.</value></data>
+  <data name="Why_loop" xml:space="preserve"><value>State {0} changes to {1} and comes back again and again within one frame.</value></data>
+  <data name="Fix_loop" xml:space="preserve"><value>Add a trigger such as Time &gt; 0 to one of the ChangeStates.</value></data>
+  <data name="Why_run.crash" xml:space="preserve"><value>The engine crashed while running this {0}. No known mistake was found in it.</value></data>
+  <data name="Fix_run.crash" xml:space="preserve"><value>Check the expressions, animation and state numbers, and that redirected players exist.</value></data>
+  <data name="Why_run.error" xml:space="preserve"><value>The engine reported an error while running this {0}.</value></data>
+  <data name="Fix_run.error" xml:space="preserve"><value>Check the engine message and the values.</value></data>
+  <data name="Why_run.freeze" xml:space="preserve"><value>The engine never finished running this {0}.</value></data>
+  <data name="Fix_run.freeze" xml:space="preserve"><value>Check the expressions and redirections.</value></data>
+  <data name="Why_type.unknown" xml:space="preserve"><value>There is no controller called {0}.</value></data>
+  <data name="Fix_type.unknown" xml:space="preserve"><value>Check the spelling of type.</value></data>
+  <data name="Why_trigger.unknown" xml:space="preserve"><value>There is no trigger called {0}.</value></data>
+  <data name="Fix_trigger.unknown" xml:space="preserve"><value>Check the spelling.</value></data>
+  <data name="Why_parenthesis" xml:space="preserve"><value>A closing parenthesis is missing: {0}</value></data>
+  <data name="Fix_parenthesis" xml:space="preserve"><value>Match the number of ( and ).</value></data>
+  <data name="Why_value.invalid" xml:space="preserve"><value>{0} is not a valid value here.</value></data>
+  <data name="Fix_value.invalid" xml:space="preserve"><value>Check which values this parameter accepts.</value></data>
+  <data name="Why_expression" xml:space="preserve"><value>The expression cannot be evaluated.</value></data>
+  <data name="Fix_expression" xml:space="preserve"><value>Check the parentheses and operators.</value></data>
+  <data name="Why_array" xml:space="preserve"><value>The engine went beyond the end of an internal array.</value></data>
+  <data name="Fix_array" xml:space="preserve"><value>Check for numbers or counts that are too large.</value></data>
+  <data name="Why_cache" xml:space="preserve"><value>There are more different characters than the engine is set to load.</value></data>
+  <data name="Fix_cache" xml:space="preserve"><value>Increase PlayerCache in data\mugen.cfg.</value></data>
+  <data name="Why_memory" xml:space="preserve"><value>The engine ran out of memory. This is not a mistake in the file.</value></data>
+  <data name="Fix_memory" xml:space="preserve"><value>Use fewer characters or stages with large sprites, or a Winmugen.exe with the 4GB patch applied.</value></data>
+  <data name="Why_char.missing" xml:space="preserve"><value>{0} cannot be found.</value></data>
+  <data name="Fix_char.missing" xml:space="preserve"><value>Check the folder name and the name of the DEF file in it.</value></data>
+  <data name="Why_load.crash" xml:space="preserve"><value>The engine crashed while loading this part.</value></data>
+  <data name="Fix_load.crash" xml:space="preserve"><value>Check how this part is written.</value></data>
+  <data name="Why_unreadable" xml:space="preserve"><value>This {0} could not be read.</value></data>
+  <data name="Fix_unreadable" xml:space="preserve"><value>Check the parameter names and values.</value></data>
+  <data name="Why_unknown" xml:space="preserve"><value>The cause could not be determined.</value></data>
+  <data name="Fix_unknown" xml:space="preserve"><value>Use the engine message and the last states as clues.</value></data>
+  <data name="Why_warn.redirect" xml:space="preserve"><value>Redirects to a player that does not exist: {0}. The value becomes 0.</value></data>
+  <data name="Fix_warn.redirect" xml:space="preserve"><value>Add an earlier trigger that checks it exists, such as NumHelper(ID) &gt; 0 or NumTarget &gt; 0.</value></data>
+  <data name="Why_warn.state" xml:space="preserve"><value>State {0} does not exist.</value></data>
+  <data name="Fix_warn.state" xml:space="preserve"><value>Check the number or create the state.</value></data>
+  <data name="Why_warn.zero" xml:space="preserve"><value>Division by zero.</value></data>
+  <data name="Fix_warn.zero" xml:space="preserve"><value>Add an earlier trigger that checks the divisor is not 0.</value></data>
+  <data name="Why_warn.var" xml:space="preserve"><value>The variable number is out of range.</value></data>
+  <data name="Fix_warn.var" xml:space="preserve"><value>Use 0-59 for var, 0-39 for fvar, and 0-4 for sysvar and sysfvar.</value></data>
+  <data name="Why_warn.truncated" xml:space="preserve"><value>A decimal is given where an integer is needed. The fraction is dropped.</value></data>
+  <data name="Fix_warn.truncated" xml:space="preserve"><value>Convert it with floor( ) or ceil( ).</value></data>
+  <data name="Why_warn.negative" xml:space="preserve"><value>Negative values are not allowed here.</value></data>
+  <data name="Fix_warn.negative" xml:space="preserve"><value>Use a value of 0 or more.</value></data>
+  <data name="Why_warn.illegal" xml:space="preserve"><value>The value is not allowed.</value></data>
+  <data name="Fix_warn.illegal" xml:space="preserve"><value>Check which values this parameter accepts.</value></data>
+  <data name="Why_warn.other" xml:space="preserve"><value>The engine reported a warning.</value></data>
+  <data name="Fix_warn.other" xml:space="preserve"><value>Check the engine message.</value></data>
+  <data name="Panel_Recordings" xml:space="preserve"><value>Recorded matches</value></data>
+  <data name="Replay_Play" xml:space="preserve"><value>Play</value></data>
+  <data name="Replay_Stop" xml:space="preserve"><value>Stop</value></data>
+  <data name="Replay_Back" xml:space="preserve"><value>Back 1F</value></data>
+  <data name="Replay_Close" xml:space="preserve"><value>Close replay</value></data>
+  <data name="Replay_Choose" xml:space="preserve"><value>Choose recording</value></data>
+  <data name="Replay_StopAndWatch" xml:space="preserve"><value>Pause and watch recording</value></data>
+  <data name="Replay_WatchLast" xml:space="preserve"><value>Watch last match</value></data>
+  <data name="Replay_GoTo" xml:space="preserve"><value>Type a frame number and press Enter</value></data>
+  <data name="Replay_Length" xml:space="preserve"><value>/ {0}F ({1}:{2:00})</value></data>
+  <data name="Replay_Analyzing" xml:space="preserve"><value>Finding hits and state changes…</value></data>
+  <data name="Replay_Legend" xml:space="preserve"><value>Band: states of the selected player. Red: hit. Green: helper appears. Orange: error. Click a variable to graph it. The mouse wheel zooms. Drag with the right button, or use Shift+wheel, to move sideways.</value></data>
+  <data name="Replay_ProblemFrame" xml:space="preserve"><value>Values at the moment of failure. This frame was still being processed, so the picture is from the previous one.</value></data>
+  <data name="Replay_NoScreens" xml:space="preserve"><value>This recording was made as "values only" by an older version, so it has no picture.</value></data>
+  <data name="Replay_NoScreenYet" xml:space="preserve"><value>No picture was recorded for this frame.</value></data>
+  <data name="Replay_OpenFailed" xml:space="preserve"><value>Could not open the recording: {0}</value></data>
+  <data name="Find_Hit" xml:space="preserve"><value>Hit</value></data>
+  <data name="Find_State" xml:space="preserve"><value>State change</value></data>
+  <data name="Find_Helper" xml:space="preserve"><value>Helper appears</value></data>
+  <data name="Find_Problem" xml:space="preserve"><value>Error</value></data>
+  <data name="Find_Condition" xml:space="preserve"><value>Result of Find by condition</value></data>
+  <data name="Find_Variable" xml:space="preserve"><value>Graphed variable changes</value></data>
+  <data name="Find_Previous" xml:space="preserve"><value>Find previous</value></data>
+  <data name="Find_Next" xml:space="preserve"><value>Find next</value></data>
+  <data name="Find_None" xml:space="preserve"><value>Nothing found.</value></data>
+  <data name="Find_NoCondition" xml:space="preserve"><value>Search in the "Find by condition" panel first.</value></data>
+  <data name="Find_NoVariable" xml:space="preserve"><value>Click a variable first to graph it.</value></data>
+  <data name="Rec_Watch" xml:space="preserve"><value>Watch</value></data>
+  <data name="Rec_Keep" xml:space="preserve"><value>Keep</value></data>
+  <data name="Rec_Unkeep" xml:space="preserve"><value>Stop keeping</value></data>
+  <data name="Rec_KeepNote" xml:space="preserve"><value>Kept recordings are never deleted automatically</value></data>
+  <data name="Rec_Kept" xml:space="preserve"><value>Kept</value></data>
+  <data name="Rec_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Rec_OpenFile" xml:space="preserve"><value>Open file…</value></data>
+  <data name="Rec_OpenFolder" xml:space="preserve"><value>Open folder</value></data>
+  <data name="Rec_Empty" xml:space="preserve"><value>No recordings yet. Press Record or {0} during a match, and it appears here. To record every match from its start, choose a kind above.</value></data>
+  <data name="Rec_Usage" xml:space="preserve"><value>{0:0.0} of {1} MB used. Over the limit, old recordings are deleted, those without errors first. Change the limit or erase everything in Settings.</value></data>
+  <data name="Rec_ValuesOnly" xml:space="preserve"><value>Values only</value></data>
+  <data name="Rec_ConfirmDelete" xml:space="preserve"><value>Delete this recording? This cannot be undone.
+
+{0}
+{1}</value></data>
+  <data name="Rec_DeleteFailed" xml:space="preserve"><value>Could not delete it. If the match is still being recorded, close MUGEN first.</value></data>
+  <data name="Rec_Filter" xml:space="preserve"><value>Match recordings</value></data>
+  <data name="Rec_StateOff" xml:space="preserve"><value>Not recording ({0} also starts it)</value></data>
+  <data name="Rec_StateWaiting" xml:space="preserve"><value>Recording starts with the match</value></data>
+  <data name="Rec_DiskLow" xml:space="preserve"><value>Recording stopped: less than 1 GB of disk space left. Everything recorded so far is kept.</value></data>
+  <data name="Rec_WriteFailed" xml:space="preserve"><value>Recording stopped because it could not be written. Everything recorded so far is kept: {0}</value></data>
+  <data name="Err_ReplayNote" xml:space="preserve"><value>Opens this match's recording at the error. Unavailable without a recording: choose a kind of recording in the match panel before launching.</value></data>
+  <data name="Settings_RecLimit" xml:space="preserve"><value>Space limit</value></data>
+  <data name="Settings_RecPlace" xml:space="preserve"><value>Folder</value></data>
+  <data name="Settings_RecChange" xml:space="preserve"><value>Change…</value></data>
+  <data name="Rec_ChooseNone" xml:space="preserve"><value>Do not record</value></data>
+  <data name="Rec_ChooseValues" xml:space="preserve"><value>Reconstruction</value></data>
+  <data name="Rec_ChooseFull" xml:space="preserve"><value>Video (match only)</value></data>
+  <data name="Rec_StateOn" xml:space="preserve"><value>Recording ({0} also stops it)</value></data>
+  <data name="Match_NeedsFront" xml:space="preserve"><value>M.U.G.E.N cannot finish loading until it has been in front once. Click this window to continue.</value></data>
+  <data name="Tool_SaveRematchNote" xml:space="preserve"><value>Save all changed files, restart MUGEN and run the last Quick VS again</value></data>
+  <data name="Code_Empty" xml:space="preserve"><value>Open a character to see its code here.</value></data>
+  <data name="Code_OpenCharacter" xml:space="preserve"><value>Open character</value></data>
+  <data name="Code_CloseCharacter" xml:space="preserve"><value>Close character</value></data>
+  <data name="Code_Filter" xml:space="preserve"><value>Character definition</value></data>
+  <data name="Code_Reading" xml:space="preserve"><value>Reading…</value></data>
+  <data name="Code_Find" xml:space="preserve"><value>Find</value></data>
+  <data name="Code_Replace" xml:space="preserve"><value>Replace with</value></data>
+  <data name="Code_Previous" xml:space="preserve"><value>Find previous</value></data>
+  <data name="Code_Next" xml:space="preserve"><value>Find next</value></data>
+  <data name="Code_ReplaceOne" xml:space="preserve"><value>Replace one</value></data>
+  <data name="Code_ReplaceAll" xml:space="preserve"><value>Replace all</value></data>
+  <data name="Code_AllFiles" xml:space="preserve"><value>All files</value></data>
+  <data name="Code_Found" xml:space="preserve"><value>{0} found</value></data>
+  <data name="Code_FoundMany" xml:space="preserve"><value>{0} or more</value></data>
+  <data name="Code_Replaced" xml:space="preserve"><value>Replaced {0}</value></data>
+  <data name="Code_ConfirmReplace" xml:space="preserve"><value>Replace {1} matches in {0} files? The files do not change until you save.</value></data>
+  <data name="Code_Follow" xml:space="preserve"><value>Follow the running state</value></data>
+  <data name="Code_FollowNote" xml:space="preserve"><value>Moves to the state that is running or being replayed. Turns off when you click or type in the code.</value></data>
+  <data name="Code_Shared" xml:space="preserve"><value>This file in MUGEN's data folder is shared with other characters. It cannot be changed here.</value></data>
+  <data name="Code_OpenFailed" xml:space="preserve"><value>Could not open {0}: {1}</value></data>
+  <data name="Code_SaveFailed" xml:space="preserve"><value>Could not save {0}. The original file is unchanged: {1}</value></data>
+  <data name="Code_CannotEncode" xml:space="preserve"><value>“{2}” on line {1} of {0} cannot be saved in {3}. Choose another encoding, or close this window and change that line.</value></data>
+  <data name="Code_ConfirmOverwrite" xml:space="preserve"><value>{0} was changed by another program after it was opened. Overwrite it? The current file is kept as a backup.</value></data>
+  <data name="Code_ConfirmReload" xml:space="preserve"><value>{0} was changed by another program. Reload it? Your changes here can be brought back with Undo.</value></data>
+  <data name="Code_ConfirmClose" xml:space="preserve"><value>There are unsaved changes: {0}
+
+Save them?</value></data>
+  <data name="Code_FoldAll" xml:space="preserve"><value>Fold all states</value></data>
+  <data name="Code_FoldOthers" xml:space="preserve"><value>Fold all other states</value></data>
+  <data name="Code_Unfold" xml:space="preserve"><value>Unfold all</value></data>
+  <data name="Edit_Redo" xml:space="preserve"><value>Redo</value></data>
+  <data name="Edit_Cut" xml:space="preserve"><value>Cut</value></data>
+  <data name="Edit_Copy" xml:space="preserve"><value>Copy</value></data>
+  <data name="Edit_Paste" xml:space="preserve"><value>Paste</value></data>
+  <data name="Edit_SelectAll" xml:space="preserve"><value>Select all</value></data>
+  <data name="Edit_Find" xml:space="preserve"><value>Find and replace</value></data>
+  <data name="Edit_Comment" xml:space="preserve"><value>Toggle comment</value></data>
+  <data name="States_Filter" xml:space="preserve"><value>Filter</value></data>
+  <data name="States_Ignored" xml:space="preserve"><value>Not used, because a state with the same number is read first.</value></data>
+  <data name="States_InMatch" xml:space="preserve"><value>Loaded by MUGEN</value></data>
+  <data name="States_Recent" xml:space="preserve"><value>Recent characters</value></data>
+  <data name="Aid_Template" xml:space="preserve"><value>Insert template</value></data>
+  <data name="Aid_Variables" xml:space="preserve"><value>Variables in use</value></data>
+  <data name="Aid_References" xml:space="preserve"><value>Find references</value></data>
+  <data name="Aid_PalFx" xml:space="preserve"><value>Edit PalFX</value></data>
+  <data name="Aid_Throw" xml:space="preserve"><value>Build a throw</value></data>
+  <data name="Aid_NeedsSprites" xml:space="preserve"><value>Needs pictures. Will be built with the sprite screen</value></data>
+  <data name="Aid_Checking" xml:space="preserve"><value>Checking…</value></data>
+  <data name="Aid_Summary" xml:space="preserve"><value>{0} errors, {1} cautions</value></data>
+  <data name="Aid_OnlyErrors" xml:space="preserve"><value>Errors only</value></data>
+  <data name="Aid_OnlyErrorsNote" xml:space="preserve"><value>Cautions are also common in characters that work correctly</value></data>
+  <data name="Template_Number" xml:space="preserve"><value>State number</value></data>
+  <data name="Template_Insert" xml:space="preserve"><value>Insert</value></data>
+  <data name="Template_Name" xml:space="preserve"><value>Template name</value></data>
+  <data name="Template_Register" xml:space="preserve"><value>Save selection as template</value></data>
+  <data name="Template_NeedSelection" xml:space="preserve"><value>Select the text to save in the editor first</value></data>
+  <data name="Template_Remove" xml:space="preserve"><value>Remove template</value></data>
+  <data name="Template_ConfirmRemove" xml:space="preserve"><value>Remove "{0}"?</value></data>
+  <data name="Template_State" xml:space="preserve"><value>New state</value></data>
+  <data name="Template_Attack" xml:space="preserve"><value>Attack (HitDef)</value></data>
+  <data name="Template_Projectile" xml:space="preserve"><value>Projectile</value></data>
+  <data name="Template_Helper" xml:space="preserve"><value>Helper</value></data>
+  <data name="Template_Throw" xml:space="preserve"><value>Throw</value></data>
+  <data name="Template_Super" xml:space="preserve"><value>Super move effects</value></data>
+  <data name="Vars_NameLabel" xml:space="preserve"><value>Name</value></data>
+  <data name="Vars_Free" xml:space="preserve"><value>Free  var: {0}  fvar: {1}</value></data>
+  <data name="Refs_NumberNote" xml:space="preserve"><value>Number. Pictures and sounds also accept "group, number"</value></data>
+  <data name="Refs_State" xml:space="preserve"><value>State</value></data>
+  <data name="Refs_Anim" xml:space="preserve"><value>Animation</value></data>
+  <data name="Refs_Sprite" xml:space="preserve"><value>Sprite</value></data>
+  <data name="Refs_Sound" xml:space="preserve"><value>Sound</value></data>
+  <data name="Refs_Note" xml:space="preserve"><value>Finds only numbers written as digits. Numbers made by a formula are not found.</value></data>
+  <data name="Status_Code" xml:space="preserve"><value>Line {0}, column {1}</value></data>
+  <data name="Panel_Sprite" xml:space="preserve"><value>Sprite being edited</value></data>
+  <data name="Panel_SpriteList" xml:space="preserve"><value>Sprites</value></data>
+  <data name="Visual_None" xml:space="preserve"><value>Open a character to see it here.</value></data>
+  <data name="Visual_Missing" xml:space="preserve"><value>A file named in the DEF was not found: {0}</value></data>
+  <data name="Visual_NewVersion" xml:space="preserve"><value>{0} is an SFF in the format of MUGEN 1.0 or later. Only the WinMUGEN format can be edited for now.</value></data>
+  <data name="Visual_NotSprites" xml:space="preserve"><value>{0} cannot be read as an SFF.</value></data>
+  <data name="Stage_Axis" xml:space="preserve"><value>Axis lines</value></data>
+  <data name="Stage_Onion" xml:space="preserve"><value>Onion skin</value></data>
+  <data name="Stage_Loupe" xml:space="preserve"><value>Magnifier</value></data>
+  <data name="Stage_Back" xml:space="preserve"><value>Background color</value></data>
+  <data name="Stage_BackPicture" xml:space="preserve"><value>Background picture</value></data>
+  <data name="Stage_Center" xml:space="preserve"><value>Recentre</value></data>
+  <data name="Stage_Larger" xml:space="preserve"><value>Zoom in</value></data>
+  <data name="Stage_Smaller" xml:space="preserve"><value>Zoom out</value></data>
+  <data name="Spr_Jump" xml:space="preserve"><value>Go to number (200 or 5000,1)</value></data>
+  <data name="Spr_Count" xml:space="preserve"><value>{0} sprites ({1} recolored by pal1-12)</value></data>
+  <data name="Spr_ActNone" xml:space="preserve"><value>Colors in the SFF</value></data>
+  <data name="Spr_Act" xml:space="preserve"><value>Colors of {0}</value></data>
+  <data name="Spr_Group" xml:space="preserve"><value>Group</value></data>
+  <data name="Spr_Number" xml:space="preserve"><value>Number</value></data>
+  <data name="Spr_NumberNote" xml:space="preserve"><value>Numbers the selected sprites in order from the value you type. The arrow keys raise or lower all of them by the same amount.</value></data>
+  <data name="Spr_Axis" xml:space="preserve"><value>Axis</value></data>
+  <data name="Spr_X" xml:space="preserve"><value>X</value></data>
+  <data name="Spr_Y" xml:space="preserve"><value>Y</value></data>
+  <data name="Spr_AxisQuick" xml:space="preserve"><value>Put the axis here</value></data>
+  <data name="Spr_Size" xml:space="preserve"><value>Size {0}×{1}   {2} selected</value></data>
+  <data name="Spr_Broken" xml:space="preserve"><value>This picture is damaged and cannot be read</value></data>
+  <data name="Spr_Tidy" xml:space="preserve"><value>Organise</value></data>
+  <data name="Spr_Import" xml:space="preserve"><value>Import from a character</value></data>
+  <data name="Spr_ImportNote" xml:space="preserve"><value>Brings groups of pictures over from another character's SFF</value></data>
+  <data name="Spr_Check" xml:space="preserve"><value>Check SFF</value></data>
+  <data name="Spr_Regroup" xml:space="preserve"><value>Change a group</value></data>
+  <data name="Spr_Sort" xml:space="preserve"><value>Sort by number</value></data>
+  <data name="Spr_AddPictures" xml:space="preserve"><value>Images</value></data>
+  <data name="Spr_AddLast" xml:space="preserve"><value>Add at the end</value></data>
+  <data name="Spr_AddHere" xml:space="preserve"><value>Insert here</value></data>
+  <data name="Spr_ReplacePicture" xml:space="preserve"><value>Replace picture</value></data>
+  <data name="Spr_ReplaceNote" xml:space="preserve"><value>Keeps the number and axis and changes only the picture</value></data>
+  <data name="Spr_ReplaceGroup" xml:space="preserve"><value>Replace group</value></data>
+  <data name="Spr_ReplaceGroupNote" xml:space="preserve"><value>Replaces the pictures of the current group in order. Extra images are added after them.</value></data>
+  <data name="Spr_Export" xml:space="preserve"><value>Export images</value></data>
+  <data name="Spr_ExportMany" xml:space="preserve"><value>Where to export {0} images, named "group-number"</value></data>
+  <data name="Spr_ExportOver" xml:space="preserve"><value>{0} files with the same names already exist. Overwrite them?</value></data>
+  <data name="Spr_Pictures" xml:space="preserve"><value>Images</value></data>
+  <data name="Spr_LoadFailed" xml:space="preserve"><value>Could not be read as images: {0}</value></data>
+  <data name="Spr_Palette" xml:space="preserve"><value>Palette</value></data>
+  <data name="Spr_IsShared" xml:space="preserve"><value>Shared: same colors as the sprite before</value></data>
+  <data name="Spr_IsOwn" xml:space="preserve"><value>Own: this sprite holds its colors</value></data>
+  <data name="Spr_IsCopy" xml:space="preserve"><value>Copy: points to the same picture earlier in the list</value></data>
+  <data name="Spr_Changes" xml:space="preserve"><value>Recolored by pal1-12</value></data>
+  <data name="Spr_Stays" xml:space="preserve"><value>Not recolored by pal1-12</value></data>
+  <data name="Spr_Share" xml:space="preserve"><value>Share</value></data>
+  <data name="Spr_ShareNote" xml:space="preserve"><value>Uses the colors of the sprite before. Pixel values stay, so a picture made for other colors will look different.</value></data>
+  <data name="Spr_Unify" xml:space="preserve"><value>Match</value></data>
+  <data name="Spr_UnifyNote" xml:space="preserve"><value>Changes each color to the nearest one of the sprite before, then shares</value></data>
+  <data name="Spr_Own" xml:space="preserve"><value>Own</value></data>
+  <data name="Spr_OwnNote" xml:space="preserve"><value>Gives it its own colors. pal1-12 will no longer recolor it.</value></data>
+  <data name="Spr_LoadAct" xml:space="preserve"><value>Use an ACT</value></data>
+  <data name="Spr_LoadActNote" xml:space="preserve"><value>Gives this sprite and all sprites sharing its colors the colors of an ACT file</value></data>
+  <data name="Spr_SaveAct" xml:space="preserve"><value>Save as ACT</value></data>
+  <data name="Spr_NothingBefore" xml:space="preserve"><value>There is no sprite before it to share colors with.</value></data>
+  <data name="Spr_Paste" xml:space="preserve"><value>Paste below</value></data>
+  <data name="Spr_PasteOver" xml:space="preserve"><value>Paste over</value></data>
+  <data name="Spr_PasteImage" xml:space="preserve"><value>Paste picture only</value></data>
+  <data name="Spr_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Spr_SelectAll" xml:space="preserve"><value>Select all</value></data>
+  <data name="Spr_SelectGroup" xml:space="preserve"><value>Select group</value></data>
+  <data name="Spr_SelectShared" xml:space="preserve"><value>Select sprites sharing colors</value></data>
+  <data name="Spr_SelectSame" xml:space="preserve"><value>Select copies of this picture</value></data>
+  <data name="Spr_ToAnim" xml:space="preserve"><value>Add to current animation</value></data>
+  <data name="Spr_WhereUsed" xml:space="preserve"><value>Where it is used</value></data>
+  <data name="Spr_Crop" xml:space="preserve"><value>Crop</value></data>
+  <data name="Spr_CropNote" xml:space="preserve"><value>Removes the transparent border. The picture stays in the same place.</value></data>
+  <data name="Spr_FlipX" xml:space="preserve"><value>Flip horizontally</value></data>
+  <data name="Spr_FlipY" xml:space="preserve"><value>Flip vertically</value></data>
+  <data name="Check_SameNumber" xml:space="preserve"><value>Same number</value></data>
+  <data name="Check_SameNumberNote" xml:space="preserve"><value>When numbers repeat, only the first sprite is used.</value></data>
+  <data name="Check_Renumber" xml:space="preserve"><value>Renumber</value></data>
+  <data name="Check_SamePicture" xml:space="preserve"><value>Same picture</value></data>
+  <data name="Check_SamePictureNote" xml:space="preserve"><value>Merging identical pictures makes the file smaller. Numbers and axes are kept.</value></data>
+  <data name="Check_Merge" xml:space="preserve"><value>Merge</value></data>
+  <data name="Check_Unused" xml:space="preserve"><value>Not used in any animation</value></data>
+  <data name="Check_UnusedNote" xml:space="preserve"><value>This does not mean they can be deleted. Please check them in the list. Portraits and group 5000s, which opponents' throws use, are left out.</value></data>
+  <data name="Check_Nothing" xml:space="preserve"><value>None</value></data>
+  <data name="Check_Found" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Check_Show" xml:space="preserve"><value>Select in list</value></data>
+  <data name="Regroup_From" xml:space="preserve"><value>Current group</value></data>
+  <data name="Regroup_To" xml:space="preserve"><value>New group</value></data>
+  <data name="Regroup_Anims" xml:space="preserve"><value>Change the animations too</value></data>
+  <data name="Regroup_AnimsNote" xml:space="preserve"><value>Sprites and animations can each be undone on their own screen</value></data>
+  <data name="Regroup_Count" xml:space="preserve"><value>{0} sprites, {1} animation frames</value></data>
+  <data name="Regroup_Do" xml:space="preserve"><value>Change</value></data>
+  <data name="Regroup_Overlap" xml:space="preserve"><value>Group {0} already has sprites with the same numbers. Continue?</value></data>
+  <data name="Import_Count" xml:space="preserve"><value>{0} sprites</value></data>
+  <data name="Import_Options" xml:space="preserve"><value>Options</value></data>
+  <data name="Import_Unify" xml:space="preserve"><value>Match this character's colors</value></data>
+  <data name="Import_UnifyNote" xml:space="preserve"><value>Uses the nearest colors of (0,0). Turn it off to keep the original colors.</value></data>
+  <data name="Import_Anims" xml:space="preserve"><value>Import animations using them</value></data>
+  <data name="Import_AnimsNote" xml:space="preserve"><value>If a sprite gets a new number, the animations are adjusted</value></data>
+  <data name="Import_Clash" xml:space="preserve"><value>If a number is taken</value></data>
+  <data name="Import_Free" xml:space="preserve"><value>Use a free number</value></data>
+  <data name="Import_Replace" xml:space="preserve"><value>Replace</value></data>
+  <data name="Import_Skip" xml:space="preserve"><value>Skip</value></data>
+  <data name="Import_Do" xml:space="preserve"><value>Import</value></data>
+  <data name="Import_Result" xml:space="preserve"><value>Added {0} sprites and replaced {1}. Added {2} animations.</value></data>
+  <data name="Air_Filter" xml:space="preserve"><value>Filter by number or name</value></data>
+  <data name="Air_Number" xml:space="preserve"><value>Number</value></data>
+  <data name="Air_Add" xml:space="preserve"><value>Add</value></data>
+  <data name="Air_AddNote" xml:space="preserve"><value>Makes one below the current animation from the selected sprites</value></data>
+  <data name="Air_Duplicate" xml:space="preserve"><value>Duplicate</value></data>
+  <data name="Air_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Air_ConfirmDelete" xml:space="preserve"><value>Delete animation {0}?</value></data>
+  <data name="Air_Required" xml:space="preserve"><value>Check required</value></data>
+  <data name="Air_Gif" xml:space="preserve"><value>Save as GIF</value></data>
+  <data name="Air_WhereUsed" xml:space="preserve"><value>Where it is used</value></data>
+  <data name="Air_Text" xml:space="preserve"><value>Open text</value></data>
+  <data name="Air_NoSuch" xml:space="preserve"><value>Animation {0} is not in this character's AIR.</value></data>
+  <data name="Air_Play" xml:space="preserve"><value>Play</value></data>
+  <data name="Air_Stop" xml:space="preserve"><value>Stop</value></data>
+  <data name="Air_Time" xml:space="preserve"><value>Frame {0}/{1}   Time {2}</value></data>
+  <data name="Air_ShowAttack" xml:space="preserve"><value>Attack boxes</value></data>
+  <data name="Air_ShowHurt" xml:space="preserve"><value>Hit boxes</value></data>
+  <data name="Air_Trail" xml:space="preserve"><value>Afterimage</value></data>
+  <data name="Air_Angle" xml:space="preserve"><value>Angle</value></data>
+  <data name="Air_LookNote" xml:space="preserve"><value>Only for checking the look; nothing is written to the file</value></data>
+  <data name="Air_AddFrame" xml:space="preserve"><value>Add frame</value></data>
+  <data name="Air_AddFrameNote" xml:space="preserve"><value>Adds a copy of the selected frames below them</value></data>
+  <data name="Air_DeleteFrame" xml:space="preserve"><value>Delete frame</value></data>
+  <data name="Air_Earlier" xml:space="preserve"><value>Earlier</value></data>
+  <data name="Air_Later" xml:space="preserve"><value>Later</value></data>
+  <data name="Air_FrameNote" xml:space="preserve"><value>Double-click to select its picture in the sprite list</value></data>
+  <data name="Air_Sprite" xml:space="preserve"><value>Sprite</value></data>
+  <data name="Air_Place" xml:space="preserve"><value>Offset</value></data>
+  <data name="Air_Length" xml:space="preserve"><value>Time</value></data>
+  <data name="Air_TimeNote" xml:space="preserve"><value>1 is 1/60 second. -1 shows it forever.</value></data>
+  <data name="Air_FlipX" xml:space="preserve"><value>Flip H</value></data>
+  <data name="Air_FlipY" xml:space="preserve"><value>Flip V</value></data>
+  <data name="Air_Loop" xml:space="preserve"><value>Loop from here</value></data>
+  <data name="Air_LoopNote" xml:space="preserve"><value>The animation returns to this frame when it repeats</value></data>
+  <data name="Air_Blend" xml:space="preserve"><value>Blend</value></data>
+  <data name="Air_AddAttack" xml:space="preserve"><value>Add attack box</value></data>
+  <data name="Air_AddHurt" xml:space="preserve"><value>Add hit box</value></data>
+  <data name="Air_CopyBefore" xml:space="preserve"><value>Copy boxes from previous</value></data>
+  <data name="Air_CopyAll" xml:space="preserve"><value>Copy to all frames</value></data>
+  <data name="Air_CopyAllNote" xml:space="preserve"><value>Uses this frame's boxes on every frame. If a box is selected, only its kind.</value></data>
+  <data name="Air_Box" xml:space="preserve"><value>Box</value></data>
+  <data name="Air_Grow" xml:space="preserve"><value>Larger</value></data>
+  <data name="Air_Shrink" xml:space="preserve"><value>Smaller</value></data>
+  <data name="Air_Turn" xml:space="preserve"><value>Turn 90°</value></data>
+  <data name="Air_DeleteBox" xml:space="preserve"><value>Delete box</value></data>
+  <data name="Air_BoxCount" xml:space="preserve"><value>{0} attack boxes, {1} hit boxes. Click a box to select it.</value></data>
+  <data name="Air_IsAttack" xml:space="preserve"><value>Attack box selected</value></data>
+  <data name="Air_IsHurt" xml:space="preserve"><value>Hit box selected</value></data>
+  <data name="Blend_None" xml:space="preserve"><value>None</value></data>
+  <data name="Blend_Add" xml:space="preserve"><value>Add (A)</value></data>
+  <data name="Blend_Half" xml:space="preserve"><value>Half add (A1)</value></data>
+  <data name="Blend_Sub" xml:space="preserve"><value>Subtract (S)</value></data>
+  <data name="Blend_Custom" xml:space="preserve"><value>Custom</value></data>
+  <data name="Blend_Note" xml:space="preserve"><value>Share of the sprite and the background, 0 to 256. The picture changes as you type</value></data>
+  <data name="Blend_Source" xml:space="preserve"><value>Sprite share</value></data>
+  <data name="Blend_Below" xml:space="preserve"><value>Background share</value></data>
+  <data name="Gif_Scale" xml:space="preserve"><value>Scale</value></data>
+  <data name="Gif_Back" xml:space="preserve"><value>Background</value></data>
+  <data name="Gif_Clear" xml:space="preserve"><value>Transparent</value></data>
+  <data name="Gif_Colored" xml:space="preserve"><value>Color of the work area</value></data>
+  <data name="Gif_Boxes" xml:space="preserve"><value>Include boxes</value></data>
+  <data name="Gif_Loop" xml:space="preserve"><value>Repeat</value></data>
+  <data name="Gif_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Req_Note" xml:space="preserve"><value>Animations MUGEN uses in fixed situations. Without them the character vanishes or a warning appears. New ones start with the first standing frame.</value></data>
+  <data name="Req_Count" xml:space="preserve"><value>{0} missing, {1} to be fixed</value></data>
+  <data name="Req_Missing" xml:space="preserve"><value>Missing</value></data>
+  <data name="Req_Empty" xml:space="preserve"><value>No frames</value></data>
+  <data name="Req_NoPicture" xml:space="preserve"><value>{0} frames without a picture</value></data>
+  <data name="Req_Make" xml:space="preserve"><value>Make the missing ones</value></data>
+  <data name="Req_Stand" xml:space="preserve"><value>Standing</value></data>
+  <data name="Req_Turn" xml:space="preserve"><value>Turning (5 standing, 6 crouching)</value></data>
+  <data name="Req_Crouch" xml:space="preserve"><value>Crouching (10 down, 11 hold, 12 up)</value></data>
+  <data name="Req_Walk" xml:space="preserve"><value>Walking (20 forward, 21 back)</value></data>
+  <data name="Req_Jump" xml:space="preserve"><value>Jumping</value></data>
+  <data name="Req_Land" xml:space="preserve"><value>Landing</value></data>
+  <data name="Req_Run" xml:space="preserve"><value>Running</value></data>
+  <data name="Req_Hop" xml:space="preserve"><value>Hopping back</value></data>
+  <data name="Req_GuardStart" xml:space="preserve"><value>Guard start (stand, crouch, air)</value></data>
+  <data name="Req_Guard" xml:space="preserve"><value>Guarding</value></data>
+  <data name="Req_GuardEnd" xml:space="preserve"><value>Guard end</value></data>
+  <data name="Req_GuardHit" xml:space="preserve"><value>Guard hit</value></data>
+  <data name="Req_HitHigh" xml:space="preserve"><value>Hit high (light, medium, hard)</value></data>
+  <data name="Req_RecoverHigh" xml:space="preserve"><value>Recover from high hit</value></data>
+  <data name="Req_HitLow" xml:space="preserve"><value>Hit low</value></data>
+  <data name="Req_RecoverLow" xml:space="preserve"><value>Recover from low hit</value></data>
+  <data name="Req_HitCrouch" xml:space="preserve"><value>Hit while crouching</value></data>
+  <data name="Req_RecoverCrouch" xml:space="preserve"><value>Recover while crouching</value></data>
+  <data name="Req_HitBack" xml:space="preserve"><value>Knocked into the air</value></data>
+  <data name="Req_AirRecover" xml:space="preserve"><value>Recovering in the air</value></data>
+  <data name="Req_Fall" xml:space="preserve"><value>Falling</value></data>
+  <data name="Req_Tripped" xml:space="preserve"><value>Tripped</value></data>
+  <data name="Req_LieHit" xml:space="preserve"><value>Hit while lying down</value></data>
+  <data name="Req_LieBounce" xml:space="preserve"><value>Hit while lying down, bouncing</value></data>
+  <data name="Req_GroundBounce" xml:space="preserve"><value>Hitting the ground</value></data>
+  <data name="Req_Lie" xml:space="preserve"><value>Lying down</value></data>
+  <data name="Req_GetUp" xml:space="preserve"><value>Getting up</value></data>
+  <data name="Req_Bounce" xml:space="preserve"><value>Bouncing off the ground</value></data>
+  <data name="Req_TripBounce" xml:space="preserve"><value>Bouncing after a trip</value></data>
+  <data name="Req_FallRecover" xml:space="preserve"><value>Recovering near the ground</value></data>
+  <data name="Req_AirFallRecover" xml:space="preserve"><value>Recovering from a fall in the air</value></data>
+  <data name="Req_Dizzy" xml:space="preserve"><value>Dizzy</value></data>
+  <data name="Fx_Kind" xml:space="preserve"><value>Written as</value></data>
+  <data name="Fx_Time" xml:space="preserve"><value>Time</value></data>
+  <data name="Fx_Add" xml:space="preserve"><value>Add</value></data>
+  <data name="Fx_Mul" xml:space="preserve"><value>Multiply (256 = unchanged)</value></data>
+  <data name="Fx_Sin" xml:space="preserve"><value>Wave and period</value></data>
+  <data name="Fx_Color" xml:space="preserve"><value>Color level (0 = grey)</value></data>
+  <data name="Fx_Invert" xml:space="preserve"><value>Invert colors</value></data>
+  <data name="Throw_Anim" xml:space="preserve"><value>Throw animation</value></data>
+  <data name="Throw_State" xml:space="preserve"><value>State number</value></data>
+  <data name="Throw_Release" xml:space="preserve"><value>Release at frame</value></data>
+  <data name="Throw_Damage" xml:space="preserve"><value>Damage</value></data>
+  <data name="Throw_Facing" xml:space="preserve"><value>Opponent faces you</value></data>
+  <data name="Throw_Victim" xml:space="preserve"><value>Opponent's sprite</value></data>
+  <data name="Throw_CopyNext" xml:space="preserve"><value>Copy to next frames</value></data>
+  <data name="Throw_CopyNextNote" xml:space="preserve"><value>Uses this sprite and position for all later frames</value></data>
+  <data name="Throw_Make" xml:space="preserve"><value>Create</value></data>
+  <data name="Throw_NeedStates" xml:space="preserve"><value>Open the state file (CNS or ST) to write into in the editor first.</value></data>
+  <data name="Code_ShowPicture" xml:space="preserve"><value>Show this animation or sprite</value></data>
+  <data name="Code_NoPicture" xml:space="preserve"><value>This line has no animation or sprite number written as a plain number.</value></data>
+  <data name="Pal_Duplicate" xml:space="preserve"><value>Duplicate as new</value></data>
+  <data name="Pal_DuplicateNote" xml:space="preserve"><value>Makes a new ACT with the current colors and adds it to the DEF. The file is written when you save.</value></data>
+  <data name="Pal_AddFile" xml:space="preserve"><value>Add an ACT</value></data>
+  <data name="Pal_AddFileNote" xml:space="preserve"><value>Adds an existing ACT to an empty number. A file outside the character's folder is copied in.</value></data>
+  <data name="Pal_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="Pal_RemoveNote" xml:space="preserve"><value>Removes it from the DEF. The ACT file is kept.</value></data>
+  <data name="Pal_Up" xml:space="preserve"><value>Move to the previous number</value></data>
+  <data name="Pal_Down" xml:space="preserve"><value>Move to the next number</value></data>
+  <data name="Pal_NotSaved" xml:space="preserve"><value>New - not saved yet</value></data>
+  <data name="Pal_BadFile" xml:space="preserve"><value>{0} is empty or not an ACT file.</value></data>
+  <data name="Pal_None" xml:space="preserve"><value>The DEF lists no palettes. The game uses the colors inside the SFF.</value></data>
+  <data name="Pal_Count" xml:space="preserve"><value>{0} of 12</value></data>
+  <data name="Pal_Full" xml:space="preserve"><value>All 12 numbers are in use. Remove one first.</value></data>
+  <data name="Pal_New" xml:space="preserve"><value>New palette</value></data>
+  <data name="Pal_Make" xml:space="preserve"><value>Create</value></data>
+  <data name="Pal_Number" xml:space="preserve"><value>Number</value></data>
+  <data name="Pal_FileName" xml:space="preserve"><value>File name</value></data>
+  <data name="Pal_NewNote" xml:space="preserve"><value>The current colors are copied. Nothing is written until you save; the DEF gets one new line.</value></data>
+  <data name="Pal_BadName" xml:space="preserve"><value>This file name cannot be used. Use a name without spaces or symbols.</value></data>
+  <data name="Pal_NameTaken" xml:space="preserve"><value>{0} already exists. Choose another name.</value></data>
+  <data name="Pal_NoColors" xml:space="preserve"><value>{0} has more than 256 colors, so it has no palette.</value></data>
+  <data name="Pal_IsOpen" xml:space="preserve"><value>{0} is being edited here. Use Save, or choose another name.</value></data>
+  <data name="Pal_ColorFiles" xml:space="preserve"><value>ACT and pictures</value></data>
+  <data name="Pal_ModeOne" xml:space="preserve"><value>Single</value></data>
+  <data name="Pal_ModeAll" xml:space="preserve"><value>Compare all</value></data>
+  <data name="Pal_ModePlay" xml:space="preserve"><value>Animate</value></data>
+  <data name="Pal_Sprite" xml:space="preserve"><value>Sprite</value></data>
+  <data name="Pal_Anim" xml:space="preserve"><value>Animation</value></data>
+  <data name="Pal_Previous" xml:space="preserve"><value>Previous sprite</value></data>
+  <data name="Pal_Next" xml:space="preserve"><value>Next sprite</value></data>
+  <data name="Pal_Mark" xml:space="preserve"><value>Show selected</value></data>
+  <data name="Pal_MarkNote" xml:space="preserve"><value>Darkens every color that is not selected.</value></data>
+  <data name="Pal_PickNote" xml:space="preserve"><value>Click the sprite to pick a color. Drag to pick every color you pass over. Ctrl adds, Shift selects a range.</value></data>
+  <data name="Pal_AllNote" xml:space="preserve"><value>Click one to edit it.</value></data>
+  <data name="Pal_FixedSprite" xml:space="preserve"><value>This sprite has its own colors, so palettes do not change it.</value></data>
+  <data name="Pal_NoAnim" xml:space="preserve"><value>There is no such animation, or its sprite is missing.</value></data>
+  <data name="Pal_GridNote" xml:space="preserve"><value>Color 0 is transparent. A dot marks colors used by the sample sprite.</value></data>
+  <data name="Pal_OwnCount" xml:space="preserve"><value>{0} sprites with their own colors are not affected.</value></data>
+  <data name="Pal_Rgb" xml:space="preserve"><value>RGB</value></data>
+  <data name="Pal_Hue" xml:space="preserve"><value>Hue</value></data>
+  <data name="Pal_Vivid" xml:space="preserve"><value>Saturation</value></data>
+  <data name="Pal_Light" xml:space="preserve"><value>Brightness</value></data>
+  <data name="Pal_Red" xml:space="preserve"><value>Red</value></data>
+  <data name="Pal_Green" xml:space="preserve"><value>Green</value></data>
+  <data name="Pal_Blue" xml:space="preserve"><value>Blue</value></data>
+  <data name="Pal_OneHue" xml:space="preserve"><value>Use one hue</value></data>
+  <data name="Pal_OneHueNote" xml:space="preserve"><value>Gives every selected color the hue of the most vivid one. Handy for tinting greys.</value></data>
+  <data name="Pal_Blend" xml:space="preserve"><value>Make gradient</value></data>
+  <data name="Pal_BlendNote" xml:space="preserve"><value>Fills the selected colors with a smooth gradient from the first to the last. Select three or more.</value></data>
+  <data name="Pal_Reverse" xml:space="preserve"><value>Reverse</value></data>
+  <data name="Pal_CopyNote" xml:space="preserve"><value>Copies the selected colors. You can paste them into another palette or character.</value></data>
+  <data name="Pal_PasteNote" xml:space="preserve"><value>One color fills the whole selection. Several go in order.</value></data>
+  <data name="Pal_FromOther" xml:space="preserve"><value>Copy the selected colors from</value></data>
+  <data name="Pal_SffColors" xml:space="preserve"><value>Colors in the SFF</value></data>
+  <data name="Pal_Parts" xml:space="preserve"><value>Select a part</value></data>
+  <data name="Pal_SelectUsed" xml:space="preserve"><value>Used by the sprite</value></data>
+  <data name="Pal_SelectAll" xml:space="preserve"><value>All</value></data>
+  <data name="Pal_NamePart" xml:space="preserve"><value>Name this part</value></data>
+  <data name="Pal_NamePartNote" xml:space="preserve"><value>Saves the selected colors under a name, so you can select them again in any palette.</value></data>
+  <data name="Pal_PartName" xml:space="preserve"><value>Name</value></data>
+  <data name="Pal_PartExample" xml:space="preserve"><value>For example: skin, clothes, hair</value></data>
+  <data name="Pal_Name" xml:space="preserve"><value>Save</value></data>
+  <data name="Pal_PartNote" xml:space="preserve"><value>Click to select. Right-click to delete the name.</value></data>
+  <data name="Pal_RemovePart" xml:space="preserve"><value>Delete this name</value></data>
+  <data name="Pal_One" xml:space="preserve"><value>Color {0}</value></data>
+  <data name="Pal_IsClear" xml:space="preserve"><value>Color {0} (transparent)</value></data>
+  <data name="Pal_Many" xml:space="preserve"><value>{0} colors
+{1}</value></data>
+  <data name="Pal_File" xml:space="preserve"><value>File</value></data>
+  <data name="Pal_Import" xml:space="preserve"><value>Load colors</value></data>
+  <data name="Pal_ImportNote" xml:space="preserve"><value>Replaces all 256 colors with those of an ACT or a picture.</value></data>
+  <data name="Pal_Export" xml:space="preserve"><value>Save a copy as ACT</value></data>
+  <data name="Pal_ExportNote" xml:space="preserve"><value>Writes the current colors to another file.</value></data>
+  <data name="Def_Info" xml:space="preserve"><value>Basic information</value></data>
+  <data name="Def_States" xml:space="preserve"><value>State files</value></data>
+  <data name="Def_Files" xml:space="preserve"><value>Other files</value></data>
+  <data name="Def_Arcade" xml:space="preserve"><value>Opening and ending</value></data>
+  <data name="Def_name" xml:space="preserve"><value>Name</value></data>
+  <data name="Def_displayname" xml:space="preserve"><value>Display name</value></data>
+  <data name="Def_author" xml:space="preserve"><value>Author</value></data>
+  <data name="Def_versiondate" xml:space="preserve"><value>Version date</value></data>
+  <data name="Def_mugenversion" xml:space="preserve"><value>For version</value></data>
+  <data name="Def_pal.defaults" xml:space="preserve"><value>Default palettes</value></data>
+  <data name="Def_cmd" xml:space="preserve"><value>Commands</value></data>
+  <data name="Def_cns" xml:space="preserve"><value>Constants</value></data>
+  <data name="Def_stcommon" xml:space="preserve"><value>Common states</value></data>
+  <data name="Def_sprite" xml:space="preserve"><value>Sprites</value></data>
+  <data name="Def_anim" xml:space="preserve"><value>Animations</value></data>
+  <data name="Def_sound" xml:space="preserve"><value>Sounds</value></data>
+  <data name="Def_ai" xml:space="preserve"><value>AI</value></data>
+  <data name="Def_intro.storyboard" xml:space="preserve"><value>Opening</value></data>
+  <data name="Def_ending.storyboard" xml:space="preserve"><value>Ending</value></data>
+  <data name="Def_StateCount" xml:space="preserve"><value>{0} of {1}. If two files have the same state number, the one higher in this list is used.</value></data>
+  <data name="Def_AddState" xml:space="preserve"><value>Add a state file</value></data>
+  <data name="Def_AddStateNote" xml:space="preserve"><value>Type a new name to make a file with one state.</value></data>
+  <data name="Def_RemoveNote" xml:space="preserve"><value>Removes it from the DEF. The file is kept.</value></data>
+  <data name="Def_Choose" xml:space="preserve"><value>Choose</value></data>
+  <data name="Def_Needed" xml:space="preserve"><value>Required</value></data>
+  <data name="Def_Missing" xml:space="preserve"><value>Not found</value></data>
+  <data name="Def_Found" xml:space="preserve"><value>The file exists</value></data>
+  <data name="Def_Space" xml:space="preserve"><value>Has a space</value></data>
+  <data name="Def_SpaceNote" xml:space="preserve"><value>M.U.G.E.N reads the file name only up to the first space.</value></data>
+  <data name="Def_ConfirmCopy" xml:space="preserve"><value>{0} is outside the character's folder. Copy it in?</value></data>
+  <data name="Def_ConfirmNew" xml:space="preserve"><value>{0} does not exist. Make a new file with one state?</value></data>
+  <data name="Def_NoPortrait" xml:space="preserve"><value>No sprite: {0}</value></data>
+  <data name="Def_EditColors" xml:space="preserve"><value>Edit colors</value></data>
+  <data name="Def_CheckCount" xml:space="preserve"><value>{0} found in the DEF</value></data>
+  <data name="Def_Line" xml:space="preserve"><value>Line {0}</value></data>
+  <data name="Def_OtherChecks" xml:space="preserve"><value>Checks for other files</value></data>
+  <data name="Def_OtherChecksNote" xml:space="preserve"><value>Opens the States screen, which lists the checks for every file.</value></data>
+  <data name="Def_Empty" xml:space="preserve"><value>No states</value></data>
+  <data name="Why_file.empty" xml:space="preserve"><value>{0} has no [Statedef]. M.U.G.E.N treats it as missing and stops.</value></data>
+  <data name="Fix_file.empty" xml:space="preserve"><value>Write a state with at least one controller, or remove the line from the DEF.</value></data>
+  <data name="Panel_CommandText" xml:space="preserve"><value>Text</value></data>
+  <data name="Panel_Conditions" xml:space="preserve"><value>Conditions of the move</value></data>
+  <data name="Cmd_Add" xml:space="preserve"><value>Add</value></data>
+  <data name="Cmd_Copy" xml:space="preserve"><value>Add another input</value></data>
+  <data name="Cmd_CopyNote" xml:space="preserve"><value>Adds a command with the same name. Either input then performs the move.</value></data>
+  <data name="Cmd_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Cmd_Count" xml:space="preserve"><value>{0} commands, {1} of {2} names. Gray names are not used by any move below [Statedef -1].</value></data>
+  <data name="Cmd_NoFile" xml:space="preserve"><value>The CMD file written in the DEF cannot be found.</value></data>
+  <data name="Cmd_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Cmd_Time" xml:space="preserve"><value>Input time</value></data>
+  <data name="Cmd_Buffer" xml:space="preserve"><value>Buffer time</value></data>
+  <data name="Cmd_DeleteKey" xml:space="preserve"><value>Delete one</value></data>
+  <data name="Cmd_Together" xml:space="preserve"><value>Press together</value></data>
+  <data name="Cmd_TogetherNote" xml:space="preserve"><value>The next key joins the selected one instead of coming after it.</value></data>
+  <data name="Cmd_Release" xml:space="preserve"><value>Release</value></data>
+  <data name="Cmd_ReleaseNote" xml:space="preserve"><value>Accepted when the key is released (~).</value></data>
+  <data name="Cmd_Charge" xml:space="preserve"><value>Charge</value></data>
+  <data name="Cmd_ChargeMark" xml:space="preserve"><value>{0}F charge</value></data>
+  <data name="Cmd_Hold" xml:space="preserve"><value>Hold</value></data>
+  <data name="Cmd_HoldNote" xml:space="preserve"><value>Accepted while the key is held (/).</value></data>
+  <data name="Cmd_Wide" xml:space="preserve"><value>Diagonals too</value></data>
+  <data name="Cmd_WideNote" xml:space="preserve"><value>↓ also accepts ↙ and ↘ ($).</value></data>
+  <data name="Cmd_Strict" xml:space="preserve"><value>Nothing between</value></data>
+  <data name="Cmd_StrictNote" xml:space="preserve"><value>No other key may come between this and the previous one (&gt;).</value></data>
+  <data name="Cmd_InputNote" xml:space="preserve"><value>Keys are added at the end. Click one above to insert after it or change it.</value></data>
+  <data name="Cmd_PartNote" xml:space="preserve"><value>Keys are added after the selected one. Click it again to clear the selection.</value></data>
+  <data name="Cmd_Odd" xml:space="preserve"><value>M.U.G.E.N may refuse to start, or ignore part of this: {0}</value></data>
+  <data name="Cmd_Empty" xml:space="preserve"><value>No keys yet. Press the keys above in order.</value></data>
+  <data name="Cmd_Full" xml:space="preserve"><value>M.U.G.E.N accepts only {0} different names. Delete one, or reuse a name.</value></data>
+  <data name="Cmd_Renamed" xml:space="preserve"><value>Also renamed in {0} conditions ({1}).</value></data>
+  <data name="Cmd_ConfirmRequired" xml:space="preserve"><value>{0} is a name M.U.G.E.N itself uses. Change it anyway?</value></data>
+  <data name="Cmd_ConfirmDelete" xml:space="preserve"><value>{0} is used in {1} conditions ({2}). M.U.G.E.N will not start if it is missing. Delete it anyway?</value></data>
+  <data name="Cmd_OrderNote" xml:space="preserve"><value>Higher moves win. Drag to reorder.</value></data>
+  <data name="Cmd_NoMinusOne" xml:space="preserve"><value>The CMD has no [Statedef -1]. Adding a move creates it.</value></data>
+  <data name="Cmd_OtherFile" xml:space="preserve"><value>{0} also has [Statedef -1] and is read first, so the moves here are not used.</value></data>
+  <data name="Cmd_AddMove" xml:space="preserve"><value>Add move</value></data>
+  <data name="Cmd_AddMoveNote" xml:space="preserve"><value>Adds a move for the selected command, below the selected move.</value></data>
+  <data name="Cmd_DeleteMove" xml:space="preserve"><value>Delete</value></data>
+  <data name="Cmd_Up" xml:space="preserve"><value>Raise priority</value></data>
+  <data name="Cmd_Down" xml:space="preserve"><value>Lower priority</value></data>
+  <data name="Cmd_Value" xml:space="preserve"><value>Goes to state</value></data>
+  <data name="Cmd_OpenState" xml:space="preserve"><value>Open code</value></data>
+  <data name="Cmd_NoState" xml:space="preserve"><value>State {0} does not exist.</value></data>
+  <data name="Cmd_AddIf" xml:space="preserve"><value>Add a condition</value></data>
+  <data name="Cmd_DeleteIf" xml:space="preserve"><value>Delete this condition</value></data>
+  <data name="Cmd_IfCommand" xml:space="preserve"><value>Selected command</value></data>
+  <data name="Cmd_IfCommandNote" xml:space="preserve"><value>Only when the command selected on the left is entered.</value></data>
+  <data name="Cmd_IfGround" xml:space="preserve"><value>On the ground</value></data>
+  <data name="Cmd_IfGroundNote" xml:space="preserve"><value>Standing or crouching.</value></data>
+  <data name="Cmd_IfCrouch" xml:space="preserve"><value>Crouching</value></data>
+  <data name="Cmd_IfCrouchNote" xml:space="preserve"><value>Only while crouching.</value></data>
+  <data name="Cmd_IfAir" xml:space="preserve"><value>In the air</value></data>
+  <data name="Cmd_IfAirNote" xml:space="preserve"><value>Only in the air.</value></data>
+  <data name="Cmd_IfPower" xml:space="preserve"><value>Power</value></data>
+  <data name="Cmd_IfPowerNote" xml:space="preserve"><value>Only with 1000 power or more. Change the number after adding.</value></data>
+  <data name="Cmd_IfFree" xml:space="preserve"><value>Can move</value></data>
+  <data name="Cmd_IfFreeNote" xml:space="preserve"><value>Only while the character can be controlled.</value></data>
+  <data name="Cmd_IfHit" xml:space="preserve"><value>Cancel on contact</value></data>
+  <data name="Cmd_IfHitNote" xml:space="preserve"><value>Another way in: from states 200-299 after the attack touches the opponent. Change the numbers after adding.</value></data>
+  <data name="Cmd_IfOther" xml:space="preserve"><value>Other</value></data>
+  <data name="Cmd_IfOtherNote" xml:space="preserve"><value>Adds a line that is always true. Rewrite it.</value></data>
+  <data name="Cmd_NeedTrigger1" xml:space="preserve"><value>trigger1 is required.</value></data>
+  <data name="Cmd_EmptyTrigger" xml:space="preserve"><value>A condition is empty.</value></data>
+  <data name="Cmd_Undefined" xml:space="preserve"><value>There is no command named {0}. M.U.G.E.N will not start.</value></data>
+  <data name="Snd_Add" xml:space="preserve"><value>Add</value></data>
+  <data name="Snd_AddNote" xml:space="preserve"><value>Adds WAV files after the selected sound. You can also drop them on the list. A name such as 5_0.wav sets the number.</value></data>
+  <data name="Snd_Replace" xml:space="preserve"><value>Replace</value></data>
+  <data name="Snd_Export" xml:space="preserve"><value>Export WAV</value></data>
+  <data name="Snd_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Snd_Play" xml:space="preserve"><value>Play</value></data>
+  <data name="Snd_PlayNote" xml:space="preserve"><value>Double-click a sound or press Space.</value></data>
+  <data name="Snd_Stop" xml:space="preserve"><value>Stop</value></data>
+  <data name="Snd_Volume" xml:space="preserve"><value>Preview volume</value></data>
+  <data name="Snd_Number" xml:space="preserve"><value>Group, number</value></data>
+  <data name="Snd_Count" xml:space="preserve"><value>{0} sounds. Gray sounds are not used in the code.</value></data>
+  <data name="Snd_NoFile" xml:space="preserve"><value>The DEF has no sound file.</value></data>
+  <data name="Snd_NotSounds" xml:space="preserve"><value>{0} is not an SND file.</value></data>
+  <data name="Snd_Info" xml:space="preserve"><value>{0}    {1} Hz  {2}-bit  {3}  {4} s  {5} KB</value></data>
+  <data name="Snd_Mono" xml:space="preserve"><value>mono</value></data>
+  <data name="Snd_Stereo" xml:space="preserve"><value>stereo</value></data>
+  <data name="Snd_NotWave" xml:space="preserve"><value>This is not a WAV sound.</value></data>
+  <data name="Snd_UsedCount" xml:space="preserve"><value>Used in {0} places. Click one to open it.</value></data>
+  <data name="Snd_KnockOut" xml:space="preserve"><value>KO voice</value></data>
+  <data name="Snd_KnockOutNote" xml:space="preserve"><value>M.U.G.E.N plays this by itself when the character is knocked out.</value></data>
+  <data name="Snd_NotUsed" xml:space="preserve"><value>Not used in the code.</value></data>
+  <data name="Snd_Unreadable" xml:space="preserve"><value>{0}: M.U.G.E.N cannot read this format and will not start.</value></data>
+  <data name="Snd_Second" xml:space="preserve"><value>{0} appears twice. Only the first one plays.</value></data>
+  <data name="Snd_Missing" xml:space="preserve"><value>State {0} plays {1}, which is not in the SND, so nothing is heard ({2}).</value></data>
+  <data name="Snd_Unused" xml:space="preserve"><value>{0} sounds are not used in the code.</value></data>
+  <data name="Snd_Unknown" xml:space="preserve"><value>{0} places choose the sound by a formula, so gray sounds may still be used.</value></data>
+  <data name="Snd_AllGood" xml:space="preserve"><value>No problems found.</value></data>
+  <data name="Snd_CannotPlay" xml:space="preserve"><value>The sound cannot be played. {0}</value></data>
+  <data name="Snd_BadWave" xml:space="preserve"><value>These are not usable WAV files: {0}
+Convert them to uncompressed WAV first.</value></data>
+  <data name="Snd_Converted" xml:space="preserve"><value>Converted to 16-bit so M.U.G.E.N can read them: {0}</value></data>
+  <data name="Snd_ConfirmOverwrite" xml:space="preserve"><value>{0} files with the same name already exist. Overwrite them?</value></data>
+  <data name="Screen_story" xml:space="preserve"><value>Scenes</value></data>
+  <data name="Panel_Story" xml:space="preserve"><value>Opening and ending</value></data>
+  <data name="Panel_Scene" xml:space="preserve"><value>Selected scene</value></data>
+  <data name="Panel_StoryText" xml:space="preserve"><value>Text</value></data>
+  <data name="Panel_StoryChecks" xml:space="preserve"><value>Checks</value></data>
+  <data name="Def_EditScenes" xml:space="preserve"><value>Edit scenes</value></data>
+  <data name="Story_Add" xml:space="preserve"><value>Add scene</value></data>
+  <data name="Story_Copy" xml:space="preserve"><value>Duplicate</value></data>
+  <data name="Story_Delete" xml:space="preserve"><value>Delete scene</value></data>
+  <data name="Story_Make" xml:space="preserve"><value>Create it</value></data>
+  <data name="Story_ChooseNote" xml:space="preserve"><value>Changes the sprite file (SFF).</value></data>
+  <data name="Story_ConfirmMake" xml:space="preserve"><value>Create {0} and write it in the DEF? It will use the character's SFF at first.</value></data>
+  <data name="Story_NoFile" xml:space="preserve"><value>This character does not have one yet.</value></data>
+  <data name="Story_NoScenes" xml:space="preserve"><value>There are no scenes. Start with "Add scene".</value></data>
+  <data name="Story_Sprites" xml:space="preserve"><value>Sprite file: {0} ({1} sprites)</value></data>
+  <data name="Story_Time" xml:space="preserve"><value>Time in the scene</value></data>
+  <data name="Story_Now" xml:space="preserve"><value>{0} / {1}F   Total {2}F</value></data>
+  <data name="Story_Scene" xml:space="preserve"><value>Scene {0}</value></data>
+  <data name="Story_HasBack" xml:space="preserve"><value>This scene also uses a background (bg.name = {0}). It is not drawn here.</value></data>
+  <data name="Story_Length" xml:space="preserve"><value>Length</value></data>
+  <data name="Story_FadeIn" xml:space="preserve"><value>Fade in</value></data>
+  <data name="Story_FadeOut" xml:space="preserve"><value>Fade out</value></data>
+  <data name="Story_Black" xml:space="preserve"><value>Black</value></data>
+  <data name="Story_White" xml:space="preserve"><value>White</value></data>
+  <data name="Story_Back" xml:space="preserve"><value>Background color</value></data>
+  <data name="Story_Position" xml:space="preserve"><value>Base position</value></data>
+  <data name="Story_PositionNote" xml:space="preserve"><value>Added to the position of every picture. Later scenes keep it until they set their own.</value></data>
+  <data name="Story_Music" xml:space="preserve"><value>Music</value></data>
+  <data name="Story_Layers" xml:space="preserve"><value>Pictures (up to 10, lower rows are in front)</value></data>
+  <data name="Story_Anim" xml:space="preserve"><value>Anim</value></data>
+  <data name="Story_LayerX" xml:space="preserve"><value>X</value></data>
+  <data name="Story_LayerY" xml:space="preserve"><value>Y</value></data>
+  <data name="Story_Start" xml:space="preserve"><value>Start</value></data>
+  <data name="Story_StartNote" xml:space="preserve"><value>Frames from the start of the scene until the picture appears</value></data>
+  <data name="Story_AddLayer" xml:space="preserve"><value>Add picture</value></data>
+  <data name="Story_SwapNote" xml:space="preserve"><value>Use another picture</value></data>
+  <data name="Story_DeleteLayer" xml:space="preserve"><value>Remove this picture</value></data>
+  <data name="Story_OpenAnim" xml:space="preserve"><value>Go to animation text</value></data>
+  <data name="Story_OpenAnimNote" xml:space="preserve"><value>Edit the frames of the selected picture in the text below.</value></data>
+  <data name="Story_PickAnim" xml:space="preserve"><value>Animations in this file</value></data>
+  <data name="Story_PickSprite" xml:space="preserve"><value>Sprites in the sprite file</value></data>
+  <data name="Story_Use" xml:space="preserve"><value>Use</value></data>
+  <data name="Story_NoProblem" xml:space="preserve"><value>Nothing found</value></data>
+  <data name="Story_CheckCount" xml:space="preserve"><value>{0} found</value></data>
+  <data name="Story_NoSprites" xml:space="preserve"><value>No sprite file (spr) is written. No scene will be shown.</value></data>
+  <data name="Story_BadStart" xml:space="preserve"><value>There is no scene for startscene = {0}. Use 0 to {1}. MUGEN will stop.</value></data>
+  <data name="Story_NoLength" xml:space="preserve"><value>Scene {0} has no end.time. Nothing will be shown, including the other scenes.</value></data>
+  <data name="Story_BadLength" xml:space="preserve"><value>end.time is not a number: "{0}". MUGEN will stop.</value></data>
+  <data name="Story_NotNumber" xml:space="preserve"><value>{0} is not a number: "{1}". MUGEN will crash.</value></data>
+  <data name="Story_Twice" xml:space="preserve"><value>{0} is written twice. The earlier one on line {1} is used.</value></data>
+  <data name="Story_TooManyLayers" xml:space="preserve"><value>{0} is not used. Only layer0 to layer9 are shown.</value></data>
+  <data name="Story_NoAnim" xml:space="preserve"><value>Animation {1} for layer{0} does not exist. The picture will not appear.</value></data>
+  <data name="Story_EmptyAnim" xml:space="preserve"><value>Animation {0} has no frames. Another animation may appear instead.</value></data>
+  <data name="Story_NoPicture" xml:space="preserve"><value>Sprite {1},{2} in animation {0} is not in the sprite file. Nothing is shown during that time.</value></data>
+  <data name="Story_NoBack" xml:space="preserve"><value>Background {0} is not defined ([{0}Def]). No scene will be shown.</value></data>
+  <data name="Setup_Presets" xml:space="preserve"><value>Saved setups</value></data>
+  <data name="Setup_PresetSave" xml:space="preserve"><value>Save as</value></data>
+  <data name="Setup_PresetSaveNote" xml:space="preserve"><value>Name the current match setup so you can pick it later</value></data>
+  <data name="Setup_PresetRemove" xml:space="preserve"><value>Delete</value></data>
+  <data name="Setup_PresetName" xml:space="preserve"><value>Name (an existing one with this name is replaced)</value></data>
+  <data name="Setup_PresetConfirm" xml:space="preserve"><value>Delete the saved setup "{0}"?</value></data>
+  <data name="Setup_Team" xml:space="preserve"><value>Teams</value></data>
+  <data name="Setup_Single" xml:space="preserve"><value>1 vs 1</value></data>
+  <data name="Setup_Tag" xml:space="preserve"><value>Tag (P1 &amp; P3 vs P2 &amp; P4)</value></data>
+  <data name="Setup_Time" xml:space="preserve"><value>Time limit (s)</value></data>
+  <data name="Setup_TimeDefault" xml:space="preserve"><value>Use the M.U.G.E.N setting</value></data>
+  <data name="Setup_TimeNone" xml:space="preserve"><value>No limit</value></data>
+  <data name="Setup_NeedPartner" xml:space="preserve"><value>Choose the partners P3 and P4 as well.</value></data>
+  <data name="League_Count" xml:space="preserve"><value>{0} matches</value></data>
+  <data name="League_Retry" xml:space="preserve"><value>Retry once after a crash</value></data>
+  <data name="League_Fast" xml:space="preserve"><value>Run at high speed</value></data>
+  <data name="League_Limit" xml:space="preserve"><value>Cut off a stuck match</value></data>
+  <data name="League_Minutes" xml:space="preserve"><value>After {0} min</value></data>
+  <data name="League_NoLimit" xml:space="preserve"><value>Never</value></data>
+  <data name="League_Note" xml:space="preserve"><value>Matches are played from the top of the list. A match with no number of wins set is played to 1. If a match crashes, the cause is kept, and if you are recording, so is the recording up to just before the crash.</value></data>
+  <data name="League_Start" xml:space="preserve"><value>Start</value></data>
+  <data name="League_Resume" xml:space="preserve"><value>Resume</value></data>
+  <data name="League_Stop" xml:space="preserve"><value>Stop</value></data>
+  <data name="League_StopNote" xml:space="preserve"><value>Stops the current match. You can resume from it later</value></data>
+  <data name="League_Export" xml:space="preserve"><value>Save results</value></data>
+  <data name="League_ConfirmStart" xml:space="preserve"><value>There is an unfinished series. Discard its results and start a new one?</value></data>
+  <data name="League_Empty" xml:space="preserve"><value>No matches yet</value></data>
+  <data name="League_Progress" xml:space="preserve"><value>{0} / {1} matches done, {2} crashed</value></data>
+  <data name="League_Now" xml:space="preserve"><value>Playing</value></data>
+  <data name="League_Waiting" xml:space="preserve"><value>Waiting</value></data>
+  <data name="League_Won" xml:space="preserve"><value>{0} won ({1})</value></data>
+  <data name="League_Draw" xml:space="preserve"><value>Draw ({0})</value></data>
+  <data name="League_Failed" xml:space="preserve"><value>Crashed</value></data>
+  <data name="League_Cut" xml:space="preserve"><value>Cut off</value></data>
+  <data name="League_Unknown" xml:space="preserve"><value>Ended before a result</value></data>
+  <data name="League_Failures" xml:space="preserve"><value>crashed {0}x</value></data>
+  <data name="League_Cause" xml:space="preserve"><value>Show cause</value></data>
+  <data name="League_Watch" xml:space="preserve"><value>Watch</value></data>
+  <data name="League_CauseText" xml:space="preserve"><value>{0} - {1}
+
+{2}</value></data>
+  <data name="League_Columns" xml:space="preserve"><value>No,P1,P2,Result,Score,Crashes,Error</value></data>
+  <data name="Unsaved_NotRestored" xml:space="preserve"><value>Could not restore unsaved changes from last time: {0}
+
+The original file is missing or unreadable. The contents are kept here:
+{1}</value></data>
+  <data name="Setup_TooManyKinds" xml:space="preserve"><value>{0} different characters are chosen, but M.U.G.E.N is set to load up to {1}. Use the same character twice, or set PlayerCache in data\mugen.cfg to {2} or more.</value></data>
+  <data name="Panel_Elsewhere" xml:space="preserve"><value>This panel is in use elsewhere.</value></data>
+  <data name="Panel_Here" xml:space="preserve"><value>Show here</value></data>
+  <data name="Settings_Storage" xml:space="preserve"><value>Accumulated data</value></data>
+  <data name="Settings_WithKept" xml:space="preserve"><value>When erasing, also erase recordings marked Keep</value></data>
+  <data name="Settings_ClearAll" xml:space="preserve"><value>Erase all</value></data>
+  <data name="Settings_StorageNote" xml:space="preserve"><value>Anything over the limit is deleted, oldest first, when a match ends or a character is saved. If lowering a limit would delete something, you are asked, with the amount, when you press OK or Apply. The latest one is always kept. Erase takes effect at once and Cancel does not undo it.</value></data>
+  <data name="Store_Recordings" xml:space="preserve"><value>Match recordings</value></data>
+  <data name="Store_RecordingsNote" xml:space="preserve"><value>Match recordings. Those marked Keep stay even over the limit</value></data>
+  <data name="Store_Backups" xml:space="preserve"><value>Character backups</value></data>
+  <data name="Store_BackupsNote" xml:space="preserve"><value>Backups of whole characters, files before each save, and contents that could not be restored. The latest of each is kept even over the limit</value></data>
+  <data name="Store_League" xml:space="preserve"><value>Auto match results</value></data>
+  <data name="Store_LeagueNote" xml:space="preserve"><value>Results and error notes of the last series</value></data>
+  <data name="Store_Screen" xml:space="preserve"><value>On-screen logs</value></data>
+  <data name="Store_ScreenNote" xml:space="preserve"><value>Match log and error list. They are gone when the app closes</value></data>
+  <data name="Store_Count" xml:space="preserve"><value>{0} items</value></data>
+  <data name="Store_Clear" xml:space="preserve"><value>Erase</value></data>
+  <data name="Store_Confirm" xml:space="preserve"><value>Erase "{0}"? This cannot be undone.</value></data>
+  <data name="Store_ConfirmAll" xml:space="preserve"><value>Erase all match recordings, character backups, work history, auto match results and on-screen logs? This cannot be undone.
+
+Character files, settings and unsaved changes are not erased.</value></data>
+  <data name="Store_KeptStay" xml:space="preserve"><value>Recordings marked Keep are not erased.</value></data>
+  <data name="Store_KeptToo" xml:space="preserve"><value>Recordings marked Keep are erased too.</value></data>
+  <data name="Store_Left" xml:space="preserve"><value>{0} items are in use and could not be erased.</value></data>
+  <data name="Store_Limit" xml:space="preserve"><value>Limit</value></data>
+  <data name="Spr_Layers" xml:space="preserve"><value>Layers</value></data>
+  <data name="Over_Note" xml:space="preserve"><value>Top is in front. % is opacity</value></data>
+  <data name="Over_Current" xml:space="preserve"><value>Sprite being edited</value></data>
+  <data name="Over_CurrentFrame" xml:space="preserve"><value>Frame being edited</value></data>
+  <data name="Over_Before" xml:space="preserve"><value>{0} before</value></data>
+  <data name="Over_After" xml:space="preserve"><value>{0} after</value></data>
+  <data name="Over_Frame" xml:space="preserve"><value>Animation {0}, frame {1}</value></data>
+  <data name="Over_AddBefore" xml:space="preserve"><value>+ Prev</value></data>
+  <data name="Over_AddAfter" xml:space="preserve"><value>+ Next</value></data>
+  <data name="Over_AddSprites" xml:space="preserve"><value>+ Selected</value></data>
+  <data name="Over_AddFrames" xml:space="preserve"><value>+ Selected</value></data>
+  <data name="Over_AddChosenNote" xml:space="preserve"><value>Overlays what is selected in the list by its number. It stays when you move to another one</value></data>
+  <data name="Over_Front" xml:space="preserve"><value>Bring forward</value></data>
+  <data name="Over_Back" xml:space="preserve"><value>Send backward</value></data>
+  <data name="Over_Remove" xml:space="preserve"><value>Remove from overlay</value></data>
+  <data name="Over_Opacity" xml:space="preserve"><value>Opacity</value></data>
+  <data name="Over_OpacityNote" xml:space="preserve"><value>100 is solid, 0 is invisible. Nothing is written to the file</value></data>
+  <data name="Over_Visible" xml:space="preserve"><value>Visible</value></data>
+  <data name="Over_Missing" xml:space="preserve"><value>Not shown now (it does not exist, or is the one being edited)</value></data>
+  <data name="Screen_rep" xml:space="preserve"><value>Replay</value></data>
+  <data name="Panel_Replay" xml:space="preserve"><value>Playback</value></data>
+  <data name="Replay_Pick" xml:space="preserve"><value>Choose a recording on the left and press "Watch" to play the match here.</value></data>
+  <data name="Replay_OpenState" xml:space="preserve"><value>Open this state</value></data>
+  <data name="Replay_OpenStateNote" xml:space="preserve"><value>Opens the code of the state the selected character is in</value></data>
+  <data name="Replay_NotOpened" xml:space="preserve"><value>This recording does not say where the files of {0} are. Open the character first, then try again.</value></data>
+  <data name="Code_SplitRight" xml:space="preserve"><value>Split the editor to the right</value></data>
+  <data name="Code_SplitBelow" xml:space="preserve"><value>Split the editor below</value></data>
+  <data name="Code_CloseSplit" xml:space="preserve"><value>Close this editor</value></data>
+  <data name="Pane_Window" xml:space="preserve"><value>Turn this screen's panels into one window</value></data>
+  <data name="His_Open" xml:space="preserve"><value>History</value></data>
+  <data name="His_Note" xml:space="preserve"><value>Open the work history and go back to any point</value></data>
+  <data name="His_Title" xml:space="preserve"><value>Work history</value></data>
+  <data name="His_Return" xml:space="preserve"><value>Go back to this</value></data>
+  <data name="His_WindowNote" xml:space="preserve"><value>The work done in the screen you are using. Going back is recorded too, so you can always return.</value></data>
+  <data name="His_None" xml:space="preserve"><value>Nothing has been edited in this screen yet.</value></data>
+  <data name="His_Now" xml:space="preserve"><value>Now</value></data>
+  <data name="His_Saved" xml:space="preserve"><value>Saved</value></data>
+  <data name="His_File" xml:space="preserve"><value>Earlier saved version</value></data>
+  <data name="His_FileNote" xml:space="preserve"><value>{0:#,0.#} KB</value></data>
+  <data name="His_Opened" xml:space="preserve"><value>Opened</value></data>
+  <data name="His_Text" xml:space="preserve"><value>Line {0} {1} {2}</value></data>
+  <data name="His_Undo" xml:space="preserve"><value>Undo / redo {1}</value></data>
+  <data name="His_Returned" xml:space="preserve"><value>Went back to {0}</value></data>
+  <data name="His_Restored" xml:space="preserve"><value>Continued from last time</value></data>
+  <data name="His_Reloaded" xml:space="preserve"><value>Loaded changes from another program</value></data>
+  <data name="His_Order" xml:space="preserve"><value>Reordered</value></data>
+  <data name="His_Added" xml:space="preserve"><value>Added {0}: {1}</value></data>
+  <data name="His_Removed" xml:space="preserve"><value>Deleted {0}: {1}</value></data>
+  <data name="His_Changed" xml:space="preserve"><value>Changed {0}: {1}</value></data>
+  <data name="His_Renumbered" xml:space="preserve"><value>Renumbered {0}: {1}</value></data>
+  <data name="His_Image" xml:space="preserve"><value>Changed the picture of {0}: {1}</value></data>
+  <data name="His_Axis" xml:space="preserve"><value>Moved the axis of {0}: {1}</value></data>
+  <data name="His_Palette" xml:space="preserve"><value>Changed the colors of {0}: {1}</value></data>
+  <data name="His_Colors" xml:space="preserve"><value>Changed {0} colors</value></data>
+  <data name="Code_FindBar" xml:space="preserve"><value>Show or hide the row with find, replace and state following</value></data>
+  <data name="Panel_Menu" xml:space="preserve"><value>Panels to show</value></data>
+  <data name="Panel_Hide" xml:space="preserve"><value>Hide this panel</value></data>
+  <data name="Panel_Show" xml:space="preserve"><value>Show this hidden panel where it was</value></data>
+  <data name="Panel_Reset" xml:space="preserve"><value>Reset the panels of this screen</value></data>
+  <data name="First_Engine" xml:space="preserve"><value>Choose the M.U.G.E.N to use</value></data>
+  <data name="First_EngineNote" xml:space="preserve"><value>MMT launches the M.U.G.E.N you choose here and reads its values. Pick the program in your M.U.G.E.N folder (Winmugen.exe for WinMUGEN). You can change it or add more later in Settings.</value></data>
+  <data name="First_Choose" xml:space="preserve"><value>Choose M.U.G.E.N…</value></data>
+  <data name="First_Later" xml:space="preserve"><value>Decide later</value></data>
+  <data name="First_Start" xml:space="preserve"><value>Start</value></data>
+  <data name="Panel_Out" xml:space="preserve"><value>Turn this panel into a window</value></data>
+  <data name="Panel_Return" xml:space="preserve"><value>In a window or on another screen. Click to put it back</value></data>
+  <data name="Panel_Search" xml:space="preserve"><value>Find by condition</value></data>
+  <data name="Search_Go" xml:space="preserve"><value>Find</value></data>
+  <data name="Search_Note" xml:space="preserve"><value>Choose a target and a condition, then press Find to list the frames where it is true.</value></data>
+  <data name="Search_NoReplay" xml:space="preserve"><value>Open a recording to use this.</value></data>
+  <data name="Search_Busy" xml:space="preserve"><value>Searching…</value></data>
+  <data name="Search_Count" xml:space="preserve"><value>{0} found. Click one to go to that frame.</value></data>
+  <data name="Search_Passed" xml:space="preserve"><value>Passed {0} → {1}</value></data>
+  <data name="Search_Frames" xml:space="preserve"><value>Frames</value></data>
+  <data name="Search_Value" xml:space="preserve"><value>Value</value></data>
+  <data name="Search_Player" xml:space="preserve"><value>playerid</value></data>
+  <data name="Menu_Gather" xml:space="preserve"><value>Bring all windows to the center</value></data>
+  <data name="Color_Title" xml:space="preserve"><value>Colors</value></data>
+  <data name="Color_Window" xml:space="preserve"><value>Window</value></data>
+  <data name="Color_Tabs" xml:space="preserve"><value>Tabs and screen buttons</value></data>
+  <data name="Color_Editor" xml:space="preserve"><value>Editor</value></data>
+  <data name="Color_Code" xml:space="preserve"><value>Editor text</value></data>
+  <data name="Color_Frame" xml:space="preserve"><value>Border and title bar</value></data>
+  <data name="Color_FrameText" xml:space="preserve"><value>Title text</value></data>
+  <data name="Color_Around" xml:space="preserve"><value>Around the panels</value></data>
+  <data name="Color_PanelHead" xml:space="preserve"><value>Panel heading</value></data>
+  <data name="Color_PanelText" xml:space="preserve"><value>Panel heading text</value></data>
+  <data name="Color_PanelLine" xml:space="preserve"><value>Panel outline</value></data>
+  <data name="Color_TabBack" xml:space="preserve"><value>Tab</value></data>
+  <data name="Color_TabText" xml:space="preserve"><value>Tab text</value></data>
+  <data name="Color_TabSelected" xml:space="preserve"><value>Selected tab</value></data>
+  <data name="Color_TabSelectedText" xml:space="preserve"><value>Selected tab text</value></data>
+  <data name="Color_EditBack" xml:space="preserve"><value>Background</value></data>
+  <data name="Color_LineNumber" xml:space="preserve"><value>Line numbers</value></data>
+  <data name="Color_CurrentLine" xml:space="preserve"><value>Current line</value></data>
+  <data name="Color_Selection" xml:space="preserve"><value>Selection</value></data>
+  <data name="Color_Found" xml:space="preserve"><value>Search results</value></data>
+  <data name="Color_RunningBack" xml:space="preserve"><value>Running state line</value></data>
+  <data name="Color_CauseBack" xml:space="preserve"><value>Error cause line</value></data>
+  <data name="Color_EditText" xml:space="preserve"><value>Plain text</value></data>
+  <data name="Color_Header" xml:space="preserve"><value>Heading [State]</value></data>
+  <data name="Color_Key" xml:space="preserve"><value>Item name (left of =)</value></data>
+  <data name="Color_Controller" xml:space="preserve"><value>State controller</value></data>
+  <data name="Color_Trigger" xml:space="preserve"><value>Trigger</value></data>
+  <data name="Color_Number" xml:space="preserve"><value>Number</value></data>
+  <data name="Color_Text" xml:space="preserve"><value>String "x"</value></data>
+  <data name="Color_Comment" xml:space="preserve"><value>Comment (after ;)</value></data>
+  <data name="Color_Code16" xml:space="preserve"><value>Color code</value></data>
+  <data name="Color_Reset" xml:space="preserve"><value>Reset this color</value></data>
+  <data name="Color_ResetAll" xml:space="preserve"><value>Reset all</value></data>
+  <data name="Color_Sample" xml:space="preserve"><value>Sample</value></data>
+  <data name="Color_Note" xml:space="preserve"><value>Changes appear on every screen right away, and Cancel undoes them. Each mode keeps its own colors. The border and title bar colors need Windows 11.</value></data>
+  <data name="Air_SpriteNumber" xml:space="preserve"><value>Sprite</value></data>
+  <data name="Air_SpriteNumberNote" xml:space="preserve"><value>Group and number. Type and press Enter to change the sprite of the selected frames. The up and down keys step by one.</value></data>
+  <data name="Tab_Left" xml:space="preserve"><value>Move left</value></data>
+  <data name="Tab_Right" xml:space="preserve"><value>Move right</value></data>
+  <data name="Tab_Reset" xml:space="preserve"><value>Reset the order</value></data>
+  <data name="Panel_Back" xml:space="preserve"><value>Put back</value></data>
+  <data name="Enc_932" xml:space="preserve"><value>Shift_JIS (Japanese)</value></data>
+  <data name="Enc_936" xml:space="preserve"><value>GBK (Simplified Chinese)</value></data>
+  <data name="Enc_950" xml:space="preserve"><value>Big5 (Traditional Chinese)</value></data>
+  <data name="Enc_949" xml:space="preserve"><value>EUC-KR (Korean)</value></data>
+  <data name="Enc_1252" xml:space="preserve"><value>Windows-1252 (English, Western European)</value></data>
+  <data name="Enc_1250" xml:space="preserve"><value>Windows-1250 (Central European)</value></data>
+  <data name="Enc_1251" xml:space="preserve"><value>Windows-1251 (Cyrillic)</value></data>
+  <data name="Enc_1254" xml:space="preserve"><value>Windows-1254 (Turkish)</value></data>
+  <data name="Enc_874" xml:space="preserve"><value>Windows-874 (Thai)</value></data>
+  <data name="Enc_65001" xml:space="preserve"><value>UTF-8</value></data>
+  <data name="Enc_Title" xml:space="preserve"><value>Encoding to save in</value></data>
+  <data name="Enc_Note" xml:space="preserve"><value>Choose the encoding for each file. The current one is already selected. Closing this window cancels the save.</value></data>
+  <data name="Enc_Same" xml:space="preserve"><value>The bytes stay as they are in the current file.</value></data>
+  <data name="Enc_Change" xml:space="preserve"><value>The file changes to a different encoding.</value></data>
+  <data name="Enc_Lines" xml:space="preserve"><value>The bytes of {0} lines change (the first is line {1}). Lines that use characters as raw bytes, such as text in DisplayToClipboard, break unless this is the encoding they were made in.</value></data>
+  <data name="Enc_Ask" xml:space="preserve"><value>Ask for the encoding when saving</value></data>
+  <data name="Enc_Button" xml:space="preserve"><value>File encoding. Press to reread the file if its text looks garbled</value></data>
+  <data name="Enc_Reread" xml:space="preserve"><value>Reread as (the file is not changed)</value></data>
+  <data name="Enc_RereadLater" xml:space="preserve"><value>Save or undo your changes to reread the file</value></data>
+  <data name="Enc_ConfirmReread" xml:space="preserve"><value>Rereading {0} in another encoding clears its work history. Previously saved versions are kept. Continue?</value></data>
+  <data name="Settings_Encoding" xml:space="preserve"><value>Text encoding</value></data>
+  <data name="Settings_CodePage" xml:space="preserve"><value>Usual encoding</value></data>
+  <data name="Settings_EncodingNote" xml:space="preserve"><value>The usual encoding is used to read files opened from now on that are not UTF-8. Match it to the language of the PC that runs M.U.G.E.N.</value></data>
+  <data name="Store_History" xml:space="preserve"><value>Work history</value></data>
+  <data name="Store_HistoryNote" xml:space="preserve"><value>The work history of each character file. It is kept after you close the app</value></data>
+  <data name="Rec_StateUnknown" xml:space="preserve"><value>This M.U.G.E.N version cannot be recorded</value></data>
+  <data name="Rec_NoPlace" xml:space="preserve"><value>The folder for recordings cannot be opened. Check it in Settings: {0}</value></data>
+  <data name="Rec_StateNext" xml:space="preserve"><value>The next M.U.G.E.N launch will be recorded</value></data>
+  <data name="Rec_AboutValues" xml:space="preserve"><value>Keeps values only. When you watch, MMT redraws the screen from the character and stage sprites.
+Pros: very small (usually around 2 MB per minute; near 20 MB with thousands of helpers and explods), no loss of picture quality, light during the match.
+Cons: needs the same character and stage files as when recorded; if you change the sprites, the picture changes too. Edges of rotated sprites may differ slightly. Debug text and collision boxes are not shown.</value></data>
+  <data name="Rec_AboutFull" xml:space="preserve"><value>Keeps values and a video of the MUGEN screen.
+Pros: shows exactly what was on screen, even without the character and stage files or after they change.
+Cons: larger (about 5-15 MB per minute, on the larger side with hardware encoding). It is converted to video in the background when recording stops, and takes about 110 MB per minute until then. You can watch it meanwhile.</value></data>
+  <data name="Settings_SceneFolders" xml:space="preserve"><value>Folders to search for characters and stages (reconstruction). The MUGEN folder is always searched</value></data>
+  <data name="Settings_SceneAdd" xml:space="preserve"><value>Add folder…</value></data>
+  <data name="Replay_Missing" xml:space="preserve"><value>Sprite or sound files are missing or differ from when this was recorded: {0}. White frames stand in for sprites, and those sounds stay silent. You can add folders to search in Settings, under Match recording.</value></data>
+  <data name="Store_Shrink" xml:space="preserve"><value>With a limit of {1} MB for "{0}", {2:0.0} MB of the oldest data will be deleted. This cannot be undone. Change the limit?</value></data>
+  <data name="Store_Excess" xml:space="preserve"><value>- {0}: {1:0.0} MB now, {2:0.0} MB will be deleted</value></data>
+  <data name="Store_AdoptLimits" xml:space="preserve"><value>The default limit for stored data is now {0} MB each. With this limit, the oldest data below will be deleted. This cannot be undone.
+
+{1}
+
+Use this limit? Choose No to keep your current limits and delete nothing. You can change the limits in Settings at any time.</value></data>
+  <data name="Settings_EnginesNote" xml:space="preserve"><value>The M.U.G.E.N used for matches and for finding characters. You can register several and choose the one to use.</value></data>
+  <data name="Settings_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Settings_Apply" xml:space="preserve"><value>Apply</value></data>
+  <data name="Store_BadLimit" xml:space="preserve"><value>Enter each limit as a number from 1 to 1000000.</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Dark mode</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Light mode</value></data>
+  <data name="Theme_ToDark" xml:space="preserve"><value>Switch to dark mode</value></data>
+  <data name="Theme_ToLight" xml:space="preserve"><value>Switch to light mode</value></data>
+  <data name="Color_Mode" xml:space="preserve"><value>Mode</value></data>
+  <data name="Color_Main" xml:space="preserve"><value>Main buttons (highlight color)</value></data>
+  <data name="Color_Go" xml:space="preserve"><value>Button</value></data>
+  <data name="Color_GoText" xml:space="preserve"><value>Button text</value></data>
+  <data name="Color_MainSample" xml:space="preserve"><value>Main button</value></data>
+  <data name="Color_Base" xml:space="preserve"><value>Whole window</value></data>
+  <data name="Color_Back" xml:space="preserve"><value>Recessed background</value></data>
+  <data name="Color_PanelBack" xml:space="preserve"><value>Panel background</value></data>
+  <data name="Color_Raise" xml:space="preserve"><value>Buttons and boxes</value></data>
+  <data name="Color_Line" xml:space="preserve"><value>Dividing lines</value></data>
+  <data name="Color_Fore" xml:space="preserve"><value>Text</value></data>
+  <data name="Color_SubFore" xml:space="preserve"><value>Secondary text</value></data>
+  <data name="Color_Accent" xml:space="preserve"><value>Focus outline and marks</value></data>
+  <data name="Color_Selected" xml:space="preserve"><value>Selected row</value></data>
+  <data name="Color_Green" xml:space="preserve"><value>OK mark</value></data>
+  <data name="Color_Run" xml:space="preserve"><value>Caution mark</value></data>
+  <data name="Color_Red" xml:space="preserve"><value>Error mark</value></data>
+  <data name="Preset_Title" xml:space="preserve"><value>Presets</value></data>
+  <data name="Preset_None" xml:space="preserve"><value>Nothing saved yet.</value></data>
+  <data name="Preset_Name" xml:space="preserve"><value>Name</value></data>
+  <data name="Preset_Characters" xml:space="preserve"><value>Characters</value></data>
+  <data name="Preset_Engine" xml:space="preserve"><value>M.U.G.E.N</value></data>
+  <data name="Preset_Use" xml:space="preserve"><value>Load</value></data>
+  <data name="Preset_Remove" xml:space="preserve"><value>Delete</value></data>
+  <data name="Preset_SaveNow" xml:space="preserve"><value>Save the current state</value></data>
+  <data name="Preset_NameHint" xml:space="preserve"><value>Preset name</value></data>
+  <data name="Preset_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Preset_Note" xml:space="preserve"><value>Includes the open characters, the M.U.G.E.N folder, the layout of panels and windows, colors, and how and where matches are recorded. The contents of character files and the storage limits are not included.</value></data>
+  <data name="Preset_ConfirmRemove" xml:space="preserve"><value>Delete the preset "{0}"?</value></data>
+  <data name="Preset_ConfirmReplace" xml:space="preserve"><value>The preset "{0}" already exists. Replace it with the current state?</value></data>
+  <data name="Preset_Missing" xml:space="preserve"><value>Some files were not found. Everything else was loaded.
+
+{0}</value></data>
+  <data name="Bak_Menu" xml:space="preserve"><value>Character backups...</value></data>
+  <data name="Bak_Title" xml:space="preserve"><value>Character backups</value></data>
+  <data name="Bak_Opened" xml:space="preserve"><value>{0} is open.</value></data>
+  <data name="Bak_Question" xml:space="preserve"><value>Save the character as it is now to its backup?</value></data>
+  <data name="Bak_Last" xml:space="preserve"><value>Last backup: {0}   Files changed since: {1}</value></data>
+  <data name="Bak_First" xml:space="preserve"><value>There is no backup yet.</value></data>
+  <data name="Bak_Size" xml:space="preserve"><value>This character: {0} files, {1:0.0} MB (kept compressed)</value></data>
+  <data name="Bak_Never" xml:space="preserve"><value>Do not ask again (you can change this in Settings)</value></data>
+  <data name="Bak_Yes" xml:space="preserve"><value>Save</value></data>
+  <data name="Bak_No" xml:space="preserve"><value>Do not save</value></data>
+  <data name="Bak_Character" xml:space="preserve"><value>Character</value></data>
+  <data name="Bak_ShowFiles" xml:space="preserve"><value>Also show files kept before each save</value></data>
+  <data name="Bak_None" xml:space="preserve"><value>There is no backup yet.</value></data>
+  <data name="Bak_SaveNow" xml:space="preserve"><value>Back up now</value></data>
+  <data name="Bak_TakeOut" xml:space="preserve"><value>Copy to another folder</value></data>
+  <data name="Bak_TakeOutNote" xml:space="preserve"><value>Writes the chosen backup to a new folder. The character itself does not change</value></data>
+  <data name="Bak_Return" xml:space="preserve"><value>Restore in place</value></data>
+  <data name="Bak_ReturnNote" xml:space="preserve"><value>Puts the character back to the chosen backup, after backing up its current state</value></data>
+  <data name="Bak_Folder" xml:space="preserve"><value>Open the storage folder</value></data>
+  <data name="Bak_FolderNote" xml:space="preserve"><value>The folder with the backup files. Only MMT can read them</value></data>
+  <data name="Bak_Whole" xml:space="preserve"><value>Whole character</value></data>
+  <data name="Bak_BeforeSave" xml:space="preserve"><value>{0} before a save</value></data>
+  <data name="Bak_Changed" xml:space="preserve"><value>Changed: {0}</value></data>
+  <data name="Bak_Count" xml:space="preserve"><value>{0} files   {1:0.0} MB</value></data>
+  <data name="Bak_More" xml:space="preserve"><value> and {0} more</value></data>
+  <data name="Bak_Saving" xml:space="preserve"><value>Backing up {0}...</value></data>
+  <data name="Bak_Saved" xml:space="preserve"><value>{0} was backed up.</value></data>
+  <data name="Bak_Same" xml:space="preserve"><value>{0} is the same as its last backup.</value></data>
+  <data name="Bak_Working" xml:space="preserve"><value>Reading the backup...</value></data>
+  <data name="Bak_TakenOut" xml:space="preserve"><value>Copied to {0}</value></data>
+  <data name="Bak_NothingToPutBack" xml:space="preserve"><value>The character is already the same. Nothing to restore.</value></data>
+  <data name="Bak_ConfirmPutBack" xml:space="preserve"><value>Restore the backup of {0}?
+
+Folder: {1}
+Files to restore: {2}
+
+The current state is backed up first. Files that are not in this backup are left as they are.</value></data>
+  <data name="Bak_PutBack" xml:space="preserve"><value>{0} files were restored.</value></data>
+  <data name="Bak_Failed" xml:space="preserve"><value>{0} could not be backed up.
+
+{1}</value></data>
+  <data name="Bak_ReadFailed" xml:space="preserve"><value>The backup could not be read.
+
+{0}</value></data>
+  <data name="Bak_PutBackFailed" xml:space="preserve"><value>The backup was not fully restored. If the state before this was backed up, it is at the top of the list.
+
+{0}</value></data>
+  <data name="Bak_ClosesLater" xml:space="preserve"><value>Closing when the backup is done...</value></data>
+  <data name="Settings_AskBackup" xml:space="preserve"><value>When a character is opened, ask whether to back it up</value></data>
+  <data name="Panel_SpritePalette" xml:space="preserve"><value>Palette</value></data>
+  <data name="Panel_Angle" xml:space="preserve"><value>AngleDraw</value></data>
+  <data name="Pal_Hsv" xml:space="preserve"><value>HSV</value></data>
+  <data name="Pal_HowRgb" xml:space="preserve"><value>Color values (0-255)</value></data>
+  <data name="Pal_HowHsv" xml:space="preserve"><value>Color values (hue 0-359, others 0-100)</value></data>
+  <data name="Pal_HowMany" xml:space="preserve"><value>Add to or subtract from all selected colors</value></data>
+  <data name="Pal_Target" xml:space="preserve"><value>Colors to change</value></data>
+  <data name="Pal_SharedCount" xml:space="preserve"><value>Changes {0} sprites with these colors.</value></data>
+  <data name="Pal_InMatch" xml:space="preserve"><value>In a match, pal1-12 are used instead.</value></data>
+  <data name="Pal_Places" xml:space="preserve"><value>Color positions</value></data>
+  <data name="Pal_Place" xml:space="preserve"><value>To number</value></data>
+  <data name="Pal_MoveTo" xml:space="preserve"><value>Move</value></data>
+  <data name="Pal_MoveToNote" xml:space="preserve"><value>Places the selected colors from this number on and shifts the ones between. Pictures keep their look.</value></data>
+  <data name="Pal_Swap" xml:space="preserve"><value>Swap</value></data>
+  <data name="Pal_SwapNote" xml:space="preserve"><value>Swaps the selected colors with the same number of colors from this number on. Pictures keep their look.</value></data>
+  <data name="Pal_CannotSwap" xml:space="preserve"><value>Cannot swap: the ranges overlap or go past 255.</value></data>
+  <data name="Pal_Merge" xml:space="preserve"><value>Merge same colors</value></data>
+  <data name="Pal_MergeNote" xml:space="preserve"><value>If the same color has several numbers, pictures will use only one of them. Numbers whose colors differ in any of pal1-12 are left alone.</value></data>
+  <data name="Pal_Merged" xml:space="preserve"><value>Merged {0} numbers into others with the same color.</value></data>
+  <data name="Pal_MergedNone" xml:space="preserve"><value>There are no same colors to merge.</value></data>
+  <data name="Pal_Clear" xml:space="preserve"><value>Clear unused colors</value></data>
+  <data name="Pal_ClearNote" xml:space="preserve"><value>Turns the numbers that no picture uses black.</value></data>
+  <data name="Pal_Cleared" xml:space="preserve"><value>Turned {0} unused colors black.</value></data>
+  <data name="Pal_ClearedNone" xml:space="preserve"><value>There are no colors to clear.</value></data>
+  <data name="Draw_Move" xml:space="preserve"><value>Move axis</value></data>
+  <data name="Draw_Pen" xml:space="preserve"><value>Pen</value></data>
+  <data name="Draw_Box" xml:space="preserve"><value>Rectangle</value></data>
+  <data name="Draw_Fill" xml:space="preserve"><value>Fill</value></data>
+  <data name="Draw_Pick" xml:space="preserve"><value>Pick color</value></data>
+  <data name="Draw_MoveNote" xml:space="preserve"><value>Drag the picture to set the axis.</value></data>
+  <data name="Draw_Note" xml:space="preserve"><value>Right-click also picks a color. Drag with the right button to move the view.</value></data>
+  <data name="Draw_InkNote" xml:space="preserve"><value>The color to draw with: the one selected in the Palette panel. Number 0 is transparent.</value></data>
+  <data name="Draw_Copies" xml:space="preserve"><value>Draw on linked sprites too</value></data>
+  <data name="Draw_CopiesNote" xml:space="preserve"><value>Changes other numbers that use the same picture as well. When off, only this number becomes a separate picture.</value></data>
+  <data name="Draw_NotWhileAngle" xml:space="preserve"><value>You cannot draw while checking AngleDraw. Press "Reset" first.</value></data>
+  <data name="Angle_X" xml:space="preserve"><value>Width scale</value></data>
+  <data name="Angle_Y" xml:space="preserve"><value>Height scale</value></data>
+  <data name="Angle_New" xml:space="preserve"><value>Add as new sprite</value></data>
+  <data name="Angle_NewNote" xml:space="preserve"><value>Adds it under a free number in the same group.</value></data>
+  <data name="Angle_Replace" xml:space="preserve"><value>Replace this sprite</value></data>
+  <data name="Angle_ReplaceNote" xml:space="preserve"><value>Keeps the number and replaces the selected sprites with this shape. You can undo it.</value></data>
+  <data name="Angle_Reset" xml:space="preserve"><value>Reset</value></data>
+  <data name="Angle_Note" xml:space="preserve"><value>The buttons put a picture with this angle and size into the SFF. Until then, only the look changes.</value></data>
+  <data name="Angle_TooBig" xml:space="preserve"><value>Sprite {0} would become too large.</value></data>
+  <data name="His_ColorPlaces" xml:space="preserve"><value>Colors moved</value></data>
+  <data name="His_ColorsMerged" xml:space="preserve"><value>Same colors merged</value></data>
+  <data name="His_ColorsCleared" xml:space="preserve"><value>Unused colors cleared</value></data>
+  <data name="Pane_AllBack" xml:space="preserve"><value>Put every window and moved panel back where it was</value></data>
+  <data name="Panel_CloseFile" xml:space="preserve"><value>Close this file's window</value></data>
+  <data name="Panel_AllOut" xml:space="preserve"><value>All of this screen's panels are elsewhere. Reset the layout to bring them back.</value></data>
+  <data name="Float_Pin" xml:space="preserve"><value>Keep in front of the other windows</value></data>
+  <data name="Float_Store" xml:space="preserve"><value>Put away. Use the button at the bottom to bring it back</value></data>
+  <data name="Float_Back" xml:space="preserve"><value>Put back where it was</value></data>
+  <data name="Float_Bring" xml:space="preserve"><value>Bring this window back</value></data>
+  <data name="Code_FileWindow" xml:space="preserve"><value>Open this file in its own window</value></data>
+  <data name="Rec_StatePaused" xml:space="preserve"><value>Recording starts when the match resumes</value></data>
+  <data name="Rec_Start" xml:space="preserve"><value>● Record</value></data>
+  <data name="Rec_On" xml:space="preserve"><value>● Recording</value></data>
+  <data name="Rec_Armed" xml:space="preserve"><value>● Waiting</value></data>
+  <data name="Rec_StartNote" xml:space="preserve"><value>Click to start recording ({0})</value></data>
+  <data name="Rec_OnNote" xml:space="preserve"><value>Click to stop recording ({0})</value></data>
+  <data name="Rec_ArmedNote" xml:space="preserve"><value>Click to cancel ({0})</value></data>
+  <data name="Rec_StartTitle" xml:space="preserve"><value>Start recording</value></data>
+  <data name="Rec_StartOk" xml:space="preserve"><value>Start</value></data>
+  <data name="Rec_StopTitle" xml:space="preserve"><value>Stop recording</value></data>
+  <data name="Rec_StopOk" xml:space="preserve"><value>Stop</value></data>
+  <data name="Rec_AskStop" xml:space="preserve"><value>Stop recording? The match so far stays in the list of recordings.</value></data>
+  <data name="Rec_Held" xml:space="preserve"><value>M.U.G.E.N is paused while you decide. It resumes when this window closes.</value></data>
+  <data name="Key_Record" xml:space="preserve"><value>Start and stop recording</value></data>
+  <data name="Key_Suggest" xml:space="preserve"><value>Show suggestions</value></data>
+  <data name="Key_Taken" xml:space="preserve"><value>{0} is used by another app, so it cannot control recording while you play. You can change it in Settings, Shortcuts.</value></data>
+  <data name="Settings_Keys" xml:space="preserve"><value>Shortcuts</value></data>
+  <data name="Settings_KeysNote" xml:space="preserve"><value>Click a key, then press the one you want. Esc cancels. The recording key also works while you control the M.U.G.E.N window.</value></data>
+  <data name="Settings_KeyPress" xml:space="preserve"><value>Press a key…</value></data>
+  <data name="Settings_KeyReset" xml:space="preserve"><value>Reset</value></data>
+  <data name="Settings_KeysReset" xml:space="preserve"><value>Reset all</value></data>
+  <data name="Settings_KeyBad" xml:space="preserve"><value>{0} cannot be used. Choose a function key, or Ctrl or Alt with a letter, digit or sign. Ctrl+C, X, V and A are kept for editing.</value></data>
+  <data name="Settings_KeyUsed" xml:space="preserve"><value>{0} is already used for "{1}". Change that one first.</value></data>
+  <data name="Settings_KeyOfEngine" xml:space="preserve"><value>{0} is also a M.U.G.E.N debug key. In the M.U.G.E.N window, it does both.</value></data>
+  <data name="Settings_AskRecording" xml:space="preserve"><value>Ask before starting and stopping a recording</value></data>
+  <data name="Spr_Shape" xml:space="preserve"><value>Shape</value></data>
+  <data name="Spr_Pad" xml:space="preserve"><value>Add border</value></data>
+  <data name="Spr_PadNote" xml:space="preserve"><value>Adds transparent space around the sprite. The picture stays in the same place.</value></data>
+  <data name="Spr_Resize" xml:space="preserve"><value>Resize</value></data>
+  <data name="Spr_ResizeNote" xml:space="preserve"><value>Makes the sprite larger or smaller without adding colors. The axis follows.</value></data>
+  <data name="Spr_ResizeWay" xml:space="preserve"><value>Changes the {0} selected sprites by the same ratio. This sprite becomes {1}×{2}.</value></data>
+  <data name="Spr_Width" xml:space="preserve"><value>Width</value></data>
+  <data name="Spr_Height" xml:space="preserve"><value>Height</value></data>
+  <data name="Spr_KeepRatio" xml:space="preserve"><value>Keep proportions</value></data>
+  <data name="Spr_Apply" xml:space="preserve"><value>Apply</value></data>
+  <data name="Spr_Left" xml:space="preserve"><value>Left</value></data>
+  <data name="Spr_Top" xml:space="preserve"><value>Top</value></data>
+  <data name="Spr_Right" xml:space="preserve"><value>Right</value></data>
+  <data name="Spr_Bottom" xml:space="preserve"><value>Bottom</value></data>
+  <data name="Spr_TurnLeft" xml:space="preserve"><value>Rotate left</value></data>
+  <data name="Spr_TurnRight" xml:space="preserve"><value>Rotate right</value></data>
+  <data name="Spr_ExportSame" xml:space="preserve"><value>Export at one size</value></data>
+  <data name="Spr_ExportSameNote" xml:space="preserve"><value>Exports the selected sprites with borders added so that size and axis match. The sprites in the SFF do not change.</value></data>
+  <data name="Spr_ExportTable" xml:space="preserve"><value>Export all with CSV</value></data>
+  <data name="Spr_ExportTableNote" xml:space="preserve"><value>Saves every sprite as PNG, with a CSV table of numbers, axes and palettes</value></data>
+  <data name="Spr_Build" xml:space="preserve"><value>Build from CSV</value></data>
+  <data name="Spr_BuildNote" xml:space="preserve"><value>Replaces every sprite in this SFF with those in an exported CSV and its images. You can undo it.</value></data>
+  <data name="Spr_TableBad" xml:space="preserve"><value>Line {0} of the CSV cannot be read: {1}
+
+The SFF was not changed.</value></data>
+  <data name="Spr_TableEmpty" xml:space="preserve"><value>This CSV has no sprite rows. The SFF was not changed.</value></data>
+  <data name="Spr_TooBig" xml:space="preserve"><value>The sprites would become too large to export at one size. Leave out sprites whose axis is far away.</value></data>
+  <data name="Spr_PasteColors" xml:space="preserve"><value>Paste palette only</value></data>
+  <data name="Spr_NextOwn" xml:space="preserve"><value>Next sprite with its own palette</value></data>
+  <data name="Spr_SortChosen" xml:space="preserve"><value>Sort selected sprites</value></data>
+  <data name="Spr_SortNumbers" xml:space="preserve"><value>Sort only the numbers of selected sprites</value></data>
+  <data name="Check_Extra" xml:space="preserve"><value>Unneeded palettes</value></data>
+  <data name="Check_ExtraNote" xml:space="preserve"><value>These sprites hold a palette identical to the one before. Sharing it makes the file smaller and keeps the look.</value></data>
+  <data name="Check_Share" xml:space="preserve"><value>Share</value></data>
+  <data name="Check_Loose" xml:space="preserve"><value>Leftover data</value></data>
+  <data name="Check_LooseNote" xml:space="preserve"><value>These sprites carry unused data or are not compressed. Rebuilding compresses every sprite again. The look does not change.</value></data>
+  <data name="Check_Rebuild" xml:space="preserve"><value>Rebuild</value></data>
+  <data name="Check_Broken" xml:space="preserve"><value>Unreadable sprites</value></data>
+  <data name="Check_BrokenNote" xml:space="preserve"><value>The data is damaged. Delete these sprites or replace them with other images.</value></data>
+  <data name="Check_Spread" xml:space="preserve"><value>All sprites unpacked: about {0} MB (a rough guide to the memory used in a match)</value></data>
+  <data name="His_Rebuilt" xml:space="preserve"><value>Rebuilt the data</value></data>
+  <data name="Box_Move" xml:space="preserve"><value>Select and move</value></data>
+  <data name="Box_MoveNote" xml:space="preserve"><value>Drag a box or the sprite. Hold Ctrl and click to select several boxes.</value></data>
+  <data name="Box_DrawAttack" xml:space="preserve"><value>Draw attack box</value></data>
+  <data name="Box_DrawHurt" xml:space="preserve"><value>Draw hit box</value></data>
+  <data name="Box_DrawNote" xml:space="preserve"><value>The rectangle you drag becomes a box in every selected frame.</value></data>
+  <data name="Box_WithPicture" xml:space="preserve"><value>Move boxes with the sprite</value></data>
+  <data name="Box_WithPictureNote" xml:space="preserve"><value>When you drag the sprite, the attack and hit boxes of the frame move by the same amount</value></data>
+  <data name="Box_Fill" xml:space="preserve"><value>Box fill</value></data>
+  <data name="Box_Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Box_Solid" xml:space="preserve"><value>Solid</value></data>
+  <data name="Box_Line" xml:space="preserve"><value>Outline</value></data>
+  <data name="Box_Scope" xml:space="preserve"><value>Boxes to change</value></data>
+  <data name="Box_Picked" xml:space="preserve"><value>Selected boxes</value></data>
+  <data name="Box_Frame" xml:space="preserve"><value>All boxes in this frame</value></data>
+  <data name="Box_Frames" xml:space="preserve"><value>All boxes in selected frames</value></data>
+  <data name="Box_ScopeNote" xml:space="preserve"><value>Which boxes are moved, grown, shrunk, turned or deleted. Hidden kinds are left alone. Dragging a corner or typing a number changes only the selected box.</value></data>
+  <data name="Box_PickedMany" xml:space="preserve"><value>{0} boxes selected</value></data>
+  <data name="Box_Reshape" xml:space="preserve"><value>Scale and rotate…</value></data>
+  <data name="Box_ReshapeNote" xml:space="preserve"><value>Use this to match boxes to a sprite changed with AngleDraw. Boxes cannot be tilted, so each becomes the rectangle around the rotated shape.</value></data>
+  <data name="Box_Around" xml:space="preserve"><value>Center</value></data>
+  <data name="Box_AroundAxis" xml:space="preserve"><value>Axis</value></data>
+  <data name="Box_AroundSelf" xml:space="preserve"><value>Middle of each box</value></data>
+  <data name="Box_Copy" xml:space="preserve"><value>Copy boxes</value></data>
+  <data name="Box_CopyNote" xml:space="preserve"><value>Copies the selected boxes. With no box selected, copies all boxes of the selected frames.</value></data>
+  <data name="Box_Paste" xml:space="preserve"><value>Paste boxes</value></data>
+  <data name="Box_PasteNote" xml:space="preserve"><value>Adds to the selected frames and keeps the boxes already there</value></data>
+  <data name="Box_PasteOver" xml:space="preserve"><value>Paste over boxes</value></data>
+  <data name="Box_PasteOverNote" xml:space="preserve"><value>Removes the boxes of the selected frames first</value></data>
+  <data name="Air_Sort" xml:space="preserve"><value>Sort by number</value></data>
+  <data name="Air_SortNote" xml:space="preserve"><value>Sorts the actions in the AIR by number. Comments right above an action move with it.</value></data>
+  <data name="Look_More" xml:space="preserve"><value>View</value></data>
+  <data name="Look_MoreNote" xml:space="preserve"><value>Line style, placement of the background picture, transparent color, blending, and saving the view</value></data>
+  <data name="Line_Solid" xml:space="preserve"><value>Axis: solid line</value></data>
+  <data name="Line_Dash" xml:space="preserve"><value>Axis: dashed line</value></data>
+  <data name="Line_Floor" xml:space="preserve"><value>Axis: ground only</value></data>
+  <data name="Line_Mark" xml:space="preserve"><value>Axis: small cross</value></data>
+  <data name="Back_Center" xml:space="preserve"><value>Background picture: centered behind the sprite</value></data>
+  <data name="Back_Axis" xml:space="preserve"><value>Background picture: top left at the axis</value></data>
+  <data name="Back_Tile" xml:space="preserve"><value>Background picture: tiled</value></data>
+  <data name="Back_Half" xml:space="preserve"><value>Show the background picture at half size</value></data>
+  <data name="Back_Front" xml:space="preserve"><value>Show the background picture in front (pure black is transparent)</value></data>
+  <data name="Look_Clear" xml:space="preserve"><value>Show the transparent color (0)</value></data>
+  <data name="Look_Blend" xml:space="preserve"><value>Show blending (add and subtract)</value></data>
+  <data name="Look_Save" xml:space="preserve"><value>Save this view as an image…</value></data>
+  <data name="Air_TrailLink" xml:space="preserve"><value>Link the trail from end to start</value></data>
+  <data name="Snd_WaveNote" xml:space="preserve"><value>Drag on the wave to select, click to place a mark, double-click to play. Wheel zooms; right-drag scrolls.</value></data>
+  <data name="Snd_Range" xml:space="preserve"><value>Selected: {0} to {1} s ({2} s)</value></data>
+  <data name="Snd_Mark" xml:space="preserve"><value>Mark: {0} s. Playback starts here.</value></data>
+  <data name="Snd_Erase" xml:space="preserve"><value>Delete selection</value></data>
+  <data name="Snd_EraseNote" xml:space="preserve"><value>Removes the selected part of the wave and closes the gap</value></data>
+  <data name="Snd_Split" xml:space="preserve"><value>Split at mark</value></data>
+  <data name="Snd_SplitNote" xml:space="preserve"><value>The part after the mark becomes a new sound at the next free number in the group</value></data>
+  <data name="Snd_Convert" xml:space="preserve"><value>Convert…</value></data>
+  <data name="Snd_ConvertNote" xml:space="preserve"><value>Changes the sample rate, bit depth, channels and volume of the selected sounds</value></data>
+  <data name="Snd_SameRate" xml:space="preserve"><value>Unchanged</value></data>
+  <data name="Snd_Rate" xml:space="preserve"><value>Sample rate</value></data>
+  <data name="Snd_ToByte" xml:space="preserve"><value>8-bit</value></data>
+  <data name="Snd_ToMono" xml:space="preserve"><value>Mono</value></data>
+  <data name="Snd_ChangeVolume" xml:space="preserve"><value>Volume (%)</value></data>
+  <data name="Snd_ConvertSize" xml:space="preserve"><value>{0} selected sounds: {1} KB → {2} KB</value></data>
+  <data name="Snd_ConvertWhy" xml:space="preserve"><value>For voices, 22050 Hz, 8-bit mono is usually enough. Sounds are never converted to a finer format, so they do not grow.</value></data>
+  <data name="Snd_Join" xml:space="preserve"><value>Join</value></data>
+  <data name="Snd_JoinNote" xml:space="preserve"><value>Joins the selected sounds in list order under the number of the first. The others are removed from the list.</value></data>
+  <data name="Snd_JoinDifferent" xml:space="preserve"><value>Only sounds with the same rate, bit depth and channels can be joined. Use Convert first to match them.</value></data>
+  <data name="Snd_Tidy" xml:space="preserve"><value>Renumber</value></data>
+  <data name="Snd_TidyNote" xml:space="preserve"><value>Numbers the selected sounds in order within each group, starting from the first. Numbers written in states do not change.</value></data>
+  <data name="Snd_Sort" xml:space="preserve"><value>Sort by number</value></data>
+  <data name="Snd_ReplaceNote" xml:space="preserve"><value>Keeps the number and replaces the sound. With several selected, files are used in name order from the top.</value></data>
+  <data name="Rec_Converting" xml:space="preserve"><value>Converting to video {0:P0}</value></data>
+  <data name="Rec_Raw" xml:space="preserve"><value>Not converted yet</value></data>
+  <data name="Layout_Reset" xml:space="preserve"><value>Reset the layout of this screen</value></data>
+  <data name="Layout_ResetAll" xml:space="preserve"><value>Reset the whole layout…</value></data>
+  <data name="Layout_ConfirmAll" xml:space="preserve"><value>Every panel, window and screen button returns to its original place.
+Open files and unsaved edits are kept.</value></data>
+  <data name="Settings_AskLimit" xml:space="preserve"><value>Pause the match and ask when recordings are about to exceed the limit</value></data>
+  <data name="Settings_Hardware" xml:space="preserve"><value>Hardware encoding for screen recordings</value></data>
+  <data name="Settings_HardwareAuto" xml:space="preserve"><value>Automatic (use if available)</value></data>
+  <data name="Settings_HardwareOff" xml:space="preserve"><value>Off</value></data>
+  <data name="Settings_HardwareFound" xml:space="preserve"><value>Available on this PC: {0}</value></data>
+  <data name="Settings_HardwareNone" xml:space="preserve"><value>None is available on this PC. The CPU is used.</value></data>
+  <data name="Settings_HardwareNote" xml:space="preserve"><value>Makes the conversion to video faster and lighter on the CPU. Fast-moving frames are slightly softer, and files are about 1.5 times as large as with the CPU.</value></data>
+  <data name="Rec_LimitTitle" xml:space="preserve"><value>Recording limit</value></data>
+  <data name="Rec_AskLimit" xml:space="preserve"><value>The recordings are about to exceed the limit. Keep recording?
+(If you continue and save, old recordings will be deleted.)</value></data>
+  <data name="Rec_AskLimitNote" xml:space="preserve"><value>Recordings marked Keep are not deleted. If you stop, what has been recorded so far is kept and the match goes on. You can change the limit in Settings, under Accumulated data.</value></data>
+  <data name="Rec_LimitGoOn" xml:space="preserve"><value>Keep recording</value></data>
+  <data name="Replay_RangeHint" xml:space="preserve"><value>Drag here to select a range to save</value></data>
+  <data name="Replay_Range" xml:space="preserve"><value>{0}-{1}F ({3:0.0} s)</value></data>
+  <data name="Replay_NoRange" xml:space="preserve"><value>No range (AVI: all)</value></data>
+  <data name="Replay_RangeClear" xml:space="preserve"><value>Clear</value></data>
+  <data name="Movie_Gif" xml:space="preserve"><value>Save as GIF…</value></data>
+  <data name="Movie_GifNote" xml:space="preserve"><value>Drag the strip at the bottom of the timeline to select a range, then save it as an animated GIF</value></data>
+  <data name="Movie_Avi" xml:space="preserve"><value>Save as AVI…</value></data>
+  <data name="Movie_GifTitle" xml:space="preserve"><value>Save as animated GIF</value></data>
+  <data name="Movie_AviTitle" xml:space="preserve"><value>Save as AVI</value></data>
+  <data name="Movie_Save" xml:space="preserve"><value>Save…</value></data>
+  <data name="Movie_Part" xml:space="preserve"><value>Frames {0}-{1} ({2} frames, {3:0.0} s)</value></data>
+  <data name="Movie_Size" xml:space="preserve"><value>Size</value></data>
+  <data name="Movie_Speed" xml:space="preserve"><value>Smoothness</value></data>
+  <data name="Movie_Speed30" xml:space="preserve"><value>30 fps, real speed</value></data>
+  <data name="Movie_Speed50" xml:space="preserve"><value>50 fps, real speed</value></data>
+  <data name="Movie_Speed15" xml:space="preserve"><value>15 fps, real speed (small)</value></data>
+  <data name="Movie_SpeedAll" xml:space="preserve"><value>Every frame (50 fps, slightly slow)</value></data>
+  <data name="Movie_Kind" xml:space="preserve"><value>Quality</value></data>
+  <data name="Movie_Small" xml:space="preserve"><value>Compressed (Motion JPEG)</value></data>
+  <data name="Movie_Raw" xml:space="preserve"><value>Lossless (uncompressed, very large)</value></data>
+  <data name="Movie_GifAbout" xml:space="preserve"><value>GIF allows at most 50 fps, so a 60 fps match drops frames or plays slightly slow. Each frame has up to 255 colors.</value></data>
+  <data name="Movie_AviAbout" xml:space="preserve"><value>There is no sound (recordings contain none). If compressed colors look smeared, choose 200% or lossless. Files are split before 2 GB.</value></data>
+  <data name="Movie_Working" xml:space="preserve"><value>Exporting {0:P0}</value></data>
+  <data name="Movie_WorkTitle" xml:space="preserve"><value>Export</value></data>
+  <data name="Movie_NoPicture" xml:space="preserve"><value>This recording has no pictures and they cannot be redrawn, so it cannot be exported.</value></data>
+  <data name="Replay_NoBar" xml:space="preserve"><value>The playback bar and its controls appear here while you watch a recording.</value></data>
+  <data name="Panel_ReplayBar" xml:space="preserve"><value>Playback controls</value></data>
+  <data name="Replay_Volume" xml:space="preserve"><value>Volume</value></data>
+  <data name="Replay_VolumeNote" xml:space="preserve"><value>Volume of sound effects and voices. Far left is silent. Recordings made with β12 or later have sound. Music is not included.</value></data>
+  <data name="Key_ZoomIn" xml:space="preserve"><value>Zoom in the playback bar (pointer over it)</value></data>
+  <data name="Key_ZoomOut" xml:space="preserve"><value>Zoom out the playback bar (pointer over it)</value></data>
+  <data name="Rec_ChooseWhole" xml:space="preserve"><value>Video (incl. character select)</value></data>
+  <data name="Rec_AboutWhole" xml:space="preserve"><value>Keeps one video of the screen from the moment you press Record until you stop or close MUGEN. The title, character select, stories and the time between matches are included.
+Outside matches, variables, states and other values are blank. Matches played in a row all go into one recording. Otherwise the same as Video.</value></data>
+  <data name="Rec_NoMatch" xml:space="preserve"><value>No match</value></data>
+  <data name="Rec_Ready" xml:space="preserve"><value>Converted (switches at next start)</value></data>
+  <data name="Settings_Compress" xml:space="preserve"><value>Compress video recordings after recording</value></data>
+  <data name="Settings_Replace" xml:space="preserve"><value>Switch to the compressed data and delete the original while MMT is running</value></data>
+  <data name="Settings_CompressNote" xml:space="preserve"><value>Without compression there is no loss of quality, but recordings stay at about 110 MB per minute.
+If you do not switch while MMT is running, only the compression is done now, and the next time MMT starts it switches and deletes the original. Until then both take up space. To keep originals for good, turn compression off.</value></data>
+  <data name="Store_CountLimit" xml:space="preserve"><value>Most items in the match log and in the error list, each</value></data>
+  <data name="Store_Each" xml:space="preserve"><value>items each</value></data>
+  <data name="Store_ShrinkCount" xml:space="preserve"><value>With a limit of {1} items each for "{0}", the {2} oldest items will be deleted. This cannot be undone. Change the limit?</value></data>
+  <data name="Air_PasteOver" xml:space="preserve"><value>Paste over (keep numbers)</value></data>
+  <data name="Air_Tidy" xml:space="preserve"><value>Renumber in order</value></data>
+  <data name="Air_ConfirmDeleteMany" xml:space="preserve"><value>Delete the {0} selected animations?</value></data>
+  <data name="Snd_PasteOver" xml:space="preserve"><value>Paste over (keep numbers)</value></data>
+  <data name="Warn_Title" xml:space="preserve"><value>Colors may change</value></data>
+  <data name="Warn_Reduced" xml:space="preserve"><value>{0} of the pictures use colors that are not in the palette. They will be replaced with the nearest colors, so the pictures will look different.</value></data>
+  <data name="Warn_Alone" xml:space="preserve"><value>{0} of the sprites will not take the pal1-pal12 colors in a match. With another color such as 2P, only these sprites keep their own colors.</value></data>
+  <data name="Warn_Changed" xml:space="preserve"><value>{0} sprites already in the file will change whether they take the pal1-pal12 colors. They may show wrong colors in a match.</value></data>
+  <data name="Warn_Ask" xml:space="preserve"><value>Insert anyway? You can still undo it afterwards.</value></data>
+  <data name="Warn_Go" xml:space="preserve"><value>Insert</value></data>
+  <data name="Warn_On" xml:space="preserve"><value>Warn when inserting sprites may break colors</value></data>
+  <data name="Warn_Note" xml:space="preserve"><value>Checked when adding or replacing pictures, pasting, and importing from another character.</value></data>
+  <data name="Pad_All" xml:space="preserve"><value>All sides</value></data>
+  <data name="Pad_Before" xml:space="preserve"><value>Empty space now: left {0}, top {1}, right {2}, bottom {3} (size {4}×{5})</value></data>
+  <data name="Pad_After" xml:space="preserve"><value>After adding: left {0}, top {1}, right {2}, bottom {3} (size {4}×{5})</value></data>
+  <data name="Pad_Lines" xml:space="preserve"><value>Solid line: the edge now. Dashed line: the edge after adding. Dotted line: the visible part. The tinted area is what will be added.</value></data>
+  <data name="Pad_Many" xml:space="preserve"><value>The same space is added to all {0} selected sprites. The preview shows the current one.</value></data>
+  <data name="Settings_Text" xml:space="preserve"><value>Text</value></data>
+  <data name="Font_Screen" xml:space="preserve"><value>Screen text</value></data>
+  <data name="Font_Code" xml:space="preserve"><value>Code text</value></data>
+  <data name="Font_Family" xml:space="preserve"><value>Font</value></data>
+  <data name="Font_Usual" xml:space="preserve"><value>Default font</value></data>
+  <data name="Font_Size" xml:space="preserve"><value>Size</value></data>
+  <data name="Font_Weight" xml:space="preserve"><value>Weight</value></data>
+  <data name="Font_Thin" xml:space="preserve"><value>Light</value></data>
+  <data name="Font_Regular" xml:space="preserve"><value>Regular</value></data>
+  <data name="Font_Semi" xml:space="preserve"><value>Semibold</value></data>
+  <data name="Font_Bold" xml:space="preserve"><value>Bold</value></data>
+  <data name="Font_Italic" xml:space="preserve"><value>Italic</value></data>
+  <data name="Font_Reset" xml:space="preserve"><value>Reset</value></data>
+  <data name="Font_Note" xml:space="preserve"><value>Changes show at once in every open window. Cancel puts them back. If the font lacks a weight, the nearest one is used.</value></data>
+  <data name="Settings_RecHow" xml:space="preserve"><value>How to record</value></data>
+  <data name="Settings_AutoRecord" xml:space="preserve"><value>Start recording automatically</value></data>
+  <data name="Settings_AutoRecordNote" xml:space="preserve"><value>While this is on, recording starts with the chosen method when MUGEN is launched. While it is off, nothing is recorded until you press the record button or its shortcut.</value></data>
+  <data name="Setup_Source" xml:space="preserve"><value>Character list</value></data>
+  <data name="Setup_FromChars" xml:space="preserve"><value>All in chars</value></data>
+  <data name="Setup_FromSelect" xml:space="preserve"><value>From select.def</value></data>
+  <data name="Setup_FromOwn" xml:space="preserve"><value>My own list</value></data>
+  <data name="Setup_SourceNote" xml:space="preserve"><value>Chooses which characters the P1 and P2 lists show. Each kind of list remembers its own order and removals. Files in chars and select.def are never changed.</value></data>
+  <data name="Setup_NoRegistered" xml:space="preserve"><value>No usable characters were found in select.def.</value></data>
+  <data name="Setup_AddCharacters" xml:space="preserve"><value>Add characters…</value></data>
+  <data name="Setup_AddChosen" xml:space="preserve"><value>Add selected</value></data>
+  <data name="Setup_AddNote" xml:space="preserve"><value>Drag, or click with Shift or Ctrl held, to select several.</value></data>
+  <data name="Setup_ResetList" xml:space="preserve"><value>Restore the list</value></data>
+  <data name="Setup_ResetListNote" xml:space="preserve"><value>Undoes the reordering and removals and shows the original list again</value></data>
+  <data name="Setup_OpenPlayer" xml:space="preserve"><value>Open the character data of P{0} ({1})</value></data>
+  <data name="Setup_OpenPicked" xml:space="preserve"><value>Open the data of the selected character</value></data>
+  <data name="Setup_RemovePicked" xml:space="preserve"><value>Remove from the list</value></data>
+  <data name="League_AddRobin" xml:space="preserve"><value>Add a round robin of the selected characters to the match list</value></data>
+  <data name="League_AddOne" xml:space="preserve"><value>Add P1 vs. each selected character to the match list</value></data>
+  <data name="League_Add" xml:space="preserve"><value>Add the Quick VS setup</value></data>
+  <data name="League_AddNote" xml:space="preserve"><value>Adds what is set in Quick VS (P1, P2, stage and so on) to the end of the list as one match</value></data>
+  <data name="League_Replace" xml:space="preserve"><value>Replace</value></data>
+  <data name="League_ReplaceNote" xml:space="preserve"><value>Changes the selected match to what is set in Quick VS</value></data>
+  <data name="League_Load" xml:space="preserve"><value>Load into Quick VS</value></data>
+  <data name="League_Duplicate" xml:space="preserve"><value>Duplicate</value></data>
+  <data name="League_Remove" xml:space="preserve"><value>Remove from the list</value></data>
+  <data name="League_Clear" xml:space="preserve"><value>Clear all</value></data>
+  <data name="League_ConfirmClear" xml:space="preserve"><value>Remove all {0} matches from the list?</value></data>
+  <data name="League_NoMatches" xml:space="preserve"><value>Set P1 and P2 in Quick VS and press “Add the Quick VS setup” to add matches one by one.</value></data>
+  <data name="League_RowDetail" xml:space="preserve"><value>{0}  /  first to {1}  /  colors {2}</value></data>
+  <data name="League_RowTime" xml:space="preserve"><value>/  {0} s</value></data>
+  <data name="League_RowNoTime" xml:space="preserve"><value>/  no time limit</value></data>
+  <data name="League_Human" xml:space="preserve"><value>human</value></data>
+  <data name="League_Restart" xml:space="preserve"><value>Restart MUGEN after every match</value></data>
+  <data name="League_RestartNote" xml:space="preserve"><value>When off, the same MUGEN goes on to the next match. It is faster, but can become unstable over a long run. After a crash, or when it cannot go on, MUGEN is restarted even when this is off.</value></data>
+  <data name="League_Shutdown" xml:space="preserve"><value>Shut down Windows when all matches are finished</value></data>
+  <data name="League_ShutdownNote" xml:space="preserve"><value>After the last match, a 60-second countdown is shown, and Windows shuts down unless you cancel it. It does not when you stop partway. Turned off again when MMT is closed.</value></data>
+  <data name="Off_Counting" xml:space="preserve"><value>All matches are finished. Windows will shut down in {0} seconds.</value></data>
+  <data name="Off_Now" xml:space="preserve"><value>Shut down now</value></data>
+  <data name="Off_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Off_Failed" xml:space="preserve"><value>Could not shut down: {0}</value></data>
+  <data name="Help_Terms" xml:space="preserve"><value>Terms of use and author</value></data>
+  <data name="Terms_Title" xml:space="preserve"><value>Terms of use</value></data>
+  <data name="Terms_Body" xml:space="preserve"><value>• Use this tool at your own risk. The author accepts no responsibility for any damage to your computer or data resulting from its use.
+• To prevent people from installing fake copies, please do not redistribute this tool.
+• You may distribute modified versions, such as a copy with added features. In that case, clearly name the person who made it, not me, as the author, and distribute it at your own risk.</value></data>
+  <data name="Terms_AuthorTitle" xml:space="preserve"><value>Author</value></data>
+  <data name="Terms_Author" xml:space="preserve"><value>Author: anonymath
+Contact: コンコン @Unknown37564 on X
+The author is Japanese. The English and Chinese text was produced by AI, and its accuracy is not guaranteed.</value></data>
+  <data name="Terms_Ok" xml:space="preserve"><value>I have read this</value></data>
+</root>

@@ -1,0 +1,11 @@
+# src と package だけを上げる。ほかは、手元の資料や他の人の作ったものなので入れない。
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/LICENSE.txt
+!/src/
+!/package/
+bin/
+obj/
+*.user

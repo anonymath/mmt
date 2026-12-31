@@ -1,0 +1,23 @@
+<UserControl x:Class="Workbench.App.Views.ErrorDetailView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="clr-namespace:Workbench.App">
+    <DockPanel>
+        <StackPanel x:Name="TextArea" DockPanel.Dock="Top" Margin="12,8">
+            <TextBlock Text="{l:T Err_EngineText}" Style="{StaticResource Section}" />
+            <TextBox x:Name="EngineText" IsReadOnly="True" TextWrapping="Wrap" FontFamily="{DynamicResource CodeFont}" FontSize="{DynamicResource CodeFontSize}" FontWeight="{DynamicResource CodeFontWeight}" FontStyle="{DynamicResource CodeFontStyle}" MaxHeight="130" VerticalScrollBarVisibility="Auto" />
+        </StackPanel>
+        <TextBlock x:Name="OthersTitle" DockPanel.Dock="Top" Style="{StaticResource Section}" Margin="12,4,12,6" />
+        <ListBox x:Name="Others" BorderThickness="0,1,0,0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="OnSelect">
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem" BasedOn="{StaticResource ListItem}"><Setter Property="ToolTip" Value="{x:Null}" /></Style>
+            </ListBox.ItemContainerStyle>
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Margin="0,3">
+                        <TextBlock Text="{Binding Place}" />
+                        <TextBlock Text="{Binding Why}" Style="{StaticResource Sub}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
+</UserControl>

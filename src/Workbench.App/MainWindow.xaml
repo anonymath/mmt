@@ -1,0 +1,57 @@
+<Window x:Class="Workbench.App.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="clr-namespace:Workbench.App" Style="{StaticResource DarkWindow}" Background="{DynamicResource Around}"
+        Title="{l:T AppName}" Width="1500" Height="860" MinWidth="1180" MinHeight="700" WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem x:Name="FileMenu" Header="{l:T Menu_File}" SubmenuOpened="OnFileMenu"><MenuItem Header="{l:T Menu_Exit}" /></MenuItem>
+            <MenuItem x:Name="EditMenu" Header="{l:T Menu_Edit}" />
+            <MenuItem x:Name="ViewMenu" Header="{l:T Menu_View}" />
+            <MenuItem x:Name="SpriteMenu" Header="{l:T Screen_spr}" />
+            <MenuItem x:Name="AnimMenu" Header="{l:T Screen_air}" />
+            <MenuItem x:Name="CodeMenu" Header="{l:T Screen_code}" />
+            <MenuItem Header="{l:T Menu_Match}">
+                <MenuItem x:Name="LaunchItem" Header="{l:T Match_Launch}" Click="OnLaunch" />
+                <MenuItem Header="{l:T Tool_QuickVs}" Click="OnQuickVs" />
+                <MenuItem x:Name="AgainItem" Header="{l:T Match_Again}" Click="OnAgain" />
+                <MenuItem x:Name="EndItem" Header="{l:T Match_Stop}" Click="OnEnd" />
+            </MenuItem>
+            <MenuItem Header="{l:T Preset_Title}" Click="OnPresets" AutomationProperties.AutomationId="PresetMenu" />
+            <MenuItem Header="{l:T Menu_Settings}" Click="OnSettings" />
+            <MenuItem Header="{l:T Menu_Help}"><MenuItem Header="{l:T Help_Manual}" Click="OnManual" /><MenuItem Header="{l:T Help_Terms}" Click="OnTerms" /></MenuItem>
+        </Menu>
+        <Border DockPanel.Dock="Top" Background="{StaticResource PanelBack}" BorderBrush="{StaticResource Line}" BorderThickness="0,1" Padding="12,5,6,5">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top" Margin="0,2">
+                    <Button x:Name="LaunchButton" Style="{StaticResource Main}" Content="{l:T Match_Launch}" Click="OnLaunch" />
+                    <Button Content="{l:T Tool_QuickVs}" Click="OnQuickVs" />
+                    <Button x:Name="SaveRematch" Content="{l:T Tool_SaveRematch}" ToolTip="{l:T Tool_SaveRematchNote}" Click="OnSaveRematch" />
+                    <Button x:Name="ThemeButton" Click="OnTheme" Margin="6,0,6,0" AutomationProperties.AutomationId="ThemeButton" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Top" Margin="0,2">
+                    <Button x:Name="OpenButton" Style="{StaticResource Main}" Content="{l:T Tool_Open}" ToolTip="{l:K Open}" Click="OnOpenCharacter" />
+                    <Button x:Name="SaveButton" Style="{StaticResource Main}" Content="{l:T Tool_Save}" ToolTip="{l:K Save}" Click="OnSave" />
+                    <Button x:Name="UndoButton" Content="{l:T Tool_Undo}" ToolTip="{l:K Undo}" Click="OnUndo" />
+                    <Button x:Name="HistoryButton" Content="{l:T His_Open}" ToolTip="{l:K History, Text=His_Note}" Click="OnHistory" />
+                    <Border Width="1" Background="{StaticResource Line}" Margin="2,0,8,0" />
+                </StackPanel>
+                <!-- 英語は長いので、入りきらなければ折り返す。 -->
+                <WrapPanel x:Name="ScreenButtons" Background="Transparent" AllowDrop="True" DragOver="OnTabDragged" Drop="OnTabDragged" />
+            </DockPanel>
+        </Border>
+        <Grid DockPanel.Dock="Top" MinHeight="28">
+            <TextBlock x:Name="NoCharacter" Text="{l:T Tabs_None}" Style="{StaticResource Sub}" Margin="14,0" VerticalAlignment="Center" />
+            <WrapPanel x:Name="CharacterTabs" Margin="6,2" />
+        </Grid>
+        <Border DockPanel.Dock="Bottom" Background="{StaticResource PanelBack}" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="12,4">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock x:Name="EngineStatus" Style="{StaticResource Sub}" Margin="0,0,26,0" />
+                <TextBlock x:Name="FrameStatus" Style="{StaticResource Sub}" Margin="0,0,26,0" />
+                <TextBlock x:Name="CodeStatus" Style="{StaticResource Sub}" AutomationProperties.AutomationId="CodeStatus" />
+                <TextBlock x:Name="BackupStatus" Style="{StaticResource Sub}" Margin="14,0,0,0" />
+                <Button x:Name="EncodingButton" ToolTip="{l:T Enc_Button}" Click="OnEncoding" Padding="8,0" Margin="14,-2,0,-2" Visibility="Collapsed" />
+            </StackPanel>
+        </Border>
+        <WrapPanel x:Name="Stored" DockPanel.Dock="Bottom" Margin="9,0,6,4" Visibility="Collapsed" />
+        <ContentControl x:Name="Area" Focusable="False" />
+    </DockPanel>
+</Window>

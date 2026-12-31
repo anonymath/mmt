@@ -1,0 +1,103 @@
+<Window x:Class="Workbench.App.SettingsWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="clr-namespace:Workbench.App" Style="{StaticResource DarkWindow}"
+        Title="{l:T Menu_Settings}" Width="880" Height="660" MinWidth="600" MinHeight="420" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <Window.Resources>
+        <Style x:Key="Page" TargetType="ScrollViewer"><Setter Property="VerticalScrollBarVisibility" Value="Auto" /><Setter Property="Focusable" Value="False" /></Style>
+        <Style x:Key="Inside" TargetType="StackPanel"><Setter Property="Margin" Value="16,14" /></Style>
+    </Window.Resources>
+    <DockPanel Margin="12">
+        <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+                <Button Content="OK" MinWidth="86" IsDefault="True" Style="{StaticResource Main}" Click="OnOk" AutomationProperties.AutomationId="DialogOk" />
+                <Button Content="{l:T Settings_Cancel}" MinWidth="86" IsCancel="True" AutomationProperties.AutomationId="SettingsCancel" />
+                <Button Content="{l:T Settings_Apply}" MinWidth="86" Margin="0" Click="OnApply" AutomationProperties.AutomationId="SettingsApply" />
+            </StackPanel>
+            <TextBlock x:Name="Problem" Foreground="{StaticResource Red}" TextWrapping="Wrap" Margin="0,0,12,0" />
+        </DockPanel>
+        <TabControl x:Name="Pages" AutomationProperties.AutomationId="SettingsPages">
+            <TabItem Header="{l:T Color_Title}"><Border x:Name="ColorPage" Padding="16,14" /></TabItem>
+            <TabItem Header="{l:T Settings_Engines}">
+                <ScrollViewer Style="{StaticResource Page}"><StackPanel Style="{StaticResource Inside}">
+                    <TextBlock Text="{l:T Settings_EnginesNote}" Style="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,0,0,10" />
+                    <TextBlock x:Name="NoEngine" Text="{l:T Settings_NoEngine}" Style="{StaticResource Sub}" />
+                    <StackPanel x:Name="Engines" />
+                    <Button Content="{l:T Settings_AddEngine}" Style="{StaticResource Main}" HorizontalAlignment="Left" Margin="0,8,0,0" Click="OnAdd" />
+                </StackPanel></ScrollViewer>
+            </TabItem>
+            <TabItem Header="{l:T Settings_Errors}">
+                <ScrollViewer Style="{StaticResource Page}"><StackPanel Style="{StaticResource Inside}">
+                    <CheckBox x:Name="FindErrors" Content="{l:T Settings_FindErrors}" Checked="OnFindErrors" Unchecked="OnFindErrors" />
+                    <TextBlock Text="{l:T Settings_FindErrorsNote}" Style="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,6,0,0" />
+                </StackPanel></ScrollViewer>
+            </TabItem>
+            <TabItem Header="{l:T Settings_Recording}">
+                <ScrollViewer Style="{StaticResource Page}"><StackPanel Style="{StaticResource Inside}">
+                    <TextBlock Text="{l:T Settings_RecHow}" Style="{StaticResource FieldName}" Margin="0,0,0,8" />
+                    <RadioButton x:Name="RecNone" Content="{l:T Rec_ChooseNone}" GroupName="rec" Checked="OnRecording" />
+                    <RadioButton x:Name="RecValues" Content="{l:T Rec_ChooseValues}" ToolTip="{l:T Rec_AboutValues}" ToolTipService.ShowDuration="60000" GroupName="rec" Checked="OnRecording" Margin="0,8,0,0" />
+                    <RadioButton x:Name="RecFull" Content="{l:T Rec_ChooseFull}" ToolTip="{l:T Rec_AboutFull}" ToolTipService.ShowDuration="60000" GroupName="rec" Checked="OnRecording" Margin="0,8,0,0" />
+                    <RadioButton x:Name="RecWhole" Content="{l:T Rec_ChooseWhole}" ToolTip="{l:T Rec_AboutWhole}" ToolTipService.ShowDuration="60000" GroupName="rec" Checked="OnRecording" Margin="0,8,0,0" />
+                    <CheckBox x:Name="AutoRecord" Content="{l:T Settings_AutoRecord}" ToolTip="{l:T Settings_AutoRecordNote}" Margin="0,14,0,0" Click="OnAutoRecord" AutomationProperties.AutomationId="AutoRecordSetting" />
+                    <CheckBox x:Name="AskRecording" Content="{l:T Settings_AskRecording}" Margin="0,8,0,0" Click="OnAskRecording" AutomationProperties.AutomationId="AskRecording" />
+                    <CheckBox x:Name="AskLimit" Content="{l:T Settings_AskLimit}" Margin="0,8,0,0" Click="OnAskLimit" AutomationProperties.AutomationId="AskLimit" />
+                    <StackPanel x:Name="Compress" Margin="0,12,0,0" />
+                    <StackPanel x:Name="Hardware" Margin="0,12,0,0" />
+                    <TextBlock x:Name="HardwareFound" Style="{StaticResource Sub}" TextWrapping="Wrap" AutomationProperties.AutomationId="HardwareFound" />
+                    <TextBlock Text="{l:T Settings_HardwareNote}" Style="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                    <DockPanel Margin="0,12,0,0">
+                        <TextBlock Text="{l:T Settings_RecPlace}" Style="{StaticResource FieldName}" VerticalAlignment="Center" Margin="0,0,10,0" />
+                        <Button Content="{l:T Settings_RecChange}" DockPanel.Dock="Right" Margin="8,0,0,0" Click="OnRecPlace" />
+                        <TextBlock x:Name="RecPlace" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                    </DockPanel>
+                    <DockPanel Margin="0,10,0,0">
+                        <Button Content="{l:T Settings_SceneAdd}" DockPanel.Dock="Right" Margin="8,0,0,0" Click="OnSceneFolder" AutomationProperties.AutomationId="SceneAdd" />
+                        <TextBlock Text="{l:T Settings_SceneFolders}" Style="{StaticResource FieldName}" VerticalAlignment="Center" TextWrapping="Wrap" />
+                    </DockPanel>
+                    <StackPanel x:Name="SceneFolders" />
+                    <TextBlock Text="{l:T Settings_RecNote}" Style="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,8,0,0" />
+                </StackPanel></ScrollViewer>
+            </TabItem>
+            <TabItem x:Name="StoragePage" Header="{l:T Settings_Storage}">
+                <ScrollViewer Style="{StaticResource Page}"><StackPanel Style="{StaticResource Inside}">
+                    <Grid x:Name="Stores">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                    </Grid>
+                    <CheckBox x:Name="AskBackup" Content="{l:T Settings_AskBackup}" Margin="0,10,0,0" Click="OnAskBackup" AutomationProperties.AutomationId="AskBackup" />
+                    <CheckBox x:Name="WithKept" Content="{l:T Settings_WithKept}" Margin="0,10,0,0" AutomationProperties.AutomationId="WithKept" />
+                    <Button Content="{l:T Settings_ClearAll}" HorizontalAlignment="Left" Margin="0,10,0,0" Click="OnClearAll" AutomationProperties.AutomationId="ClearAll" />
+                    <TextBlock Text="{l:T Settings_StorageNote}" Style="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,10,0,0" />
+                </StackPanel></ScrollViewer>
+            </TabItem>
+            <TabItem Header="{l:T Settings_Keys}">
+                <ScrollViewer Style="{StaticResource Page}"><StackPanel Style="{StaticResource Inside}">
+                    <TextBlock Text="{l:T Settings_KeysNote}" Style="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,0,0,10" />
+                    <TextBlock x:Name="KeyProblem" Foreground="{StaticResource Red}" TextWrapping="Wrap" Margin="0,0,0,8" AutomationProperties.AutomationId="KeyProblem" />
+                    <Grid x:Name="KeyRows" AutomationProperties.AutomationId="KeyRows">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition Width="Auto" /><ColumnDefinition /></Grid.ColumnDefinitions>
+                    </Grid>
+                    <Button Content="{l:T Settings_KeysReset}" HorizontalAlignment="Left" Margin="0,10,0,0" Click="OnResetKeys" AutomationProperties.AutomationId="KeysReset" />
+                </StackPanel></ScrollViewer>
+            </TabItem>
+            <TabItem Header="{l:T Settings_Text}">
+                <ScrollViewer Style="{StaticResource Page}"><StackPanel Style="{StaticResource Inside}">
+                    <StackPanel x:Name="Fonts" />
+                    <StackPanel x:Name="Encodings" />
+                    <TextBlock Text="{l:T Settings_EncodingNote}" Style="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                </StackPanel></ScrollViewer>
+            </TabItem>
+            <TabItem Header="{l:T Screen_spr}">
+                <ScrollViewer Style="{StaticResource Page}"><StackPanel x:Name="SpritePage" Style="{StaticResource Inside}" /></ScrollViewer>
+            </TabItem>
+            <TabItem Header="{l:T Settings_Language}">
+                <ScrollViewer Style="{StaticResource Page}"><StackPanel Style="{StaticResource Inside}">
+                    <StackPanel Orientation="Horizontal">
+                        <RadioButton x:Name="Japanese" Content="日本語" GroupName="lang" Checked="OnLanguage" />
+                        <RadioButton x:Name="English" Content="English" GroupName="lang" Checked="OnLanguage" />
+                        <RadioButton x:Name="Chinese" Content="简体中文" GroupName="lang" Checked="OnLanguage" />
+                    </StackPanel>
+                    <TextBlock Text="{l:T Settings_LanguageNote}" Style="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,8,0,0" />
+                </StackPanel></ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

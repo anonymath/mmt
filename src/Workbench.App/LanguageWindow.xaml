@@ -1,0 +1,15 @@
+<Window x:Class="Workbench.App.LanguageWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Style="{StaticResource DarkWindow}"
+        Title="M.U.G.E.N Master-Tool" Width="480" SizeToContent="Height" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+    <!-- まだ言語が決まっていないので、翻訳せずに英語で書く。 -->
+    <StackPanel Margin="22,18">
+        <TextBlock Text="Welcome to M.U.G.E.N Master-Tool (MMT)" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" />
+        <TextBlock Text="Which language would you like to use?" Margin="0,12,0,0" />
+        <UniformGrid Rows="1" Margin="0,12,-6,0">
+            <Button Content="English" Tag="en" Padding="10,8" Margin="0,0,6,0" Click="OnChoose" />
+            <Button Content="Japanese (日本語)" Tag="ja" Padding="10,8" Margin="0,0,6,0" Click="OnChoose" />
+            <Button Content="Chinese (简体中文)" Tag="zh-Hans" Padding="10,8" Margin="0,0,6,0" Click="OnChoose" />
+        </UniformGrid>
+        <TextBlock Text="You can change this at any time in Settings." Style="{StaticResource Sub}" Margin="0,12,0,0" />
+    </StackPanel>
+</Window>

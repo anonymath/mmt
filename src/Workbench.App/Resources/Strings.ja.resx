@@ -1,0 +1,1612 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="AppName" xml:space="preserve"><value>M.U.G.E.N Master-Tool</value></data>
+  <data name="Menu_File" xml:space="preserve"><value>ファイル</value></data>
+  <data name="Menu_Edit" xml:space="preserve"><value>編集</value></data>
+  <data name="Menu_View" xml:space="preserve"><value>表示</value></data>
+  <data name="Menu_Match" xml:space="preserve"><value>試合</value></data>
+  <data name="Menu_Settings" xml:space="preserve"><value>設定</value></data>
+  <data name="Menu_Help" xml:space="preserve"><value>ヘルプ</value></data>
+  <data name="Help_Manual" xml:space="preserve"><value>取扱説明書</value></data>
+  <data name="Menu_Exit" xml:space="preserve"><value>終了</value></data>
+  <data name="Tool_Open" xml:space="preserve"><value>開く</value></data>
+  <data name="Tool_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Tool_Undo" xml:space="preserve"><value>元に戻す</value></data>
+  <data name="Tool_QuickVs" xml:space="preserve"><value>クイックVS</value></data>
+  <data name="Tool_SaveRematch" xml:space="preserve"><value>保存して再試合</value></data>
+  <data name="NotBuilt" xml:space="preserve"><value>まだ作っていません</value></data>
+  <data name="Tabs_None" xml:space="preserve"><value>キャラは開いていません</value></data>
+  <data name="Screen_def" xml:space="preserve"><value>定義</value></data>
+  <data name="Screen_spr" xml:space="preserve"><value>スプライト</value></data>
+  <data name="Screen_pal" xml:space="preserve"><value>パレット</value></data>
+  <data name="Screen_air" xml:space="preserve"><value>アニメ</value></data>
+  <data name="Screen_code" xml:space="preserve"><value>ステート</value></data>
+  <data name="Screen_cmd" xml:space="preserve"><value>コマンド</value></data>
+  <data name="Screen_snd" xml:space="preserve"><value>音声</value></data>
+  <data name="Screen_run" xml:space="preserve"><value>対戦設定</value></data>
+  <data name="Screen_dbg" xml:space="preserve"><value>デバッグ</value></data>
+  <data name="Screen_err" xml:space="preserve"><value>エラー解析</value></data>
+  <data name="Panel_Items" xml:space="preserve"><value>項目</value></data>
+  <data name="Panel_FormFields" xml:space="preserve"><value>入力欄</value></data>
+  <data name="Panel_Appearance" xml:space="preserve"><value>見た目</value></data>
+  <data name="Panel_Text" xml:space="preserve"><value>本文</value></data>
+  <data name="Panel_Checks" xml:space="preserve"><value>点検</value></data>
+  <data name="Panel_DefChecks" xml:space="preserve"><value>点検</value></data>
+  <data name="Panel_Sprites" xml:space="preserve"><value>スプライト</value></data>
+  <data name="Panel_Preview" xml:space="preserve"><value>絵</value></data>
+  <data name="Panel_Numbers" xml:space="preserve"><value>番号と軸</value></data>
+  <data name="Panel_Palettes" xml:space="preserve"><value>パレット一覧</value></data>
+  <data name="Panel_Adjust" xml:space="preserve"><value>色の調整</value></data>
+  <data name="Panel_Colors" xml:space="preserve"><value>256色</value></data>
+  <data name="Panel_Anims" xml:space="preserve"><value>アニメ一覧</value></data>
+  <data name="Panel_Anim" xml:space="preserve"><value>アニメ</value></data>
+  <data name="Panel_Frames" xml:space="preserve"><value>コマ</value></data>
+  <data name="Panel_Boxes" xml:space="preserve"><value>コマと判定</value></data>
+  <data name="Panel_States" xml:space="preserve"><value>ステート一覧</value></data>
+  <data name="Panel_Code" xml:space="preserve"><value>コード</value></data>
+  <data name="Panel_Controllers" xml:space="preserve"><value>コントローラー</value></data>
+  <data name="Panel_Problems" xml:space="preserve"><value>問題と補助ツール</value></data>
+  <data name="Panel_Commands" xml:space="preserve"><value>コマンド一覧</value></data>
+  <data name="Panel_Input" xml:space="preserve"><value>入力</value></data>
+  <data name="Panel_Priority" xml:space="preserve"><value>技が出る順</value></data>
+  <data name="Panel_SoundList" xml:space="preserve"><value>音声一覧</value></data>
+  <data name="Panel_Wave" xml:space="preserve"><value>波形</value></data>
+  <data name="Panel_UsedIn" xml:space="preserve"><value>使っている場所</value></data>
+  <data name="Panel_QuickVs" xml:space="preserve"><value>クイックVS</value></data>
+  <data name="Panel_AutoMatch" xml:space="preserve"><value>連続対戦</value></data>
+  <data name="Panel_Results" xml:space="preserve"><value>結果</value></data>
+  <data name="Panel_Lists" xml:space="preserve"><value>一覧</value></data>
+  <data name="Panel_Match" xml:space="preserve"><value>試合</value></data>
+  <data name="Panel_Variables" xml:space="preserve"><value>変数</value></data>
+  <data name="Panel_MatchLog" xml:space="preserve"><value>対戦履歴</value></data>
+  <data name="Panel_Errors" xml:space="preserve"><value>起きたエラー</value></data>
+  <data name="Panel_Location" xml:space="preserve"><value>発生個所</value></data>
+  <data name="Panel_Before" xml:space="preserve"><value>落ちる直前の状態</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>言語</value></data>
+  <data name="Settings_LanguageNote" xml:space="preserve"><value>選ぶとすぐに画面で確かめられます。キャラのファイルに書かれた名前やコメントは翻訳しません。</value></data>
+  <data name="Settings_Engines" xml:space="preserve"><value>MUGENの指定先</value></data>
+  <data name="Settings_AddEngine" xml:space="preserve"><value>MUGENを追加</value></data>
+  <data name="Settings_Remove" xml:space="preserve"><value>外す</value></data>
+  <data name="Settings_NoEngine" xml:space="preserve"><value>まだ登録していません。Winmugen.exe を選んでください。</value></data>
+  <data name="Settings_EngineSupported" xml:space="preserve"><value>対応済み</value></data>
+  <data name="Settings_EngineUnknown" xml:space="preserve"><value>起動と表示だけ</value></data>
+  <data name="Settings_EngineUnknownNote" xml:space="preserve"><value>未確認の版です。値の表示はできません。</value></data>
+  <data name="Settings_EngineMissing" xml:space="preserve"><value>見つかりません</value></data>
+  <data name="Settings_EngineFilter" xml:space="preserve"><value>実行ファイル</value></data>
+  <data name="Settings_Recording" xml:space="preserve"><value>試合の記録</value></data>
+  <data name="Settings_RecData" xml:space="preserve"><value>再現式</value></data>
+  <data name="Settings_RecFull" xml:space="preserve"><value>録画式</value></data>
+  <data name="Settings_RecNote" xml:space="preserve"><value>試合の途中でも変えられます。変数やステートなどの値は、どちらでも全フレームを残します。上限を超えたら、エラーのなかった古い記録から消します。記録中はデバッガーとしてMUGENに接続します。</value></data>
+  <data name="Settings_Close" xml:space="preserve"><value>閉じる</value></data>
+  <data name="Settings_SaveFailed" xml:space="preserve"><value>設定を保存できませんでした: {0}</value></data>
+  <data name="Setup_Search" xml:space="preserve"><value>キャラを検索</value></data>
+  <data name="Setup_Color" xml:space="preserve"><value>カラー</value></data>
+  <data name="Setup_Control" xml:space="preserve"><value>操作</value></data>
+  <data name="Setup_Human" xml:space="preserve"><value>人が操作</value></data>
+  <data name="Setup_Ai" xml:space="preserve"><value>AI</value></data>
+  <data name="Setup_Life" xml:space="preserve"><value>体力</value></data>
+  <data name="Setup_Power" xml:space="preserve"><value>パワー</value></data>
+  <data name="Setup_Stage" xml:space="preserve"><value>ステージ</value></data>
+  <data name="Setup_Rounds" xml:space="preserve"><value>先取する数</value></data>
+  <data name="Setup_RoundsDefault" xml:space="preserve"><value>指定しない（終わらせるまで続く）</value></data>
+  <data name="Setup_Default" xml:space="preserve"><value>既定</value></data>
+  <data name="Setup_Start" xml:space="preserve"><value>この設定で始める</value></data>
+  <data name="Setup_Loading" xml:space="preserve"><value>キャラを探しています…</value></data>
+  <data name="Setup_NeedEngine" xml:space="preserve"><value>先に、設定で使うMUGENを登録してください。</value></data>
+  <data name="Setup_OpenSettings" xml:space="preserve"><value>設定を開く</value></data>
+  <data name="Setup_NeedChoice" xml:space="preserve"><value>キャラ2人とステージを選んでください。</value></data>
+  <data name="Setup_BadNumber" xml:space="preserve"><value>体力は1以上、パワーは0以上の数字で入力してください。</value></data>
+  <data name="Setup_ReadFailed" xml:space="preserve"><value>キャラを読み取れませんでした: {0}</value></data>
+  <data name="Match_Idle" xml:space="preserve"><value>MUGENは動いていません。「MUGENを起動」を押すと、タイトル画面からモードを選べます。</value></data>
+  <data name="Match_Launch" xml:space="preserve"><value>MUGENを起動</value></data>
+  <data name="Match_Before" xml:space="preserve"><value>試合前</value></data>
+  <data name="Match_Starting" xml:space="preserve"><value>MUGENを起動しています…</value></data>
+  <data name="Match_Running" xml:space="preserve"><value>実行中</value></data>
+  <data name="Match_Error" xml:space="preserve"><value>エラー</value></data>
+  <data name="Match_Focused" xml:space="preserve"><value>MUGENを操作中です。ほかの場所を押すと戻ります。</value></data>
+  <data name="Match_ClickToPlay" xml:space="preserve"><value>画面を押すと、キーボードでMUGENを操作できます。</value></data>
+  <data name="Match_Stop" xml:space="preserve"><value>MUGENを終了</value></data>
+  <data name="Match_Again" xml:space="preserve"><value>前回のクイックVSをもう一度</value></data>
+  <data name="Match_Ended" xml:space="preserve"><value>MUGENが終了しました。</value></data>
+  <data name="Match_Crashed" xml:space="preserve"><value>MUGENが異常終了しました（終了コード {0:X8}）。</value></data>
+  <data name="Match_Dialog" xml:space="preserve"><value>MUGENがエラーを出しました: {0}</value></data>
+  <data name="Match_StartFailed" xml:space="preserve"><value>MUGENを起動できませんでした: {0}</value></data>
+  <data name="Match_ReadFailed" xml:space="preserve"><value>値を読み取れません: {0}</value></data>
+  <data name="Status_Frame" xml:space="preserve"><value>フレーム {0}　P1 stateno {1}</value></data>
+  <data name="Status_Engine" xml:space="preserve"><value>対象: {0}</value></data>
+  <data name="Status_NoEngine" xml:space="preserve"><value>対象: 未登録</value></data>
+  <data name="Error_Unexpected" xml:space="preserve"><value>予期しない問題が起きました: {0}</value></data>
+  <data name="Match_Pause" xml:space="preserve"><value>一時停止</value></data>
+  <data name="Match_Resume" xml:space="preserve"><value>再開</value></data>
+  <data name="Match_Paused" xml:space="preserve"><value>停止中</value></data>
+  <data name="Match_Step" xml:space="preserve"><value>1F進める</value></data>
+  <data name="Match_Speed" xml:space="preserve"><value>速度</value></data>
+  <data name="Match_DebugText" xml:space="preserve"><value>デバッグ表示</value></data>
+  <data name="Match_Boxes" xml:space="preserve"><value>判定の表示</value></data>
+  <data name="Match_ControlFailed" xml:space="preserve"><value>MUGENを操作できません: {0}</value></data>
+  <data name="Speed_Fast" xml:space="preserve"><value>高速</value></data>
+  <data name="Speed_Normal" xml:space="preserve"><value>等速</value></data>
+  <data name="Speed_Quarter" xml:space="preserve"><value>0.25秒ごとに1F</value></data>
+  <data name="Speed_Half" xml:space="preserve"><value>0.5秒ごとに1F</value></data>
+  <data name="Speed_Second" xml:space="preserve"><value>1秒ごとに1F</value></data>
+  <data name="Lists_Player" xml:space="preserve"><value>player</value></data>
+  <data name="Lists_Explod" xml:space="preserve"><value>explod</value></data>
+  <data name="Lists_Projectile" xml:space="preserve"><value>projectile</value></data>
+  <data name="Lists_Conditions" xml:space="preserve"><value>条件停止</value></data>
+  <data name="Lists_ParentId" xml:space="preserve"><value>親id</value></data>
+  <data name="Lists_Name" xml:space="preserve"><value>名前</value></data>
+  <data name="Lists_Remaining" xml:space="preserve"><value>残り</value></data>
+  <data name="Lists_NoMatch" xml:space="preserve"><value>試合が始まると表示します。</value></data>
+  <data name="Lists_Empty" xml:space="preserve"><value>このフレームにはありません。</value></data>
+  <data name="Cond_None" xml:space="preserve"><value>条件はありません。加えた条件が成り立った瞬間に、試合を止めます。</value></data>
+  <data name="Cond_Target" xml:space="preserve"><value>対象</value></data>
+  <data name="Cond_Trigger" xml:space="preserve"><value>値</value></data>
+  <data name="Cond_Compare" xml:space="preserve"><value>比べ方</value></data>
+  <data name="Cond_Add" xml:space="preserve"><value>条件を追加</value></data>
+  <data name="Cond_Remove" xml:space="preserve"><value>削除</value></data>
+  <data name="Cond_Bad" xml:space="preserve"><value>正しい条件にしてください。「&amp;」は整数、大小は数字で比べます。</value></data>
+  <data name="Cond_Note" xml:space="preserve"><value>(0) の付いた値は、番号を書き換えて使います。command はコマンドの名前 (QCF_x)、hitdefattr は属性 (S, NA) と比べます。「&amp;」は、指定したビットのどれかが立っている時に成り立ちます。</value></data>
+  <data name="Vars_All" xml:space="preserve"><value>すべて</value></data>
+  <data name="Vars_Watch" xml:space="preserve"><value>監視</value></data>
+  <data name="Vars_WatchAdd" xml:space="preserve"><value>監視に追加</value></data>
+  <data name="Vars_WatchRemove" xml:space="preserve"><value>監視から外す</value></data>
+  <data name="Vars_WatchNone" xml:space="preserve"><value>上の欄で値を選ぶか、numhelper(4242) のように書いて追加します。ほかの一覧の値は、右クリックでも追加できます。</value></data>
+  <data name="Vars_WatchNote" xml:space="preserve"><value>(0) の付いた値は、番号を書き換えて使います。外す時は、値を右クリックします。</value></data>
+  <data name="Cond_BadName" xml:space="preserve"><value>「{0}」は監視できない名前です。一覧から選ぶか、numhelper(4242) のように書いてください。</value></data>
+  <data name="Vars_Used" xml:space="preserve"><value>使用中</value></data>
+  <data name="Vars_Changed" xml:space="preserve"><value>変化した値</value></data>
+  <data name="Vars_Binary" xml:space="preserve"><value>2進数</value></data>
+  <data name="Log_Launched" xml:space="preserve"><value>MUGENを起動しました。</value></data>
+  <data name="Log_Match" xml:space="preserve"><value>試合開始　{0}　対　{1}</value></data>
+  <data name="Log_Round" xml:space="preserve"><value>Round {0} 開始</value></data>
+  <data name="Log_RoundEnd" xml:space="preserve"><value>{0}F　Round {1} 終了　P1 life {2}　P2 life {3}</value></data>
+  <data name="Log_Damage" xml:space="preserve"><value>{0}F　{1} が {2} に命中　damage {3}（life {4} → {5}）</value></data>
+  <data name="Log_DamageUnknown" xml:space="preserve"><value>{0}F　{1} がダメージを受けた　damage {2}（life {3} → {4}）</value></data>
+  <data name="Log_Stopped" xml:space="preserve"><value>{0}F　条件で停止　{1}</value></data>
+  <data name="Log_LastState" xml:space="preserve"><value>直前の状態　{0}F　{1}　stateno {2}（前 {3}）　anim {4}</value></data>
+  <data name="Panel_Cause" xml:space="preserve"><value>原因の行</value></data>
+  <data name="Panel_Others" xml:space="preserve"><value>MUGENの文面と候補</value></data>
+  <data name="Settings_Errors" xml:space="preserve"><value>エラーの場所</value></data>
+  <data name="Settings_FindErrors" xml:space="preserve"><value>MUGENが落ちた時や固まった時に、原因のステートと行を調べる</value></data>
+  <data name="Settings_FindErrorsNote" xml:space="preserve"><value>デバッガーとしてMUGENに接続します。x32dbgなど、ほかのデバッガーを使う時は切ってください。</value></data>
+  <data name="Match_ShowError" xml:space="preserve"><value>原因を見る</value></data>
+  <data name="Match_WatchFailed" xml:space="preserve"><value>エラーの場所の特定と条件停止を使えません。ほかのデバッガーを閉じてください: {0}</value></data>
+  <data name="Err_Crash" xml:space="preserve"><value>不正終了</value></data>
+  <data name="Err_ErrorDialog" xml:space="preserve"><value>エラー画面</value></data>
+  <data name="Err_LoadError" xml:space="preserve"><value>読み込みエラー</value></data>
+  <data name="Err_Freeze" xml:space="preserve"><value>固まる</value></data>
+  <data name="Err_QuietExit" xml:space="preserve"><value>突然の終了</value></data>
+  <data name="Err_Warning" xml:space="preserve"><value>警告</value></data>
+  <data name="Err_When" xml:space="preserve"><value>{0}回目の起動　{1}F</value></data>
+  <data name="Err_WhenLoading" xml:space="preserve"><value>{0}回目の起動　試合の前</value></data>
+  <data name="Err_Times" xml:space="preserve"><value>　{0}回</value></data>
+  <data name="Err_Certain" xml:space="preserve"><value>確定</value></data>
+  <data name="Err_Unknown" xml:space="preserve"><value>不明</value></data>
+  <data name="Err_Candidates" xml:space="preserve"><value>候補 {0}件</value></data>
+  <data name="Err_NoSite" xml:space="preserve"><value>場所は不明</value></data>
+  <data name="Err_Place" xml:space="preserve"><value>{0} {1}行</value></data>
+  <data name="Err_Line" xml:space="preserve"><value>{0}行</value></data>
+  <data name="Err_Nth" xml:space="preserve"><value>{0}番目　{1}</value></data>
+  <data name="Err_Character" xml:space="preserve"><value>キャラ</value></data>
+  <data name="Err_State" xml:space="preserve"><value>ステート</value></data>
+  <data name="Err_Controller" xml:space="preserve"><value>コントローラー</value></data>
+  <data name="Err_Header" xml:space="preserve"><value>見出し</value></data>
+  <data name="Err_Actor" xml:space="preserve"><value>実行していたキャラ</value></data>
+  <data name="Err_Fix" xml:space="preserve"><value>直し方</value></data>
+  <data name="Err_Clear" xml:space="preserve"><value>消去</value></data>
+  <data name="Err_ShowWarnings" xml:space="preserve"><value>警告も表示</value></data>
+  <data name="Err_Empty" xml:space="preserve"><value>エラーは起きていません。MUGENが落ちた時、固まった時、エラーを出した時に、ここへ加わります。</value></data>
+  <data name="Err_NotSelected" xml:space="preserve"><value>エラーを選んでください</value></data>
+  <data name="Err_OpenLine" xml:space="preserve"><value>この行を開く</value></data>
+  <data name="Err_OpenFolder" xml:space="preserve"><value>ファイルの場所を開く</value></data>
+  <data name="Err_Replay" xml:space="preserve"><value>直前の試合を見る</value></data>
+  <data name="Err_Precise" xml:space="preserve"><value>精密モードで再試合</value></data>
+  <data name="Err_PreciseNote" xml:space="preserve"><value>コントローラーを1つ実行するたびに場所を控えます。動きは遅くなりますが、もう一度落ちれば行までわかる見込みです。</value></data>
+  <data name="Err_Copy" xml:space="preserve"><value>内容をコピー</value></data>
+  <data name="Err_CopyFailed" xml:space="preserve"><value>コピーできませんでした: {0}</value></data>
+  <data name="Err_CandidateNote" xml:space="preserve"><value>落ちた時の手がかりが壊れていて、行を1つに決められません。危険な書き方と直前のステートから候補を挙げています。</value></data>
+  <data name="Err_CandidateLoading" xml:space="preserve"><value>同じ見出しが並んでいるなどの理由で、場所を1つに決められません。見込みの高い順に候補を挙げています。</value></data>
+  <data name="Err_Borrowed" xml:space="preserve"><value>相手のステートを実行していました。原因は、そのステートを書いた側のファイルにあります。</value></data>
+  <data name="Err_Frame" xml:space="preserve"><value>フレーム</value></data>
+  <data name="Err_Event" xml:space="preserve"><value>出来事</value></data>
+  <data name="Err_And" xml:space="preserve"><value>、</value></data>
+  <data name="Err_BeforeMatch" xml:space="preserve"><value>試合が始まる前のエラーです</value></data>
+  <data name="Err_NoHistory" xml:space="preserve"><value>記録がありません</value></data>
+  <data name="Err_StateChanged" xml:space="preserve"><value>ステート {0} → {1}</value></data>
+  <data name="Err_StateTaken" xml:space="preserve"><value>ステートを奪われた</value></data>
+  <data name="Err_StateReturned" xml:space="preserve"><value>自分のステートに戻った</value></data>
+  <data name="Err_NoLine" xml:space="preserve"><value>行は決まりません。ファイル全体か、書かれていない項目が原因です。</value></data>
+  <data name="Err_FileChanged" xml:space="preserve"><value>その行がありません。エラーのあとでファイルが変わっています。</value></data>
+  <data name="Err_EngineText" xml:space="preserve"><value>MUGENの文面</value></data>
+  <data name="Err_AllCandidates" xml:space="preserve"><value>候補</value></data>
+  <data name="Err_Related" xml:space="preserve"><value>関係する場所</value></data>
+  <data name="Why_def.missing" xml:space="preserve"><value>{0} が書かれていません。</value></data>
+  <data name="Fix_def.missing" xml:space="preserve"><value>DEFファイルに {0} を加えます。</value></data>
+  <data name="Why_def.quote" xml:space="preserve"><value>{0} の値が " で囲まれていません。</value></data>
+  <data name="Fix_def.quote" xml:space="preserve"><value>値を " " で囲みます。</value></data>
+  <data name="Why_def.number" xml:space="preserve"><value>{0} が半角数字で始まっていません。</value></data>
+  <data name="Fix_def.number" xml:space="preserve"><value>半角数字で書きます。</value></data>
+  <data name="Why_file.missing" xml:space="preserve"><value>{0} が見つかりません。</value></data>
+  <data name="Fix_file.missing" xml:space="preserve"><value>ファイルの名前と場所を確かめます。使わない項目なら行ごと消します。</value></data>
+  <data name="Why_air.empty" xml:space="preserve"><value>アニメ {0} に絵が1枚もありません。使うと落ちます。</value></data>
+  <data name="Fix_air.empty" xml:space="preserve"><value>絵を1枚以上加えます。見せたくない時は、絵の番号を -1 にします。</value></data>
+  <data name="Why_line.long" xml:space="preserve"><value>1行が {0} 文字あります。256文字目から先は無視されます。</value></data>
+  <data name="Fix_line.long" xml:space="preserve"><value>条件を複数の行に分けます。</value></data>
+  <data name="Why_head.long" xml:space="preserve"><value>[Statedef] の見出しが {0} 文字あります。64文字を超えると、余りがMUGENのメモリを壊します。</value></data>
+  <data name="Fix_head.long" xml:space="preserve"><value>見出しを64文字以内にします。</value></data>
+  <data name="Why_cmd.many" xml:space="preserve"><value>コマンド名の種類が多すぎます（{0}）。</value></data>
+  <data name="Fix_cmd.many" xml:space="preserve"><value>使っていないコマンドを消すか、同じ名前にまとめます。</value></data>
+  <data name="Why_state.many" xml:space="preserve"><value>ステート {0} のコントローラーが512個を超えています。</value></data>
+  <data name="Fix_state.many" xml:space="preserve"><value>コントローラーを減らすか、別のステートに分けます。</value></data>
+  <data name="Why_state.dup" xml:space="preserve"><value>ステート {0} は {1} の {2}行にもあり、こちらは無視されます。</value></data>
+  <data name="Fix_state.dup" xml:space="preserve"><value>どちらかを消すか、番号を変えます。</value></data>
+  <data name="Why_state.52" xml:space="preserve"><value>52番の physics が A になっています。着地をくり返して固まります。</value></data>
+  <data name="Fix_state.52" xml:space="preserve"><value>physics を S か N にします。</value></data>
+  <data name="Why_state.140" xml:space="preserve"><value>140番の type が L になっています。同じステートをくり返して固まります。</value></data>
+  <data name="Fix_state.140" xml:space="preserve"><value>type を U、S、C のどれかにします。</value></data>
+  <data name="Why_anim.missing" xml:space="preserve"><value>アニメ {0} がありません。</value></data>
+  <data name="Fix_anim.missing" xml:space="preserve"><value>番号を確かめるか、アニメを作ります。相手のアニメを使うなら ChangeAnim2 にします。</value></data>
+  <data name="Why_need.attr" xml:space="preserve"><value>{0} に {1} がありません。エラーは出ず、当たりません。</value></data>
+  <data name="Fix_need.attr" xml:space="preserve"><value>{1} を加えます。</value></data>
+  <data name="Why_need" xml:space="preserve"><value>{0} に {1} がありません。</value></data>
+  <data name="Fix_need" xml:space="preserve"><value>{1} を加えます。</value></data>
+  <data name="Why_need.v" xml:space="preserve"><value>{0} に v か fv がなく、value が読まれません。</value></data>
+  <data name="Fix_need.v" xml:space="preserve"><value>v = 番号 か fv = 番号 を加えます。</value></data>
+  <data name="Why_gone" xml:space="preserve"><value>{1}行の DestroySelf で消えたあとに、{0} を出しています。</value></data>
+  <data name="Fix_gone" xml:space="preserve"><value>DestroySelf を、ステートの最後に移します。</value></data>
+  <data name="Why_target" xml:space="preserve"><value>対象を2体以上つかんでいる時に target を参照すると、処理が終わらなくなります。</value></data>
+  <data name="Fix_target" xml:space="preserve"><value>条件に NumTarget = 1 を加えるか、値を変数に入れてから使います。</value></data>
+  <data name="Why_redirect" xml:space="preserve"><value>{0} の参照の ( ) に、数字以外があります。省略された項目を決めるために読み直す時に落ちます。</value></data>
+  <data name="Fix_redirect" xml:space="preserve"><value>( ) の中を数字か変数に置き換えます。{1} も書けば防げます。</value></data>
+  <data name="Why_redirect.fixed" xml:space="preserve"><value>{0} の参照の ( ) に、数字以外があります。</value></data>
+  <data name="Fix_redirect.fixed" xml:space="preserve"><value>( ) の中を数字か変数に置き換えます。</value></data>
+  <data name="Why_snap" xml:space="preserve"><value>snap に式があり、Shift+F4 を押すと固まります。</value></data>
+  <data name="Fix_snap" xml:space="preserve"><value>数字だけにします。</value></data>
+  <data name="Why_team" xml:space="preserve"><value>TeamMode の値の直後に記号があります。</value></data>
+  <data name="Fix_team" xml:space="preserve"><value>値の後ろに半角スペースを入れます。</value></data>
+  <data name="Why_elem" xml:space="preserve"><value>AnimElemTime(0) は使えません。コマは1から数えます。</value></data>
+  <data name="Fix_elem" xml:space="preserve"><value>1以上のコマ番号にします。</value></data>
+  <data name="Why_proj" xml:space="preserve"><value>ProjContact、ProjHit、ProjGuarded の後ろに比較がありません。</value></data>
+  <data name="Fix_proj" xml:space="preserve"><value>後ろに = 1 を加えます。</value></data>
+  <data name="Why_mod" xml:space="preserve"><value>小数に % を使っています。</value></data>
+  <data name="Fix_mod" xml:space="preserve"><value>整数にしてから使います。例: floor(値) % 2</value></data>
+  <data name="Why_var.case" xml:space="preserve"><value>var( ) と fvar( ) の先頭を大文字にすると読み込めません。</value></data>
+  <data name="Fix_var.case" xml:space="preserve"><value>小文字の var か fvar にします。</value></data>
+  <data name="Why_mem" xml:space="preserve"><value>%n で、MUGENのメモリを書き換えています。</value></data>
+  <data name="Fix_mem" xml:space="preserve"><value>意図したものでなければ消します。</value></data>
+  <data name="Why_fmt.s" xml:space="preserve"><value>%s に数値を渡しています。%s は文字列用なので、数値を住所とみなして読みに行き、落ちます。</value></data>
+  <data name="Fix_fmt.s" xml:space="preserve"><value>整数なら %d、小数なら %f に変えます。</value></data>
+  <data name="Why_fmt.wide" xml:space="preserve"><value>表示の幅が大きすぎて、MUGENのメモリを壊します。</value></data>
+  <data name="Fix_fmt.wide" xml:space="preserve"><value>幅を小さくします。</value></data>
+  <data name="Why_fmt.close" xml:space="preserve"><value>文字列が " で正しく閉じられていません。</value></data>
+  <data name="Fix_fmt.close" xml:space="preserve"><value>text の値を " " で囲みます。閉じる " の直前に \\ を置かないようにします。</value></data>
+  <data name="Why_fmt.few" xml:space="preserve"><value>text の % が {0}個あるのに、params は {1}個です。</value></data>
+  <data name="Fix_fmt.few" xml:space="preserve"><value>params を {0}個にします。文字としての % は %% と書きます。</value></data>
+  <data name="Why_loop" xml:space="preserve"><value>ステート {0} から {1} へ移り、同じフレームの中で元に戻り続けています。</value></data>
+  <data name="Fix_loop" xml:space="preserve"><value>どれか1つの ChangeState に、Time &gt; 0 などの条件を加えます。</value></data>
+  <data name="Why_run.crash" xml:space="preserve"><value>この {0} を実行している時に落ちました。既知の書き方の間違いは見つかりません。</value></data>
+  <data name="Fix_run.crash" xml:space="preserve"><value>値の式、アニメやステートの番号、参照先がいるかを確かめます。</value></data>
+  <data name="Why_run.error" xml:space="preserve"><value>この {0} を実行している時に、MUGENがエラーを出しました。</value></data>
+  <data name="Fix_run.error" xml:space="preserve"><value>MUGENの文面と、値を確かめます。</value></data>
+  <data name="Why_run.freeze" xml:space="preserve"><value>この {0} を実行したまま、処理が終わっていません。</value></data>
+  <data name="Fix_run.freeze" xml:space="preserve"><value>値の式と参照先を確かめます。</value></data>
+  <data name="Why_type.unknown" xml:space="preserve"><value>{0} というコントローラーはありません。</value></data>
+  <data name="Fix_type.unknown" xml:space="preserve"><value>type の綴りを確かめます。</value></data>
+  <data name="Why_trigger.unknown" xml:space="preserve"><value>{0} というトリガーはありません。</value></data>
+  <data name="Fix_trigger.unknown" xml:space="preserve"><value>綴りを確かめます。</value></data>
+  <data name="Why_parenthesis" xml:space="preserve"><value>かっこが閉じていません: {0}</value></data>
+  <data name="Fix_parenthesis" xml:space="preserve"><value>( と ) の数をそろえます。</value></data>
+  <data name="Why_value.invalid" xml:space="preserve"><value>{0} は、ここでは使えない値です。</value></data>
+  <data name="Fix_value.invalid" xml:space="preserve"><value>項目に使える値を確かめます。</value></data>
+  <data name="Why_expression" xml:space="preserve"><value>式を計算できません。</value></data>
+  <data name="Fix_expression" xml:space="preserve"><value>かっこや記号の並びを確かめます。</value></data>
+  <data name="Why_array" xml:space="preserve"><value>MUGENの内部の配列の範囲を超えました。</value></data>
+  <data name="Fix_array" xml:space="preserve"><value>番号や数が大きすぎないか確かめます。</value></data>
+  <data name="Why_cache" xml:space="preserve"><value>キャラの種類が、MUGENの設定で読み込める数を超えています。</value></data>
+  <data name="Fix_cache" xml:space="preserve"><value>data\mugen.cfg の PlayerCache を増やします。</value></data>
+  <data name="Why_memory" xml:space="preserve"><value>MUGENが使えるメモリが足りなくなりました。ファイルの書き方の間違いではありません。</value></data>
+  <data name="Fix_memory" xml:space="preserve"><value>絵の大きいキャラやステージを減らすか、4GBパッチを当てた Winmugen.exe を使います。</value></data>
+  <data name="Why_char.missing" xml:space="preserve"><value>{0} が見つかりません。</value></data>
+  <data name="Fix_char.missing" xml:space="preserve"><value>フォルダー名と、その中のDEFファイルの名前を確かめます。</value></data>
+  <data name="Why_load.crash" xml:space="preserve"><value>ここを読み込んでいる時に落ちました。</value></data>
+  <data name="Fix_load.crash" xml:space="preserve"><value>この部分の書き方を確かめます。</value></data>
+  <data name="Why_unreadable" xml:space="preserve"><value>この {0} を読み込めませんでした。</value></data>
+  <data name="Fix_unreadable" xml:space="preserve"><value>項目の名前と値を確かめます。</value></data>
+  <data name="Why_unknown" xml:space="preserve"><value>原因の見当がつきません。</value></data>
+  <data name="Fix_unknown" xml:space="preserve"><value>MUGENの文面と、直前の状態を手がかりにしてください。</value></data>
+  <data name="Why_warn.redirect" xml:space="preserve"><value>いない相手を参照しています: {0}。値は 0 になります。</value></data>
+  <data name="Fix_warn.redirect" xml:space="preserve"><value>前の行に、相手がいることを確かめる条件を加えます。例: NumHelper(番号) &gt; 0、NumTarget &gt; 0</value></data>
+  <data name="Why_warn.state" xml:space="preserve"><value>ステート {0} がありません。</value></data>
+  <data name="Fix_warn.state" xml:space="preserve"><value>番号を確かめるか、ステートを作ります。</value></data>
+  <data name="Why_warn.zero" xml:space="preserve"><value>0 で割っています。</value></data>
+  <data name="Fix_warn.zero" xml:space="preserve"><value>前の行に、割る数が 0 でない条件を加えます。</value></data>
+  <data name="Why_warn.var" xml:space="preserve"><value>変数の番号が範囲の外です。</value></data>
+  <data name="Fix_warn.var" xml:space="preserve"><value>var は 0～59、fvar は 0～39、sysvar と sysfvar は 0～4 です。</value></data>
+  <data name="Why_warn.truncated" xml:space="preserve"><value>整数が必要な所に、小数を渡しています。小数点以下は切り捨てられます。</value></data>
+  <data name="Fix_warn.truncated" xml:space="preserve"><value>floor( ) や ceil( ) で整数にします。</value></data>
+  <data name="Why_warn.negative" xml:space="preserve"><value>負の値は使えません。</value></data>
+  <data name="Fix_warn.negative" xml:space="preserve"><value>0 以上の値にします。</value></data>
+  <data name="Why_warn.illegal" xml:space="preserve"><value>使えない値です。</value></data>
+  <data name="Fix_warn.illegal" xml:space="preserve"><value>項目に使える値を確かめます。</value></data>
+  <data name="Why_warn.other" xml:space="preserve"><value>MUGENが警告を出しています。</value></data>
+  <data name="Fix_warn.other" xml:space="preserve"><value>MUGENの文面を確かめます。</value></data>
+  <data name="Panel_Recordings" xml:space="preserve"><value>試合の記録</value></data>
+  <data name="Replay_Play" xml:space="preserve"><value>再生</value></data>
+  <data name="Replay_Stop" xml:space="preserve"><value>停止</value></data>
+  <data name="Replay_Back" xml:space="preserve"><value>1F戻す</value></data>
+  <data name="Replay_Close" xml:space="preserve"><value>再生を終わる</value></data>
+  <data name="Replay_Choose" xml:space="preserve"><value>記録を選ぶ</value></data>
+  <data name="Replay_StopAndWatch" xml:space="preserve"><value>試合を止めて記録を見る</value></data>
+  <data name="Replay_WatchLast" xml:space="preserve"><value>前の試合の記録を見る</value></data>
+  <data name="Replay_GoTo" xml:space="preserve"><value>番号を入れてEnterを押すと、そのフレームへ移ります</value></data>
+  <data name="Replay_Length" xml:space="preserve"><value>/ {0}F　（{1}:{2:00}）</value></data>
+  <data name="Replay_Analyzing" xml:space="preserve"><value>目印を調べています…</value></data>
+  <data name="Replay_Legend" xml:space="preserve"><value>帯: 選んだキャラのステート　赤: 命中　緑: ヘルパー出現　橙: エラー。変数を押すとグラフになります。マウスのホイールで拡大と縮小、右ボタンで引くかShift+ホイールで左右に動きます。</value></data>
+  <data name="Replay_ProblemFrame" xml:space="preserve"><value>落ちた（止まった）時の値です。このフレームは処理の途中なので、画面は1つ前のものです。</value></data>
+  <data name="Replay_NoScreens" xml:space="preserve"><value>この記録は前の版の「値だけ」なので、画面がありません。値だけを見られます。</value></data>
+  <data name="Replay_NoScreenYet" xml:space="preserve"><value>この時の画面は記録されていません。</value></data>
+  <data name="Replay_OpenFailed" xml:space="preserve"><value>記録を開けませんでした: {0}</value></data>
+  <data name="Find_Hit" xml:space="preserve"><value>命中</value></data>
+  <data name="Find_State" xml:space="preserve"><value>ステートの変化</value></data>
+  <data name="Find_Helper" xml:space="preserve"><value>ヘルパー出現</value></data>
+  <data name="Find_Problem" xml:space="preserve"><value>エラー</value></data>
+  <data name="Find_Condition" xml:space="preserve"><value>条件で探した結果</value></data>
+  <data name="Find_Variable" xml:space="preserve"><value>グラフの変数の変化</value></data>
+  <data name="Find_Previous" xml:space="preserve"><value>前を探す</value></data>
+  <data name="Find_Next" xml:space="preserve"><value>次を探す</value></data>
+  <data name="Find_None" xml:space="preserve"><value>見つかりませんでした。</value></data>
+  <data name="Find_NoCondition" xml:space="preserve"><value>先に「条件で探す」の欄で探してください。</value></data>
+  <data name="Find_NoVariable" xml:space="preserve"><value>先に変数を押して、グラフに出してください。</value></data>
+  <data name="Rec_Watch" xml:space="preserve"><value>記録を見る</value></data>
+  <data name="Rec_Keep" xml:space="preserve"><value>残す</value></data>
+  <data name="Rec_Unkeep" xml:space="preserve"><value>残す印を外す</value></data>
+  <data name="Rec_KeepNote" xml:space="preserve"><value>残す印を付けた記録は、容量の上限を超えても自動で消しません</value></data>
+  <data name="Rec_Kept" xml:space="preserve"><value>残す</value></data>
+  <data name="Rec_Delete" xml:space="preserve"><value>削除</value></data>
+  <data name="Rec_OpenFile" xml:space="preserve"><value>ファイルから開く…</value></data>
+  <data name="Rec_OpenFolder" xml:space="preserve"><value>フォルダーを開く</value></data>
+  <data name="Rec_Empty" xml:space="preserve"><value>記録はまだありません。試合中に「記録開始」か{0}を押すと、試合がここに並びます。いつも最初から記録するには、上で方式を選びます。</value></data>
+  <data name="Rec_Usage" xml:space="preserve"><value>使用量 {0:0.0} / {1} MB。上限を超えると、エラーのなかった古い記録から消します。上限の変更とまとめての消去は、設定でできます。</value></data>
+  <data name="Rec_ValuesOnly" xml:space="preserve"><value>値だけ</value></data>
+  <data name="Rec_ConfirmDelete" xml:space="preserve"><value>この記録を削除しますか？ 元に戻せません。
+
+{0}
+{1}</value></data>
+  <data name="Rec_DeleteFailed" xml:space="preserve"><value>削除できませんでした。記録中の試合は、MUGENを終わらせてから削除してください。</value></data>
+  <data name="Rec_Filter" xml:space="preserve"><value>試合の記録</value></data>
+  <data name="Rec_StateOff" xml:space="preserve"><value>記録していません（{0}でも始められます）</value></data>
+  <data name="Rec_StateWaiting" xml:space="preserve"><value>試合が始まると記録します</value></data>
+  <data name="Rec_DiskLow" xml:space="preserve"><value>空き容量が1GBを切ったため、記録をやめました。それまでの記録は残っています。</value></data>
+  <data name="Rec_WriteFailed" xml:space="preserve"><value>記録を書き込めないため、やめました。それまでの記録は残っています: {0}</value></data>
+  <data name="Err_ReplayNote" xml:space="preserve"><value>この試合の記録を、エラーが起きた時から見ます。記録がない時は押せません。試合の欄で「記録: 再現式」か「記録: 録画式」を選んでからMUGENを起動すると残ります。</value></data>
+  <data name="Settings_RecLimit" xml:space="preserve"><value>使う容量の上限</value></data>
+  <data name="Settings_RecPlace" xml:space="preserve"><value>記録の場所</value></data>
+  <data name="Settings_RecChange" xml:space="preserve"><value>変更…</value></data>
+  <data name="Rec_ChooseNone" xml:space="preserve"><value>記録しない</value></data>
+  <data name="Rec_ChooseValues" xml:space="preserve"><value>再現式</value></data>
+  <data name="Rec_ChooseFull" xml:space="preserve"><value>録画式(試合のみ)</value></data>
+  <data name="Rec_StateOn" xml:space="preserve"><value>記録中です（{0}でも終えられます）</value></data>
+  <data name="Match_NeedsFront" xml:space="preserve"><value>MUGENは、一度前面に出るまで読み込みを続けられません。このアプリの窓を押すと続きます。</value></data>
+  <data name="Tool_SaveRematchNote" xml:space="preserve"><value>変更したファイルをすべて保存し、MUGENを起動し直して前回のクイックVSを始めます</value></data>
+  <data name="Code_Empty" xml:space="preserve"><value>キャラを開くと、ここにコードが出ます。</value></data>
+  <data name="Code_OpenCharacter" xml:space="preserve"><value>キャラを開く</value></data>
+  <data name="Code_CloseCharacter" xml:space="preserve"><value>キャラを閉じる</value></data>
+  <data name="Code_Filter" xml:space="preserve"><value>キャラの定義</value></data>
+  <data name="Code_Reading" xml:space="preserve"><value>読んでいます…</value></data>
+  <data name="Code_Find" xml:space="preserve"><value>検索</value></data>
+  <data name="Code_Replace" xml:space="preserve"><value>置換</value></data>
+  <data name="Code_Previous" xml:space="preserve"><value>前を検索</value></data>
+  <data name="Code_Next" xml:space="preserve"><value>次を検索</value></data>
+  <data name="Code_ReplaceOne" xml:space="preserve"><value>1つ置換</value></data>
+  <data name="Code_ReplaceAll" xml:space="preserve"><value>すべて置換</value></data>
+  <data name="Code_AllFiles" xml:space="preserve"><value>全ファイル</value></data>
+  <data name="Code_Found" xml:space="preserve"><value>{0}件</value></data>
+  <data name="Code_FoundMany" xml:space="preserve"><value>{0}件以上</value></data>
+  <data name="Code_Replaced" xml:space="preserve"><value>{0}件を置き換えました</value></data>
+  <data name="Code_ConfirmReplace" xml:space="preserve"><value>{0}個のファイルの {1}件を置き換えます。よろしいですか。保存するまでファイルは変わりません。</value></data>
+  <data name="Code_Follow" xml:space="preserve"><value>実行中のステートを追う</value></data>
+  <data name="Code_FollowNote" xml:space="preserve"><value>実行中、または再生中のステートへ自動で移ります。コードを押すか書き始めると切れます。</value></data>
+  <data name="Code_Shared" xml:space="preserve"><value>MUGENの data にある、ほかのキャラも使うファイルです。ここでは変更できません。</value></data>
+  <data name="Code_OpenFailed" xml:space="preserve"><value>{0} を開けませんでした: {1}</value></data>
+  <data name="Code_SaveFailed" xml:space="preserve"><value>{0} を保存できませんでした。元のファイルは変わっていません: {1}</value></data>
+  <data name="Code_CannotEncode" xml:space="preserve"><value>{0} の {1}行にある「{2}」は、{3} では保存できません。別の文字コードを選ぶか、閉じてその行を直してください。</value></data>
+  <data name="Code_ConfirmOverwrite" xml:space="preserve"><value>{0} は、開いたあとにほかのソフトで変更されています。上書きしますか。今のファイルはバックアップに残ります。</value></data>
+  <data name="Code_ConfirmReload" xml:space="preserve"><value>{0} がほかのソフトで変更されました。読み直しますか。読み直すと、ここでの変更は「元に戻す」で取り戻せます。</value></data>
+  <data name="Code_ConfirmClose" xml:space="preserve"><value>保存していない変更があります: {0}
+
+保存しますか。</value></data>
+  <data name="Code_FoldAll" xml:space="preserve"><value>ステートをすべて折りたたむ</value></data>
+  <data name="Code_FoldOthers" xml:space="preserve"><value>今のステート以外を折りたたむ</value></data>
+  <data name="Code_Unfold" xml:space="preserve"><value>すべて開く</value></data>
+  <data name="Edit_Redo" xml:space="preserve"><value>やり直す</value></data>
+  <data name="Edit_Cut" xml:space="preserve"><value>切り取り</value></data>
+  <data name="Edit_Copy" xml:space="preserve"><value>コピー</value></data>
+  <data name="Edit_Paste" xml:space="preserve"><value>貼り付け</value></data>
+  <data name="Edit_SelectAll" xml:space="preserve"><value>すべて選択</value></data>
+  <data name="Edit_Find" xml:space="preserve"><value>検索と置換</value></data>
+  <data name="Edit_Comment" xml:space="preserve"><value>注釈にする／戻す</value></data>
+  <data name="States_Filter" xml:space="preserve"><value>絞り込み</value></data>
+  <data name="States_Ignored" xml:space="preserve"><value>同じ番号のステートを先に読むため、使われません。</value></data>
+  <data name="States_InMatch" xml:space="preserve"><value>MUGENが読み込んだキャラ</value></data>
+  <data name="States_Recent" xml:space="preserve"><value>最近開いたキャラ</value></data>
+  <data name="Aid_Template" xml:space="preserve"><value>定型文の挿入</value></data>
+  <data name="Aid_Variables" xml:space="preserve"><value>使用中の変数</value></data>
+  <data name="Aid_References" xml:space="preserve"><value>参照を検索</value></data>
+  <data name="Aid_PalFx" xml:space="preserve"><value>PalFX編集</value></data>
+  <data name="Aid_Throw" xml:space="preserve"><value>投げの作成</value></data>
+  <data name="Aid_NeedsSprites" xml:space="preserve"><value>絵を使うため、スプライトの画面と一緒に作ります</value></data>
+  <data name="Aid_Checking" xml:space="preserve"><value>点検しています…</value></data>
+  <data name="Aid_Summary" xml:space="preserve"><value>間違い {0}件　注意 {1}件</value></data>
+  <data name="Aid_OnlyErrors" xml:space="preserve"><value>間違いだけ</value></data>
+  <data name="Aid_OnlyErrorsNote" xml:space="preserve"><value>「注意」は、正しく動いているキャラにもよくある書き方です</value></data>
+  <data name="Template_Number" xml:space="preserve"><value>ステート番号</value></data>
+  <data name="Template_Insert" xml:space="preserve"><value>挿入</value></data>
+  <data name="Template_Name" xml:space="preserve"><value>定型文の名前</value></data>
+  <data name="Template_Register" xml:space="preserve"><value>選択範囲を定型文に登録</value></data>
+  <data name="Template_NeedSelection" xml:space="preserve"><value>先に、編集欄で登録したい範囲を選んでください</value></data>
+  <data name="Template_Remove" xml:space="preserve"><value>登録を消す</value></data>
+  <data name="Template_ConfirmRemove" xml:space="preserve"><value>「{0}」の登録を消しますか。</value></data>
+  <data name="Template_State" xml:space="preserve"><value>新しいステート</value></data>
+  <data name="Template_Attack" xml:space="preserve"><value>攻撃 (HitDef)</value></data>
+  <data name="Template_Projectile" xml:space="preserve"><value>飛び道具</value></data>
+  <data name="Template_Helper" xml:space="preserve"><value>ヘルパー</value></data>
+  <data name="Template_Throw" xml:space="preserve"><value>投げ</value></data>
+  <data name="Template_Super" xml:space="preserve"><value>超必殺技の演出</value></data>
+  <data name="Vars_NameLabel" xml:space="preserve"><value>名前</value></data>
+  <data name="Vars_Free" xml:space="preserve"><value>空き　var: {0}　fvar: {1}</value></data>
+  <data name="Refs_NumberNote" xml:space="preserve"><value>番号。絵と音は「グループ, 番号」でも探せます</value></data>
+  <data name="Refs_State" xml:space="preserve"><value>ステート</value></data>
+  <data name="Refs_Anim" xml:space="preserve"><value>アニメ</value></data>
+  <data name="Refs_Sprite" xml:space="preserve"><value>絵</value></data>
+  <data name="Refs_Sound" xml:space="preserve"><value>音</value></data>
+  <data name="Refs_Note" xml:space="preserve"><value>数字で書かれた番号だけを探します。計算式で決まる番号は見つかりません。</value></data>
+  <data name="Status_Code" xml:space="preserve"><value>行 {0}, 列 {1}</value></data>
+  <data name="Panel_Sprite" xml:space="preserve"><value>編集中の絵</value></data>
+  <data name="Panel_SpriteList" xml:space="preserve"><value>絵の一覧</value></data>
+  <data name="Visual_None" xml:space="preserve"><value>キャラを開くと、ここに出ます。</value></data>
+  <data name="Visual_Missing" xml:space="preserve"><value>DEFに書かれたファイルが見つかりません: {0}</value></data>
+  <data name="Visual_NewVersion" xml:space="preserve"><value>{0} は MUGEN 1.0 以降の形式のSFFです。今は WinMUGEN の形式だけを編集できます。</value></data>
+  <data name="Visual_NotSprites" xml:space="preserve"><value>{0} はSFFとして読めません。</value></data>
+  <data name="Stage_Axis" xml:space="preserve"><value>軸線</value></data>
+  <data name="Stage_Onion" xml:space="preserve"><value>オニオンスキン</value></data>
+  <data name="Stage_Loupe" xml:space="preserve"><value>ルーペ</value></data>
+  <data name="Stage_Back" xml:space="preserve"><value>背景の色</value></data>
+  <data name="Stage_BackPicture" xml:space="preserve"><value>画像を置く</value></data>
+  <data name="Stage_Center" xml:space="preserve"><value>中央に戻す</value></data>
+  <data name="Stage_Larger" xml:space="preserve"><value>拡大</value></data>
+  <data name="Stage_Smaller" xml:space="preserve"><value>縮小</value></data>
+  <data name="Spr_Jump" xml:space="preserve"><value>番号へ移動 (200 か 5000,1)</value></data>
+  <data name="Spr_Count" xml:space="preserve"><value>{0} 枚 (pal1〜12で色が変わる絵 {1} 枚)</value></data>
+  <data name="Spr_ActNone" xml:space="preserve"><value>SFFの中の色</value></data>
+  <data name="Spr_Act" xml:space="preserve"><value>{0} の色</value></data>
+  <data name="Spr_Group" xml:space="preserve"><value>グループ</value></data>
+  <data name="Spr_Number" xml:space="preserve"><value>番号</value></data>
+  <data name="Spr_NumberNote" xml:space="preserve"><value>打った番号から順に付けます。上下のキーでは、選んだ絵すべてを同じだけ増減します。</value></data>
+  <data name="Spr_Axis" xml:space="preserve"><value>軸</value></data>
+  <data name="Spr_X" xml:space="preserve"><value>横</value></data>
+  <data name="Spr_Y" xml:space="preserve"><value>縦</value></data>
+  <data name="Spr_AxisQuick" xml:space="preserve"><value>軸をこの位置へ</value></data>
+  <data name="Spr_Size" xml:space="preserve"><value>大きさ {0}×{1}　選択 {2} 枚</value></data>
+  <data name="Spr_Broken" xml:space="preserve"><value>この絵は壊れていて読めません</value></data>
+  <data name="Spr_Tidy" xml:space="preserve"><value>整理</value></data>
+  <data name="Spr_Import" xml:space="preserve"><value>別キャラから取り込む</value></data>
+  <data name="Spr_ImportNote" xml:space="preserve"><value>ほかのキャラのSFFから、グループごとに絵を持ってきます</value></data>
+  <data name="Spr_Check" xml:space="preserve"><value>SFFを点検</value></data>
+  <data name="Spr_Regroup" xml:space="preserve"><value>グループの変更</value></data>
+  <data name="Spr_Sort" xml:space="preserve"><value>番号順に並べる</value></data>
+  <data name="Spr_AddPictures" xml:space="preserve"><value>画像</value></data>
+  <data name="Spr_AddLast" xml:space="preserve"><value>最後に追加</value></data>
+  <data name="Spr_AddHere" xml:space="preserve"><value>途中に挿入</value></data>
+  <data name="Spr_ReplacePicture" xml:space="preserve"><value>絵を置き換え</value></data>
+  <data name="Spr_ReplaceNote" xml:space="preserve"><value>番号と軸は残し、絵だけを替えます</value></data>
+  <data name="Spr_ReplaceGroup" xml:space="preserve"><value>グループを置き換え</value></data>
+  <data name="Spr_ReplaceGroupNote" xml:space="preserve"><value>今のグループの絵を、選んだ画像で上から順に替えます。余った画像は後ろに足します。</value></data>
+  <data name="Spr_Export" xml:space="preserve"><value>画像に書き出す</value></data>
+  <data name="Spr_ExportMany" xml:space="preserve"><value>{0} 枚を「グループ-番号」の名前で書き出す場所</value></data>
+  <data name="Spr_ExportOver" xml:space="preserve"><value>同じ名前のファイルが {0} 個あります。上書きしますか?</value></data>
+  <data name="Spr_Pictures" xml:space="preserve"><value>画像</value></data>
+  <data name="Spr_LoadFailed" xml:space="preserve"><value>画像として読めませんでした: {0}</value></data>
+  <data name="Spr_Palette" xml:space="preserve"><value>パレット</value></data>
+  <data name="Spr_IsShared" xml:space="preserve"><value>共有: 前の絵と同じ色</value></data>
+  <data name="Spr_IsOwn" xml:space="preserve"><value>独自: この絵が自分の色を持つ</value></data>
+  <data name="Spr_IsCopy" xml:space="preserve"><value>写し: 前にある同じ絵を指す</value></data>
+  <data name="Spr_Changes" xml:space="preserve"><value>pal1〜12で色が変わる</value></data>
+  <data name="Spr_Stays" xml:space="preserve"><value>pal1〜12では色が変わらない</value></data>
+  <data name="Spr_Share" xml:space="preserve"><value>共有</value></data>
+  <data name="Spr_ShareNote" xml:space="preserve"><value>前の絵の色を使います。点の番号はそのままなので、色の並びが違う絵は見た目が変わります。</value></data>
+  <data name="Spr_Unify" xml:space="preserve"><value>統一</value></data>
+  <data name="Spr_UnifyNote" xml:space="preserve"><value>前の絵の色の中から一番近い色に置き換えて、共有します</value></data>
+  <data name="Spr_Own" xml:space="preserve"><value>独自</value></data>
+  <data name="Spr_OwnNote" xml:space="preserve"><value>自分だけの色を持たせます。pal1〜12では色が変わらなくなります。</value></data>
+  <data name="Spr_LoadAct" xml:space="preserve"><value>ACTの色にする</value></data>
+  <data name="Spr_LoadActNote" xml:space="preserve"><value>今の絵と、色を共有している絵すべてを、選んだACTの色にします</value></data>
+  <data name="Spr_SaveAct" xml:space="preserve"><value>ACTに書き出す</value></data>
+  <data name="Spr_NothingBefore" xml:space="preserve"><value>前に色を持つ絵がないので、共有できません。</value></data>
+  <data name="Spr_Paste" xml:space="preserve"><value>下に貼り付け</value></data>
+  <data name="Spr_PasteOver" xml:space="preserve"><value>置き換えて貼り付け</value></data>
+  <data name="Spr_PasteImage" xml:space="preserve"><value>絵だけ置き換えて貼り付け</value></data>
+  <data name="Spr_Delete" xml:space="preserve"><value>削除</value></data>
+  <data name="Spr_SelectAll" xml:space="preserve"><value>すべて選ぶ</value></data>
+  <data name="Spr_SelectGroup" xml:space="preserve"><value>同じグループを選ぶ</value></data>
+  <data name="Spr_SelectShared" xml:space="preserve"><value>同じ色の範囲を選ぶ</value></data>
+  <data name="Spr_SelectSame" xml:space="preserve"><value>同じ絵を選ぶ</value></data>
+  <data name="Spr_ToAnim" xml:space="preserve"><value>今のアニメに追加</value></data>
+  <data name="Spr_WhereUsed" xml:space="preserve"><value>使っている場所</value></data>
+  <data name="Spr_Crop" xml:space="preserve"><value>余白を削除</value></data>
+  <data name="Spr_CropNote" xml:space="preserve"><value>周りの透明な所を切り取ります。見える位置は変わりません。</value></data>
+  <data name="Spr_FlipX" xml:space="preserve"><value>左右反転</value></data>
+  <data name="Spr_FlipY" xml:space="preserve"><value>上下反転</value></data>
+  <data name="Check_SameNumber" xml:space="preserve"><value>同じ番号</value></data>
+  <data name="Check_SameNumberNote" xml:space="preserve"><value>番号が重なった絵は、先にあるものだけが使われます。</value></data>
+  <data name="Check_Renumber" xml:space="preserve"><value>番号を振り直す</value></data>
+  <data name="Check_SamePicture" xml:space="preserve"><value>同じ絵</value></data>
+  <data name="Check_SamePictureNote" xml:space="preserve"><value>点も色も同じ絵を1枚にまとめると、ファイルが小さくなります。番号と軸は残ります。</value></data>
+  <data name="Check_Merge" xml:space="preserve"><value>1枚にまとめる</value></data>
+  <data name="Check_Unused" xml:space="preserve"><value>アニメで使われていない絵</value></data>
+  <data name="Check_UnusedNote" xml:space="preserve"><value>消してよいとは限りません。一覧で確かめてください。顔と、相手の投げで使われる5000番台は除いています。</value></data>
+  <data name="Check_Nothing" xml:space="preserve"><value>ありません</value></data>
+  <data name="Check_Found" xml:space="preserve"><value>{0} 枚: {1}</value></data>
+  <data name="Check_Show" xml:space="preserve"><value>一覧で選ぶ</value></data>
+  <data name="Regroup_From" xml:space="preserve"><value>今のグループ</value></data>
+  <data name="Regroup_To" xml:space="preserve"><value>新しいグループ</value></data>
+  <data name="Regroup_Anims" xml:space="preserve"><value>アニメの番号も合わせて直す</value></data>
+  <data name="Regroup_AnimsNote" xml:space="preserve"><value>絵とアニメは、それぞれの画面で元に戻せます</value></data>
+  <data name="Regroup_Count" xml:space="preserve"><value>絵 {0} 枚、アニメのコマ {1} 個</value></data>
+  <data name="Regroup_Do" xml:space="preserve"><value>変更する</value></data>
+  <data name="Regroup_Overlap" xml:space="preserve"><value>グループ {0} には、同じ番号の絵がもうあります。続けますか?</value></data>
+  <data name="Import_Count" xml:space="preserve"><value>{0} 枚</value></data>
+  <data name="Import_Options" xml:space="preserve"><value>取り込み方</value></data>
+  <data name="Import_Unify" xml:space="preserve"><value>このキャラの色に合わせる</value></data>
+  <data name="Import_UnifyNote" xml:space="preserve"><value>(0,0) の色の中から一番近い色に置き換えます。外すと元の色のまま入ります。</value></data>
+  <data name="Import_Anims" xml:space="preserve"><value>その絵を使うアニメも取り込む</value></data>
+  <data name="Import_AnimsNote" xml:space="preserve"><value>番号が変わった絵は、アニメの中の番号も合わせます</value></data>
+  <data name="Import_Clash" xml:space="preserve"><value>番号が重なる時</value></data>
+  <data name="Import_Free" xml:space="preserve"><value>空いている番号へ</value></data>
+  <data name="Import_Replace" xml:space="preserve"><value>置き換える</value></data>
+  <data name="Import_Skip" xml:space="preserve"><value>飛ばす</value></data>
+  <data name="Import_Do" xml:space="preserve"><value>取り込む</value></data>
+  <data name="Import_Result" xml:space="preserve"><value>絵を {0} 枚足し、{1} 枚を置き換えました。アニメは {2} 個足しました。</value></data>
+  <data name="Air_Filter" xml:space="preserve"><value>番号か名前で絞り込み</value></data>
+  <data name="Air_Number" xml:space="preserve"><value>番号</value></data>
+  <data name="Air_Add" xml:space="preserve"><value>追加</value></data>
+  <data name="Air_AddNote" xml:space="preserve"><value>選んでいる絵で、今のアニメの下に作ります</value></data>
+  <data name="Air_Duplicate" xml:space="preserve"><value>複製</value></data>
+  <data name="Air_Delete" xml:space="preserve"><value>削除</value></data>
+  <data name="Air_ConfirmDelete" xml:space="preserve"><value>アニメ {0} を削除しますか?</value></data>
+  <data name="Air_Required" xml:space="preserve"><value>必須アニメの点検</value></data>
+  <data name="Air_Gif" xml:space="preserve"><value>GIFで保存</value></data>
+  <data name="Air_WhereUsed" xml:space="preserve"><value>使っている場所</value></data>
+  <data name="Air_Text" xml:space="preserve"><value>本文を開く</value></data>
+  <data name="Air_NoSuch" xml:space="preserve"><value>アニメ {0} は、このキャラのAIRにありません。</value></data>
+  <data name="Air_Play" xml:space="preserve"><value>再生</value></data>
+  <data name="Air_Stop" xml:space="preserve"><value>停止</value></data>
+  <data name="Air_Time" xml:space="preserve"><value>コマ {0}/{1}　時間 {2}</value></data>
+  <data name="Air_ShowAttack" xml:space="preserve"><value>攻撃判定</value></data>
+  <data name="Air_ShowHurt" xml:space="preserve"><value>くらい判定</value></data>
+  <data name="Air_Trail" xml:space="preserve"><value>残像</value></data>
+  <data name="Air_Angle" xml:space="preserve"><value>角度</value></data>
+  <data name="Air_LookNote" xml:space="preserve"><value>見え方を確かめるだけで、ファイルには書きません</value></data>
+  <data name="Air_AddFrame" xml:space="preserve"><value>コマを追加</value></data>
+  <data name="Air_AddFrameNote" xml:space="preserve"><value>選んだコマと同じものを下に足します</value></data>
+  <data name="Air_DeleteFrame" xml:space="preserve"><value>コマを削除</value></data>
+  <data name="Air_Earlier" xml:space="preserve"><value>前へ</value></data>
+  <data name="Air_Later" xml:space="preserve"><value>後ろへ</value></data>
+  <data name="Air_FrameNote" xml:space="preserve"><value>ダブルクリックで、絵の一覧のその絵を選びます</value></data>
+  <data name="Air_Sprite" xml:space="preserve"><value>絵</value></data>
+  <data name="Air_Place" xml:space="preserve"><value>位置</value></data>
+  <data name="Air_Length" xml:space="preserve"><value>時間</value></data>
+  <data name="Air_TimeNote" xml:space="preserve"><value>1が60分の1秒。-1は、ずっと出したまま。</value></data>
+  <data name="Air_FlipX" xml:space="preserve"><value>左右反転</value></data>
+  <data name="Air_FlipY" xml:space="preserve"><value>上下反転</value></data>
+  <data name="Air_Loop" xml:space="preserve"><value>ここからループ</value></data>
+  <data name="Air_LoopNote" xml:space="preserve"><value>くり返す時に、このコマへ戻ります</value></data>
+  <data name="Air_Blend" xml:space="preserve"><value>合成</value></data>
+  <data name="Air_AddAttack" xml:space="preserve"><value>攻撃判定を追加</value></data>
+  <data name="Air_AddHurt" xml:space="preserve"><value>くらい判定を追加</value></data>
+  <data name="Air_CopyBefore" xml:space="preserve"><value>前コマの判定を写す</value></data>
+  <data name="Air_CopyAll" xml:space="preserve"><value>全コマへコピー</value></data>
+  <data name="Air_CopyAllNote" xml:space="preserve"><value>このコマの判定をすべてのコマに使います。枠を選んでいれば、その種類だけ。</value></data>
+  <data name="Air_Box" xml:space="preserve"><value>枠</value></data>
+  <data name="Air_Grow" xml:space="preserve"><value>広げる</value></data>
+  <data name="Air_Shrink" xml:space="preserve"><value>縮める</value></data>
+  <data name="Air_Turn" xml:space="preserve"><value>90度回す</value></data>
+  <data name="Air_DeleteBox" xml:space="preserve"><value>枠を削除</value></data>
+  <data name="Air_BoxCount" xml:space="preserve"><value>攻撃判定 {0} 個、くらい判定 {1} 個。枠を押すと選べます。</value></data>
+  <data name="Air_IsAttack" xml:space="preserve"><value>攻撃判定を選択中</value></data>
+  <data name="Air_IsHurt" xml:space="preserve"><value>くらい判定を選択中</value></data>
+  <data name="Blend_None" xml:space="preserve"><value>なし</value></data>
+  <data name="Blend_Add" xml:space="preserve"><value>加算 (A)</value></data>
+  <data name="Blend_Half" xml:space="preserve"><value>半分の加算 (A1)</value></data>
+  <data name="Blend_Sub" xml:space="preserve"><value>減算 (S)</value></data>
+  <data name="Blend_Custom" xml:space="preserve"><value>割合を指定</value></data>
+  <data name="Blend_Note" xml:space="preserve"><value>絵と背景の割合。0〜256。打つとすぐ絵に反映されます</value></data>
+  <data name="Blend_Source" xml:space="preserve"><value>絵の濃さ</value></data>
+  <data name="Blend_Below" xml:space="preserve"><value>背景の濃さ</value></data>
+  <data name="Gif_Scale" xml:space="preserve"><value>倍率</value></data>
+  <data name="Gif_Back" xml:space="preserve"><value>背景</value></data>
+  <data name="Gif_Clear" xml:space="preserve"><value>透明</value></data>
+  <data name="Gif_Colored" xml:space="preserve"><value>作業欄の色</value></data>
+  <data name="Gif_Boxes" xml:space="preserve"><value>判定の枠も入れる</value></data>
+  <data name="Gif_Loop" xml:space="preserve"><value>繰り返す</value></data>
+  <data name="Gif_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Req_Note" xml:space="preserve"><value>MUGENが決まった場面で使うアニメです。ないと、その場面で絵が消えたり警告が出たりします。作る時は、立ちの1コマ目を仮の絵にします。</value></data>
+  <data name="Req_Count" xml:space="preserve"><value>足りない {0} 個、直した方がよい {1} 個</value></data>
+  <data name="Req_Missing" xml:space="preserve"><value>ありません</value></data>
+  <data name="Req_Empty" xml:space="preserve"><value>コマがありません</value></data>
+  <data name="Req_NoPicture" xml:space="preserve"><value>絵のないコマ {0} 個</value></data>
+  <data name="Req_Make" xml:space="preserve"><value>足りないアニメを作る</value></data>
+  <data name="Req_Stand" xml:space="preserve"><value>立ち</value></data>
+  <data name="Req_Turn" xml:space="preserve"><value>振り向き (5 立ち、6 しゃがみ)</value></data>
+  <data name="Req_Crouch" xml:space="preserve"><value>しゃがみ (10 始め、11 途中、12 終わり)</value></data>
+  <data name="Req_Walk" xml:space="preserve"><value>歩き (20 前、21 後ろ)</value></data>
+  <data name="Req_Jump" xml:space="preserve"><value>ジャンプ</value></data>
+  <data name="Req_Land" xml:space="preserve"><value>着地</value></data>
+  <data name="Req_Run" xml:space="preserve"><value>走り</value></data>
+  <data name="Req_Hop" xml:space="preserve"><value>後ろへ跳ぶ</value></data>
+  <data name="Req_GuardStart" xml:space="preserve"><value>ガード始め (立ち、しゃがみ、空中)</value></data>
+  <data name="Req_Guard" xml:space="preserve"><value>ガード中</value></data>
+  <data name="Req_GuardEnd" xml:space="preserve"><value>ガード終わり</value></data>
+  <data name="Req_GuardHit" xml:space="preserve"><value>ガードで受けた時</value></data>
+  <data name="Req_HitHigh" xml:space="preserve"><value>上段のくらい (弱、中、強)</value></data>
+  <data name="Req_RecoverHigh" xml:space="preserve"><value>上段のくらいから戻る</value></data>
+  <data name="Req_HitLow" xml:space="preserve"><value>下段のくらい</value></data>
+  <data name="Req_RecoverLow" xml:space="preserve"><value>下段のくらいから戻る</value></data>
+  <data name="Req_HitCrouch" xml:space="preserve"><value>しゃがみのくらい</value></data>
+  <data name="Req_RecoverCrouch" xml:space="preserve"><value>しゃがみのくらいから戻る</value></data>
+  <data name="Req_HitBack" xml:space="preserve"><value>空中へ飛ばされる</value></data>
+  <data name="Req_AirRecover" xml:space="preserve"><value>空中で立て直す</value></data>
+  <data name="Req_Fall" xml:space="preserve"><value>空中から落ちる</value></data>
+  <data name="Req_Tripped" xml:space="preserve"><value>足払いを受ける</value></data>
+  <data name="Req_LieHit" xml:space="preserve"><value>倒れている時にくらう</value></data>
+  <data name="Req_LieBounce" xml:space="preserve"><value>倒れている時にくらって跳ねる</value></data>
+  <data name="Req_GroundBounce" xml:space="preserve"><value>地面にぶつかる</value></data>
+  <data name="Req_Lie" xml:space="preserve"><value>倒れている</value></data>
+  <data name="Req_GetUp" xml:space="preserve"><value>起き上がる</value></data>
+  <data name="Req_Bounce" xml:space="preserve"><value>地面で跳ねる</value></data>
+  <data name="Req_TripBounce" xml:space="preserve"><value>足払いのあと跳ねる</value></data>
+  <data name="Req_FallRecover" xml:space="preserve"><value>落ちる途中で着地して立て直す</value></data>
+  <data name="Req_AirFallRecover" xml:space="preserve"><value>落ちる途中に空中で立て直す</value></data>
+  <data name="Req_Dizzy" xml:space="preserve"><value>気絶</value></data>
+  <data name="Fx_Kind" xml:space="preserve"><value>書き方</value></data>
+  <data name="Fx_Time" xml:space="preserve"><value>時間</value></data>
+  <data name="Fx_Add" xml:space="preserve"><value>足す色</value></data>
+  <data name="Fx_Mul" xml:space="preserve"><value>掛ける割合 (256で元の色)</value></data>
+  <data name="Fx_Sin" xml:space="preserve"><value>波の幅と周期</value></data>
+  <data name="Fx_Color" xml:space="preserve"><value>色の濃さ (0で白黒)</value></data>
+  <data name="Fx_Invert" xml:space="preserve"><value>色を反転</value></data>
+  <data name="Throw_Anim" xml:space="preserve"><value>投げのアニメ</value></data>
+  <data name="Throw_State" xml:space="preserve"><value>ステート番号</value></data>
+  <data name="Throw_Release" xml:space="preserve"><value>離すコマ</value></data>
+  <data name="Throw_Damage" xml:space="preserve"><value>ダメージ</value></data>
+  <data name="Throw_Facing" xml:space="preserve"><value>相手をこちらに向ける</value></data>
+  <data name="Throw_Victim" xml:space="preserve"><value>相手の絵</value></data>
+  <data name="Throw_CopyNext" xml:space="preserve"><value>次のコマへ写す</value></data>
+  <data name="Throw_CopyNextNote" xml:space="preserve"><value>今の絵と位置を、後ろのコマすべてに使います</value></data>
+  <data name="Throw_Make" xml:space="preserve"><value>作る</value></data>
+  <data name="Throw_NeedStates" xml:space="preserve"><value>ステートを書くファイル (CNSかST) を編集画面で開いてから、作ってください。</value></data>
+  <data name="Code_ShowPicture" xml:space="preserve"><value>この番号のアニメか絵を見る</value></data>
+  <data name="Code_NoPicture" xml:space="preserve"><value>この行には、アニメか絵の番号が数字で書かれていません。</value></data>
+  <data name="Pal_Duplicate" xml:space="preserve"><value>複製して新しく作る</value></data>
+  <data name="Pal_DuplicateNote" xml:space="preserve"><value>今の色を写した新しいACTを作り、DEFに加えます。ファイルは保存した時にできます。</value></data>
+  <data name="Pal_AddFile" xml:space="preserve"><value>ACTを追加</value></data>
+  <data name="Pal_AddFileNote" xml:space="preserve"><value>すでにあるACTを、空いている番号に加えます。キャラのフォルダーの外にあるものは、写しを作ります。</value></data>
+  <data name="Pal_Remove" xml:space="preserve"><value>外す</value></data>
+  <data name="Pal_RemoveNote" xml:space="preserve"><value>DEFから外します。ACTのファイルは残ります。</value></data>
+  <data name="Pal_Up" xml:space="preserve"><value>1つ前の番号へ</value></data>
+  <data name="Pal_Down" xml:space="preserve"><value>1つ後の番号へ</value></data>
+  <data name="Pal_NotSaved" xml:space="preserve"><value>新規・未保存</value></data>
+  <data name="Pal_BadFile" xml:space="preserve"><value>{0} は空か、ACTではありません。</value></data>
+  <data name="Pal_None" xml:space="preserve"><value>DEFにパレットが書かれていません。試合ではSFFの中の色が使われます。</value></data>
+  <data name="Pal_Count" xml:space="preserve"><value>{0} / 12 個</value></data>
+  <data name="Pal_Full" xml:space="preserve"><value>12個すべて使っています。先にどれかを外してください。</value></data>
+  <data name="Pal_New" xml:space="preserve"><value>新しいパレット</value></data>
+  <data name="Pal_Make" xml:space="preserve"><value>作る</value></data>
+  <data name="Pal_Number" xml:space="preserve"><value>番号</value></data>
+  <data name="Pal_FileName" xml:space="preserve"><value>ファイル名</value></data>
+  <data name="Pal_NewNote" xml:space="preserve"><value>今の色を写します。保存するまでファイルは書きません。DEFには1行加わります。</value></data>
+  <data name="Pal_BadName" xml:space="preserve"><value>このファイル名は使えません。空白や記号のない名前にしてください。</value></data>
+  <data name="Pal_NameTaken" xml:space="preserve"><value>{0} はすでにあります。別の名前にしてください。</value></data>
+  <data name="Pal_NoColors" xml:space="preserve"><value>{0} は色が256を超えているので、パレットがありません。</value></data>
+  <data name="Pal_IsOpen" xml:space="preserve"><value>{0} はここで編集中です。「保存」を使うか、別の名前にしてください。</value></data>
+  <data name="Pal_ColorFiles" xml:space="preserve"><value>ACTと画像</value></data>
+  <data name="Pal_ModeOne" xml:space="preserve"><value>1つ</value></data>
+  <data name="Pal_ModeAll" xml:space="preserve"><value>全パレットを並べる</value></data>
+  <data name="Pal_ModePlay" xml:space="preserve"><value>アニメで見る</value></data>
+  <data name="Pal_Sprite" xml:space="preserve"><value>絵</value></data>
+  <data name="Pal_Anim" xml:space="preserve"><value>アニメ</value></data>
+  <data name="Pal_Previous" xml:space="preserve"><value>前の絵</value></data>
+  <data name="Pal_Next" xml:space="preserve"><value>次の絵</value></data>
+  <data name="Pal_Mark" xml:space="preserve"><value>選んだ色を示す</value></data>
+  <data name="Pal_MarkNote" xml:space="preserve"><value>選んでいない色を暗くします。</value></data>
+  <data name="Pal_PickNote" xml:space="preserve"><value>絵を押すと、その場所の色を選びます。押したまま動かすと、通った色をすべて選びます。Ctrlで追加、Shiftで範囲。</value></data>
+  <data name="Pal_AllNote" xml:space="preserve"><value>押すと、そのパレットを編集できます。</value></data>
+  <data name="Pal_FixedSprite" xml:space="preserve"><value>この絵は独自の色を持つので、パレットを替えても変わりません。</value></data>
+  <data name="Pal_NoAnim" xml:space="preserve"><value>その番号のアニメか、使う絵がありません。</value></data>
+  <data name="Pal_GridNote" xml:space="preserve"><value>0番は透明です。点の印は、見本の絵が使っている色です。</value></data>
+  <data name="Pal_OwnCount" xml:space="preserve"><value>独自の色を持つ絵 {0} 枚には反映されません。</value></data>
+  <data name="Pal_Rgb" xml:space="preserve"><value>RGB</value></data>
+  <data name="Pal_Hue" xml:space="preserve"><value>色相</value></data>
+  <data name="Pal_Vivid" xml:space="preserve"><value>彩度</value></data>
+  <data name="Pal_Light" xml:space="preserve"><value>明度</value></data>
+  <data name="Pal_Red" xml:space="preserve"><value>赤</value></data>
+  <data name="Pal_Green" xml:space="preserve"><value>緑</value></data>
+  <data name="Pal_Blue" xml:space="preserve"><value>青</value></data>
+  <data name="Pal_OneHue" xml:space="preserve"><value>色相を1つにそろえる</value></data>
+  <data name="Pal_OneHueNote" xml:space="preserve"><value>選んだ色のうち一番鮮やかな色の色相に、全部をそろえます。灰色の部分に色を付ける時に便利です。</value></data>
+  <data name="Pal_Blend" xml:space="preserve"><value>グラデーション作成</value></data>
+  <data name="Pal_BlendNote" xml:space="preserve"><value>選んだ色の最初と最後の間を、なめらかな色の並びにします。3色以上を選んでください。</value></data>
+  <data name="Pal_Reverse" xml:space="preserve"><value>並びを逆に</value></data>
+  <data name="Pal_CopyNote" xml:space="preserve"><value>選んだ色を写します。別のパレットやキャラにも貼り付けられます。</value></data>
+  <data name="Pal_PasteNote" xml:space="preserve"><value>1色なら選んだ所すべてに、何色もあれば順に入ります。</value></data>
+  <data name="Pal_FromOther" xml:space="preserve"><value>選んだ色を、ほかからコピー</value></data>
+  <data name="Pal_SffColors" xml:space="preserve"><value>SFFの中の色</value></data>
+  <data name="Pal_Parts" xml:space="preserve"><value>部分を選ぶ</value></data>
+  <data name="Pal_SelectUsed" xml:space="preserve"><value>この絵が使う色</value></data>
+  <data name="Pal_SelectAll" xml:space="preserve"><value>すべて</value></data>
+  <data name="Pal_NamePart" xml:space="preserve"><value>部分に名前を付ける</value></data>
+  <data name="Pal_NamePartNote" xml:space="preserve"><value>選んでいる色に名前を付けて残します。どのパレットでも、また選べます。</value></data>
+  <data name="Pal_PartName" xml:space="preserve"><value>名前</value></data>
+  <data name="Pal_PartExample" xml:space="preserve"><value>例: 肌、服、髪</value></data>
+  <data name="Pal_Name" xml:space="preserve"><value>残す</value></data>
+  <data name="Pal_PartNote" xml:space="preserve"><value>押すと選びます。右クリックで名前を消せます。</value></data>
+  <data name="Pal_RemovePart" xml:space="preserve"><value>この名前を消す</value></data>
+  <data name="Pal_One" xml:space="preserve"><value>{0} 番</value></data>
+  <data name="Pal_IsClear" xml:space="preserve"><value>{0} 番 (透明)</value></data>
+  <data name="Pal_Many" xml:space="preserve"><value>{0} 色
+{1}</value></data>
+  <data name="Pal_File" xml:space="preserve"><value>ファイル</value></data>
+  <data name="Pal_Import" xml:space="preserve"><value>色を読み込む</value></data>
+  <data name="Pal_ImportNote" xml:space="preserve"><value>256色すべてを、ACTか画像の色に替えます。</value></data>
+  <data name="Pal_Export" xml:space="preserve"><value>別名でACTに保存</value></data>
+  <data name="Pal_ExportNote" xml:space="preserve"><value>今の色を別のファイルに書き出します。</value></data>
+  <data name="Def_Info" xml:space="preserve"><value>基本情報</value></data>
+  <data name="Def_States" xml:space="preserve"><value>ステートのファイル</value></data>
+  <data name="Def_Files" xml:space="preserve"><value>そのほかのファイル</value></data>
+  <data name="Def_Arcade" xml:space="preserve"><value>オープニングとエンディング</value></data>
+  <data name="Def_name" xml:space="preserve"><value>名前</value></data>
+  <data name="Def_displayname" xml:space="preserve"><value>表示名</value></data>
+  <data name="Def_author" xml:space="preserve"><value>作者</value></data>
+  <data name="Def_versiondate" xml:space="preserve"><value>版の日付</value></data>
+  <data name="Def_mugenversion" xml:space="preserve"><value>対象の版</value></data>
+  <data name="Def_pal.defaults" xml:space="preserve"><value>標準のパレット</value></data>
+  <data name="Def_cmd" xml:space="preserve"><value>コマンド</value></data>
+  <data name="Def_cns" xml:space="preserve"><value>定数</value></data>
+  <data name="Def_stcommon" xml:space="preserve"><value>共通ステート</value></data>
+  <data name="Def_sprite" xml:space="preserve"><value>スプライト</value></data>
+  <data name="Def_anim" xml:space="preserve"><value>アニメ</value></data>
+  <data name="Def_sound" xml:space="preserve"><value>音声</value></data>
+  <data name="Def_ai" xml:space="preserve"><value>AI</value></data>
+  <data name="Def_intro.storyboard" xml:space="preserve"><value>オープニング</value></data>
+  <data name="Def_ending.storyboard" xml:space="preserve"><value>エンディング</value></data>
+  <data name="Def_StateCount" xml:space="preserve"><value>{0} / {1} 個。同じ番号のステートがある時は、上のファイルのものが使われます。</value></data>
+  <data name="Def_AddState" xml:space="preserve"><value>ステートのファイルを追加</value></data>
+  <data name="Def_AddStateNote" xml:space="preserve"><value>新しい名前を入れると、ステートを1つ書いたファイルを作ります。</value></data>
+  <data name="Def_RemoveNote" xml:space="preserve"><value>DEFから外します。ファイルは残ります。</value></data>
+  <data name="Def_Choose" xml:space="preserve"><value>選ぶ</value></data>
+  <data name="Def_Needed" xml:space="preserve"><value>必要です</value></data>
+  <data name="Def_Missing" xml:space="preserve"><value>見つかりません</value></data>
+  <data name="Def_Found" xml:space="preserve"><value>ファイルがあります</value></data>
+  <data name="Def_Space" xml:space="preserve"><value>空白があります</value></data>
+  <data name="Def_SpaceNote" xml:space="preserve"><value>MUGENは、ファイル名を最初の空白までしか読みません。</value></data>
+  <data name="Def_ConfirmCopy" xml:space="preserve"><value>{0} はキャラのフォルダーの外にあります。写しを作って使いますか。</value></data>
+  <data name="Def_ConfirmNew" xml:space="preserve"><value>{0} はありません。ステートを1つ書いた、新しいファイルを作りますか。</value></data>
+  <data name="Def_NoPortrait" xml:space="preserve"><value>絵がありません: {0}</value></data>
+  <data name="Def_EditColors" xml:space="preserve"><value>色を編集</value></data>
+  <data name="Def_CheckCount" xml:space="preserve"><value>DEFで見つかったもの {0}件</value></data>
+  <data name="Def_Line" xml:space="preserve"><value>{0}行</value></data>
+  <data name="Def_OtherChecks" xml:space="preserve"><value>ほかのファイルの点検</value></data>
+  <data name="Def_OtherChecksNote" xml:space="preserve"><value>ステートの画面を開きます。すべてのファイルの点検が出ています。</value></data>
+  <data name="Def_Empty" xml:space="preserve"><value>ステートがありません</value></data>
+  <data name="Why_file.empty" xml:space="preserve"><value>{0} に [Statedef] がありません。MUGENは「見つからない」として止まります。</value></data>
+  <data name="Fix_file.empty" xml:space="preserve"><value>コントローラーのあるステートを1つ書くか、DEFからこの行を外します。</value></data>
+  <data name="Panel_CommandText" xml:space="preserve"><value>本文</value></data>
+  <data name="Panel_Conditions" xml:space="preserve"><value>技を出す条件</value></data>
+  <data name="Cmd_Add" xml:space="preserve"><value>追加</value></data>
+  <data name="Cmd_Copy" xml:space="preserve"><value>別の入力を追加</value></data>
+  <data name="Cmd_CopyNote" xml:space="preserve"><value>同じ名前のコマンドを足します。どちらの入力でも技が出ます。</value></data>
+  <data name="Cmd_Delete" xml:space="preserve"><value>削除</value></data>
+  <data name="Cmd_Count" xml:space="preserve"><value>{0} 個　名前は {1} / {2} 種類。灰色は、[Statedef -1] の技が使っていないものです。</value></data>
+  <data name="Cmd_NoFile" xml:space="preserve"><value>DEFに書かれたCMDが見つかりません。</value></data>
+  <data name="Cmd_Name" xml:space="preserve"><value>名前</value></data>
+  <data name="Cmd_Time" xml:space="preserve"><value>受付時間</value></data>
+  <data name="Cmd_Buffer" xml:space="preserve"><value>記憶時間</value></data>
+  <data name="Cmd_DeleteKey" xml:space="preserve"><value>1つ消す</value></data>
+  <data name="Cmd_Together" xml:space="preserve"><value>同時押しにする</value></data>
+  <data name="Cmd_TogetherNote" xml:space="preserve"><value>次に押すキーを、後ろに足さず、選んだものと同時押しにします。</value></data>
+  <data name="Cmd_Release" xml:space="preserve"><value>離す</value></data>
+  <data name="Cmd_ReleaseNote" xml:space="preserve"><value>キーを離した時に受け付けます (~)。</value></data>
+  <data name="Cmd_Charge" xml:space="preserve"><value>ため</value></data>
+  <data name="Cmd_ChargeMark" xml:space="preserve"><value>{0}Fため</value></data>
+  <data name="Cmd_Hold" xml:space="preserve"><value>押し続ける</value></data>
+  <data name="Cmd_HoldNote" xml:space="preserve"><value>押している間、受け付けます (/)。</value></data>
+  <data name="Cmd_Wide" xml:space="preserve"><value>斜めも含む</value></data>
+  <data name="Cmd_WideNote" xml:space="preserve"><value>↓なら、↙と↘も受け付けます ($)。</value></data>
+  <data name="Cmd_Strict" xml:space="preserve"><value>間に入力を挟まない</value></data>
+  <data name="Cmd_StrictNote" xml:space="preserve"><value>前のキーとの間に、ほかの入力があると失敗にします (&gt;)。</value></data>
+  <data name="Cmd_InputNote" xml:space="preserve"><value>キーは最後に足します。上の1つを押すと、その後ろに入れたり、変えたりできます。</value></data>
+  <data name="Cmd_PartNote" xml:space="preserve"><value>選んだものの後ろに足します。もう一度押すと、選択を外します。</value></data>
+  <data name="Cmd_Odd" xml:space="preserve"><value>起動が止まるか、一部が無視される書き方です: {0}</value></data>
+  <data name="Cmd_Empty" xml:space="preserve"><value>まだ入力がありません。上のキーを順番に押してください。</value></data>
+  <data name="Cmd_Full" xml:space="preserve"><value>名前は {0} 種類までです。どれかを消すか、同じ名前を使ってください。</value></data>
+  <data name="Cmd_Renamed" xml:space="preserve"><value>条件 {0} か所も、同じ名前に替えました ({1})。</value></data>
+  <data name="Cmd_ConfirmRequired" xml:space="preserve"><value>{0} は、MUGEN本体が使う名前です。それでも変えますか。</value></data>
+  <data name="Cmd_ConfirmDelete" xml:space="preserve"><value>{0} は、条件 {1} か所で使われています ({2})。消したままだと、MUGENは起動時に止まります。それでも消しますか。</value></data>
+  <data name="Cmd_OrderNote" xml:space="preserve"><value>上にあるものほど優先されます。つかんで並べ替えられます。</value></data>
+  <data name="Cmd_NoMinusOne" xml:space="preserve"><value>CMDに [Statedef -1] がありません。技を追加すると作ります。</value></data>
+  <data name="Cmd_OtherFile" xml:space="preserve"><value>[Statedef -1] が {0} にもあり、そちらが先に読まれます。ここの技は使われません。</value></data>
+  <data name="Cmd_AddMove" xml:space="preserve"><value>技を追加</value></data>
+  <data name="Cmd_AddMoveNote" xml:space="preserve"><value>選んだコマンドで出る技を、選んだ技の下に作ります。</value></data>
+  <data name="Cmd_DeleteMove" xml:space="preserve"><value>削除</value></data>
+  <data name="Cmd_Up" xml:space="preserve"><value>優先を上げる</value></data>
+  <data name="Cmd_Down" xml:space="preserve"><value>優先を下げる</value></data>
+  <data name="Cmd_Value" xml:space="preserve"><value>移るステート</value></data>
+  <data name="Cmd_OpenState" xml:space="preserve"><value>コードを開く</value></data>
+  <data name="Cmd_NoState" xml:space="preserve"><value>ステート {0} がありません。</value></data>
+  <data name="Cmd_AddIf" xml:space="preserve"><value>条件を足す</value></data>
+  <data name="Cmd_DeleteIf" xml:space="preserve"><value>この条件を消す</value></data>
+  <data name="Cmd_IfCommand" xml:space="preserve"><value>選んだコマンド</value></data>
+  <data name="Cmd_IfCommandNote" xml:space="preserve"><value>左で選んだコマンドが入力された時だけ。</value></data>
+  <data name="Cmd_IfGround" xml:space="preserve"><value>地上</value></data>
+  <data name="Cmd_IfGroundNote" xml:space="preserve"><value>立ちか、しゃがみの時だけ。</value></data>
+  <data name="Cmd_IfCrouch" xml:space="preserve"><value>しゃがみ</value></data>
+  <data name="Cmd_IfCrouchNote" xml:space="preserve"><value>しゃがんでいる時だけ。</value></data>
+  <data name="Cmd_IfAir" xml:space="preserve"><value>空中</value></data>
+  <data name="Cmd_IfAirNote" xml:space="preserve"><value>空中にいる時だけ。</value></data>
+  <data name="Cmd_IfPower" xml:space="preserve"><value>ゲージ</value></data>
+  <data name="Cmd_IfPowerNote" xml:space="preserve"><value>ゲージが1000以上の時だけ。数は足した後に変えられます。</value></data>
+  <data name="Cmd_IfFree" xml:space="preserve"><value>動ける時</value></data>
+  <data name="Cmd_IfFreeNote" xml:space="preserve"><value>操作できる時だけ。</value></data>
+  <data name="Cmd_IfHit" xml:space="preserve"><value>当てた後に出す</value></data>
+  <data name="Cmd_IfHitNote" xml:space="preserve"><value>別の出し方を足します。ステート200〜299の攻撃が、当たるかガードされた時です。番号は足した後に変えられます。</value></data>
+  <data name="Cmd_IfOther" xml:space="preserve"><value>そのほか</value></data>
+  <data name="Cmd_IfOtherNote" xml:space="preserve"><value>いつでも成り立つ行を足します。書き換えて使います。</value></data>
+  <data name="Cmd_NeedTrigger1" xml:space="preserve"><value>trigger1 が必要です。</value></data>
+  <data name="Cmd_EmptyTrigger" xml:space="preserve"><value>条件が空の行があります。</value></data>
+  <data name="Cmd_Undefined" xml:space="preserve"><value>{0} というコマンドがありません。MUGENは起動時に止まります。</value></data>
+  <data name="Snd_Add" xml:space="preserve"><value>追加</value></data>
+  <data name="Snd_AddNote" xml:space="preserve"><value>選んだ音の次の番号に、WAVを足します。一覧へドロップしても足せます。5_0.wav のような名前なら、その番号になります。</value></data>
+  <data name="Snd_Replace" xml:space="preserve"><value>差し替え</value></data>
+  <data name="Snd_Export" xml:space="preserve"><value>WAVで取り出す</value></data>
+  <data name="Snd_Delete" xml:space="preserve"><value>削除</value></data>
+  <data name="Snd_Play" xml:space="preserve"><value>再生</value></data>
+  <data name="Snd_PlayNote" xml:space="preserve"><value>一覧のダブルクリックか、スペースキーでも鳴ります。</value></data>
+  <data name="Snd_Stop" xml:space="preserve"><value>停止</value></data>
+  <data name="Snd_Volume" xml:space="preserve"><value>試聴の音量</value></data>
+  <data name="Snd_Number" xml:space="preserve"><value>グループ、番号</value></data>
+  <data name="Snd_Count" xml:space="preserve"><value>{0} 個。灰色は、コードで使っていない音です。</value></data>
+  <data name="Snd_NoFile" xml:space="preserve"><value>DEFに音声ファイルが書かれていません。</value></data>
+  <data name="Snd_NotSounds" xml:space="preserve"><value>{0} は、SNDとして読めません。</value></data>
+  <data name="Snd_Info" xml:space="preserve"><value>{0}　　{1} Hz　{2}bit　{3}　{4}秒　{5} KB</value></data>
+  <data name="Snd_Mono" xml:space="preserve"><value>モノラル</value></data>
+  <data name="Snd_Stereo" xml:space="preserve"><value>ステレオ</value></data>
+  <data name="Snd_NotWave" xml:space="preserve"><value>WAVとして読めない中身です。</value></data>
+  <data name="Snd_UsedCount" xml:space="preserve"><value>{0} か所。押すとコードを開きます。</value></data>
+  <data name="Snd_KnockOut" xml:space="preserve"><value>倒れた時の声</value></data>
+  <data name="Snd_KnockOutNote" xml:space="preserve"><value>倒れた時に、MUGENが自分で鳴らします。</value></data>
+  <data name="Snd_NotUsed" xml:space="preserve"><value>コードでは使われていません。</value></data>
+  <data name="Snd_Unreadable" xml:space="preserve"><value>{0} は、MUGENが読めない形式です。起動時に止まります。</value></data>
+  <data name="Snd_Second" xml:space="preserve"><value>{0} が重なっています。鳴るのは前のものだけです。</value></data>
+  <data name="Snd_Missing" xml:space="preserve"><value>ステート {0} の音声 {1} はSNDにないので、何も鳴りません ({2})。</value></data>
+  <data name="Snd_Unused" xml:space="preserve"><value>コードで使っていない音が {0} 個あります。</value></data>
+  <data name="Snd_Unknown" xml:space="preserve"><value>番号を式で決めている所が {0} か所あります。灰色の音も、使われているかもしれません。</value></data>
+  <data name="Snd_AllGood" xml:space="preserve"><value>問題は見つかりませんでした。</value></data>
+  <data name="Snd_CannotPlay" xml:space="preserve"><value>音を鳴らせません。{0}</value></data>
+  <data name="Snd_BadWave" xml:space="preserve"><value>WAVとして読めませんでした: {0}
+無圧縮のWAVに変換してから加えてください。</value></data>
+  <data name="Snd_Converted" xml:space="preserve"><value>MUGENが読める16bitに変換しました: {0}</value></data>
+  <data name="Snd_ConfirmOverwrite" xml:space="preserve"><value>同じ名前のファイルが {0} 個あります。上書きしますか。</value></data>
+  <data name="Screen_story" xml:space="preserve"><value>演出</value></data>
+  <data name="Panel_Story" xml:space="preserve"><value>オープニングとエンディング</value></data>
+  <data name="Panel_Scene" xml:space="preserve"><value>選んだ場面</value></data>
+  <data name="Panel_StoryText" xml:space="preserve"><value>本文</value></data>
+  <data name="Panel_StoryChecks" xml:space="preserve"><value>点検</value></data>
+  <data name="Def_EditScenes" xml:space="preserve"><value>場面を編集</value></data>
+  <data name="Story_Add" xml:space="preserve"><value>場面を追加</value></data>
+  <data name="Story_Copy" xml:space="preserve"><value>複製</value></data>
+  <data name="Story_Delete" xml:space="preserve"><value>場面を削除</value></data>
+  <data name="Story_Make" xml:space="preserve"><value>新しく作る</value></data>
+  <data name="Story_ChooseNote" xml:space="preserve"><value>絵のファイル (SFF) を替えます。</value></data>
+  <data name="Story_ConfirmMake" xml:space="preserve"><value>{0} を作り、DEFに書きますか。絵は、まずキャラのSFFを使います。</value></data>
+  <data name="Story_NoFile" xml:space="preserve"><value>このキャラには、まだありません。</value></data>
+  <data name="Story_NoScenes" xml:space="preserve"><value>場面がありません。「場面を追加」で始めます。</value></data>
+  <data name="Story_Sprites" xml:space="preserve"><value>絵のファイル: {0}（{1}枚）</value></data>
+  <data name="Story_Time" xml:space="preserve"><value>場面の中の時間</value></data>
+  <data name="Story_Now" xml:space="preserve"><value>{0} / {1}F　全体 {2}F</value></data>
+  <data name="Story_Scene" xml:space="preserve"><value>場面 {0}</value></data>
+  <data name="Story_HasBack" xml:space="preserve"><value>この場面は背景 (bg.name = {0}) も使います。背景は、ここの絵には出ません。</value></data>
+  <data name="Story_Length" xml:space="preserve"><value>長さ</value></data>
+  <data name="Story_FadeIn" xml:space="preserve"><value>フェードイン</value></data>
+  <data name="Story_FadeOut" xml:space="preserve"><value>フェードアウト</value></data>
+  <data name="Story_Black" xml:space="preserve"><value>黒</value></data>
+  <data name="Story_White" xml:space="preserve"><value>白</value></data>
+  <data name="Story_Back" xml:space="preserve"><value>背景色</value></data>
+  <data name="Story_Position" xml:space="preserve"><value>位置の基準</value></data>
+  <data name="Story_PositionNote" xml:space="preserve"><value>すべての絵の位置に足されます。後ろの場面にも、書き直すまで続きます。</value></data>
+  <data name="Story_Music" xml:space="preserve"><value>曲</value></data>
+  <data name="Story_Layers" xml:space="preserve"><value>重ねる絵（最大10枚、下ほど手前）</value></data>
+  <data name="Story_Anim" xml:space="preserve"><value>アニメ</value></data>
+  <data name="Story_LayerX" xml:space="preserve"><value>X</value></data>
+  <data name="Story_LayerY" xml:space="preserve"><value>Y</value></data>
+  <data name="Story_Start" xml:space="preserve"><value>開始</value></data>
+  <data name="Story_StartNote" xml:space="preserve"><value>場面が始まってから、絵が出るまでのフレーム数</value></data>
+  <data name="Story_AddLayer" xml:space="preserve"><value>絵を追加</value></data>
+  <data name="Story_SwapNote" xml:space="preserve"><value>別の絵に替える</value></data>
+  <data name="Story_DeleteLayer" xml:space="preserve"><value>この絵を外す</value></data>
+  <data name="Story_OpenAnim" xml:space="preserve"><value>アニメの本文へ</value></data>
+  <data name="Story_OpenAnimNote" xml:space="preserve"><value>選んだ絵のコマは、下の本文で直します。</value></data>
+  <data name="Story_PickAnim" xml:space="preserve"><value>このファイルのアニメ</value></data>
+  <data name="Story_PickSprite" xml:space="preserve"><value>絵のファイルの絵</value></data>
+  <data name="Story_Use" xml:space="preserve"><value>使う</value></data>
+  <data name="Story_NoProblem" xml:space="preserve"><value>見つかりませんでした</value></data>
+  <data name="Story_CheckCount" xml:space="preserve"><value>見つかったもの {0}件</value></data>
+  <data name="Story_NoSprites" xml:space="preserve"><value>絵のファイル (spr) が書かれていません。1場面も出ません。</value></data>
+  <data name="Story_BadStart" xml:space="preserve"><value>startscene = {0} の場面はありません。0〜{1} で書きます。MUGENが止まります。</value></data>
+  <data name="Story_NoLength" xml:space="preserve"><value>場面 {0} に end.time がありません。ほかの場面も含めて、何も出なくなります。</value></data>
+  <data name="Story_BadLength" xml:space="preserve"><value>end.time の「{0}」は数字ではありません。MUGENが止まります。</value></data>
+  <data name="Story_NotNumber" xml:space="preserve"><value>{0} の「{1}」は数字ではありません。MUGENが落ちます。</value></data>
+  <data name="Story_Twice" xml:space="preserve"><value>{0} が2つあります。先に書いた {1}行 の方が使われます。</value></data>
+  <data name="Story_TooManyLayers" xml:space="preserve"><value>{0} は使われません。layer0〜layer9 だけが出ます。</value></data>
+  <data name="Story_NoAnim" xml:space="preserve"><value>layer{0} のアニメ {1} がありません。この絵は出ません。</value></data>
+  <data name="Story_EmptyAnim" xml:space="preserve"><value>アニメ {0} にコマがありません。別のアニメが出ることがあります。</value></data>
+  <data name="Story_NoPicture" xml:space="preserve"><value>アニメ {0} の絵 {1},{2} が絵のファイルにありません。その間は何も出ません。</value></data>
+  <data name="Story_NoBack" xml:space="preserve"><value>背景 {0} の定義 ([{0}Def]) がありません。1場面も出なくなります。</value></data>
+  <data name="Setup_Presets" xml:space="preserve"><value>保存した設定</value></data>
+  <data name="Setup_PresetSave" xml:space="preserve"><value>名前を付けて保存</value></data>
+  <data name="Setup_PresetSaveNote" xml:space="preserve"><value>今の対戦の設定に名前を付けて、次からすぐに選べるようにします</value></data>
+  <data name="Setup_PresetRemove" xml:space="preserve"><value>削除</value></data>
+  <data name="Setup_PresetName" xml:space="preserve"><value>設定の名前（同じ名前があれば置き換えます）</value></data>
+  <data name="Setup_PresetConfirm" xml:space="preserve"><value>保存した設定「{0}」を削除しますか。</value></data>
+  <data name="Setup_Team" xml:space="preserve"><value>人数</value></data>
+  <data name="Setup_Single" xml:space="preserve"><value>1対1</value></data>
+  <data name="Setup_Tag" xml:space="preserve"><value>タッグ（P1・P3 対 P2・P4）</value></data>
+  <data name="Setup_Time" xml:space="preserve"><value>制限時間（秒）</value></data>
+  <data name="Setup_TimeDefault" xml:space="preserve"><value>MUGENの設定のまま</value></data>
+  <data name="Setup_TimeNone" xml:space="preserve"><value>無制限</value></data>
+  <data name="Setup_NeedPartner" xml:space="preserve"><value>相方のP3とP4も選んでください。</value></data>
+  <data name="League_Count" xml:space="preserve"><value>{0}試合</value></data>
+  <data name="League_Retry" xml:space="preserve"><value>落ちたら1回だけ再試合</value></data>
+  <data name="League_Fast" xml:space="preserve"><value>高速で進める</value></data>
+  <data name="League_Limit" xml:space="preserve"><value>進まない試合を打ち切る</value></data>
+  <data name="League_Minutes" xml:space="preserve"><value>{0}分で</value></data>
+  <data name="League_NoLimit" xml:space="preserve"><value>打ち切らない</value></data>
+  <data name="League_Note" xml:space="preserve"><value>リストの上から順に戦います。先取する数を指定しない試合は1で行います。落ちた試合は原因の説明を残し、試合を記録していれば、落ちる直前までの記録も残します。</value></data>
+  <data name="League_Start" xml:space="preserve"><value>始める</value></data>
+  <data name="League_Resume" xml:space="preserve"><value>続きから再開</value></data>
+  <data name="League_Stop" xml:space="preserve"><value>やめる</value></data>
+  <data name="League_StopNote" xml:space="preserve"><value>今の試合をやめます。やめた試合から再開できます</value></data>
+  <data name="League_Export" xml:space="preserve"><value>結果を保存</value></data>
+  <data name="League_ConfirmStart" xml:space="preserve"><value>まだ終わっていない連続対戦があります。その結果を消して、新しく始めますか。</value></data>
+  <data name="League_Empty" xml:space="preserve"><value>まだ対戦していません</value></data>
+  <data name="League_Progress" xml:space="preserve"><value>{0} / {1} 試合が終了　落ちた試合 {2}</value></data>
+  <data name="League_Now" xml:space="preserve"><value>試合中</value></data>
+  <data name="League_Waiting" xml:space="preserve"><value>待ち</value></data>
+  <data name="League_Won" xml:space="preserve"><value>{0} の勝ち ({1})</value></data>
+  <data name="League_Draw" xml:space="preserve"><value>引き分け ({0})</value></data>
+  <data name="League_Failed" xml:space="preserve"><value>エラー落ち</value></data>
+  <data name="League_Cut" xml:space="preserve"><value>打ち切り</value></data>
+  <data name="League_Unknown" xml:space="preserve"><value>決着の前に終了</value></data>
+  <data name="League_Failures" xml:space="preserve"><value>{0}回落ちた</value></data>
+  <data name="League_Cause" xml:space="preserve"><value>原因を見る</value></data>
+  <data name="League_Watch" xml:space="preserve"><value>記録を見る</value></data>
+  <data name="League_CauseText" xml:space="preserve"><value>{0} - {1}
+
+{2}</value></data>
+  <data name="League_Columns" xml:space="preserve"><value>番号,1P,2P,結果,スコア,落ちた回数,エラー</value></data>
+  <data name="Unsaved_NotRestored" xml:space="preserve"><value>前に閉じた時の、保存していなかった内容を戻せませんでした: {0}
+
+元のファイルが見つからないか、読めません。内容は次の場所に残してあります:
+{1}</value></data>
+  <data name="Setup_TooManyKinds" xml:space="preserve"><value>違うキャラが{0}人います。今のMUGENの設定で読めるのは{1}人までです。同じキャラを使うか、data\mugen.cfg の PlayerCache を {2} 以上にしてください。</value></data>
+  <data name="Panel_Elsewhere" xml:space="preserve"><value>この欄は、ほかの所で使っています。</value></data>
+  <data name="Panel_Here" xml:space="preserve"><value>ここに表示</value></data>
+  <data name="Settings_Storage" xml:space="preserve"><value>累積データの扱い</value></data>
+  <data name="Settings_WithKept" xml:space="preserve"><value>消去する時に、「残す」を付けた記録も消す</value></data>
+  <data name="Settings_ClearAll" xml:space="preserve"><value>すべて消去</value></data>
+  <data name="Settings_StorageNote" xml:space="preserve"><value>上限を超えた分は、試合が終わった時と、キャラを保存した時に、古いものから消えます。上限を下げて消えるものがある時は、OKか「適用」を押した時に、量を出してたずねます。最後の1つは残ります。「消去」は、キャンセルしても戻りません。</value></data>
+  <data name="Store_Recordings" xml:space="preserve"><value>試合の記録</value></data>
+  <data name="Store_RecordingsNote" xml:space="preserve"><value>試合の記録。「残す」を付けたものは、上限を超えても残ります</value></data>
+  <data name="Store_Backups" xml:space="preserve"><value>キャラのバックアップ</value></data>
+  <data name="Store_BackupsNote" xml:space="preserve"><value>キャラ全体のバックアップ、保存する前のファイル、開き直した時に戻せなかった内容。最後の1つは、上限を超えても残ります</value></data>
+  <data name="Store_League" xml:space="preserve"><value>連続対戦の結果</value></data>
+  <data name="Store_LeagueNote" xml:space="preserve"><value>最後の連続対戦の勝敗とエラーの説明</value></data>
+  <data name="Store_Screen" xml:space="preserve"><value>画面のログ</value></data>
+  <data name="Store_ScreenNote" xml:space="preserve"><value>対戦履歴とエラーの一覧。アプリを閉じると消えます</value></data>
+  <data name="Store_Count" xml:space="preserve"><value>{0} 件</value></data>
+  <data name="Store_Clear" xml:space="preserve"><value>消去</value></data>
+  <data name="Store_Confirm" xml:space="preserve"><value>「{0}」を消去しますか。元に戻せません。</value></data>
+  <data name="Store_ConfirmAll" xml:space="preserve"><value>試合の記録、キャラのバックアップ、作業の履歴、連続対戦の結果、画面のログを、すべて消去しますか。元に戻せません。
+
+キャラのファイル、設定、保存していない変更は消えません。</value></data>
+  <data name="Store_KeptStay" xml:space="preserve"><value>「残す」を付けた記録は残ります。</value></data>
+  <data name="Store_KeptToo" xml:space="preserve"><value>「残す」を付けた記録も消します。</value></data>
+  <data name="Store_Left" xml:space="preserve"><value>使用中などで、{0} 件は消せませんでした。</value></data>
+  <data name="Store_Limit" xml:space="preserve"><value>上限</value></data>
+  <data name="Spr_Layers" xml:space="preserve"><value>レイヤー</value></data>
+  <data name="Over_Note" xml:space="preserve"><value>上ほど手前。%は不透明度</value></data>
+  <data name="Over_Current" xml:space="preserve"><value>編集中の絵</value></data>
+  <data name="Over_CurrentFrame" xml:space="preserve"><value>編集中のコマ</value></data>
+  <data name="Over_Before" xml:space="preserve"><value>{0}つ前</value></data>
+  <data name="Over_After" xml:space="preserve"><value>{0}つ後</value></data>
+  <data name="Over_Frame" xml:space="preserve"><value>アニメ {0} の {1}コマ目</value></data>
+  <data name="Over_AddBefore" xml:space="preserve"><value>＋前</value></data>
+  <data name="Over_AddAfter" xml:space="preserve"><value>＋後</value></data>
+  <data name="Over_AddSprites" xml:space="preserve"><value>＋選んだ絵</value></data>
+  <data name="Over_AddFrames" xml:space="preserve"><value>＋選んだコマ</value></data>
+  <data name="Over_AddChosenNote" xml:space="preserve"><value>一覧で選んでいるものを、番号で固定して重ねます。ほかへ移っても残ります</value></data>
+  <data name="Over_Front" xml:space="preserve"><value>手前へ</value></data>
+  <data name="Over_Back" xml:space="preserve"><value>奥へ</value></data>
+  <data name="Over_Remove" xml:space="preserve"><value>重ねるのをやめる</value></data>
+  <data name="Over_Opacity" xml:space="preserve"><value>不透明度</value></data>
+  <data name="Over_OpacityNote" xml:space="preserve"><value>100で元の濃さ、0で見えなくなります。ファイルには書きません</value></data>
+  <data name="Over_Visible" xml:space="preserve"><value>表示</value></data>
+  <data name="Over_Missing" xml:space="preserve"><value>今は出ていません (その絵がない、または編集中のものと同じです)</value></data>
+  <data name="Screen_rep" xml:space="preserve"><value>リプレイ</value></data>
+  <data name="Panel_Replay" xml:space="preserve"><value>再生</value></data>
+  <data name="Replay_Pick" xml:space="preserve"><value>左の一覧から記録を選び、「記録を見る」を押すと、ここで試合を見返せます。</value></data>
+  <data name="Replay_OpenState" xml:space="preserve"><value>このステートを開く</value></data>
+  <data name="Replay_OpenStateNote" xml:space="preserve"><value>選んだキャラが今いるステートのコードを、ステートの画面で開きます</value></data>
+  <data name="Replay_NotOpened" xml:space="preserve"><value>{0} のファイルの場所が、この記録には残っていません。「開く」でキャラを開いてから、もう一度押してください。</value></data>
+  <data name="Code_SplitRight" xml:space="preserve"><value>編集欄を右に分ける</value></data>
+  <data name="Code_SplitBelow" xml:space="preserve"><value>編集欄を下に分ける</value></data>
+  <data name="Code_CloseSplit" xml:space="preserve"><value>この編集欄を閉じる</value></data>
+  <data name="Pane_Window" xml:space="preserve"><value>この画面の欄を、まとめてウインドウにする</value></data>
+  <data name="His_Open" xml:space="preserve"><value>履歴</value></data>
+  <data name="His_Note" xml:space="preserve"><value>作業の履歴を開き、選んだ所まで戻す</value></data>
+  <data name="His_Title" xml:space="preserve"><value>作業の履歴</value></data>
+  <data name="His_Return" xml:space="preserve"><value>ここまで戻す</value></data>
+  <data name="His_WindowNote" xml:space="preserve"><value>見ている画面の作業です。戻した事も履歴に残るので、戻し過ぎてもやり直せます。</value></data>
+  <data name="His_None" xml:space="preserve"><value>この画面には、まだ作業がありません。</value></data>
+  <data name="His_Now" xml:space="preserve"><value>今ここ</value></data>
+  <data name="His_Saved" xml:space="preserve"><value>保存</value></data>
+  <data name="His_File" xml:space="preserve"><value>前に保存した版</value></data>
+  <data name="His_FileNote" xml:space="preserve"><value>{0:#,0.#} KB</value></data>
+  <data name="His_Opened" xml:space="preserve"><value>開いた時</value></data>
+  <data name="His_Text" xml:space="preserve"><value>{0}行目 {1} {2}</value></data>
+  <data name="His_Undo" xml:space="preserve"><value>元に戻す・やり直し {1}</value></data>
+  <data name="His_Returned" xml:space="preserve"><value>{0} の中身に戻した</value></data>
+  <data name="His_Restored" xml:space="preserve"><value>前に閉じた時の続き</value></data>
+  <data name="His_Reloaded" xml:space="preserve"><value>ほかのソフトの変更を読み込んだ</value></data>
+  <data name="His_Order" xml:space="preserve"><value>並べ替え</value></data>
+  <data name="His_Added" xml:space="preserve"><value>{0}個を追加: {1}</value></data>
+  <data name="His_Removed" xml:space="preserve"><value>{0}個を削除: {1}</value></data>
+  <data name="His_Changed" xml:space="preserve"><value>{0}個を変更: {1}</value></data>
+  <data name="His_Renumbered" xml:space="preserve"><value>{0}個の番号を変更: {1}</value></data>
+  <data name="His_Image" xml:space="preserve"><value>{0}個の絵を変更: {1}</value></data>
+  <data name="His_Axis" xml:space="preserve"><value>{0}個の軸を変更: {1}</value></data>
+  <data name="His_Palette" xml:space="preserve"><value>{0}個の色を変更: {1}</value></data>
+  <data name="His_Colors" xml:space="preserve"><value>{0}色を変更</value></data>
+  <data name="Code_FindBar" xml:space="preserve"><value>検索と置換、ステートの追跡の列を出す・隠す</value></data>
+  <data name="Panel_Menu" xml:space="preserve"><value>表示する欄</value></data>
+  <data name="Panel_Hide" xml:space="preserve"><value>この欄を隠す</value></data>
+  <data name="Panel_Show" xml:space="preserve"><value>隠した欄を、元の場所に出す</value></data>
+  <data name="Panel_Reset" xml:space="preserve"><value>この画面の欄を最初の並びに戻す</value></data>
+  <data name="First_Engine" xml:space="preserve"><value>使うM.U.G.E.Nを選んでください</value></data>
+  <data name="First_EngineNote" xml:space="preserve"><value>MMTは、ここで選んだM.U.G.E.Nを起動して値を読み取ります。M.U.G.E.Nのフォルダーにある実行ファイル（WinMUGENなら Winmugen.exe）を選んでください。あとから「設定」で変えたり、追加したりできます。</value></data>
+  <data name="First_Choose" xml:space="preserve"><value>M.U.G.E.Nを選ぶ…</value></data>
+  <data name="First_Later" xml:space="preserve"><value>あとで決める</value></data>
+  <data name="First_Start" xml:space="preserve"><value>はじめる</value></data>
+  <data name="Panel_Out" xml:space="preserve"><value>この欄をウインドウにする</value></data>
+  <data name="Panel_Return" xml:space="preserve"><value>ウインドウか、ほかの画面にあります。押すと元の場所へ戻します</value></data>
+  <data name="Panel_Search" xml:space="preserve"><value>条件で探す</value></data>
+  <data name="Search_Go" xml:space="preserve"><value>探す</value></data>
+  <data name="Search_Note" xml:space="preserve"><value>対象と条件を選んで「探す」を押すと、そうなったフレームが並びます。</value></data>
+  <data name="Search_NoReplay" xml:space="preserve"><value>記録を開くと使えます。</value></data>
+  <data name="Search_Busy" xml:space="preserve"><value>探しています…</value></data>
+  <data name="Search_Count" xml:space="preserve"><value>{0}か所。押すとそのフレームへ移ります。</value></data>
+  <data name="Search_Passed" xml:space="preserve"><value>通過 {0} → {1}</value></data>
+  <data name="Search_Frames" xml:space="preserve"><value>フレーム</value></data>
+  <data name="Search_Value" xml:space="preserve"><value>値</value></data>
+  <data name="Search_Player" xml:space="preserve"><value>playerid</value></data>
+  <data name="Menu_Gather" xml:space="preserve"><value>すべての窓を中央に集める</value></data>
+  <data name="Color_Title" xml:space="preserve"><value>色</value></data>
+  <data name="Color_Window" xml:space="preserve"><value>ウインドウ</value></data>
+  <data name="Color_Tabs" xml:space="preserve"><value>タブと画面のボタン</value></data>
+  <data name="Color_Editor" xml:space="preserve"><value>編集画面</value></data>
+  <data name="Color_Code" xml:space="preserve"><value>編集画面の文字</value></data>
+  <data name="Color_Frame" xml:space="preserve"><value>ふちとタイトルバー</value></data>
+  <data name="Color_FrameText" xml:space="preserve"><value>タイトルの文字</value></data>
+  <data name="Color_Around" xml:space="preserve"><value>欄のまわり</value></data>
+  <data name="Color_PanelHead" xml:space="preserve"><value>欄の見出し</value></data>
+  <data name="Color_PanelText" xml:space="preserve"><value>欄の見出しの文字</value></data>
+  <data name="Color_PanelLine" xml:space="preserve"><value>欄の枠線</value></data>
+  <data name="Color_TabBack" xml:space="preserve"><value>タブ</value></data>
+  <data name="Color_TabText" xml:space="preserve"><value>タブの文字</value></data>
+  <data name="Color_TabSelected" xml:space="preserve"><value>選んでいるタブ</value></data>
+  <data name="Color_TabSelectedText" xml:space="preserve"><value>選んでいるタブの文字</value></data>
+  <data name="Color_EditBack" xml:space="preserve"><value>背景</value></data>
+  <data name="Color_LineNumber" xml:space="preserve"><value>行番号</value></data>
+  <data name="Color_CurrentLine" xml:space="preserve"><value>カーソルのある行</value></data>
+  <data name="Color_Selection" xml:space="preserve"><value>選んだ範囲</value></data>
+  <data name="Color_Found" xml:space="preserve"><value>検索に当たった所</value></data>
+  <data name="Color_RunningBack" xml:space="preserve"><value>実行中のステートの行</value></data>
+  <data name="Color_CauseBack" xml:space="preserve"><value>エラーの原因の行</value></data>
+  <data name="Color_EditText" xml:space="preserve"><value>ふつうの文字</value></data>
+  <data name="Color_Header" xml:space="preserve"><value>見出し [State]</value></data>
+  <data name="Color_Key" xml:space="preserve"><value>項目名 (= の左)</value></data>
+  <data name="Color_Controller" xml:space="preserve"><value>ステートコントローラー</value></data>
+  <data name="Color_Trigger" xml:space="preserve"><value>トリガー</value></data>
+  <data name="Color_Number" xml:space="preserve"><value>数字</value></data>
+  <data name="Color_Text" xml:space="preserve"><value>文字列 "x"</value></data>
+  <data name="Color_Comment" xml:space="preserve"><value>コメント (; の後)</value></data>
+  <data name="Color_Code16" xml:space="preserve"><value>色の番号</value></data>
+  <data name="Color_Reset" xml:space="preserve"><value>この色を最初に戻す</value></data>
+  <data name="Color_ResetAll" xml:space="preserve"><value>全部を最初に戻す</value></data>
+  <data name="Color_Sample" xml:space="preserve"><value>見本</value></data>
+  <data name="Color_Note" xml:space="preserve"><value>選んだ色は、すぐに全部の画面で確かめられます。キャンセルすると元に戻ります。色はモードごとに別々に覚えます。ふちとタイトルバーの色は、Windows 11 で変わります。</value></data>
+  <data name="Air_SpriteNumber" xml:space="preserve"><value>絵の番号</value></data>
+  <data name="Air_SpriteNumberNote" xml:space="preserve"><value>グループと番号。打って Enter を押すと、選んだコマの絵が替わります。上下のキーで1つずつ変わります。</value></data>
+  <data name="Tab_Left" xml:space="preserve"><value>左へ動かす</value></data>
+  <data name="Tab_Right" xml:space="preserve"><value>右へ動かす</value></data>
+  <data name="Tab_Reset" xml:space="preserve"><value>最初の並びに戻す</value></data>
+  <data name="Panel_Back" xml:space="preserve"><value>元の場所へ戻す</value></data>
+  <data name="Enc_932" xml:space="preserve"><value>Shift_JIS (日本語)</value></data>
+  <data name="Enc_936" xml:space="preserve"><value>GBK (中国語 簡体字)</value></data>
+  <data name="Enc_950" xml:space="preserve"><value>Big5 (中国語 繁体字)</value></data>
+  <data name="Enc_949" xml:space="preserve"><value>EUC-KR (韓国語)</value></data>
+  <data name="Enc_1252" xml:space="preserve"><value>Windows-1252 (英語・西ヨーロッパ)</value></data>
+  <data name="Enc_1250" xml:space="preserve"><value>Windows-1250 (中央ヨーロッパ)</value></data>
+  <data name="Enc_1251" xml:space="preserve"><value>Windows-1251 (ロシア語など)</value></data>
+  <data name="Enc_1254" xml:space="preserve"><value>Windows-1254 (トルコ語)</value></data>
+  <data name="Enc_874" xml:space="preserve"><value>Windows-874 (タイ語)</value></data>
+  <data name="Enc_65001" xml:space="preserve"><value>UTF-8</value></data>
+  <data name="Enc_Title" xml:space="preserve"><value>保存する文字コード</value></data>
+  <data name="Enc_Note" xml:space="preserve"><value>どの文字コードで保存するかを選びます。最初は、今のファイルと同じものが選ばれています。閉じると、保存しません。</value></data>
+  <data name="Enc_Same" xml:space="preserve"><value>今のファイルと同じ中身で保存します。</value></data>
+  <data name="Enc_Change" xml:space="preserve"><value>今のファイルとは別の文字コードに変わります。</value></data>
+  <data name="Enc_Lines" xml:space="preserve"><value>{0}行のバイトが変わります (最初は{1}行目)。DisplayToClipboard の text など、文字をバイトとして使っている行は、作った時の文字コードと違うと壊れます。</value></data>
+  <data name="Enc_Ask" xml:space="preserve"><value>保存する時に文字コードを聞く</value></data>
+  <data name="Enc_Button" xml:space="preserve"><value>ファイルの文字コード。文字化けしている時は、押して読み直す</value></data>
+  <data name="Enc_Reread" xml:space="preserve"><value>この文字コードで読み直す (ファイルは変わりません)</value></data>
+  <data name="Enc_RereadLater" xml:space="preserve"><value>変更を保存するか元に戻すと、読み直せます</value></data>
+  <data name="Enc_ConfirmReread" xml:space="preserve"><value>{0} を別の文字コードで読み直すと、このファイルの作業の履歴は消えます。前に保存した版は残ります。続けますか。</value></data>
+  <data name="Settings_Encoding" xml:space="preserve"><value>文字コード</value></data>
+  <data name="Settings_CodePage" xml:space="preserve"><value>ふだんの文字コード</value></data>
+  <data name="Settings_EncodingNote" xml:space="preserve"><value>ふだんの文字コードは、これから開く、UTF-8ではないファイルを読む時に使います。MUGENを動かすパソコンの言語に合わせてください。</value></data>
+  <data name="Store_History" xml:space="preserve"><value>作業の履歴</value></data>
+  <data name="Store_HistoryNote" xml:space="preserve"><value>キャラのファイルごとの、作業の履歴。アプリを閉じても残ります</value></data>
+  <data name="Rec_StateUnknown" xml:space="preserve"><value>この版のMUGENは記録できません</value></data>
+  <data name="Rec_NoPlace" xml:space="preserve"><value>記録の保存先を開けません。設定で確かめてください: {0}</value></data>
+  <data name="Rec_StateNext" xml:space="preserve"><value>次に起動するMUGENで記録します</value></data>
+  <data name="Rec_AboutValues" xml:space="preserve"><value>値だけを残し、見る時にMMTがキャラとステージの絵を使って画面を描き直します。
+長所: 容量がとても小さい（ふつうは1分で2MB前後。ヘルパーやexplodが数千あると20MB近く）。画質が落ちない。試合中の負担が軽い。
+短所: 見る時に、記録した時と同じキャラとステージのファイルが要る。絵を作り直すと、出る絵も変わる。回した絵のふちなどが本物と少し違うことがある。デバッグの文字と当たり判定の枠は出ない。</value></data>
+  <data name="Rec_AboutFull" xml:space="preserve"><value>値と一緒に、MUGENの画面を動画で残します。
+長所: 映った通りに見られる。キャラやステージのファイルがなくても、変えたあとでも見られる。
+短所: 容量が大きい（1分で5～15MBほど。ハードウェアエンコードを使うと大きめ）。記録を終えると裏で動画へ変換するので、終わるまでの間は1分で約110MBの容量を使う（変換中でも見られる）。</value></data>
+  <data name="Settings_SceneFolders" xml:space="preserve"><value>再現式で、キャラとステージを探すフォルダー（MUGENのフォルダーはいつも探します）</value></data>
+  <data name="Settings_SceneAdd" xml:space="preserve"><value>フォルダーを追加…</value></data>
+  <data name="Replay_Missing" xml:space="preserve"><value>絵や音のファイルがないか、記録した時と中身が違います: {0}。違う絵は白い枠になり、違う音は鳴りません。設定の「試合の記録」で、探すフォルダーを追加できます。</value></data>
+  <data name="Store_Shrink" xml:space="preserve"><value>「{0}」の上限を {1} MB にすると、古いものから {2:0.0} MB 分が消えます。元に戻せません。変えますか。</value></data>
+  <data name="Store_Excess" xml:space="preserve"><value>・{0}: 今 {1:0.0} MB → {2:0.0} MB 分が消えます</value></data>
+  <data name="Store_AdoptLimits" xml:space="preserve"><value>ためておくデータの上限の既定が、それぞれ {0} MB になりました。この上限にすると、古いものから次の分が消えます。元に戻せません。
+
+{1}
+
+この上限にしますか。「いいえ」を選ぶと、前の上限のまま何も消しません。上限は設定でいつでも変えられます。</value></data>
+  <data name="Settings_EnginesNote" xml:space="preserve"><value>試合やキャラの読み込みに使うMUGENです。いくつも登録しておき、使うものを1つ選びます。</value></data>
+  <data name="Settings_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="Settings_Apply" xml:space="preserve"><value>適用</value></data>
+  <data name="Store_BadLimit" xml:space="preserve"><value>上限は、1から1000000までの数字で入れてください。</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>ダークモード</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>ライトモード</value></data>
+  <data name="Theme_ToDark" xml:space="preserve"><value>ダークモードにする</value></data>
+  <data name="Theme_ToLight" xml:space="preserve"><value>ライトモードにする</value></data>
+  <data name="Color_Mode" xml:space="preserve"><value>モード</value></data>
+  <data name="Color_Main" xml:space="preserve"><value>主な操作のボタン（強調色）</value></data>
+  <data name="Color_Go" xml:space="preserve"><value>ボタン</value></data>
+  <data name="Color_GoText" xml:space="preserve"><value>ボタンの文字</value></data>
+  <data name="Color_MainSample" xml:space="preserve"><value>主な操作</value></data>
+  <data name="Color_Base" xml:space="preserve"><value>画面全体</value></data>
+  <data name="Color_Back" xml:space="preserve"><value>くぼんだ所の背景</value></data>
+  <data name="Color_PanelBack" xml:space="preserve"><value>欄の背景</value></data>
+  <data name="Color_Raise" xml:space="preserve"><value>ボタンと入力欄</value></data>
+  <data name="Color_Line" xml:space="preserve"><value>境目の線</value></data>
+  <data name="Color_Fore" xml:space="preserve"><value>文字</value></data>
+  <data name="Color_SubFore" xml:space="preserve"><value>説明の文字</value></data>
+  <data name="Color_Accent" xml:space="preserve"><value>触った所の枠と印</value></data>
+  <data name="Color_Selected" xml:space="preserve"><value>選んでいる行</value></data>
+  <data name="Color_Green" xml:space="preserve"><value>正常の印</value></data>
+  <data name="Color_Run" xml:space="preserve"><value>注意の印</value></data>
+  <data name="Color_Red" xml:space="preserve"><value>エラーの印</value></data>
+  <data name="Preset_Title" xml:space="preserve"><value>プリセット</value></data>
+  <data name="Preset_None" xml:space="preserve"><value>まだ保存していません。</value></data>
+  <data name="Preset_Name" xml:space="preserve"><value>名前</value></data>
+  <data name="Preset_Characters" xml:space="preserve"><value>キャラ</value></data>
+  <data name="Preset_Engine" xml:space="preserve"><value>MUGEN</value></data>
+  <data name="Preset_Use" xml:space="preserve"><value>呼び出す</value></data>
+  <data name="Preset_Remove" xml:space="preserve"><value>消す</value></data>
+  <data name="Preset_SaveNow" xml:space="preserve"><value>今の状態を保存する</value></data>
+  <data name="Preset_NameHint" xml:space="preserve"><value>プリセットの名前</value></data>
+  <data name="Preset_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="Preset_Note" xml:space="preserve"><value>入るもの: 開いているキャラ、MUGENの指定先、欄とウインドウの配置、色、記録のしかたと場所。キャラのファイルの中身と、容量の上限は入りません。</value></data>
+  <data name="Preset_ConfirmRemove" xml:space="preserve"><value>プリセット「{0}」を消しますか。</value></data>
+  <data name="Preset_ConfirmReplace" xml:space="preserve"><value>プリセット「{0}」はもうあります。今の状態で置き換えますか。</value></data>
+  <data name="Preset_Missing" xml:space="preserve"><value>見つからないファイルがありました。ほかは呼び出しました。
+
+{0}</value></data>
+  <data name="Bak_Menu" xml:space="preserve"><value>キャラのバックアップ…</value></data>
+  <data name="Bak_Title" xml:space="preserve"><value>キャラのバックアップ</value></data>
+  <data name="Bak_Opened" xml:space="preserve"><value>{0} を開きました。</value></data>
+  <data name="Bak_Question" xml:space="preserve"><value>現在のキャラクターの状態をバックアップに保存しますか？</value></data>
+  <data name="Bak_Last" xml:space="preserve"><value>前回のバックアップ: {0}　変わったファイル: {1}個</value></data>
+  <data name="Bak_First" xml:space="preserve"><value>まだバックアップがありません。</value></data>
+  <data name="Bak_Size" xml:space="preserve"><value>今のキャラ: {0}個のファイル、{1:0.0} MB (縮めて残します)</value></data>
+  <data name="Bak_Never" xml:space="preserve"><value>次からたずねない (設定で戻せます)</value></data>
+  <data name="Bak_Yes" xml:space="preserve"><value>保存する</value></data>
+  <data name="Bak_No" xml:space="preserve"><value>保存しない</value></data>
+  <data name="Bak_Character" xml:space="preserve"><value>キャラ</value></data>
+  <data name="Bak_ShowFiles" xml:space="preserve"><value>保存する前のファイルも見せる</value></data>
+  <data name="Bak_None" xml:space="preserve"><value>まだバックアップがありません。</value></data>
+  <data name="Bak_SaveNow" xml:space="preserve"><value>今の状態を保存</value></data>
+  <data name="Bak_TakeOut" xml:space="preserve"><value>別のフォルダーへ取り出す</value></data>
+  <data name="Bak_TakeOutNote" xml:space="preserve"><value>選んだ時の中身を、新しいフォルダーを作って書き出します。今のキャラは変わりません</value></data>
+  <data name="Bak_Return" xml:space="preserve"><value>元の場所へ戻す</value></data>
+  <data name="Bak_ReturnNote" xml:space="preserve"><value>キャラを、選んだ時の中身に戻します。先に今の状態をバックアップします</value></data>
+  <data name="Bak_Folder" xml:space="preserve"><value>置き場所を開く</value></data>
+  <data name="Bak_FolderNote" xml:space="preserve"><value>バックアップのファイルがあるフォルダー。中身はMMTだけが読めます</value></data>
+  <data name="Bak_Whole" xml:space="preserve"><value>キャラ全体</value></data>
+  <data name="Bak_BeforeSave" xml:space="preserve"><value>保存する前の {0}</value></data>
+  <data name="Bak_Changed" xml:space="preserve"><value>変わったファイル: {0}</value></data>
+  <data name="Bak_Count" xml:space="preserve"><value>{0}個　{1:0.0} MB</value></data>
+  <data name="Bak_More" xml:space="preserve"><value> ほか{0}個</value></data>
+  <data name="Bak_Saving" xml:space="preserve"><value>{0} をバックアップしています…</value></data>
+  <data name="Bak_Saved" xml:space="preserve"><value>{0} をバックアップしました。</value></data>
+  <data name="Bak_Same" xml:space="preserve"><value>{0} は前回のバックアップと同じです。</value></data>
+  <data name="Bak_Working" xml:space="preserve"><value>バックアップを読んでいます…</value></data>
+  <data name="Bak_TakenOut" xml:space="preserve"><value>取り出しました: {0}</value></data>
+  <data name="Bak_NothingToPutBack" xml:space="preserve"><value>今のキャラと同じなので、戻すものはありません。</value></data>
+  <data name="Bak_ConfirmPutBack" xml:space="preserve"><value>{0} の中身に戻しますか。
+
+場所: {1}
+戻すファイル: {2}
+
+先に今の状態をバックアップします。このバックアップにないファイルは、消さずにそのまま残します。</value></data>
+  <data name="Bak_PutBack" xml:space="preserve"><value>{0}個のファイルを戻しました。</value></data>
+  <data name="Bak_Failed" xml:space="preserve"><value>{0} をバックアップできませんでした。
+
+{1}</value></data>
+  <data name="Bak_ReadFailed" xml:space="preserve"><value>バックアップを取り出せませんでした。
+
+{0}</value></data>
+  <data name="Bak_PutBackFailed" xml:space="preserve"><value>最後まで戻せませんでした。戻す前の状態をバックアップしていれば、一覧の一番上にあります。
+
+{0}</value></data>
+  <data name="Bak_ClosesLater" xml:space="preserve"><value>バックアップが終わったら閉じます…</value></data>
+  <data name="Settings_AskBackup" xml:space="preserve"><value>キャラを開いた時に、バックアップに保存するかをたずねる</value></data>
+  <data name="Panel_SpritePalette" xml:space="preserve"><value>パレット</value></data>
+  <data name="Panel_Angle" xml:space="preserve"><value>AngleDraw</value></data>
+  <data name="Pal_Hsv" xml:space="preserve"><value>HSV</value></data>
+  <data name="Pal_HowRgb" xml:space="preserve"><value>色の値 (0〜255)</value></data>
+  <data name="Pal_HowHsv" xml:space="preserve"><value>色の値 (色相は0〜359、ほかは0〜100)</value></data>
+  <data name="Pal_HowMany" xml:space="preserve"><value>選んだ色をまとめて増減</value></data>
+  <data name="Pal_Target" xml:space="preserve"><value>変える色</value></data>
+  <data name="Pal_SharedCount" xml:space="preserve"><value>同じ色の絵 {0} 枚が変わります。</value></data>
+  <data name="Pal_InMatch" xml:space="preserve"><value>試合では pal1〜12 の色になります。</value></data>
+  <data name="Pal_Places" xml:space="preserve"><value>色の場所</value></data>
+  <data name="Pal_Place" xml:space="preserve"><value>移す先</value></data>
+  <data name="Pal_MoveTo" xml:space="preserve"><value>移動</value></data>
+  <data name="Pal_MoveToNote" xml:space="preserve"><value>選んだ色をこの番号から並べ、間の色を順に詰めます。絵の見た目は変わりません。</value></data>
+  <data name="Pal_Swap" xml:space="preserve"><value>入れ替え</value></data>
+  <data name="Pal_SwapNote" xml:space="preserve"><value>選んだ色と、この番号からの同じ数の色を入れ替えます。絵の見た目は変わりません。</value></data>
+  <data name="Pal_CannotSwap" xml:space="preserve"><value>選んだ色と重なるか、255番をはみ出すので、入れ替えられません。</value></data>
+  <data name="Pal_Merge" xml:space="preserve"><value>同じ色をまとめる</value></data>
+  <data name="Pal_MergeNote" xml:space="preserve"><value>同じ色が2つ以上の番号にあれば、絵がそのうち1つだけを使うようにします。pal1〜12 のどれかで違う色になる番号は、まとめません。</value></data>
+  <data name="Pal_Merged" xml:space="preserve"><value>{0} 個の番号を、同じ色の番号にまとめました。</value></data>
+  <data name="Pal_MergedNone" xml:space="preserve"><value>まとめられる同じ色はありません。</value></data>
+  <data name="Pal_Clear" xml:space="preserve"><value>使っていない色を消す</value></data>
+  <data name="Pal_ClearNote" xml:space="preserve"><value>どの絵も使っていない番号を、黒にします。</value></data>
+  <data name="Pal_Cleared" xml:space="preserve"><value>使っていない {0} 色を、黒にしました。</value></data>
+  <data name="Pal_ClearedNone" xml:space="preserve"><value>消せる色はありません。</value></data>
+  <data name="Draw_Move" xml:space="preserve"><value>軸を動かす</value></data>
+  <data name="Draw_Pen" xml:space="preserve"><value>ペン</value></data>
+  <data name="Draw_Box" xml:space="preserve"><value>四角</value></data>
+  <data name="Draw_Fill" xml:space="preserve"><value>塗りつぶし</value></data>
+  <data name="Draw_Pick" xml:space="preserve"><value>色を拾う</value></data>
+  <data name="Draw_MoveNote" xml:space="preserve"><value>絵を引いて、軸の位置を合わせます。</value></data>
+  <data name="Draw_Note" xml:space="preserve"><value>右クリックでも色を拾えます。右ボタンで引くと、見える場所が動きます。</value></data>
+  <data name="Draw_InkNote" xml:space="preserve"><value>描く色。パレットの欄で選んだ色で、0番なら透明になります。</value></data>
+  <data name="Draw_Copies" xml:space="preserve"><value>同じ絵にも描く</value></data>
+  <data name="Draw_CopiesNote" xml:space="preserve"><value>同じ絵を使っているほかの番号も、一緒に変えます。外すと、この番号だけが別の絵になります。</value></data>
+  <data name="Draw_NotWhileAngle" xml:space="preserve"><value>AngleDrawを確かめている間は描けません。「元に戻す」を押してください。</value></data>
+  <data name="Angle_X" xml:space="preserve"><value>横の倍率</value></data>
+  <data name="Angle_Y" xml:space="preserve"><value>縦の倍率</value></data>
+  <data name="Angle_New" xml:space="preserve"><value>新しい絵として追加</value></data>
+  <data name="Angle_NewNote" xml:space="preserve"><value>同じグループの空いている番号に足します。</value></data>
+  <data name="Angle_Replace" xml:space="preserve"><value>この絵を置き換え</value></data>
+  <data name="Angle_ReplaceNote" xml:space="preserve"><value>番号はそのままで、選んだ絵を今の形に替えます。元に戻せます。</value></data>
+  <data name="Angle_Reset" xml:space="preserve"><value>元に戻す</value></data>
+  <data name="Angle_Note" xml:space="preserve"><value>今の角度と大きさの絵をSFFに入れます。押すまでは、見え方だけです。</value></data>
+  <data name="Angle_TooBig" xml:space="preserve"><value>{0} の絵が大きくなりすぎるので、作れません。</value></data>
+  <data name="His_ColorPlaces" xml:space="preserve"><value>色の場所を変更</value></data>
+  <data name="His_ColorsMerged" xml:space="preserve"><value>同じ色をまとめた</value></data>
+  <data name="His_ColorsCleared" xml:space="preserve"><value>使っていない色を消した</value></data>
+  <data name="Pane_AllBack" xml:space="preserve"><value>ウインドウと、ほかの画面へ動かした欄を、すべて元の場所へ戻す</value></data>
+  <data name="Panel_CloseFile" xml:space="preserve"><value>このファイルのウインドウを閉じる</value></data>
+  <data name="Panel_AllOut" xml:space="preserve"><value>この画面の欄は、すべてほかの所にあります。「最初の並びに戻す」で戻せます。</value></data>
+  <data name="Float_Pin" xml:space="preserve"><value>ほかのウインドウより手前に固定する</value></data>
+  <data name="Float_Store" xml:space="preserve"><value>しまう。下のボタンで戻せます</value></data>
+  <data name="Float_Back" xml:space="preserve"><value>元の場所へ戻す</value></data>
+  <data name="Float_Bring" xml:space="preserve"><value>しまったウインドウを出す</value></data>
+  <data name="Code_FileWindow" xml:space="preserve"><value>このファイルをウインドウにする</value></data>
+  <data name="Rec_StatePaused" xml:space="preserve"><value>試合を再開すると、記録が始まります</value></data>
+  <data name="Rec_Start" xml:space="preserve"><value>● 記録開始</value></data>
+  <data name="Rec_On" xml:space="preserve"><value>● 記録中</value></data>
+  <data name="Rec_Armed" xml:space="preserve"><value>● 記録待ち</value></data>
+  <data name="Rec_StartNote" xml:space="preserve"><value>押すと記録を始めます ({0})</value></data>
+  <data name="Rec_OnNote" xml:space="preserve"><value>押すと記録を終えます ({0})</value></data>
+  <data name="Rec_ArmedNote" xml:space="preserve"><value>押すと取り消します ({0})</value></data>
+  <data name="Rec_StartTitle" xml:space="preserve"><value>記録を始める</value></data>
+  <data name="Rec_StartOk" xml:space="preserve"><value>記録を始める</value></data>
+  <data name="Rec_StopTitle" xml:space="preserve"><value>記録を終える</value></data>
+  <data name="Rec_StopOk" xml:space="preserve"><value>記録を終える</value></data>
+  <data name="Rec_AskStop" xml:space="preserve"><value>記録を終えますか？ ここまでの試合は、記録の一覧に残ります。</value></data>
+  <data name="Rec_Held" xml:space="preserve"><value>確かめる間、MUGENを一時停止しています。この窓を閉じると再開します。</value></data>
+  <data name="Key_Record" xml:space="preserve"><value>記録の開始と終了</value></data>
+  <data name="Key_Suggest" xml:space="preserve"><value>候補を出す</value></data>
+  <data name="Key_Taken" xml:space="preserve"><value>{0}はほかのアプリが使っているため、MUGENの操作中は記録のキーとして働きません。設定の「ショートカット」で変えられます。</value></data>
+  <data name="Settings_Keys" xml:space="preserve"><value>ショートカット</value></data>
+  <data name="Settings_KeysNote" xml:space="preserve"><value>キーの欄を押してから、使いたいキーを押します。Escでやめます。記録のキーは、MUGENの窓を操作している間も働きます。</value></data>
+  <data name="Settings_KeyPress" xml:space="preserve"><value>キーを押してください…</value></data>
+  <data name="Settings_KeyReset" xml:space="preserve"><value>初期値に戻す</value></data>
+  <data name="Settings_KeysReset" xml:space="preserve"><value>すべて初期値に戻す</value></data>
+  <data name="Settings_KeyBad" xml:space="preserve"><value>{0}は使えません。ファンクションキーか、CtrlかAltと、文字や数字などの組み合わせを選んでください。Ctrl+C、X、V、Aは、文字の編集に使うため選べません。</value></data>
+  <data name="Settings_KeyUsed" xml:space="preserve"><value>{0}は「{1}」で使っています。先にそちらを変えてください。</value></data>
+  <data name="Settings_KeyOfEngine" xml:space="preserve"><value>{0}はMUGENのデバッグキーでもあります。MUGENの窓で押すと、MUGENの働きも一緒に起きます。</value></data>
+  <data name="Settings_AskRecording" xml:space="preserve"><value>記録を始める前と終える前に、確かめる窓を出す</value></data>
+  <data name="Spr_Shape" xml:space="preserve"><value>絵の形</value></data>
+  <data name="Spr_Pad" xml:space="preserve"><value>余白を追加</value></data>
+  <data name="Spr_PadNote" xml:space="preserve"><value>周りに透明な所を足します。見える位置は変わりません。</value></data>
+  <data name="Spr_Resize" xml:space="preserve"><value>大きさを変更</value></data>
+  <data name="Spr_ResizeNote" xml:space="preserve"><value>色を増やさずに、絵を大きく、または小さくします。軸も合わせます。</value></data>
+  <data name="Spr_ResizeWay" xml:space="preserve"><value>選んだ絵 {0} 枚を、同じ割合で変えます。今の絵は {1}×{2} になります。</value></data>
+  <data name="Spr_Width" xml:space="preserve"><value>横</value></data>
+  <data name="Spr_Height" xml:space="preserve"><value>縦</value></data>
+  <data name="Spr_KeepRatio" xml:space="preserve"><value>縦と横の割合を保つ</value></data>
+  <data name="Spr_Apply" xml:space="preserve"><value>変更する</value></data>
+  <data name="Spr_Left" xml:space="preserve"><value>左</value></data>
+  <data name="Spr_Top" xml:space="preserve"><value>上</value></data>
+  <data name="Spr_Right" xml:space="preserve"><value>右</value></data>
+  <data name="Spr_Bottom" xml:space="preserve"><value>下</value></data>
+  <data name="Spr_TurnLeft" xml:space="preserve"><value>左へ90度</value></data>
+  <data name="Spr_TurnRight" xml:space="preserve"><value>右へ90度</value></data>
+  <data name="Spr_ExportSame" xml:space="preserve"><value>そろえて書き出す</value></data>
+  <data name="Spr_ExportSameNote" xml:space="preserve"><value>選んだ絵の大きさと軸の位置を、余白を足してそろえてから書き出します。SFFの中の絵は変わりません。</value></data>
+  <data name="Spr_ExportTable" xml:space="preserve"><value>全部をCSVで書き出す</value></data>
+  <data name="Spr_ExportTableNote" xml:space="preserve"><value>すべての絵をPNGにし、番号と軸と色の持ち方をCSVの表に書きます</value></data>
+  <data name="Spr_Build" xml:space="preserve"><value>CSVから組み立てる</value></data>
+  <data name="Spr_BuildNote" xml:space="preserve"><value>書き出したCSVと画像から、今のSFFの絵をすべて作り直します。元に戻せます。</value></data>
+  <data name="Spr_TableBad" xml:space="preserve"><value>CSVの {0} 行目が読めません: {1}
+
+SFFは変えていません。</value></data>
+  <data name="Spr_TableEmpty" xml:space="preserve"><value>このCSVに、絵の行がありません。SFFは変えていません。</value></data>
+  <data name="Spr_TooBig" xml:space="preserve"><value>そろえた絵が大きくなりすぎるので、書き出せません。軸が遠く離れた絵を外してください。</value></data>
+  <data name="Spr_PasteColors" xml:space="preserve"><value>色だけ貼り付け</value></data>
+  <data name="Spr_NextOwn" xml:space="preserve"><value>次の独自パレットの絵へ</value></data>
+  <data name="Spr_SortChosen" xml:space="preserve"><value>選んだ絵を番号順に並べる</value></data>
+  <data name="Spr_SortNumbers" xml:space="preserve"><value>選んだ絵の番号だけを並べ替える</value></data>
+  <data name="Check_Extra" xml:space="preserve"><value>余分な独自パレット</value></data>
+  <data name="Check_ExtraNote" xml:space="preserve"><value>前の絵とまったく同じ色を、別に持っている絵です。共有にするとファイルが小さくなり、見た目は変わりません。</value></data>
+  <data name="Check_Share" xml:space="preserve"><value>共有にする</value></data>
+  <data name="Check_Loose" xml:space="preserve"><value>余りのあるデータ</value></data>
+  <data name="Check_LooseNote" xml:space="preserve"><value>絵に使われないデータが付いているか、圧縮されていない絵です。作り直すと、すべての絵を圧縮し直します。見た目は変わりません。</value></data>
+  <data name="Check_Rebuild" xml:space="preserve"><value>作り直す</value></data>
+  <data name="Check_Broken" xml:space="preserve"><value>読めない絵</value></data>
+  <data name="Check_BrokenNote" xml:space="preserve"><value>データが壊れています。消すか、別の画像に置き換えてください。</value></data>
+  <data name="Check_Spread" xml:space="preserve"><value>すべての絵を広げた大きさ: 約 {0} MB (試合で使うメモリーの目安)</value></data>
+  <data name="His_Rebuilt" xml:space="preserve"><value>データを作り直した</value></data>
+  <data name="Box_Move" xml:space="preserve"><value>選ぶ・動かす</value></data>
+  <data name="Box_MoveNote" xml:space="preserve"><value>枠か絵を引いて動かします。Ctrl を押しながら枠を押すと、いくつも選べます。</value></data>
+  <data name="Box_DrawAttack" xml:space="preserve"><value>攻撃判定を描く</value></data>
+  <data name="Box_DrawHurt" xml:space="preserve"><value>くらい判定を描く</value></data>
+  <data name="Box_DrawNote" xml:space="preserve"><value>引いた四角が枠になります。選んだコマすべてに足します。</value></data>
+  <data name="Box_WithPicture" xml:space="preserve"><value>絵と枠を一緒に動かす</value></data>
+  <data name="Box_WithPictureNote" xml:space="preserve"><value>絵を引いた時に、そのコマの攻撃判定とくらい判定も同じだけ動かします</value></data>
+  <data name="Box_Fill" xml:space="preserve"><value>枠の塗り</value></data>
+  <data name="Box_Light" xml:space="preserve"><value>うすく</value></data>
+  <data name="Box_Solid" xml:space="preserve"><value>こく</value></data>
+  <data name="Box_Line" xml:space="preserve"><value>線だけ</value></data>
+  <data name="Box_Scope" xml:space="preserve"><value>まとめて変える枠</value></data>
+  <data name="Box_Picked" xml:space="preserve"><value>選んだ枠</value></data>
+  <data name="Box_Frame" xml:space="preserve"><value>このコマの枠すべて</value></data>
+  <data name="Box_Frames" xml:space="preserve"><value>選んだコマの枠すべて</value></data>
+  <data name="Box_ScopeNote" xml:space="preserve"><value>枠を引いて動かす、広げる、縮める、回す、削除する時の相手です。表示を外した種類の枠は変えません。角を引いた時と数を打った時は、選んだ1つだけが変わります。</value></data>
+  <data name="Box_PickedMany" xml:space="preserve"><value>{0} 個の枠を選択中</value></data>
+  <data name="Box_Reshape" xml:space="preserve"><value>拡大と回転…</value></data>
+  <data name="Box_ReshapeNote" xml:space="preserve"><value>AngleDrawで変えた絵に、枠を合わせる時に使います。枠は傾けられないので、回した形を囲む四角になります。</value></data>
+  <data name="Box_Around" xml:space="preserve"><value>中心</value></data>
+  <data name="Box_AroundAxis" xml:space="preserve"><value>軸</value></data>
+  <data name="Box_AroundSelf" xml:space="preserve"><value>それぞれの枠の真ん中</value></data>
+  <data name="Box_Copy" xml:space="preserve"><value>枠をコピー</value></data>
+  <data name="Box_CopyNote" xml:space="preserve"><value>選んだ枠を控えます。枠を選んでいなければ、選んだコマの枠すべてを控えます。</value></data>
+  <data name="Box_Paste" xml:space="preserve"><value>枠を貼り付け</value></data>
+  <data name="Box_PasteNote" xml:space="preserve"><value>今ある枠は残して、選んだコマに足します</value></data>
+  <data name="Box_PasteOver" xml:space="preserve"><value>枠を置き換えて貼り付け</value></data>
+  <data name="Box_PasteOverNote" xml:space="preserve"><value>選んだコマの今ある枠を消してから貼ります</value></data>
+  <data name="Air_Sort" xml:space="preserve"><value>番号順に並べる</value></data>
+  <data name="Air_SortNote" xml:space="preserve"><value>AIRの中のアニメを番号順に並べ替えます。すぐ上に書いた注釈も一緒に動きます。</value></data>
+  <data name="Look_More" xml:space="preserve"><value>見え方</value></data>
+  <data name="Look_MoreNote" xml:space="preserve"><value>線の種類、置いた画像の並べ方、透明色と合成の見せ方、画面の画像保存</value></data>
+  <data name="Line_Solid" xml:space="preserve"><value>軸線: 実線</value></data>
+  <data name="Line_Dash" xml:space="preserve"><value>軸線: 点線</value></data>
+  <data name="Line_Floor" xml:space="preserve"><value>軸線: 地面だけ</value></data>
+  <data name="Line_Mark" xml:space="preserve"><value>軸線: 小さな十字</value></data>
+  <data name="Back_Center" xml:space="preserve"><value>置いた画像: 絵の後ろの真ん中</value></data>
+  <data name="Back_Axis" xml:space="preserve"><value>置いた画像: 左上を軸に合わせる</value></data>
+  <data name="Back_Tile" xml:space="preserve"><value>置いた画像: 敷き詰める</value></data>
+  <data name="Back_Half" xml:space="preserve"><value>置いた画像を半分の大きさにする</value></data>
+  <data name="Back_Front" xml:space="preserve"><value>置いた画像を手前に出す (真っ黒は透ける)</value></data>
+  <data name="Look_Clear" xml:space="preserve"><value>透明な色 (0番) も見せる</value></data>
+  <data name="Look_Blend" xml:space="preserve"><value>合成 (加算や減算) を見せる</value></data>
+  <data name="Look_Save" xml:space="preserve"><value>今の見え方を画像で保存…</value></data>
+  <data name="Air_TrailLink" xml:space="preserve"><value>残像を、終わりと始まりでつなぐ</value></data>
+  <data name="Snd_WaveNote" xml:space="preserve"><value>波形を引くと範囲を選び、押すと印が付きます。ダブルクリックで再生。ホイールで拡大、右ボタンで引くと横へ動きます。</value></data>
+  <data name="Snd_Range" xml:space="preserve"><value>選んだ所: {0}〜{1} 秒 ({2} 秒)</value></data>
+  <data name="Snd_Mark" xml:space="preserve"><value>印: {0} 秒。再生は、ここから始まります。</value></data>
+  <data name="Snd_Erase" xml:space="preserve"><value>選んだ所を消す</value></data>
+  <data name="Snd_EraseNote" xml:space="preserve"><value>波形で選んだ所を取り除き、前後をつなぎます</value></data>
+  <data name="Snd_Split" xml:space="preserve"><value>印で2つに分ける</value></data>
+  <data name="Snd_SplitNote" xml:space="preserve"><value>印の後ろを、同じグループの空いている番号の音にします</value></data>
+  <data name="Snd_Convert" xml:space="preserve"><value>変換…</value></data>
+  <data name="Snd_ConvertNote" xml:space="preserve"><value>選んだ音の周波数、8bit、モノラル、音量を変えます</value></data>
+  <data name="Snd_SameRate" xml:space="preserve"><value>変えない</value></data>
+  <data name="Snd_Rate" xml:space="preserve"><value>周波数</value></data>
+  <data name="Snd_ToByte" xml:space="preserve"><value>8bitにする</value></data>
+  <data name="Snd_ToMono" xml:space="preserve"><value>モノラルにする</value></data>
+  <data name="Snd_ChangeVolume" xml:space="preserve"><value>音量 (%)</value></data>
+  <data name="Snd_ConvertSize" xml:space="preserve"><value>選んだ音 {0} 個: {1} KB → {2} KB</value></data>
+  <data name="Snd_ConvertWhy" xml:space="preserve"><value>声なら、22050 Hz、8bit、モノラルで十分なことが多いです。元より細かい形にはしないので、大きくなることはありません。</value></data>
+  <data name="Snd_Join" xml:space="preserve"><value>つなげる</value></data>
+  <data name="Snd_JoinNote" xml:space="preserve"><value>選んだ音を一覧の順につなぎ、最初の音の番号にします。残りの音は一覧から消えます。</value></data>
+  <data name="Snd_JoinDifferent" xml:space="preserve"><value>周波数、bit、モノラルとステレオが同じ音だけを、つなげます。先に「変換」でそろえてください。</value></data>
+  <data name="Snd_Tidy" xml:space="preserve"><value>番号を整理</value></data>
+  <data name="Snd_TidyNote" xml:space="preserve"><value>選んだ音の番号を、グループごとに、最初の番号から順に付け直します。ステートに書いた番号は変わりません。</value></data>
+  <data name="Snd_Sort" xml:space="preserve"><value>番号順に並べる</value></data>
+  <data name="Snd_ReplaceNote" xml:space="preserve"><value>番号は残して、音だけを替えます。いくつも選んでいれば、上から順に、ファイル名の順で替えます。</value></data>
+  <data name="Rec_Converting" xml:space="preserve"><value>動画に変換中 {0:P0}</value></data>
+  <data name="Rec_Raw" xml:space="preserve"><value>変換前</value></data>
+  <data name="Layout_Reset" xml:space="preserve"><value>この画面の配置を初期状態に戻す</value></data>
+  <data name="Layout_ResetAll" xml:space="preserve"><value>すべての配置を初期状態に戻す…</value></data>
+  <data name="Layout_ConfirmAll" xml:space="preserve"><value>すべての画面の欄とウインドウ、画面のボタンの並びを、初期状態に戻します。
+開いている中身や編集中の内容は消えません。</value></data>
+  <data name="Settings_AskLimit" xml:space="preserve"><value>記録の合計が上限を超えそうな時に、試合を止めてたずねる</value></data>
+  <data name="Settings_Hardware" xml:space="preserve"><value>録画式の動画を作る時のハードウェアエンコード</value></data>
+  <data name="Settings_HardwareAuto" xml:space="preserve"><value>自動（使えるなら使う）</value></data>
+  <data name="Settings_HardwareOff" xml:space="preserve"><value>使わない</value></data>
+  <data name="Settings_HardwareFound" xml:space="preserve"><value>このパソコンで使えるもの: {0}</value></data>
+  <data name="Settings_HardwareNone" xml:space="preserve"><value>このパソコンには、使えるものがありません。CPUで作ります。</value></data>
+  <data name="Settings_HardwareNote" xml:space="preserve"><value>使うと、動画への変換が速く、CPUの負担も軽くなります。速く動くコマが少しぼけ、大きさはCPUで作る時の1.5倍ほどになります。</value></data>
+  <data name="Rec_LimitTitle" xml:space="preserve"><value>記録の上限</value></data>
+  <data name="Rec_AskLimit" xml:space="preserve"><value>このままだとデータが上限を超えてしまいますが、記録を続行しますか？
+（続行して保存する場合、古いデータを消します）</value></data>
+  <data name="Rec_AskLimitNote" xml:space="preserve"><value>「残す」を付けた記録は消しません。記録を終えても、ここまでの分は残り、試合は続きます。上限は、設定の「累積データの扱い」で変えられます。</value></data>
+  <data name="Rec_LimitGoOn" xml:space="preserve"><value>続行する</value></data>
+  <data name="Replay_RangeHint" xml:space="preserve"><value>ここを左右に引くと、保存する区間を選べます</value></data>
+  <data name="Replay_Range" xml:space="preserve"><value>{0}〜{1}F（{3:0.0}秒）</value></data>
+  <data name="Replay_NoRange" xml:space="preserve"><value>区間: なし（AVIは全体）</value></data>
+  <data name="Replay_RangeClear" xml:space="preserve"><value>解除</value></data>
+  <data name="Movie_Gif" xml:space="preserve"><value>GIFで保存…</value></data>
+  <data name="Movie_GifNote" xml:space="preserve"><value>時間軸の一番下の帯を引いて区間を選ぶと、そこをGIFアニメにできます</value></data>
+  <data name="Movie_Avi" xml:space="preserve"><value>AVIで保存…</value></data>
+  <data name="Movie_GifTitle" xml:space="preserve"><value>GIFアニメで保存</value></data>
+  <data name="Movie_AviTitle" xml:space="preserve"><value>AVIで保存</value></data>
+  <data name="Movie_Save" xml:space="preserve"><value>保存…</value></data>
+  <data name="Movie_Part" xml:space="preserve"><value>{0}〜{1}フレーム（{2}コマ、{3:0.0}秒）</value></data>
+  <data name="Movie_Size" xml:space="preserve"><value>大きさ</value></data>
+  <data name="Movie_Speed" xml:space="preserve"><value>なめらかさ</value></data>
+  <data name="Movie_Speed30" xml:space="preserve"><value>毎秒30コマ、実際の速さ</value></data>
+  <data name="Movie_Speed50" xml:space="preserve"><value>毎秒50コマ、実際の速さ</value></data>
+  <data name="Movie_Speed15" xml:space="preserve"><value>毎秒15コマ、実際の速さ（小さい）</value></data>
+  <data name="Movie_SpeedAll" xml:space="preserve"><value>全部のコマ（毎秒50コマ、少し遅い）</value></data>
+  <data name="Movie_Kind" xml:space="preserve"><value>画質</value></data>
+  <data name="Movie_Small" xml:space="preserve"><value>圧縮する（Motion JPEG）</value></data>
+  <data name="Movie_Raw" xml:space="preserve"><value>劣化なし（無圧縮、とても大きい）</value></data>
+  <data name="Movie_GifAbout" xml:space="preserve"><value>GIFは1秒に50コマまでなので、60コマの試合はコマを間引くか、少し遅くなります。色は1コマに255色までです。</value></data>
+  <data name="Movie_AviAbout" xml:space="preserve"><value>音は入りません（記録に音がないため）。圧縮で色のにじみが気になる時は、200%か劣化なしを選んでください。2GBに近づくと、次のファイルに分けます。</value></data>
+  <data name="Movie_Working" xml:space="preserve"><value>書き出し中 {0:P0}</value></data>
+  <data name="Movie_WorkTitle" xml:space="preserve"><value>書き出し</value></data>
+  <data name="Movie_NoPicture" xml:space="preserve"><value>この記録には画面がなく、描き直すこともできないので、書き出せません。</value></data>
+  <data name="Replay_NoBar" xml:space="preserve"><value>記録を見ている間、ここに再生のバーと操作が出ます。</value></data>
+  <data name="Panel_ReplayBar" xml:space="preserve"><value>再生の操作</value></data>
+  <data name="Replay_Volume" xml:space="preserve"><value>音量</value></data>
+  <data name="Replay_VolumeNote" xml:space="preserve"><value>試合の効果音と声の大きさです。左端で音が消えます。音はβ12からの記録で鳴ります。BGMは入りません。</value></data>
+  <data name="Key_ZoomIn" xml:space="preserve"><value>再生のバーを拡大する (バーにマウスを近づけて)</value></data>
+  <data name="Key_ZoomOut" xml:space="preserve"><value>再生のバーを縮小する (バーにマウスを近づけて)</value></data>
+  <data name="Rec_ChooseWhole" xml:space="preserve"><value>録画式(キャラセレ含む)</value></data>
+  <data name="Rec_AboutWhole" xml:space="preserve"><value>「記録開始」を押した時点から、記録を終えるかMUGENを閉じるまでの画面を、1つの動画で残します。タイトル、キャラセレクト、ストーリー、試合の合間も入ります。
+試合の外では、変数やステートなどの値は空になります。続けて遊んだ試合は、全部1つの記録に入ります。ほかは録画式と同じです。</value></data>
+  <data name="Rec_NoMatch" xml:space="preserve"><value>試合なし</value></data>
+  <data name="Rec_Ready" xml:space="preserve"><value>変換済み（次の起動で切り替え）</value></data>
+  <data name="Settings_Compress" xml:space="preserve"><value>録画したデータを、記録のあとで圧縮する</value></data>
+  <data name="Settings_Replace" xml:space="preserve"><value>MMTの起動中にも、圧縮したデータに切り替えて元のデータを削除する</value></data>
+  <data name="Settings_CompressNote" xml:space="preserve"><value>圧縮しないと、画質は落ちませんが、1分で約110MBのまま残ります。
+起動中に切り替えない時は、圧縮だけを済ませておき、次にMMTを起動した時に切り替えて元のデータを削除します。それまでは両方の容量を使います。元のデータをずっと残したい時は、圧縮しない設定にします。</value></data>
+  <data name="Store_CountLimit" xml:space="preserve"><value>対戦履歴とエラーの一覧の、それぞれの件数の上限</value></data>
+  <data name="Store_Each" xml:space="preserve"><value>件ずつ</value></data>
+  <data name="Store_ShrinkCount" xml:space="preserve"><value>「{0}」の上限を {1} 件ずつにすると、古いものから {2} 件が消えます。元に戻せません。変えますか。</value></data>
+  <data name="Air_PasteOver" xml:space="preserve"><value>コマだけ置き換えて貼り付け</value></data>
+  <data name="Air_Tidy" xml:space="preserve"><value>番号を順に付け直す</value></data>
+  <data name="Air_ConfirmDeleteMany" xml:space="preserve"><value>選んだアニメ {0} 個を削除しますか?</value></data>
+  <data name="Snd_PasteOver" xml:space="preserve"><value>音だけ置き換えて貼り付け</value></data>
+  <data name="Warn_Title" xml:space="preserve"><value>色がおかしくなるかもしれません</value></data>
+  <data name="Warn_Reduced" xml:space="preserve"><value>差し込む画像のうち {0} 枚は、使うパレットにない色を含んでいます。近い色に置き換えるので、元の画像と色が変わります。</value></data>
+  <data name="Warn_Alone" xml:space="preserve"><value>差し込むスプライトのうち {0} 枚は、試合中に pal1〜pal12 の色へ替わりません。2Pカラーなどで、その絵だけ元の色のまま出ます。</value></data>
+  <data name="Warn_Changed" xml:space="preserve"><value>すでに登録してあるスプライトのうち {0} 枚は、pal1〜pal12 の色に替わるかどうかが変わります。試合中に、色がおかしく出ることがあります。</value></data>
+  <data name="Warn_Ask" xml:space="preserve"><value>このまま差し込みますか? 後から「元に戻す」で取り消せます。</value></data>
+  <data name="Warn_Go" xml:space="preserve"><value>差し込む</value></data>
+  <data name="Warn_On" xml:space="preserve"><value>スプライトの差し込みで色がおかしくなりそうな時に、警告を出す</value></data>
+  <data name="Warn_Note" xml:space="preserve"><value>画像の追加と差し替え、貼り付け、ほかのキャラからの取り込みの時に調べます。</value></data>
+  <data name="Pad_All" xml:space="preserve"><value>四方とも</value></data>
+  <data name="Pad_Before" xml:space="preserve"><value>今の余白: 左 {0}・上 {1}・右 {2}・下 {3} (大きさ {4}×{5})</value></data>
+  <data name="Pad_After" xml:space="preserve"><value>追加した後: 左 {0}・上 {1}・右 {2}・下 {3} (大きさ {4}×{5})</value></data>
+  <data name="Pad_Lines" xml:space="preserve"><value>実線は今の絵のふち、破線は追加した後のふち、点線は絵が見えている所です。色の付いた所が、追加する余白です。</value></data>
+  <data name="Pad_Many" xml:space="preserve"><value>選んでいる {0} 枚すべてに、同じだけ追加します。見本は今の1枚です。</value></data>
+  <data name="Settings_Text" xml:space="preserve"><value>文字</value></data>
+  <data name="Font_Screen" xml:space="preserve"><value>画面の文字</value></data>
+  <data name="Font_Code" xml:space="preserve"><value>コードの文字</value></data>
+  <data name="Font_Family" xml:space="preserve"><value>書体</value></data>
+  <data name="Font_Usual" xml:space="preserve"><value>最初の書体</value></data>
+  <data name="Font_Size" xml:space="preserve"><value>大きさ</value></data>
+  <data name="Font_Weight" xml:space="preserve"><value>太さ</value></data>
+  <data name="Font_Thin" xml:space="preserve"><value>細い</value></data>
+  <data name="Font_Regular" xml:space="preserve"><value>標準</value></data>
+  <data name="Font_Semi" xml:space="preserve"><value>やや太い</value></data>
+  <data name="Font_Bold" xml:space="preserve"><value>太い</value></data>
+  <data name="Font_Italic" xml:space="preserve"><value>斜体</value></data>
+  <data name="Font_Reset" xml:space="preserve"><value>最初に戻す</value></data>
+  <data name="Font_Note" xml:space="preserve"><value>選ぶとすぐに、開いている画面にも出ます。「キャンセル」で元に戻ります。太さは、その書体にない場合、近いもので出ます。</value></data>
+  <data name="Settings_RecHow" xml:space="preserve"><value>記録の方式</value></data>
+  <data name="Settings_AutoRecord" xml:space="preserve"><value>自動的に記録を開始する</value></data>
+  <data name="Settings_AutoRecordNote" xml:space="preserve"><value>オンの間は、MUGENを起動すると、選んである方式で記録を始めます。オフの間は、「記録開始」のボタンかショートカットを押すまで記録しません。</value></data>
+  <data name="Setup_Source" xml:space="preserve"><value>キャラの一覧</value></data>
+  <data name="Setup_FromChars" xml:space="preserve"><value>charsの全キャラ</value></data>
+  <data name="Setup_FromSelect" xml:space="preserve"><value>select.defから</value></data>
+  <data name="Setup_FromOwn" xml:space="preserve"><value>自分で追加</value></data>
+  <data name="Setup_SourceNote" xml:space="preserve"><value>P1とP2の一覧に出すキャラを選びます。並べ替えと削除は、それぞれの一覧ごとに覚えます。charsのファイルとselect.defは変えません</value></data>
+  <data name="Setup_NoRegistered" xml:space="preserve"><value>select.defに、使えるキャラが見つかりません。</value></data>
+  <data name="Setup_AddCharacters" xml:space="preserve"><value>キャラを追加…</value></data>
+  <data name="Setup_AddChosen" xml:space="preserve"><value>選んだものを追加</value></data>
+  <data name="Setup_AddNote" xml:space="preserve"><value>押したまま引くか、Shift・Ctrlを押しながらクリックすると、まとめて選べます。</value></data>
+  <data name="Setup_ResetList" xml:space="preserve"><value>元の一覧に戻す</value></data>
+  <data name="Setup_ResetListNote" xml:space="preserve"><value>並べ替えと削除をやめて、最初の一覧に戻します</value></data>
+  <data name="Setup_OpenPlayer" xml:space="preserve"><value>P{0}のキャラクターデータを開く ({1})</value></data>
+  <data name="Setup_OpenPicked" xml:space="preserve"><value>選んだキャラクターのデータを開く</value></data>
+  <data name="Setup_RemovePicked" xml:space="preserve"><value>リストから削除</value></data>
+  <data name="League_AddRobin" xml:space="preserve"><value>選んだキャラの総当たりを連続対戦に追加</value></data>
+  <data name="League_AddOne" xml:space="preserve"><value>P1 対 選んだキャラを連続対戦に追加</value></data>
+  <data name="League_Add" xml:space="preserve"><value>クイックVSの内容を追加</value></data>
+  <data name="League_AddNote" xml:space="preserve"><value>クイックVSの欄で決めたP1、P2、ステージなどを、リストの最後に1試合として足します</value></data>
+  <data name="League_Replace" xml:space="preserve"><value>置き換える</value></data>
+  <data name="League_ReplaceNote" xml:space="preserve"><value>選んだ試合を、クイックVSの内容に替えます</value></data>
+  <data name="League_Load" xml:space="preserve"><value>クイックVSに読み込む</value></data>
+  <data name="League_Duplicate" xml:space="preserve"><value>複製</value></data>
+  <data name="League_Remove" xml:space="preserve"><value>リストから削除</value></data>
+  <data name="League_Clear" xml:space="preserve"><value>全部消す</value></data>
+  <data name="League_ConfirmClear" xml:space="preserve"><value>リストの{0}試合を全部消しますか。</value></data>
+  <data name="League_NoMatches" xml:space="preserve"><value>クイックVSの欄でP1とP2を決めて、「クイックVSの内容を追加」を押すと、試合が1つずつ増えます。</value></data>
+  <data name="League_RowDetail" xml:space="preserve"><value>{0}  /  先取 {1}  /  カラー {2}</value></data>
+  <data name="League_RowTime" xml:space="preserve"><value>/  {0}秒</value></data>
+  <data name="League_RowNoTime" xml:space="preserve"><value>/  時間無制限</value></data>
+  <data name="League_Human" xml:space="preserve"><value>人</value></data>
+  <data name="League_Restart" xml:space="preserve"><value>連続対戦時はMUGENを試合終了時に毎回起動しなおして実行</value></data>
+  <data name="League_RestartNote" xml:space="preserve"><value>オフにすると、同じMUGENのまま次の試合へ進みます。早く進みますが、長く続けると不安定になることがあります。落ちた時や、続けられない時は、オフでも起動しなおします。</value></data>
+  <data name="League_Shutdown" xml:space="preserve"><value>連続対戦がすべて終了した時にWindowsをシャットダウンする</value></data>
+  <data name="League_ShutdownNote" xml:space="preserve"><value>最後の試合が終わると60秒の秒読みを出し、取り消さなければシャットダウンします。途中でやめた時はしません。MMTを閉じるとオフに戻ります。</value></data>
+  <data name="Off_Counting" xml:space="preserve"><value>連続対戦がすべて終わりました。あと{0}秒でWindowsをシャットダウンします。</value></data>
+  <data name="Off_Now" xml:space="preserve"><value>今すぐシャットダウン</value></data>
+  <data name="Off_Cancel" xml:space="preserve"><value>取り消す</value></data>
+  <data name="Off_Failed" xml:space="preserve"><value>シャットダウンできませんでした: {0}</value></data>
+  <data name="Help_Terms" xml:space="preserve"><value>利用規約と製作者</value></data>
+  <data name="Terms_Title" xml:space="preserve"><value>利用規約</value></data>
+  <data name="Terms_Body" xml:space="preserve"><value>・使用は自己責任でお願いします。このツールを使ったことによるパソコンやデータの破損について、製作者は一切の責任を持ちません。
+・偽物がインストールされるのを防ぐため、このツールの再頒布はご遠慮ください。
+・複製して機能を追加したものなど、手を加えたものの配布は許可します。その場合は、製作者として、私ではなくそれを作った人の名前を明記し、自己責任で配布してください。</value></data>
+  <data name="Terms_AuthorTitle" xml:space="preserve"><value>製作者</value></data>
+  <data name="Terms_Author" xml:space="preserve"><value>製作者: anonymath
+連絡先: X の コンコン @Unknown37564
+製作者は日本人です。英語と中国語の文章はAIに作らせたものなので、正確さは保証しません。</value></data>
+  <data name="Terms_Ok" xml:space="preserve"><value>確認しました</value></data>
+</root>

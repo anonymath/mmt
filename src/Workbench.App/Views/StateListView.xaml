@@ -1,0 +1,42 @@
+<UserControl x:Class="Workbench.App.Views.StateListView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="clr-namespace:Workbench.App">
+    <Grid>
+        <DockPanel x:Name="Body" Margin="6">
+            <TextBox x:Name="Filter" DockPanel.Dock="Top" Tag="{l:T States_Filter}" Margin="0,0,0,6" TextChanged="OnFilter" AutomationProperties.AutomationId="StateFilter" />
+            <TextBlock x:Name="Reading" DockPanel.Dock="Top" Text="{l:T Code_Reading}" Style="{StaticResource Sub}" Margin="4,2" />
+            <ListBox x:Name="List" BorderThickness="0" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch" SelectionChanged="OnSelect"
+                     PreviewMouseLeftButtonUp="OnClick" AutomationProperties.AutomationId="StateList">
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="Foreground" Value="{StaticResource Fore}" />
+                        <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                        <Setter Property="ToolTip" Value="{Binding Tip}" />
+                        <Setter Property="AutomationProperties.Name" Value="{Binding Title}" />
+                        <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+                            <Border x:Name="B" Background="Transparent" BorderBrush="Transparent" BorderThickness="3,0,0,0" Padding="4,2">
+                                <DockPanel>
+                                    <TextBlock Text="{Binding Type}" Width="16" Foreground="{StaticResource SubFore}" />
+                                    <TextBlock x:Name="Number" Text="{Binding Number}" MinWidth="42" Margin="0,0,6,0" FontWeight="SemiBold" />
+                                    <TextBlock x:Name="Label" Text="{Binding Name}" TextTrimming="CharacterEllipsis" />
+                                </DockPanel>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="{StaticResource Raise}" /></Trigger>
+                                <DataTrigger Binding="{Binding IsIgnored}" Value="True"><Setter TargetName="Number" Property="TextDecorations" Value="Strikethrough" /><Setter TargetName="B" Property="Opacity" Value=".55" /></DataTrigger>
+                                <DataTrigger Binding="{Binding IsRunning}" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="{StaticResource RunDim}" /></DataTrigger>
+                                <DataTrigger Binding="{Binding IsChosenRunning}" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Run}" /><Setter TargetName="B" Property="Background" Value="{StaticResource RunningBack}" /></DataTrigger>
+                                <Trigger Property="IsSelected" Value="True"><Setter TargetName="B" Property="Background" Value="{StaticResource Selected}" /></Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate></Setter.Value></Setter>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+            </ListBox>
+        </DockPanel>
+        <ScrollViewer x:Name="Start" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="10">
+                <Button x:Name="OpenButton" Style="{StaticResource Main}" Content="{l:T Code_OpenCharacter}" Click="OnOpen" Margin="0,0,0,10" HorizontalAlignment="Stretch" />
+                <StackPanel x:Name="Choices" />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

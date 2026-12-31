@@ -1,0 +1,53 @@
+<UserControl x:Class="Workbench.App.Views.QuickVsView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="clr-namespace:Workbench.App">
+    <Grid Margin="10,8">
+        <StackPanel x:Name="NeedEngine" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <TextBlock Text="{l:T Setup_NeedEngine}" TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,10" />
+            <Button Content="{l:T Setup_OpenSettings}" HorizontalAlignment="Center" Click="OnOpenSettings" />
+        </StackPanel>
+        <DockPanel x:Name="Form">
+            <StackPanel DockPanel.Dock="Bottom">
+                <TextBlock x:Name="Problem" Foreground="{StaticResource Red}" TextWrapping="Wrap" Margin="0,8,0,0" />
+                <Button x:Name="Start" Content="{l:T Setup_Start}" Style="{StaticResource Main}" HorizontalAlignment="Left" Margin="0,8,0,0" Click="OnStart" />
+            </StackPanel>
+            <!-- 低い窓では、キャラの一覧を潰さずに、全体を送れるようにする。 -->
+            <ScrollViewer x:Name="Fields" VerticalScrollBarVisibility="Auto">
+            <DockPanel MinHeight="610" Height="{Binding ViewportHeight, ElementName=Fields}">
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                <Button x:Name="RemovePreset" DockPanel.Dock="Right" Content="{l:T Setup_PresetRemove}" Click="OnRemovePreset" Margin="6,0,0,0" />
+                <Button x:Name="AddPreset" DockPanel.Dock="Right" Content="{l:T Setup_PresetSave}" ToolTip="{l:T Setup_PresetSaveNote}" Click="OnSavePreset" Margin="6,0,0,0" />
+                <ComboBox x:Name="Presets" AutomationProperties.AutomationId="Presets" AutomationProperties.Name="{l:T Setup_Presets}" ToolTip="{l:T Setup_Presets}" SelectionChanged="OnPreset" />
+            </DockPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+                <TextBlock Text="{l:T Setup_Team}" Style="{StaticResource FieldName}" Margin="0,0,10,0" />
+                <ComboBox x:Name="Team" AutomationProperties.AutomationId="Team" SelectedIndex="0" SelectionChanged="OnTeam">
+                    <ComboBoxItem Content="{l:T Setup_Single}" /><ComboBoxItem Content="{l:T Setup_Tag}" />
+                </ComboBox>
+            </DockPanel>
+            <StackPanel DockPanel.Dock="Bottom">
+                <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition /></Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions><RowDefinition /><RowDefinition /><RowDefinition /></Grid.RowDefinitions>
+                    <TextBlock Text="{l:T Setup_Stage}" Style="{StaticResource FieldName}" />
+                    <ComboBox x:Name="Stage" Grid.Column="1" AutomationProperties.AutomationId="Stage" Margin="0,0,0,6" SelectionChanged="OnChanged" />
+                    <TextBlock Text="{l:T Setup_Rounds}" Grid.Row="1" Style="{StaticResource FieldName}" />
+                    <ComboBox x:Name="Rounds" Grid.Row="1" Grid.Column="1" SelectedIndex="0" Margin="0,0,0,6" AutomationProperties.AutomationId="Rounds">
+                        <ComboBoxItem Content="{l:T Setup_RoundsDefault}" />
+                        <ComboBoxItem Content="1" /><ComboBoxItem Content="2" /><ComboBoxItem Content="3" /><ComboBoxItem Content="5" />
+                    </ComboBox>
+                    <TextBlock Text="{l:T Setup_Time}" Grid.Row="2" Style="{StaticResource FieldName}" Margin="0,0,10,0" />
+                    <ComboBox x:Name="Time" Grid.Row="2" Grid.Column="1" SelectedIndex="0" AutomationProperties.AutomationId="Time">
+                        <ComboBoxItem Content="{l:T Setup_TimeDefault}" />
+                        <ComboBoxItem Content="30" Tag="30" /><ComboBoxItem Content="60" Tag="60" /><ComboBoxItem Content="99" Tag="99" /><ComboBoxItem Content="{l:T Setup_TimeNone}" Tag="0" />
+                    </ComboBox>
+                </Grid>
+            </StackPanel>
+            <WrapPanel x:Name="Listing" DockPanel.Dock="Top" Margin="0,0,0,4" />
+            <Grid x:Name="Sides">
+                <Grid.ColumnDefinitions><ColumnDefinition /><ColumnDefinition Width="12" /><ColumnDefinition /></Grid.ColumnDefinitions>
+            </Grid>
+            </DockPanel>
+            </ScrollViewer>
+        </DockPanel>
+    </Grid>
+</UserControl>

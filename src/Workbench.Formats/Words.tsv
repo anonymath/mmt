@@ -1,0 +1,357 @@
+# 種類	名前	必ず書く項目と初めの値	ほかの項目	日本語	English	简体中文
+ctl	AfterImage	time=30;length=20	palcolor,palinvertall,palbright,palcontrast,palpostbright,paladd,palmul,timegap,framegap,trans	残像を付ける	Add after-images	添加残影
+ctl	AfterImageTime	time=30		残像の残り時間を変える	Change the remaining after-image time	更改残影的剩余时间
+ctl	AllPalFX	time=30;add=0, 0, 0	mul,sinadd,invertall,color	画面全体の色を変える	Change the colors of everything on screen	更改整个画面的颜色
+ctl	AngleAdd	value=5		描画の角度に足す	Add to the drawing angle	增加绘制角度
+ctl	AngleDraw		value,scale	回転、拡大して描く (このフレームだけ)	Draw rotated or scaled for this frame	旋转、缩放绘制（仅此帧）
+ctl	AngleMul	value=1.0		描画の角度に掛ける	Multiply the drawing angle	乘以绘制角度
+ctl	AngleSet	value=0		描画の角度を決める	Set the drawing angle	设置绘制角度
+ctl	AppendToClipboard	text="value = %d";params=0		デバッグ用の文字を書き足す	Append debug text	追加调试文字
+ctl	AssertSpecial	flag=NoWalk	flag2,flag3	特別な状態を1フレームだけ有効にする	Turn special flags on for one frame	使特殊标志在一帧内有效
+ctl	AttackDist	value=160		相手がガードを始める距離を変える	Change the distance at which the opponent guards	更改对手开始防御的距离
+ctl	AttackMulSet	value=1.0		攻撃力の倍率を決める	Set the attack multiplier	设置攻击力倍率
+ctl	BGPalFX	time=30;add=0, 0, 0	mul,sinadd,invertall,color	背景の色を変える	Change the background colors	更改背景的颜色
+ctl	BindToParent		time,facing,pos	親の位置に付ける (ヘルパー用)	Attach to the parent (helpers)	附着到父角色的位置（helper 用）
+ctl	BindToRoot		time,facing,pos	大元のキャラの位置に付ける (ヘルパー用)	Attach to the root (helpers)	附着到本体的位置（helper 用）
+ctl	BindToTarget		time,id,pos	ターゲットの位置に付く	Attach to a target	附着到 target 的位置
+ctl	ChangeAnim	value=0	elem	アニメを変える	Change animation	更改动画
+ctl	ChangeAnim2	value=0	elem	ステートを奪った相手を、奪った側のアニメに変える	Use the state owner's animation on a thrown player	使被夺取状态的对手使用夺取方的动画
+ctl	ChangeState	value=0	ctrl,anim	ステートを移る	Change state	转到其他状态
+ctl	ClearClipboard			デバッグ用の文字を消す	Clear debug text	清除调试文字
+ctl	CtrlSet	value=1		操作できるかを決める	Set control	设置是否可操作
+ctl	DefenceMulSet	value=1.0		受けるダメージの倍率を決める	Set the damage-taken multiplier	设置所受伤害的倍率
+ctl	DestroySelf			自分を消す (ヘルパー用)	Remove this helper	移除自身（helper 用）
+ctl	DisplayToClipboard	text="value = %d";params=0		デバッグ用の文字を出す	Show debug text	显示调试文字
+ctl	EnvColor	value=255, 255, 255;time=1	under	画面を1色で塗る	Fill the screen with one color	用一种颜色填满画面
+ctl	EnvShake	time=15	freq,ampl,phase	画面をゆらす	Shake the screen	震动画面
+ctl	Explod	anim=0;id=0;pos=0, 0;postype=p1	facing,vfacing,bindtime,vel,accel,random,removetime,supermove,supermovetime,pausemovetime,scale,sprpriority,ontop,shadow,ownpal,removeongethit,ignorehitpause,trans,alpha	絵だけの効果を出す	Show a visual effect	显示仅有图像的特效
+ctl	ExplodBindTime	time=1	id,value	Explod を付けておく時間を変える	Change how long an explod stays attached	更改 explod 的附着时间
+ctl	FallEnvShake			倒れた時の揺れを起こす	Shake the screen with the fall settings	使用倒地设置震动画面
+ctl	ForceFeedback		waveform,time,freq,ampl,self	コントローラーを振動させる	Vibrate the gamepad	使手柄震动
+ctl	GameMakeAnim	value=0	under,pos,random	画面に効果の絵を出す (古い書き方)	Show an effect (old style)	显示特效（旧写法）
+ctl	Gravity			重力を加える	Apply gravity	施加重力
+ctl	Helper	stateno=0;id=0;name="helper";pos=0, 0;postype=p1	helpertype,facing,keyctrl,ownpal,supermovetime,pausemovetime,size.xscale,size.yscale,size.ground.back,size.ground.front,size.air.back,size.air.front,size.height,size.proj.doscale,size.head.pos,size.mid.pos,size.shadowoffset	別に動く分身を出す	Create a helper	制作 helper
+ctl	HitAdd	value=1		命中数に足す	Add to the hit count	增加命中数
+ctl	HitBy	value=SCA;time=1	value2	指定した属性の攻撃だけを受ける	Be hit only by the given attributes	只会被指定属性的攻击命中
+ctl	HitDef	attr=S, NA;damage=20, 0;animtype=Light;guardflag=MA;hitflag=MAF;priority=3, Hit;pausetime=8, 8;sparkno=0;sparkxy=-10, -70;hitsound=5, 0;guardsound=6, 0;ground.type=High;ground.slidetime=5;ground.hittime=12;ground.velocity=-4;air.velocity=-2, -3	affectteam,air.type,air.animtype,fall.animtype,guard.pausetime,guard.sparkno,guard.slidetime,guard.hittime,air.hittime,guard.ctrltime,guard.dist,yaccel,guard.velocity,airguard.velocity,ground.cornerpush.veloff,air.cornerpush.veloff,down.cornerpush.veloff,guard.cornerpush.veloff,airguard.cornerpush.veloff,airguard.ctrltime,air.juggle,mindist,maxdist,snap,sprpriority,p1sprpriority,p2sprpriority,p1facing,p1getp2facing,p2facing,p1stateno,p2stateno,p2getp1state,forcestand,fall,fall.xvelocity,fall.yvelocity,fall.recover,fall.recovertime,fall.damage,fall.kill,air.fall,down.velocity,down.hittime,down.bounce,id,chainid,nochainid,hitonce,kill,guard.kill,numhits,getpower,givepower,palfx.time,palfx.mul,palfx.add,palfx.sinadd,palfx.invertall,palfx.color,envshake.time,envshake.freq,envshake.ampl,envshake.phase,fall.envshake.time,fall.envshake.freq,fall.envshake.ampl,fall.envshake.phase	攻撃を出す	Start an attack	发出攻击
+ctl	HitFallDamage			倒れた時のダメージを受ける	Take the fall damage	受到倒地伤害
+ctl	HitFallSet		value,xvel,yvel	くらった時に倒れるかを決める	Set whether the hit makes the player fall	设置受击后是否倒地
+ctl	HitFallVel			倒れた時の速度にする	Use the fall velocity	使用倒地速度
+ctl	HitOverride	attr=SCA, AA, AP;stateno=0;time=1	slot,forceair	攻撃を受けた時に移るステートを変える	Go to another state when hit	受击时转到其他状态
+ctl	HitVelSet		x,y	くらった時の速度にする	Use the hit velocity	使用受击速度
+ctl	LifeAdd	value=0	kill,absolute	体力に足す	Add to life	增减体力
+ctl	LifeSet	value=1000		体力を決める	Set life	设置体力
+ctl	MakeDust	pos=0, 0	pos2,spacing	砂ぼこりを出す	Make dust	扬起尘土
+ctl	ModifyExplod	id=0	anim,pos,postype,facing,vfacing,bindtime,vel,accel,random,removetime,supermove,supermovetime,pausemovetime,scale,sprpriority,ontop,shadow,ownpal,removeongethit,ignorehitpause,trans,alpha	出ている Explod を変える	Change an explod	更改 explod
+ctl	MoveHitReset			攻撃の当たり判定の結果を取り消す	Reset the move-hit flags	重置攻击命中的标记
+ctl	NotHitBy	value=SCA;time=1	value2	指定した属性の攻撃を受けない	Ignore attacks with the given attributes	不会被指定属性的攻击命中
+ctl	Null			何もしない (一時的に止める時など)	Do nothing	什么也不做
+ctl	Offset		x,y	絵の位置をずらす	Shift the picture	偏移图像的显示位置
+ctl	PalFX	time=30;add=0, 0, 0	mul,sinadd,invertall,color	自分の色を変える	Change own colors	更改自身的颜色
+ctl	ParentVarAdd	v=0;value=1	fv	親の変数に足す (ヘルパー用)	Add to a parent's variable (helpers)	增减父角色的变量（helper 用）
+ctl	ParentVarSet	v=0;value=0	fv	親の変数を決める (ヘルパー用)	Set a parent's variable (helpers)	设置父角色的变量（helper 用）
+ctl	Pause	time=30	movetime,endcmdbuftime,pausebg	試合を止める	Pause the match	暂停对战
+ctl	PlayerPush	value=0		押し合いをするかを決める (このフレームだけ)	Turn pushing on or off for this frame	开关角色之间的推挤（仅此帧）
+ctl	PlaySnd	value=0, 0	volume,channel,lowpriority,freqmul,loop,pan,abspan	音を鳴らす	Play a sound	播放声音
+ctl	PosAdd		x,y	位置を動かす	Move	移动位置
+ctl	PosFreeze		value	位置を動かさない (このフレームだけ)	Hold the position for this frame	固定位置（仅此帧）
+ctl	PosSet		x,y	位置を決める	Set the position	设置位置
+ctl	PowerAdd	value=0		パワーに足す	Add to power	增减气量
+ctl	PowerSet	value=0		パワーを決める	Set power	设置气量
+ctl	Projectile	projid=0;projanim=0;projhitanim=-1;projremove=1;projremovetime=-1;velocity=5, 0;offset=0, -40;postype=p1;attr=S, SP;damage=50, 5;animtype=Medium;guardflag=MA;hitflag=MAF;pausetime=0, 8;ground.type=High;ground.slidetime=10;ground.hittime=14;ground.velocity=-5;air.velocity=-3, -4	projremanim,projcancelanim,projscale,remvelocity,accel,velmul,projhits,projmisstime,projpriority,projsprpriority,projedgebound,projstagebound,projheightbound,projshadow,supermovetime,pausemovetime,afterimage.time,afterimage.length	飛び道具を出す	Create a projectile	发出飞行道具
+ctl	RemoveExplod		id	Explod を消す	Remove explods	移除 explod
+ctl	ReversalDef	reversal.attr=SCA, NA;pausetime=8, 8		当て身をする	Start a counter that catches attacks	发出接住攻击的反击判定
+ctl	ScreenBound	value=0	movecamera	画面の端で止まるかを決める (このフレームだけ)	Set whether the screen edge stops the player	设置是否在画面边缘停下
+ctl	SelfState	value=0	ctrl,anim	自分のステートに戻る	Return to own state	回到自己的状态
+ctl	SndPan	channel=0	pan,abspan	鳴っている音の左右を変える	Change the left-right balance of a sound	更改声音的左右平衡
+ctl	SprPriority	value=1		絵の重なる順を決める	Set the drawing order	设置绘制的前后顺序
+ctl	StateTypeSet		statetype,movetype,physics	立ち、攻撃、物理などの種類を変える	Change the state, move or physics type	更改状态、招式、物理的类型
+ctl	StopSnd	channel=0		音を止める	Stop a sound	停止声音
+ctl	SuperPause	time=30;anim=100;pos=0, -40;darken=1	sound,movetime,endcmdbuftime,p2defmul,poweradd,unhittable	超必殺技の演出で試合を止める	Pause for a super move	超必杀技的暂停
+ctl	TagIn	stateno=0	partnerstateno,ctrl	味方と交代して出る	Tag in	换人上场
+ctl	TagOut		stateno,ctrl	味方と交代して下がる	Tag out	换人下场
+ctl	TargetBind		time,id,pos	ターゲットを自分の位置に付ける	Attach the target to this player	使 target 附着到自身
+ctl	TargetDrop		excludeid,keepone	ターゲットを放す	Release targets	放开 target
+ctl	TargetFacing	value=1	id	ターゲットの向きを決める	Set the target's facing	设置 target 的朝向
+ctl	TargetLifeAdd	value=-50	id,kill,absolute	ターゲットの体力に足す	Add to the target's life	增减 target 的体力
+ctl	TargetPowerAdd	value=0	id	ターゲットのパワーに足す	Add to the target's power	增减 target 的气量
+ctl	TargetState	value=0	id	ターゲットを自分のステートに移す	Put the target into one of your states	使 target 进入自己的状态
+ctl	TargetVelAdd		x,y,id	ターゲットの速度に足す	Add to the target's velocity	增加 target 的速度
+ctl	TargetVelSet		x,y,id	ターゲットの速度を決める	Set the target's velocity	设置 target 的速度
+ctl	Trans	trans=add	alpha	透過の描き方を決める (このフレームだけ)	Set transparency for this frame	设置透明方式（仅此帧）
+ctl	Turn			振り向く	Turn around	转身
+ctl	VarAdd	v=0;value=1	fv	変数に足す	Add to a variable	增减变量
+ctl	VarRandom	v=0;range=0, 999		変数にでたらめな値を入れる	Put a random value in a variable	给变量设置随机数
+ctl	VarRangeSet	value=0	fvalue,first,last	並んだ変数をまとめて決める	Set a range of variables	设置一个范围内的变量
+ctl	VarSet	v=0;value=0	fv	変数を決める	Set a variable	设置变量
+ctl	VelAdd		x,y	速度に足す	Add to velocity	增加速度
+ctl	VelMul		x,y	速度に掛ける	Multiply velocity	乘以速度
+ctl	VelSet		x,y	速度を決める	Set velocity	设置速度
+ctl	Width	value=20, 20	edge,player	押し合いの幅を変える (このフレームだけ)	Change the push width for this frame	更改推挤宽度（仅此帧）
+key	type			コントローラーの種類	Kind of controller	控制器的种类
+key	trigger1			実行する条件。同じ番号の行はすべて成り立つ必要がある	Condition. All lines with the same number must be true	条件。相同编号的所有行都必须成立
+key	triggerall			どの条件にも共通して必要な条件	Condition required in addition to the numbered ones	除编号条件外还必须成立的条件
+key	persistent			1なら毎フレーム、0なら1回だけ、nならn回に1回	1: every frame, 0: once, n: every n-th time	1 每帧，0 仅一次，n 每 n 次一次
+key	ignorehitpause			1ならヒットストップ中も調べる	1: also check during hit pause	1 在命中停顿中也会判断
+def	type			S 立ち、C しゃがみ、A 空中、L 寝、U そのまま	S stand, C crouch, A air, L lie, U unchanged	S 站立，C 蹲下，A 空中，L 倒地，U 不变
+def	movetype			A 攻撃、I 何もしていない、H くらい中、U そのまま	A attack, I idle, H being hit, U unchanged	A 攻击，I 待机，H 受击，U 不变
+def	physics			S 立ち、C しゃがみ、A 空中、N なし、U そのまま	S stand, C crouch, A air, N none, U unchanged	S 站立，C 蹲下，A 空中，N 无，U 不变
+def	anim			始めのアニメ	Animation at the start	开始时的动画
+def	velset			始めの速度	Velocity at the start	开始时的速度
+def	ctrl			操作できるか	Control	是否可操作
+def	poweradd			始めに足すパワー	Power added at the start	开始时增加的气量
+def	juggle			空中コンボの点数	Juggle points needed	需要的浮空点数
+def	facep2			1なら相手の方を向く	1: face the opponent	1 面向对手
+def	hitdefpersist			1なら前のステートの攻撃を続ける	1: keep the attack from the previous state	1 保留前一状态的攻击
+def	movehitpersist			1なら前の攻撃の当たった結果を引き継ぐ	1: keep the move-hit result	1 保留攻击命中的结果
+def	hitcountpersist			1なら命中数を引き継ぐ	1: keep the hit count	1 保留命中数
+def	sprpriority			絵の重なる順	Drawing order	绘制的前后顺序
+prm	attr			攻撃の属性。例: S, NA	Attack attribute, e.g. S, NA	攻击属性，例如 S, NA
+prm	hitflag			当てられる相手の状態	Which opponents can be hit	可以命中哪些对手
+prm	guardflag			ガードできる方法	How it can be guarded	可以怎样防御
+prm	affectteam			当たる相手 (E 敵、F 味方、B 両方)	Who is hit (E enemy, F friend, B both)	命中对象（E 敌方，F 友方，B 双方）
+prm	animtype			くらい方の大きさ	Strength of the hit reaction	受击动作的强度
+prm	priority			打ち合いの強さと、同じ時の結果	Strength in a clash, and the result of a tie	相杀时的强度，以及同强度时的结果
+prm	damage			当たった時、ガードされた時のダメージ	Damage when hit, when guarded	命中时的伤害, 防御时的伤害
+prm	pausetime			自分と相手が止まる時間	Hit pause for self and opponent	自己和对手的命中停顿
+prm	sparkno			ヒットの火花のアニメ。S を付けると自分のAIR	Spark animation. S uses this character's AIR	火花动画。加 S 使用此角色的 AIR
+prm	guard.sparkno			ガードの火花のアニメ	Guard spark animation	防御火花动画
+prm	sparkxy			火花の位置	Spark position	火花的位置
+prm	hitsound			当たった時の音。S を付けると自分のSND	Hit sound. S uses this character's SND	命中声音。加 S 使用此角色的 SND
+prm	guardsound			ガードされた時の音	Guard sound	防御声音
+prm	ground.type			地上でのくらい方	Hit reaction on the ground	地面的受击动作
+prm	air.type			空中でのくらい方	Hit reaction in the air	空中的受击动作
+prm	ground.slidetime			地上で滑る時間	Slide time on the ground	地面的滑动时间
+prm	ground.hittime			地上でくらっている時間	Hit time on the ground	地面的受击时间
+prm	guard.hittime			ガードで固まる時間	Guard stun time	防御硬直时间
+prm	air.hittime			空中でくらっている時間	Hit time in the air	空中的受击时间
+prm	ground.velocity			地上の相手をはじく速度	Velocity given on the ground	在地面给对手的速度
+prm	air.velocity			空中の相手をはじく速度	Velocity given in the air	在空中给对手的速度
+prm	guard.velocity			ガードした相手をはじく速度	Velocity given on guard	防御时给对手的速度
+prm	fall			1なら相手を倒す	1: knock the opponent down	1 使对手倒地
+prm	fall.recover			1なら受け身を取れる	1: the opponent can recover	1 对手可以受身
+prm	yaccel			空中の相手に掛かる重力	Gravity on the opponent in the air	对手在空中的重力
+prm	air.juggle			空中コンボで使う点数	Juggle points used	使用的浮空点数
+prm	p1stateno			当たった時に自分が移るステート	State for self on hit	命中时自己转到的状态
+prm	p2stateno			当たった時に相手が移るステート	State for the opponent on hit	命中时对手转到的状态
+prm	p2getp1state			0なら相手は自分のステートを使う	0: the opponent uses their own states	0 对手使用自己的状态
+prm	p1sprpriority			当たった時の自分の重なる順	Own drawing order on hit	命中时自己的绘制顺序
+prm	p2sprpriority			当たった時の相手の重なる順	Opponent's drawing order on hit	命中时对手的绘制顺序
+prm	getpower			当たった時、ガードされた時に自分が得るパワー	Power gained on hit, on guard	命中、防御时自己增加的气量
+prm	givepower			当たった時、ガードした時に相手が得るパワー	Power given to the opponent on hit, on guard	命中、防御时对手增加的气量
+prm	numhits			命中数に足す数	Hits added to the count	增加的命中数
+prm	snap			当たった相手を移す位置	Position the opponent is moved to	移动对手到的位置
+prm	id			見分けるための番号	Number used to identify it	用于识别的编号
+prm	chainid			この番号の攻撃をくらっている相手にだけ当たる	Hits only after an attack with this ID	仅在此 ID 的攻击之后命中
+prm	nochainid			この番号の攻撃をくらっている相手には当たらない	Does not hit after an attack with this ID	在此 ID 的攻击之后不命中
+prm	kill			0なら体力が1残る	0: leaves 1 life	0 保留 1 点体力
+prm	absolute			1なら防御力を無視する	1: ignore the defence	1 无视防御力
+prm	postype			位置の基準	What the position is measured from	位置的基准
+prm	pos			位置	Position	位置
+prm	facing			向き。1 同じ、-1 逆	Facing. 1 same, -1 opposite	朝向。1 相同，-1 相反
+prm	vfacing			上下の向き。-1 で上下を逆に	Vertical flip with -1	-1 时上下翻转
+prm	bindtime			付けておく時間。-1 はずっと	How long to stay attached. -1: always	附着的时间。-1 为始终
+prm	vel			速度	Velocity	速度
+prm	accel			加速度	Acceleration	加速度
+prm	random			位置をでたらめにずらす幅	Random shift of the position	位置的随机偏移
+prm	removetime			消えるまでの時間。-1 消えない、-2 アニメの終わり	Time to live. -1 forever, -2 end of the animation	存在时间。-1 永久，-2 到动画结束
+prm	supermove			1ならSuperPause中も動く	1: move during SuperPause	1 在 SuperPause 中也会动
+prm	supermovetime			SuperPause中に動ける時間	How long to move during SuperPause	在 SuperPause 中可以动的时间
+prm	pausemovetime			Pause中に動ける時間	How long to move during Pause	在 Pause 中可以动的时间
+prm	movetime			止めている間に自分が動ける時間	How long self can move during the pause	暂停中自己可以动的时间
+prm	scale			大きさ (横, 縦)	Scale (x, y)	倍率（横, 纵）
+prm	ontop			1なら一番手前に描く	1: draw in front of everything	1 绘制在最前面
+prm	shadow			影	Shadow	影子
+prm	ownpal			1なら色を親と分ける	1: use own colors	1 使用自己的颜色
+prm	removeongethit			1なら攻撃を受けた時に消す	1: remove when hit	1 受击时移除
+prm	trans			透過の描き方	Transparency	透明方式
+prm	alpha			透過の強さ (元の絵, 後ろの絵)	Transparency strength (source, destination)	透明的强度（图像, 背景）
+prm	helpertype			ヘルパーの種類	Kind of helper	helper 的种类
+prm	keyctrl			1ならキー入力を受け付ける	1: accept key input	1 接受按键输入
+prm	stateno			始めのステート	First state	最初的状态
+prm	name			名前	Name	名称
+prm	flag			有効にする状態	Flag to turn on	要开启的标志
+prm	v			整数の変数の番号	Number of an integer variable	整数变量的编号
+prm	fv			小数の変数の番号	Number of a float variable	小数变量的编号
+prm	range			でたらめな値の範囲	Range of the random value	随机数的范围
+prm	channel			音の通り道の番号。0はくらい声などと共通	Sound channel. 0 is shared with voices	声音通道。0 与语音共用
+prm	volume			音の大きさの調整	Volume change	音量增减
+prm	freqmul			音の高さの倍率	Pitch multiplier	音高倍率
+prm	loop			1ならくり返す	1: repeat	1 重复播放
+prm	pan			音の左右のずれ	Left-right offset of the sound	声音的左右偏移
+prm	abspan			画面を基準にした音の左右	Left-right position on screen	声音在画面上的左右位置
+prm	add			足す色 (赤, 緑, 青)	Added color (red, green, blue)	加上的颜色（红, 绿, 蓝）
+prm	mul			掛ける色。256 で等倍	Color multiplier. 256 is normal	颜色的倍率。256 为原样
+prm	sinadd			波のように変わる色 (赤, 緑, 青, 周期)	Color that changes like a wave (r, g, b, period)	如波浪般变化的颜色（红, 绿, 蓝, 周期）
+prm	invertall			1なら色を反転	1: invert the colors	1 反转颜色
+prm	color			色の濃さ。0 で白黒	Color level. 0 is grayscale	色彩浓度。0 为灰色
+prm	darken			1なら画面を暗くする	1: darken the screen	1 使画面变暗
+prm	unhittable			1なら止めている間は攻撃を受けない	1: cannot be hit during the pause	1 暂停中不会受击
+prm	p2defmul			相手の防御の倍率	Opponent's defence multiplier	对手防御力的倍率
+prm	elem			始めるコマ	Frame to start from	开始的帧
+prm	projid			飛び道具の番号	Projectile number	飞行道具的编号
+prm	projanim			飛んでいる間のアニメ	Animation while flying	飞行中的动画
+prm	projhitanim			当たった時のアニメ	Animation on hit	命中时的动画
+prm	projremanim			消える時のアニメ	Animation when removed	消失时的动画
+prm	projremove			1なら当たった時に消える	1: remove on hit	1 命中后消失
+prm	projremovetime			消えるまでの時間	Time to live	存在时间
+prm	projhits			当たる回数	Number of hits	命中的次数
+prm	projpriority			打ち消し合いの強さ	Strength when projectiles collide	飞行道具相互碰撞时的强度
+prm	offset			出す位置	Position to create it at	出现的位置
+prm	velocity			速度	Velocity	速度
+prm	text			出す文字。整数は %d、小数は %f	Text. %d for integers, %f for floats	文字。整数用 %d，小数用 %f
+prm	params			文字の中の % に入れる値 (5つまで)	Values for the % in the text (up to 5)	填入文字中 % 的值（最多 5 个）
+prm	time			時間 (フレーム)	Time in frames	时间（帧数）
+prm	value			値	Value	值
+prm	freq			ゆれの速さ	Shake speed	震动的快慢
+prm	ampl			ゆれの大きさ	Shake size	震动的幅度
+prm	phase			ゆれの始まりの角度	Starting phase of the shake	震动开始的相位
+prm	x			横	Horizontal	横向
+prm	y			縦。上がマイナス	Vertical. Up is negative	纵向。向上为负
+prm	ctrl			操作できるか	Control	是否可操作
+prm	anim			アニメ	Animation	动画
+prm	sprpriority			絵の重なる順	Drawing order	绘制的前后顺序
+prm	sound			鳴らす音	Sound to play	播放的声音
+prm	reversal.attr			取れる攻撃の属性	Attributes that can be caught	可以接住的攻击属性
+trg	Abs	(		絶対値	Absolute value	绝对值
+trg	Acos	(		逆余弦	Arc cosine	反余弦
+trg	Alive			生きていれば1	1 while alive	存活时为 1
+trg	Anim			今のアニメの番号	Current animation number	当前的动画编号
+trg	AnimElem			指定したコマになった瞬間	The moment a frame begins	某一帧开始的瞬间
+trg	AnimElemNo	(		n フレーム後のコマの番号。今なら (0)	Frame number n ticks from now. (0) is now	n 帧之后的帧号。(0) 为现在
+trg	AnimElemTime	(		コマが始まってからの時間	Time since the frame began	该帧开始后的时间
+trg	AnimExist	(		アニメがあれば1	1 if the animation exists	动画存在时为 1
+trg	AnimTime			アニメの終わりまでの時間。終わりが0	Time to the end of the animation. 0 at the end	到动画结束的时间。结束时为 0
+trg	Asin	(		逆正弦	Arc sine	反正弦
+trg	Atan	(		逆正接	Arc tangent	反正切
+trg	AuthorName			作者の名前	Author name	作者名称
+trg	BackEdgeBodyDist			体の後ろから画面の端までの距離	Distance from the body to the edge behind	身体到后方边缘的距离
+trg	BackEdgeDist			後ろの画面の端までの距離	Distance to the edge behind	到后方边缘的距离
+trg	CanRecover			受け身を取れるなら1	1 if able to recover	可以受身时为 1
+trg	Ceil	(		切り上げ	Round up	向上取整
+trg	Command			入力されたコマンド	Command that was entered	输入的指令
+trg	Const	(		キャラの基本の値	A constant of the character	角色的常数
+trg	Cos	(		余弦	Cosine	余弦
+trg	Ctrl			操作できるなら1	1 while in control	可操作时为 1
+trg	DrawGame			引き分けなら1	1 on a draw	平局时为 1
+trg	E			自然対数の底	Base of natural logarithms	自然对数的底
+trg	Exp	(		e の累乗	Power of e	e 的幂
+trg	Facing			右向きなら1、左向きなら-1	1 facing right, -1 facing left	朝右为 1，朝左为 -1
+trg	Floor	(		切り捨て	Round down	向下取整
+trg	FrontEdgeBodyDist			体の前から画面の端までの距離	Distance from the body to the edge in front	身体到前方边缘的距离
+trg	FrontEdgeDist			前の画面の端までの距離	Distance to the edge in front	到前方边缘的距离
+trg	FVar	(		小数の変数	Float variable	小数变量
+trg	GameTime			試合が始まってからの時間	Time since the match began	对战开始后的时间
+trg	GetHitVar	(		受けた攻撃の値	A value of the hit received	所受攻击的数值
+trg	HitCount			今の攻撃の命中数	Hits of the current move	当前招式的命中数
+trg	HitDefAttr			今出している攻撃の属性	Attribute of the current attack	当前攻击的属性
+trg	HitFall			倒れるくらい方なら1	1 if the hit makes the player fall	受击后会倒地时为 1
+trg	HitOver			くらっている時間が終われば1	1 when the hit time is over	受击时间结束时为 1
+trg	HitPauseTime			ヒットストップの残り時間	Remaining hit pause	命中停顿的剩余时间
+trg	HitShakeOver			くらいのゆれが終われば1	1 when the hit shake is over	受击震动结束时为 1
+trg	HitVel			受けた攻撃の速度	Velocity given by the hit	受击得到的速度
+trg	ID			player の番号	Player ID	角色的 ID
+trg	IfElse	(		条件で値を選ぶ (条件, 成り立つ時, 違う時)	Choose a value (condition, if true, if false)	选择值（条件, 成立时, 不成立时）
+trg	InGuardDist			相手の攻撃をガードする距離なら1	1 within guard distance of an attack	在攻击的防御距离内时为 1
+trg	IsHelper			ヘルパーなら1	1 for a helper	是 helper 时为 1
+trg	IsHomeTeam			ホーム側なら1	1 for the home team	是主队时为 1
+trg	Life			体力	Life	体力
+trg	LifeMax			体力の最大	Maximum life	最大体力
+trg	Ln	(		自然対数	Natural logarithm	自然对数
+trg	Log	(		対数 (底, 値)	Logarithm (base, value)	对数（底, 值）
+trg	Lose			負けたら1	1 on a loss	失败时为 1
+trg	MatchNo			何試合目か	Match number	第几场对战
+trg	MatchOver			試合が終われば1	1 when the match is over	对战结束时为 1
+trg	MoveContact			攻撃が触れてからの時間。触れていなければ0	Time since the attack touched. 0 if it has not	攻击接触后的时间。未接触时为 0
+trg	MoveGuarded			攻撃がガードされてからの時間	Time since the attack was guarded	攻击被防御后的时间
+trg	MoveHit			攻撃が当たってからの時間	Time since the attack hit	攻击命中后的时间
+trg	MoveReversed			攻撃が返されていれば1以上	1 or more if the attack was reversed	攻击被反击时为 1 以上
+trg	MoveType			A 攻撃、I 何もしていない、H くらい中	A attack, I idle, H being hit	A 攻击，I 待机，H 受击
+trg	Name			名前	Name	名称
+trg	NumEnemy			敵の数	Number of enemies	敌人的数量
+trg	NumExplod			Explod の数	Number of explods	explod 的数量
+trg	NumHelper			ヘルパーの数	Number of helpers	helper 的数量
+trg	NumPartner			味方の数	Number of partners	搭档的数量
+trg	NumProj			飛び道具の数	Number of projectiles	飞行道具的数量
+trg	NumProjID	(		その番号の飛び道具の数	Number of projectiles with an ID	指定编号的飞行道具数量
+trg	NumTarget			ターゲットの数	Number of targets	target 的数量
+trg	P1Name			自分の名前	Own name	自己的名称
+trg	P2BodyDist			相手の体までの距離	Distance to the opponent's body	到对手身体的距离
+trg	P2Dist			相手までの距離	Distance to the opponent	到对手的距离
+trg	P2Life			相手の体力	Opponent's life	对手的体力
+trg	P2MoveType			相手の行動の種類	Opponent's move type	对手的招式类型
+trg	P2Name			相手の名前	Opponent's name	对手的名称
+trg	P2StateNo			相手のステート	Opponent's state	对手的状态
+trg	P2StateType			相手の姿勢	Opponent's state type	对手的状态类型
+trg	P3Name			味方の名前	Partner's name	搭档的名称
+trg	P4Name			2人目の相手の名前	Second opponent's name	第二个对手的名称
+trg	PalNo			カラーの番号	Palette number	调色板编号
+trg	ParentDist			親までの距離	Distance to the parent	到父角色的距离
+trg	Pi			円周率	Pi	圆周率
+trg	PlayerIDExist	(		その番号の player がいれば1	1 if a player with that ID exists	该 ID 的角色存在时为 1
+trg	Pos			位置	Position	位置
+trg	Power			パワー	Power	气量
+trg	PowerMax			パワーの最大	Maximum power	最大气量
+trg	PrevStateNo			1つ前のステート	Previous state	前一个状态
+trg	ProjCancelTime	(		飛び道具が打ち消されてからの時間	Time since a projectile was cancelled	飞行道具被抵消后的时间
+trg	ProjContact			飛び道具が触れたか。後ろに = 1 が必要	Projectile touched. Must be followed by = 1	飞行道具已接触。后面需要 = 1
+trg	ProjContactTime	(		飛び道具が触れてからの時間	Time since a projectile touched	飞行道具接触后的时间
+trg	ProjGuarded			飛び道具がガードされたか。後ろに = 1 が必要	Projectile was guarded. Must be followed by = 1	飞行道具被防御。后面需要 = 1
+trg	ProjGuardedTime	(		飛び道具がガードされてからの時間	Time since a projectile was guarded	飞行道具被防御后的时间
+trg	ProjHit			飛び道具が当たったか。後ろに = 1 が必要	Projectile hit. Must be followed by = 1	飞行道具已命中。后面需要 = 1
+trg	ProjHitTime	(		飛び道具が当たってからの時間	Time since a projectile hit	飞行道具命中后的时间
+trg	Random			0から999のでたらめな値	Random number from 0 to 999	0 到 999 的随机数
+trg	RootDist			大元のキャラまでの距離	Distance to the root	到本体的距离
+trg	RoundNo			ラウンドの番号	Round number	第几回合
+trg	RoundsExisted			出てからのラウンド数	Rounds since this player appeared	此角色出场后经过的回合数
+trg	RoundState			0 始まる前、1 登場、2 対戦中、3 決着、4 勝ち負けの演出	0 before, 1 intro, 2 fight, 3 decided, 4 outro	0 开始前，1 登场，2 战斗，3 分出胜负，4 结束演出
+trg	ScreenPos			画面の中の位置	Position on screen	画面上的位置
+trg	SelfAnimExist	(		自分のアニメにあれば1	1 if this character has the animation	自己有该动画时为 1
+trg	Sin	(		正弦	Sine	正弦
+trg	StageVar	(		ステージの情報	Stage information	场景的信息
+trg	StateNo			今のステート	Current state	当前的状态
+trg	StateTime			ステートに入ってからの時間	Time in the current state	进入当前状态后的时间
+trg	StateType			S 立ち、C しゃがみ、A 空中、L 寝	S stand, C crouch, A air, L lie	S 站立，C 蹲下，A 空中，L 倒地
+trg	SysFVar	(		本体用の小数の変数	System float variable	系统小数变量
+trg	SysVar	(		本体用の整数の変数	System integer variable	系统整数变量
+trg	Tan	(		正接	Tangent	正切
+trg	TeamMode			Single、Simul、Turns	Single, Simul or Turns	Single、Simul 或 Turns
+trg	TeamSide			1なら1P側、2なら2P側	1 or 2	1 或 2
+trg	TicksPerSecond			1秒のフレーム数	Frames per second	每秒的帧数
+trg	Time			ステートに入ってからの時間	Time in the current state	进入当前状态后的时间
+trg	TimeMod			時間を割った余り。例: TimeMod = 4, 0	Remainder of the time, e.g. TimeMod = 4, 0	时间的余数，例如 TimeMod = 4, 0
+trg	UniqHitCount			相手ごとに数えた命中数	Hits counted per opponent	按对手分别计算的命中数
+trg	Var	(		整数の変数	Integer variable	整数变量
+trg	Vel			速度	Velocity	速度
+trg	Win			勝ったら1	1 on a win	胜利时为 1
+trg	WinKO			KOで勝ったら1	1 on a win by KO	以 KO 获胜时为 1
+trg	WinPerfect			無傷で勝ったら1	1 on a perfect win	完胜时为 1
+trg	WinTime			時間切れで勝ったら1	1 on a win by time	因时间到获胜时为 1
+trg	LoseKO			KOで負けたら1	1 on a loss by KO	因 KO 失败时为 1
+trg	LoseTime			時間切れで負けたら1	1 on a loss by time	因时间到失败时为 1
+red	Parent	, 		親を調べる	Look at the parent	查看父角色
+red	Root	, 		大元のキャラを調べる	Look at the root	查看本体
+red	Helper	(		ヘルパーを調べる	Look at a helper	查看 helper
+red	Target	, 		ターゲットを調べる	Look at a target	查看 target
+red	Partner	, 		味方を調べる	Look at the partner	查看搭档
+red	Enemy	, 		敵を調べる	Look at an enemy	查看敌人
+red	EnemyNear	, 		近い敵を調べる	Look at the nearest enemy	查看最近的敌人
+red	PlayerID	(		番号で player を調べる	Look at a player by ID	按 ID 查看角色
+val	postype	p1,p2,front,back,left,right
+val	trans	none,add,add1,sub,addalpha,default
+val	animtype	Light,Medium,Hard,Back,Up,DiagUp
+val	air.animtype	Light,Medium,Hard,Back,Up,DiagUp
+val	fall.animtype	Light,Medium,Hard,Back,Up,DiagUp
+val	ground.type	High,Low,Trip,None
+val	air.type	High,Low,Trip,None
+val	affectteam	E,F,B
+val	helpertype	normal,player,proj
+val	statetype	S,C,A,L,U
+val	movetype	A,I,H,U
+val	physics	S,C,A,N,U
+val	waveform	sine,square,sinesquare,off
+val	flag	Intro,Invisible,RoundNotOver,NoBarDisplay,NoBG,NoFG,NoStandGuard,NoCrouchGuard,NoAirGuard,NoAutoTurn,NoJuggleCheck,NoKOSnd,NoKOSlow,NoKO,NoShadow,GlobalNoShadow,NoMusic,NoWalk,TimerFreeze,Unguardable
+val	attr	S,C,A,NA,NT,NP,SA,ST,SP,HA,HT,HP,AA,AT,AP
+val	const	data.life,data.power,data.attack,data.defence,data.fall.defence_mul,data.liedown.time,data.airjuggle,data.sparkno,data.guard.sparkno,data.KO.echo,data.IntPersistIndex,data.FloatPersistIndex,size.xscale,size.yscale,size.ground.back,size.ground.front,size.air.back,size.air.front,size.z.width,size.height,size.attack.dist,size.proj.attack.dist,size.proj.doscale,size.head.pos.x,size.head.pos.y,size.mid.pos.x,size.mid.pos.y,size.shadowoffset,size.draw.offset.x,size.draw.offset.y,size.attack.z.width.front,size.attack.z.width.back,velocity.walk.fwd.x,velocity.walk.back.x,velocity.walk.up.x,velocity.walk.down.x,velocity.run.fwd.x,velocity.run.fwd.y,velocity.run.back.x,velocity.run.back.y,velocity.run.up.x,velocity.run.up.y,velocity.run.down.x,velocity.run.down.y,velocity.jump.y,velocity.jump.neu.x,velocity.jump.back.x,velocity.jump.fwd.x,velocity.jump.up.x,velocity.jump.down.x,velocity.runjump.back.x,velocity.runjump.fwd.x,velocity.runjump.y,velocity.runjump.up.x,velocity.runjump.down.x,velocity.airjump.y,velocity.airjump.neu.x,velocity.airjump.back.x,velocity.airjump.fwd.x,velocity.airjump.up.x,velocity.airjump.down.x,movement.airjump.num,movement.airjump.height,movement.yaccel,movement.stand.friction,movement.crouch.friction
+val	gethitvar	xveladd,yveladd,type,animtype,airtype,groundtype,damage,hitcount,fallcount,hitshaketime,hittime,slidetime,ctrltime,recovertime,xoff,yoff,zoff,xvel,yvel,yaccel,chainid,guarded,isbound,fall,fall.damage,fall.xvel,fall.yvel,fall.recover,fall.time,fall.recovertime,fall.kill,fall.envshake.time,fall.envshake.freq,fall.envshake.ampl,fall.envshake.phase
+val	stagevar	info.name,info.displayname,info.author

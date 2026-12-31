@@ -1,0 +1,3 @@
+# 改行を変えない
+* -text
+*.cs diff=csharp

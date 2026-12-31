@@ -1,0 +1,41 @@
+<UserControl x:Class="Workbench.App.Views.ListsView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="clr-namespace:Workbench.App">
+    <DockPanel Margin="10,8">
+        <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+            <RadioButton x:Name="PlayerTab" Style="{StaticResource ScreenButton}" Content="{l:T Lists_Player}" IsChecked="True" Checked="OnTab" />
+            <RadioButton x:Name="ExplodTab" Style="{StaticResource ScreenButton}" Content="{l:T Lists_Explod}" Checked="OnTab" />
+            <RadioButton x:Name="ProjectileTab" Style="{StaticResource ScreenButton}" Content="{l:T Lists_Projectile}" Checked="OnTab" />
+            <RadioButton x:Name="ConditionTab" Style="{StaticResource ScreenButton}" Content="{l:T Lists_Conditions}" Checked="OnTab" />
+        </WrapPanel>
+        <Grid>
+            <TextBlock x:Name="Empty" Style="{StaticResource Sub}" HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" />
+            <ListView x:Name="Players" ItemContainerStyle="{StaticResource Row}" SelectionChanged="OnPlayer" AutomationProperties.AutomationId="Players">
+                <ListView.View><GridView>
+                    <GridViewColumn Header="No." Width="32" DisplayMemberBinding="{Binding Slot}" />
+                    <GridViewColumn Header="playerid" Width="58" DisplayMemberBinding="{Binding PlayerId}" />
+                    <GridViewColumn Header="helperid" Width="62" DisplayMemberBinding="{Binding HelperId}" />
+                    <GridViewColumn Header="{l:T Lists_ParentId}" Width="44" DisplayMemberBinding="{Binding ParentId}" />
+                    <GridViewColumn Header="{l:T Lists_Name}" Width="88" DisplayMemberBinding="{Binding Name}" />
+                </GridView></ListView.View>
+            </ListView>
+            <ListView x:Name="Explods" ItemContainerStyle="{StaticResource Row}">
+                <ListView.View><GridView>
+                    <GridViewColumn Header="id" Width="54" DisplayMemberBinding="{Binding Id}" />
+                    <GridViewColumn Header="{l:T Lists_ParentId}" Width="46" DisplayMemberBinding="{Binding OwnerId}" />
+                    <GridViewColumn Header="anim" Width="54" DisplayMemberBinding="{Binding Anim}" />
+                    <GridViewColumn Header="pos" Width="84" DisplayMemberBinding="{Binding Pos}" />
+                    <GridViewColumn Header="{l:T Lists_Remaining}" Width="46" DisplayMemberBinding="{Binding Left}" />
+                </GridView></ListView.View>
+            </ListView>
+            <ListView x:Name="Projectiles" ItemContainerStyle="{StaticResource Row}">
+                <ListView.View><GridView>
+                    <GridViewColumn Header="projid" Width="60" DisplayMemberBinding="{Binding Id}" />
+                    <GridViewColumn Header="{l:T Lists_ParentId}" Width="54" DisplayMemberBinding="{Binding OwnerId}" />
+                    <GridViewColumn Header="anim" Width="60" DisplayMemberBinding="{Binding Anim}" />
+                    <GridViewColumn Header="pos" Width="90" DisplayMemberBinding="{Binding Pos}" />
+                </GridView></ListView.View>
+            </ListView>
+            <ContentControl x:Name="ConditionPane" Focusable="False" />
+        </Grid>
+    </DockPanel>
+</UserControl>

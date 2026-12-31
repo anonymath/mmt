@@ -1,0 +1,11 @@
+<Window x:Class="Workbench.App.TermsWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="clr-namespace:Workbench.App" Style="{StaticResource DarkWindow}"
+        Title="{l:T AppName}" Width="620" SizeToContent="Height" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+    <StackPanel Margin="22,18">
+        <TextBlock Text="{l:T Terms_Title}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" />
+        <TextBlock Text="{l:T Terms_Body}" TextWrapping="Wrap" Margin="0,10,0,0" AutomationProperties.AutomationId="TermsBody" />
+        <TextBlock Text="{l:T Terms_AuthorTitle}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,18,0,0" />
+        <TextBlock Text="{l:T Terms_Author}" TextWrapping="Wrap" Margin="0,10,0,0" AutomationProperties.AutomationId="TermsAuthor" />
+        <Button Style="{StaticResource Main}" Content="{l:T Terms_Ok}" HorizontalAlignment="Right" Padding="14,6" Margin="0,18,0,0" IsDefault="True" IsCancel="True" Click="OnClose" AutomationProperties.AutomationId="TermsOk" />
+    </StackPanel>
+</Window>

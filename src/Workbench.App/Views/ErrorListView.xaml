@@ -1,0 +1,32 @@
+<UserControl x:Class="Workbench.App.Views.ErrorListView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:l="clr-namespace:Workbench.App">
+    <DockPanel>
+        <DockPanel DockPanel.Dock="Top" Margin="10,7">
+            <Button x:Name="ClearButton" Content="{l:T Err_Clear}" DockPanel.Dock="Right" Margin="0" Click="OnClear" />
+            <CheckBox x:Name="ShowWarnings" Content="{l:T Err_ShowWarnings}" IsChecked="True" VerticalAlignment="Center" Checked="OnFilter" Unchecked="OnFilter" />
+        </DockPanel>
+        <Grid>
+            <ListBox x:Name="List" BorderThickness="0,1,0,0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch" SelectionChanged="OnSelect">
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem" BasedOn="{StaticResource ListItem}"><Setter Property="ToolTip" Value="{Binding Where}" /></Style>
+                </ListBox.ItemContainerStyle>
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <DockPanel Margin="0,4">
+                            <TextBlock x:Name="Sure" Text="{Binding Certainty}" DockPanel.Dock="Right" Foreground="{StaticResource Run}" Margin="8,0,0,0" />
+                            <StackPanel>
+                                <TextBlock Text="{Binding ListTitle}" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text="{Binding Where}" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text="{Binding When}" Style="{StaticResource Sub}" />
+                            </StackPanel>
+                        </DockPanel>
+                        <DataTemplate.Triggers>
+                            <DataTrigger Binding="{Binding IsCertain}" Value="True"><Setter TargetName="Sure" Property="Foreground" Value="{StaticResource Green}" /></DataTrigger>
+                        </DataTemplate.Triggers>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <TextBlock x:Name="Empty" Text="{l:T Err_Empty}" Style="{StaticResource Sub}" TextWrapping="Wrap" TextAlignment="Center" Margin="20" VerticalAlignment="Center" IsHitTestVisible="False" />
+        </Grid>
+    </DockPanel>
+</UserControl>

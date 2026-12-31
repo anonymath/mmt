@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>M.U.G.E.N Master-Tool (MMT) Manual</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+<strong>M.U.G.E.N Master-Tool</strong>
+<a href="#start">Getting started</a>
+<a href="#window">Finding your way around</a>
+<a href="#def">Definition</a>
+<a href="#story">Scenes</a>
+<a href="#spr">Sprites</a>
+<a href="#pal">Palettes</a>
+<a href="#air">Animations</a>
+<a href="#code">States</a>
+<a href="#cmd">Commands</a>
+<a href="#snd">Sounds</a>
+<a href="#run">Match Setup</a>
+<a href="#dbg">Debug</a>
+<a href="#rep">Replay</a>
+<a href="#err">Errors</a>
+<a href="#keys">Keyboard shortcuts</a>
+<a href="#help">Troubleshooting</a>
+<a href="#terms">Terms of use and author</a>
+<a class="lang" href="ja.html" lang="ja">日本語版</a>
+<a class="lang" href="zh-Hans.html" lang="zh-Hans">简体中文版</a>
+</nav>
+<main>
+<h1>M.U.G.E.N Master-Tool (MMT) Manual</h1>
+<section>
+<h2 id="start">Getting started</h2>
+<p>M.U.G.E.N Master-Tool (MMT for short) puts the tools for making M.U.G.E.N characters into one app. You edit sprites, animations, code, commands and sounds, then run a match right there to watch variables and find the line that caused an error.</p>
+<h3>What you need</h3>
+<ul>
+<li>Windows (tested on Windows 11)</li>
+<li>The .NET 10 Desktop Runtime. The portable version already has it in its <code>runtime</code> folder, so there is nothing to install</li>
+<li>WinMUGEN (<code>Winmugen.exe</code>, version 2002.04.14). It is not included with MMT, so use your own copy</li>
+</ul>
+<p class="note">Other versions of M.U.G.E.N can only be launched and viewed. Values, recording and error analysis are not available for them. Only the WinMUGEN sprite format (SFF v1) can be edited.</p>
+<h3>First steps</h3>
+<ol>
+<li>Start <code>MMT.exe</code>. The first time, a window asks which language to use. Press <b>English</b>, <b>Japanese (日本語)</b> or <b>Chinese (简体中文)</b>.</li>
+<li>The terms of use and author window appears. Read it and press <b>I have read this</b>.</li>
+<li>Next, a window asks which M.U.G.E.N to use. Press <b>Choose M.U.G.E.N…</b> and pick your <code>Winmugen.exe</code>. If it says <b>Supported</b>, every feature is available. Press <b>Start</b>. If you press <b>Decide later</b>, choose it later in <b>Settings</b> with <b>Add M.U.G.E.N</b> under <b>M.U.G.E.N folder</b>.</li>
+<li>Press <b>Open</b> and choose the DEF file of the character you want to edit.</li>
+</ol>
+<p>You can change the language at any time in <b>Settings</b>. Names and comments written in the character's files are not translated.</p>
+</section>
+<section>
+<h2 id="window">Finding your way around</h2>
+<p>Use the row of buttons at the top to switch screens. The editing screens and the match screens look at the same character, so you can move back and forth as you work.</p>
+<p id="taborder">Drag a button sideways to change the order. You can also right-click it and choose <b>Move left</b> or <b>Move right</b>. <b>Reset the order</b> brings the first order back. The order is kept for next time.</p>
+<div class="wide"><table><thead><tr><th>Screen</th><th>What it does</th></tr></thead><tbody>
+<tr><td><b>Definition</b></td><td>Name, files and palettes of the character (DEF)</td></tr>
+<tr><td><b>Scenes</b></td><td>Opening and ending</td></tr>
+<tr><td><b>Sprites</b></td><td>Add pictures, set axes and numbers (SFF)</td></tr>
+<tr><td><b>Palettes</b></td><td>Make and adjust colors (ACT)</td></tr>
+<tr><td><b>Animations</b></td><td>Frames, boxes and timing (AIR)</td></tr>
+<tr><td><b>States</b></td><td>Edit the code (CNS, ST)</td></tr>
+<tr><td><b>Commands</b></td><td>Inputs and the conditions of each move (CMD)</td></tr>
+<tr><td><b>Sounds</b></td><td>Add and replace sounds (SND)</td></tr>
+<tr><td><b>Match Setup</b></td><td>Quick VS and automatic matches</td></tr>
+<tr><td><b>Debug</b></td><td>Run a match and watch its values</td></tr>
+<tr><td><b>Replay</b></td><td>Watch recorded matches</td></tr>
+<tr><td><b>Errors</b></td><td>Where an error happened and how to fix it</td></tr>
+</tbody></table></div>
+<h3>Saving and backups</h3>
+<ul>
+<li>The character's files do not change until you press <b>Save</b>. Before a file is overwritten, a backup of it is kept (see <a href="#backup">Character backups</a>)</li>
+<li>If you close the app without saving, your work is not lost. The same characters, screen and changes come back next time</li>
+<li>If another program changes a file you have open, MMT asks whether to reload it or overwrite it</li>
+</ul>
+<h3 id="backup">Character backups</h3>
+<p>When you open a character, MMT asks whether to save its current state to a backup. If nothing has changed since the last backup, it does not ask.</p>
+<img src="img/en_bak.png" alt="The character backups window" loading="lazy">
+<ul>
+<li><b>What is included</b>: every file in the character's folder, and files outside it that the DEF names</li>
+<li><b>Size</b>: each character has one compressed backup file. After the first backup, only the parts that changed are added. A large character can take a while, but you can keep editing meanwhile</li>
+<li><b>To stop the question</b>: tick <b>Do not ask again</b> in it, or change it under <b>Accumulated data</b> in <b>Settings</b></li>
+</ul>
+<p>Choose <b>File</b> → <b>Character backups</b> to open the list. Choose a character and a time, then press a button.</p>
+<ul>
+<li><b>Back up now</b>: backs up the character as it is on disk. Edits you have not saved are not included</li>
+<li><b>Copy to another folder</b>: writes the chosen backup to a new folder. Files from outside the character's folder go into <code>_outside</code></li>
+<li><b>Restore in place</b>: puts the character back to the chosen backup. The current state is backed up first, so you can always return to it. Files that are not in the backup are not deleted. Files outside the character's folder may be used by other characters, so they are restored only if they are missing</li>
+<li><b>Also show files kept before each save</b>: also lists the earlier contents of files you overwrote. The same buttons work on them</li>
+</ul>
+<p>Set the limit under <b>Accumulated data</b> in <b>Settings</b>. It starts at 100 MB for all characters together. Above it, the oldest backups are deleted, but the latest one of each character is always kept.</p>
+<h3 id="encoding">Text encoding</h3>
+<p>When you save a text file, such as states or commands, MMT asks which encoding to use. The current one is already selected. If you keep it, lines you did not edit stay the same byte for byte.</p>
+<ul>
+<li>You can choose Shift_JIS, GBK, Big5, EUC-KR, Windows-1250/1251/1252/1254, Windows-874 or UTF-8. If you pick a different one, MMT shows how many lines change. Lines that use characters as raw bytes, such as <code>text</code> in <code>DisplayToClipboard</code>, break unless you use the encoding they were made in</li>
+<li>Files with only plain ASCII text are the same in every encoding, so MMT does not ask. To always keep the current encoding, clear <b>Ask for the encoding when saving</b> in <b>Settings</b></li>
+<li><b>If text looks garbled</b>: on the States screen, press the encoding name next to the line and column at the bottom and pick the right one. The file is not changed, but its work history is cleared</li>
+<li><b>If a file was broken by saving it as UTF-8</b>: reread it as <b>UTF-8</b> as above, then save it in its original encoding. This often repairs it</li>
+<li>If you mostly work on characters that are not Japanese, change <b>Usual encoding</b> in <b>Settings</b></li>
+</ul>
+<h3 id="history">Work history</h3>
+<p>Press <b>History</b> or <code>Ctrl+H</code> to list the work done in the screen you are using. Choose a point and press <b>Go back to this</b> to return to it. Going back is recorded too, so you can always return.</p>
+<ul>
+<li>Each file has its own history. It works for sprites, palettes, animations, states, commands, sounds, definitions and scenes</li>
+<li>The history is kept after you close the app. Work from earlier sessions shows its date. For the current session, up to 1000 steps are listed for each file</li>
+<li>Set how much to keep in <b>Settings</b>, in the limit for <b>Work history</b>. It starts at 100 MB, and the oldest history is erased first. <b>Erase</b> removes all of it</li>
+<li><b>Earlier saved versions</b> are the earlier contents of this file in the backups. You can go back to them from the same list</li>
+</ul>
+<h3 id="panels">Moving and hiding panels, and turning them into windows</h3>
+<p>On every screen you can put panels such as the state list or the controllers where you like, and keep only the ones you use.</p>
+<ul>
+<li id="movepanel"><b>Move</b>: drag a panel's heading. The panel comes loose at once and follows the pointer. Near a place where it can go, the other panels move aside to show the result. Release when you like what you see<ul><li>Near the <b>left, right, top or bottom edge</b> of another panel: it goes beside that panel</li><li>In the <b>middle</b> or on the <b>heading</b> of another panel: that panel is colored, and the two are stacked as tabs</li><li>At the <b>outer edge</b> of MMT: it fills that whole side of the screen</li><li>While holding <b><code>Ctrl</code></b>: it does not go anywhere, and stays a window when you release</li><li>Dragging with the <b>right mouse button</b>: the panel only comes loose and never joins anything. The same goes for dragging a window by its heading</li><li>To cancel, press <code>Esc</code> while dragging. Everything returns to where it was</li></ul></li>
+<li><b>Turn into a window</b>: hold <code>Ctrl</code> while you drag and release, or press <b>⧉</b> in the heading. The panel becomes its own window. It can also sit on top of the match picture</li>
+<li><b>Hide</b>: press <b>×</b> at the right end of the heading. Bring it back with the button at the bottom of the screen, such as <b>＋ States</b>, or with <b>View</b> → <b>Panels to show</b></li>
+<li><b>Resize</b>: point between two panels and the border lights up. Drag it to change the width or height</li>
+<li><b>Put on another screen</b>: turn the panel into a window, switch screens, then drag its heading into place. The button at the bottom of its own screen, such as <b>⧉ Variables</b>, or <b>×</b> on the panel puts it back</li>
+<li id="resetlayout"><b>Start over</b>: <b>View</b> → <b>Reset the layout of this screen</b> returns the panels of the current screen to their original places. <b>Reset the whole layout</b> does it for every screen at once, including windows, split code panels and the order of the screen buttons. Unsaved edits are kept</li>
+</ul>
+<h3 id="floats">Separate windows</h3>
+<p>You can place these windows outside MMT or on another monitor. A window placed inside MMT moves with it. A window that extends past the edge, even slightly, stays where it is when you move MMT. Both are hidden while MMT is minimized.</p>
+<ul>
+<li>Drag the heading to move a window and drag its edge to resize it. Release the heading over another panel or window to combine them. To leave the window on top of something, hold <code>Ctrl</code> while you move it</li>
+<li>Press the <b>pin</b> button to keep a window in front of the others. Press it again to release it. While it is pinned, moving the window over another panel does not combine them</li>
+<li>Press <b>−</b> to put a window away. The button at the bottom of MMT brings it back</li>
+<li>Press <b>×</b> to return all of its panels to where they were. <b>View</b> → <b>Put every window and moved panel back where it was</b> returns everything at once</li>
+<li>Press <b>⧉</b> at the right end of the screen buttons to turn the current screen's panels, laid out as they are, into one window. Use this to see two screens at once</li>
+<li>Each state file can have its own window. Hold <code>Ctrl</code> and drag out <b>a row of the state list</b> or <b>a file tab</b>, or double-click the tab. A file opened in two places is still one text, so a change in one shows in the other at once</li>
+</ul>
+<p>Each screen remembers its panels and windows for next time. A file's window comes back only if its character is open when MMT starts.</p>
+<h3 id="settings">Settings</h3>
+<p>Choose <b>Settings</b> in the menu to open the settings window. The tabs at the top are <b>M.U.G.E.N folder</b>, <b>Colors</b>, <b>Finding errors</b>, <b>Match recording</b>, <b>Accumulated data</b>, <b>Shortcuts</b>, <b>Text</b>, <b>Sprites</b> and <b>Language</b>.</p>
+<ul>
+<li><b>OK</b> saves your changes and closes the window. <b>Apply</b> saves without closing. <b>Cancel</b> drops changes you have not saved</li>
+<li>Colors and the language change on screen right away so you can try them. <b>Cancel</b> brings the old ones back</li>
+<li><b>Erase</b> under <b>Accumulated data</b> is the exception. It erases as soon as you confirm, and <b>Cancel</b> does not bring the data back</li>
+</ul>
+<h3 id="colors">Light mode, dark mode and colors</h3>
+<img src="img/en_light.png" alt="A screen in light mode" loading="lazy">
+<p>Press <b>Light mode</b> at the top right, or <b>Dark mode</b> when it is light. Blue buttons are the main actions of each screen.</p>
+<p>To change a color, open <b>Colors</b> in <b>Settings</b>, choose an item in the list on the left and pick a color. You can also type a code such as <code>#4080c0</code>.</p>
+<img src="img/en_set.png" alt="The Colors tab of the settings window" loading="lazy">
+<ul>
+<li><b>Main buttons (highlight color)</b>: buttons such as Save, Launch, Play and Add, and their text</li>
+<li><b>Window</b>: the border and title bar, the space around the panels, panel headings and outlines</li>
+<li><b>Whole window</b>: backgrounds, buttons and boxes, lines, text, the selected row, and the OK, caution and error marks</li>
+<li><b>Tabs and screen buttons</b>: background and text, both normal and selected</li>
+<li><b>Editor</b>: background, line numbers, the current line, the selection and more</li>
+<li><b>Editor text</b>: headings, item names, state controllers, triggers, numbers, strings and comments</li>
+</ul>
+<p>Light mode and dark mode keep separate colors. <b>Reset this color</b> and <b>Reset all</b> bring back the original colors of the current mode. The border and title bar colors need Windows 11.</p>
+<h3 id="fonts">Font, weight and size</h3>
+<p><b>Text</b> in <b>Settings</b> sets the screen text and the code text separately. Changes show at once, so you can judge them as you choose. Sizes run from 10 to 20. <b>Reset</b> brings back the original text. The text encoding settings are on the same tab.</p>
+<h3 id="presets">Presets</h3>
+<p>A preset keeps the state of your work under a name so you can return to it later. Choose <b>Presets</b> in the menu, type a name under <b>Save the current state</b> and press <b>Save</b>.</p>
+<ul>
+<li><b>Included</b>: the open characters, the M.U.G.E.N folder, the layout of panels and windows, colors and mode, and how and where matches are recorded</li>
+<li><b>Not included</b>: the contents of character files, and the space limits for accumulated data</li>
+<li><b>Load</b> switches to that state. If you have unsaved edits, MMT first asks whether to save them</li>
+<li>If the name is already used, MMT asks before replacing it. <b>Delete</b> removes only the preset, not the characters</li>
+<li>Files that were moved or deleted are reported and skipped</li>
+</ul>
+<h3 id="gather">If a window ends up off the screen</h3>
+<p>Press <code>F8</code> to bring the MMT windows to the center of the main monitor. <b>View</b> → <b>Bring all windows to the center</b> does the same. Minimized and maximized windows return to their normal size. While you are controlling M.U.G.E.N, select MMT on the taskbar first. Separate windows go back inside MMT.</p>
+<p>MMT cannot be started twice.</p>
+</section>
+<section>
+<h2 id="def">Definition</h2>
+<img src="img/en_def.png" alt="The Definition screen" loading="lazy">
+<p>Edit the DEF file, the base of every character. The fields above and the text below show the same file, so you can change either one.</p>
+<ul>
+<li><b>State files</b> holds up to 11 files: <code>st</code> and <code>st0</code> to <code>st9</code>. If you give <b>Add a state file</b> a new name, it can create the file too. If two files have the same state number, the upper file wins</li>
+<li><b>Other files</b> is where you choose the command, sprite, animation and sound files. A missing file is marked <b>Not found</b></li>
+<li><b>Appearance</b> shows the portrait and the palettes. <b>Edit colors</b> takes you to the Palettes screen</li>
+<li><b>Checks</b> lists anything that would make M.U.G.E.N stop</li>
+</ul>
+<p class="note">M.U.G.E.N reads a file name only up to the first space, so do not use spaces in file names.</p>
+</section>
+<section>
+<h2 id="story">Scenes</h2>
+<img src="img/en_story.png" alt="The Scenes screen" loading="lazy">
+<p>Edit the opening and ending, scene by scene. Choose which one to edit at the top left. If the character has none yet, press <b>Create it</b>.</p>
+<ul>
+<li>Press <b>Play</b> or drag the slider to preview. Click the band below to jump to a scene</li>
+<li><b>Selected scene</b> on the right sets the length, fades, background color, music and pictures. A scene can have up to 10 pictures; lower rows are in front</li>
+<li>Edit the frames of a picture's animation in <b>Text</b> below</li>
+</ul>
+<p class="note">Backgrounds (<code>bg.name</code>) are not drawn in this preview, and the music is not played.</p>
+</section>
+<section>
+<h2 id="spr">Sprites</h2>
+<img src="img/en_spr.png" alt="The Sprites screen" loading="lazy">
+<p>Add the character's pictures and set their numbers and axes. You can also redraw them and change their colors here.</p>
+<h3>Adding pictures</h3>
+<ul>
+<li><b>Add at the end</b> or <b>Insert here</b> lets you choose PNG, BMP or PCX images, as many as you like at once. Images with too many colors are reduced automatically</li>
+<li><b>Import from a character</b> brings in whole groups from another character's SFF, along with the animations that use them if you want</li>
+<li><b>Replace picture</b> changes only the picture and keeps the number and axis</li>
+<li>MMT warns you first when inserting may break colors: when colors missing from the palette will be replaced with the nearest ones, when the new sprites will not take the pal1-pal12 colors in a match, or when sprites already in the file will change how they take them. You can turn this off under <b>Sprites</b> in <b>Settings</b></li>
+</ul>
+<h3>Axes and numbers</h3>
+<ul>
+<li>Drag the picture or use the arrow keys to move the axis. Hold <code>Shift</code> to move 10 pixels at a time</li>
+<li>Select several sprites in the list to change them together. Numbers are given in order from the one you type</li>
+<li>Use the mouse wheel to zoom, and drag an empty area to move the view</li>
+<li>In the lists of sprites, animations, frames and sounds, hold the button and drag to select every row you pass. Hold <code>Ctrl</code> while dragging to add to the selection</li>
+</ul>
+<h3 id="shape">Changing the shape</h3>
+<ul>
+<li><b>Rotate left</b>, <b>Rotate right</b>, <b>Add border</b> and <b>Resize</b> under <b>Shape</b> on the right work on every sprite selected in the list. The axis is adjusted too. They are also under <b>Shape</b> in the list's right-click menu</li>
+<li>The <b>Add border</b> window shows the size of the empty border now and how it will look. The solid line is the edge now, the dashed line is the edge after adding, and the dotted line is the visible part</li>
+<li><b>Export at one size</b> saves the selected sprites as images that share one size and axis position. Use it to redraw a whole set in another program. The sprites in the SFF do not change</li>
+</ul>
+<h3>Drawing</h3>
+<ul>
+<li>Choose <b>Pen</b>, <b>Rectangle</b> or <b>Fill</b> and press on the picture. The color is the one selected under <b>Palette</b> on the right. Number 0 draws transparent</li>
+<li><b>Pick color</b>, or a right-click, selects the color at that spot. Drag with the right button to move the view</li>
+<li>With <b>Draw on linked sprites too</b> ticked, other numbers that use the same picture change as well. When it is off, only this number becomes a separate picture. It may then hold its own colors and stop changing with pal1-12, so check the note in the Palette panel afterwards</li>
+<li>Hold <code>Space</code> and drag to move the axis without leaving the drawing tool</li>
+<li>Go back to <b>Move axis</b> when you are done</li>
+</ul>
+<h3 id="sprpal">Changing colors</h3>
+<ul>
+<li>Under <b>Palette</b> on the right, choose <b>Colors to change</b>: the colors stored in the SFF, or an ACT such as <b>pal1</b>. The number of sprites that will change is shown below</li>
+<li>In a match, sprites recolored by pal1-12 appear in the ACT colors. To change what you see in a match, choose the ACT</li>
+<li>For a sprite that holds its own colors, the SFF colors are always the ones that change</li>
+<li>Colors are changed in the same way as on the <a href="#pal">Palettes</a> screen</li>
+</ul>
+<h3 id="angle">Turning and resizing (AngleDraw)</h3>
+<ol>
+<li>Under <b>AngleDraw</b> at the lower right, set the angle and the width and height scales. The shape is the same as the one M.U.G.E.N draws with AngleDraw.</li>
+<li>To keep that shape in the SFF, press <b>Add as new sprite</b> or <b>Replace this sprite</b>. The axis is adjusted too, and the colors do not change.</li>
+<li>Otherwise press <b>Reset</b>.</li>
+</ol>
+<p>If several sprites are selected in the list, all of them get the same shape. New sprites take free numbers in the same group.</p>
+<h3>Layers</h3>
+<p>Tick <b>Layers</b> to overlay any number of other sprites. <b>+ Prev</b> and <b>+ Next</b> add neighbours, and <b>+ Selected</b> adds what is selected in the list. Use ↑ and ↓ to change the order, and the slider to set opacity. This only changes the view and is never written to a file.</p>
+<h3 id="look">Changing the view</h3>
+<p><b>View</b> above the picture sets the style of the axis lines, the placement of the background picture, and how the transparent color and blending are shown. Hold <code>Shift</code> and drag with the right button to move the background picture. <b>Save this view as an image</b> saves exactly what you see. The Animations screen has the same menu. None of this changes the character's files.</p>
+<h3>Shared colors</h3>
+<p>A sprite marked <b>Share</b> uses the colors of the sprite before it. Sprites labelled <b>Recolored by pal1-12</b> are the ones that change with the chosen palette.</p>
+<h3 id="csv">Exporting and rebuilding with CSV</h3>
+<ol>
+<li>Right-click the list and choose <b>Export all with CSV</b>. You get a PNG of every sprite and a table of numbers, axes and palettes.</li>
+<li>Edit the images or the table in other programs.</li>
+<li>Choose the table with <b>Build from CSV</b>, or drop it on the list. Every sprite in the SFF is replaced. <code>Ctrl+Z</code> brings them back.</li>
+</ol>
+<h3>Organising</h3>
+<p><b>Check SFF</b> finds repeated numbers, identical pictures, sprites no animation uses, unneeded palettes, leftover data and unreadable sprites. Your code may still use such a sprite, so check before deleting it.</p>
+</section>
+<section>
+<h2 id="pal">Palettes</h2>
+<img src="img/en_pal.png" alt="The Palettes screen" loading="lazy">
+<p>Make color variations (ACT files). A character can have up to 12.</p>
+<h3>Making a new color</h3>
+<ol>
+<li>In the list on the left, select the palette to start from.</li>
+<li>Press <b>Duplicate as new</b>, then choose a number and file name.</li>
+<li>In the picture, click the part you want to change. Keep the button down and move to select every color you pass over.</li>
+<li>Change the colors under <b>Adjust colors</b> on the right.</li>
+<li>Press <b>Save</b> to create the ACT and add it to the DEF.</li>
+</ol>
+<h3>Handy features</h3>
+<ul>
+<li>Colors can be changed as <b>RGB</b> or <b>HSV</b>. With one color selected you set its values; with several, all of them go up or down together. You can also type the numbers</li>
+<li><b>Make gradient</b> joins the first and last selected colors smoothly</li>
+<li><b>Name this part</b> remembers a selection such as "skin" or "clothes" so you can pick it again</li>
+<li><b>Compare all</b> shows every palette side by side, and <b>Animate</b> shows the colors in motion</li>
+<li><b>Copy the selected colors from</b> takes the same colors from another palette</li>
+</ul>
+<h3 id="places">Arranging color positions</h3>
+<ul>
+<li>Select colors, type a number in <b>To number</b> and press <b>Move</b> or <b>Swap</b>. The pictures are adjusted too, so they look the same</li>
+<li><b>Merge same colors</b> makes pictures use only one of the numbers that hold the same color. <b>Clear unused colors</b> turns the numbers no picture uses black</li>
+<li>For sprites recolored by pal1-12, every registered ACT is changed in the same way, and <code>Ctrl+Z</code> takes them all back at once. <b>Save</b> writes both the SFF and the ACTs</li>
+</ul>
+<p class="note">Names made with <b>Name this part</b> remember the numbers. Name the parts again after moving colors.</p>
+<p class="note">A sprite that holds its own colors does not change with the palette. Set it to Share on the Sprites screen.</p>
+</section>
+<section>
+<h2 id="air">Animations</h2>
+<img src="img/en_air.png" alt="The Animations screen" loading="lazy">
+<p>Build the frames, timing and collision boxes.</p>
+<h3>Making an animation</h3>
+<ol>
+<li>In <b>Sprites</b> on the right, select the sprites in order.</li>
+<li>Press <b>Add</b> on the left to make an animation from them.</li>
+<li>Type the animation number in <b>Number</b>, and set the <b>Time</b> of each frame. 1 is 1/60 of a second and -1 means stay forever.</li>
+<li>Press <b>Play</b> to check it.</li>
+</ol>
+<ul>
+<li>You can select several animations in the list. Right-click for cut, copy, paste, duplicate, renumber and more. Copied animations can be pasted into another character. A number already in use becomes the next free one</li>
+<li><b>Paste over (keep numbers)</b> replaces only the frames and keeps the number and name</li>
+</ul>
+<h3>Changing the sprite of a frame</h3>
+<p>Select a frame, type the group and number in <b>Sprite</b> below the frame list and press <code>Enter</code>. The up and down keys step by one. With several frames selected, all of them change. If the SFF has no such sprite, the picture of the frame is empty.</p>
+<h3>Making it translucent</h3>
+<p>Choose <b>Custom</b> in <b>Blend</b>, then set <b>Sprite share</b> and <b>Background share</b> from 0 to 256. The picture changes as you type, or as you use the up and down keys or the wheel inside the box. 256 and 0 is the normal look.</p>
+<h3>Boxes</h3>
+<ul>
+<li><b>Add attack box</b> and <b>Add hit box</b> create boxes. Red is attack, blue is hit</li>
+<li>With <b>Draw attack box</b> or <b>Draw hit box</b> chosen, the rectangle you drag on the picture becomes a box. It is added to every selected frame. Go back to <b>Select and move</b> when you are done</li>
+<li>Drag a box to move it, or drag a corner to resize it. The arrow keys work too. Hold <code>Ctrl</code> and click to select several boxes</li>
+<li><b>Boxes to change</b> decides what is moved, deleted, or changed with <b>Scale and rotate</b>: the selected boxes, all boxes in this frame, or all boxes in the selected frames</li>
+<li>With <b>Move boxes with the sprite</b> ticked, dragging the picture moves the boxes of that frame by the same amount</li>
+<li><b>Copy boxes</b> and <b>Paste boxes</b> carry boxes to other frames and other animations</li>
+<li><b>Copy boxes from previous</b> and <b>Copy to all frames</b> save you from drawing the same box again</li>
+</ul>
+<h3>Onion skin</h3>
+<p>Shows neighbouring frames, or frames of other animations, faintly behind the current one. Tick <b>Link the trail from end to start</b> to check the seam of a looping animation. It works the same way as Layers on the Sprites screen.</p>
+<h3>Checking AngleDraw</h3>
+<p>Change <b>Angle</b>, <b>Width scale</b> and <b>Height scale</b> above the picture to see the current frame in that shape. Nothing is written to the file. To make a sprite of that shape, use the <a href="#angle">Sprites</a> screen.</p>
+<h3>Checking and exporting</h3>
+<p><b>Check required</b> looks for missing animations that M.U.G.E.N always uses, such as standing and getting hit. <b>Save as GIF</b> exports the animation as an image.</p>
+</section>
+<section>
+<h2 id="code">States</h2>
+<img src="img/en_code.png" alt="The States screen" loading="lazy">
+<p>Edit the code in CNS, ST and similar files. Click a state in the list to jump to it. States that are grey and struck through are not used, because the same number is read earlier.</p>
+<ul>
+<li>Suggestions for controllers and triggers appear as you type, or when you press <code>Ctrl+Space</code></li>
+<li>Choose from <b>Controllers</b> on the right to insert a ready-made block</li>
+<li>Tick <b>All files</b> to search and replace in every file at once</li>
+<li>Tick <b>Follow the running state</b> to jump automatically to the code of the state running in the match or replay. It turns off when you click the code or start typing</li>
+</ul>
+<h3>Splitting the editor</h3>
+<p>Press <b>◫</b> next to the file names to split the editor to the right, or <b>⊟</b> to split it below. Each part can show a different file, or another place in the same file. The state list and templates act on the part you used last. Press <b>×</b> to close a part. While the editor is split, show the find row with <b>🔍</b> or <code>Ctrl+F</code>.</p>
+<h3>Tools</h3>
+<div class="wide"><table><thead><tr><th>Button</th><th>What it does</th></tr></thead><tbody>
+<tr><td><b>Insert template</b></td><td>Inserts an attack, projectile, throw and more. You can save your own templates too</td></tr>
+<tr><td><b>Variables in use</b></td><td>Shows used and free variables, and lets you name them</td></tr>
+<tr><td><b>Find references</b></td><td>Finds where a state, animation, sprite or sound number is used</td></tr>
+<tr><td><b>Edit PalFX</b></td><td>Builds color effects while you watch the result</td></tr>
+<tr><td><b>Build a throw</b></td><td>Makes a throw by placing the opponent frame by frame</td></tr>
+</tbody></table></div>
+<p>Lines with mistakes appear below the tools; click one to go there. A "caution" is something that is common even in characters that work correctly.</p>
+<p class="note">Shared files in M.U.G.E.N's <code>data</code> folder, such as <code>common1.cns</code>, cannot be changed here.</p>
+</section>
+<section>
+<h2 id="cmd">Commands</h2>
+<img src="img/en_cmd.png" alt="The Commands screen" loading="lazy">
+<p>Edit the CMD file. You make the inputs and the moves they trigger separately.</p>
+<h3>Making a special move command</h3>
+<ol>
+<li>Press <b>Add</b> on the left and give it a <b>Name</b>.</li>
+<li>Press the arrows and buttons in the order they are entered. For <b>Release</b>, <b>Charge</b>, <b>Hold</b> and so on, select a key first, then set the option.</li>
+<li>Press <b>Add move</b> at the top right and type the state number of the move in <b>Goes to state</b>.</li>
+<li>Set the conditions at the bottom right. Buttons such as <b>On the ground</b> and <b>Power</b> add common ones.</li>
+</ol>
+<p>In <b>Move priority</b>, higher rows win. Put moves with longer inputs near the top. You can drag rows to reorder them.</p>
+<p class="note">M.U.G.E.N stops at launch if a condition uses a command name that does not exist. When you rename a command here, the conditions that use it are changed too.</p>
+</section>
+<section>
+<h2 id="snd">Sounds</h2>
+<img src="img/en_snd.png" alt="The Sounds screen" loading="lazy">
+<p>Edit the character's voices and sound effects.</p>
+<ul>
+<li>Double-click a sound or press <code>Space</code> to play it</li>
+<li><b>Add</b> and <b>Replace</b> let you choose WAV files. A name such as <code>5_0.wav</code> sets the number. Formats M.U.G.E.N cannot read, such as 24-bit, are converted to 16-bit</li>
+<li><b>Export WAV</b> writes the selected sounds to files</li>
+<li>Click an entry in <b>Used in</b> to go to the code that plays the sound</li>
+<li>You can also add WAV files by dropping them on the list</li>
+<li>Right-click the list for cut, copy, paste and more. Copied sounds can be pasted into another character. <b>Paste over (keep numbers)</b> replaces only the sound</li>
+</ul>
+<h3 id="wave">Cutting and splitting</h3>
+<ol>
+<li>Drag on the wave to select a part. The wheel zooms, dragging with the right button scrolls, and a double-click plays.</li>
+<li><b>Delete selection</b> removes that part.</li>
+<li>To split a sound, click where you want to cut and press <b>Split at mark</b>. The second half takes a free number in the same group.</li>
+</ol>
+<h3 id="sndconv">Converting and organising</h3>
+<ul>
+<li><b>Convert</b> changes the sample rate, bit depth, channels and volume of any number of sounds, and shows how much smaller they become</li>
+<li><b>Join</b> puts the selected sounds together in list order</li>
+<li><b>Renumber</b> numbers the selected sounds in order within each group. Numbers written in states do not change, so update them yourself</li>
+<li>With several sounds selected, <b>Replace</b> uses the files in name order from the top</li>
+</ul>
+<p class="note">MP3 and OGG files cannot be added; convert them to WAV first. Creating a new SND for a character that has none is not possible yet.</p>
+</section>
+<section>
+<h2 id="run">Match Setup</h2>
+<img src="img/en_run.png" alt="The Match Setup screen" loading="lazy">
+<h3>Starting normally</h3>
+<p><b>Launch M.U.G.E.N</b> starts at the usual title screen, where you choose a mode and characters. The match appears inside MMT. Click the picture to control it with the keyboard, and click elsewhere to return to MMT.</p>
+<h3>Quick VS</h3>
+<p>Choose the characters, colors, AI, stage and so on, then press <b>Start with these settings</b> to go straight into a match. <b>Teams</b> also offers tag matches. Use <b>Save as</b> to keep setups you use often.</p>
+<p>When every player is set to <b>AI</b>, the match runs as M.U.G.E.N's <b>WATCH</b> mode. If a person controls any player, it runs as <b>VS MODE</b>. At first, every player is AI and uses color 1.</p>
+<p><b>Save &amp; Rematch</b> saves all changes, restarts M.U.G.E.N and begins the same match again.</p>
+<h3>Character list</h3>
+<p><b>Character list</b> decides what the lists show.</p>
+<ul>
+<li><b>All in chars</b>: every character in the <code>chars</code> folder of M.U.G.E.N</li>
+<li><b>From select.def</b>: the characters registered in <code>select.def</code></li>
+<li><b>My own list</b>: starts empty and holds only what you pick with <b>Add characters</b></li>
+</ul>
+<p>You can do the following in the lists. Each kind of list remembers its own order and removals. <b>Restore the list</b> brings back the original.</p>
+<ul>
+<li>Drag with the left button: reorder. <code>Alt</code>+<code>↑</code> <code>↓</code> also works</li>
+<li>Drag with the right button, or click with <code>Shift</code> or <code>Ctrl</code>: select several</li>
+<li>Right-click: a menu with <b>Remove from the list</b>, opening the character data of P1 or P2, adding to auto matches and more</li>
+</ul>
+<p class="note"><b>Remove from the list</b> only takes the character off the list in MMT. Files in <code>chars</code> and <code>select.def</code> do not change.</p>
+<h3>Auto matches</h3>
+<p>Make a list of matches, and they are played one after another from the top.</p>
+<ol>
+<li>In Quick VS, set P1 and P2, colors, AI, stage and so on for the first match</li>
+<li>Press <b>Add the Quick VS setup</b> to put it at the end of the list as one match. Do the same for the second match and on</li>
+<li>Press <b>Start</b> to play them in order</li>
+</ol>
+<p>Rows of this list can also be dragged to reorder, selected together, and removed or duplicated with a right-click. Double-click a row to load it into Quick VS, change it, and put it back with <b>Replace</b>. For a round robin, select characters in the character list and use its right-click menu. A side set to human control in Quick VS is also played by a person here.</p>
+<p>A match that crashes keeps an explanation of the cause. If you stop or close the app, you can <b>Resume</b> later.</p>
+<ul>
+<li><b>Restart MUGEN after every match</b>: when off, the same M.U.G.E.N goes on to the next match. It is faster, but can become unstable over a long run. After a crash, or when it cannot go on, M.U.G.E.N is restarted anyway</li>
+<li><b>Shut down Windows when all matches are finished</b>: shows a 60-second countdown after the last match and shuts down unless you cancel. It does not when you stop partway. It is turned off again when MMT is closed</li>
+</ul>
+<h3>Recording matches</h3>
+<p>In Debug, press <b>● Record</b> to start recording at any point. <code>F9</code> does the same, even while you are playing in M.U.G.E.N. A window asks first, and lets you choose <b>Reconstruction</b> or <b>Video</b>.</p>
+<p>While a match is being recorded, the button turns into a red <b>● Recording</b>. Press it again to stop, after one more question. You can start and stop as often as you like during a match, and each time makes one recording. If you do not stop it, later matches are recorded too until M.U.G.E.N is closed.</p>
+<ul>
+<li>M.U.G.E.N is paused while the window is open and resumes when it closes. If you had already paused it, it stays paused</li>
+<li>You can turn the window off under <b>Match recording</b> in <b>Settings</b>. Recording then starts at once with the kind you used last</li>
+<li>If M.U.G.E.N is not running, the button shows <b>● Waiting</b>, and the next launch is recorded from its start. Press it again to cancel</li>
+</ul>
+<p>To record automatically, choose a method and turn on <b>Start recording automatically</b>, in Debug or under <b>Match recording</b> in <b>Settings</b>. Every launch of M.U.G.E.N is then recorded from its start. While it is off, nothing is recorded until you press <b>Record</b> or <code>F9</code>. <b>● Recording</b> stops automatic recordings too. Point at the name of a method to see what it does.</p>
+<p>Recordings are listed in Replay. <b>Open file</b> starts in the folder where they are kept.</p>
+<div class="wide"><table><thead><tr><th>Choice</th><th>What is kept</th></tr></thead><tbody>
+<tr><td><b>Reconstruction</b></td><td>Keeps values only. When you watch, MMT redraws the screen from the character and stage sprites.<br>Pros: usually around 2 MB per minute, no loss of picture quality, light during the match.<br>Cons: needs the same character and stage files as when recorded. If you change the sprites, the picture changes too. Edges of rotated sprites may differ slightly, and debug text and collision boxes are not shown</td></tr>
+<tr><td><b>Video (match only)</b></td><td>Keeps values and a video of the M.U.G.E.N screen.<br>Pros: shows what was on screen, even without the character and stage files or after they change.<br>Cons: about 5–15 MB per minute, on the larger side with hardware encoding. Sound is played from the character files when you watch. It is converted to video in the background when recording stops, and takes about 110 MB per minute until then</td></tr>
+<tr><td><b>Video (incl. character select)</b></td><td>Keeps one video from the moment you start recording until you stop or close M.U.G.E.N. The title, character select, stories and the time between matches are included. Matches played in a row all go into one recording.<br>Outside matches, variables, states and other values are blank. Nothing is kept while paused. While M.U.G.E.N does not redraw its screen, such as during loading, the wait is shortened in playback.<br>If you press Record while M.U.G.E.N is not running, recording starts with the screen at the next launch.</td></tr>
+</tbody></table></div>
+<p class="note">All M.U.G.E.N debug keys, such as <code>F1</code> (Player 2's life to zero), work as usual. M.U.G.E.N does not use <code>F9</code>. While M.U.G.E.N is paused, pressing any key in its window resumes it. To keep it paused, use the buttons in MMT.</p>
+<p>Both kinds keep variables, states and other values for every frame. MMT looks for the characters and stages of a reconstruction, and for replay sounds, in the M.U.G.E.N folder used for the recording. If they are somewhere else, use <b>Add folder</b> under <b>Match recording</b> in <b>Settings</b>. Sprites that cannot be found appear as white frames. Sounds that cannot be found stay silent.</p>
+<p id="convert">During the match, a video recording keeps the screen at full quality. When recording stops, MMT converts it to video in the background, even while M.U.G.E.N is still open, and shows <b>Converting to video 45%</b> in the <b>Recorded matches</b> panel. With hardware encoding, this takes less time than the match itself. Without it, expect about two to three times the length of the match. Until then the recording is marked <b>Not converted yet</b>, but you can already watch it. If you close MMT before it finishes, the conversion starts over the next time you open MMT. Recordings not converted yet count toward the space limit at their expected converted size.</p>
+<p id="compress">Choose how recordings are compressed under <b>Match recording</b> in <b>Settings</b>.</p>
+<ul>
+<li><b>Compress video recordings after recording</b>: on at first. When off, recordings keep their full quality and stay at about 110 MB per minute. They reach the limit quickly, so raise the limit too. When you turn it back on, the remaining recordings are compressed</li>
+<li><b>Switch to the compressed data and delete the original while MMT is running</b>: on at first. When off, only the compression is done (shown as <b>Converted (switches at next start)</b>), and the next time MMT starts it switches and deletes the original. Until then both take up space</li>
+</ul>
+<p>To keep originals for good, turn compression off.</p>
+<p id="hardware"><b>Hardware encoding</b>, under <b>Match recording</b> in <b>Settings</b>, starts at <b>Automatic</b>: MMT uses your graphics card if it can make videos, and the CPU if not. The name of what it found is shown just below. Hardware encoding is faster and lighter on the CPU. Files are about 1.5 times as large as with the CPU (around 10–15 MB per minute for busy matches), and fast-moving frames are slightly softer. Choose <b>Off</b> if you prefer quality and small files over speed.</p>
+<p id="limit">If your recordings are about to exceed the space limit while one is being made, MMT pauses the match and asks whether to go on. With <b>Keep recording</b>, the oldest recordings are deleted after the match until the rest fit, and MMT does not ask again while that M.U.G.E.N is running (or until the whole series of matches ends). With <b>Stop</b>, nothing is deleted, what was recorded so far is kept, and the match goes on. To turn the question off, clear <b>Pause the match and ask when recordings are about to exceed the limit</b> under <b>Match recording</b> in <b>Settings</b>. Old recordings are then deleted without asking, as before.</p>
+<p>Set the space limit in MB under <b>Accumulated data</b> in <b>Settings</b>. It starts at 100 MB. If a lower limit would delete anything, MMT shows how much and asks when you press <b>OK</b> or <b>Apply</b>. Above the limit, the oldest recordings without errors are deleted first. Recordings marked <b>Keep</b> stay. Data is written to disk in one go about every 10 seconds. Almost nothing is written when recording is off.</p>
+<p>All five items under <b>Accumulated data</b> have a limit. <b>Auto match results</b> starts at 100 MB, and the oldest finished matches are deleted first (waiting matches stay). <b>On-screen logs</b> is a number of items, counted separately for the match log and the error list. It starts at 1000 each.</p>
+</section>
+<section>
+<h2 id="dbg">Debug</h2>
+<img src="img/en_dbg.png" alt="The Debug screen" loading="lazy">
+<p>Look inside the characters while a match runs. Select a player or helper in the list to see its values on the right. Values that changed since the previous frame are highlighted.</p>
+<h3>Pausing and slowing down</h3>
+<p>Use <b>Pause</b>, <b>+1F</b> and <b>Speed</b> to go through a match frame by frame. <b>Show boxes</b> draws the collision boxes on the match.</p>
+<h3>Choosing values</h3>
+<ul>
+<li>The buttons at the top narrow the list to <code>var</code>, <code>fvar</code>, <code>gethitvar</code>, <code>command</code>, <code>const</code> and so on</li>
+<li><b>Watch</b> shows only the values you want. Pick one from the list, or type one with a number such as <code>numhelper(4242)</code>. You can also right-click a value in the other lists</li>
+</ul>
+<h3>Stop conditions</h3>
+<p>Stops the match the moment a condition becomes true. Open <b>Stop when</b>, choose the target, value and comparison, then press <b>Add condition</b>.</p>
+<div class="wide"><table><thead><tr><th>Example</th><th>Stops when</th></tr></thead><tbody>
+<tr><td><code>stateno = 200</code></td><td>The player enters state 200</td></tr>
+<tr><td><code>life &lt; 500</code></td><td>Life drops below 500</td></tr>
+<tr><td><code>var(5) &amp; 8</code></td><td>Bit 8 of <code>var(5)</code> is set</td></tr>
+<tr><td><code>command = QCF_x</code></td><td>That command is entered</td></tr>
+<tr><td><code>hitdefattr = S, NA</code></td><td>A standing normal attack is active</td></tr>
+</tbody></table></div>
+<p class="note">These cannot be watched: <code>random</code>, <code>timemod</code>, math functions, and triggers that point to another player such as <code>enemy, life</code>. To see the opponent's values, select the opponent in the list.</p>
+</section>
+<section>
+<h2 id="rep">Replay</h2>
+<img src="img/en_rep.png" alt="The Replay screen" loading="lazy">
+<p>Rewind a recorded match or step through it frame by frame. Choose one in the list on the left and press <b>Watch</b>. During a match you can also use <b>Pause and watch recording</b> in Debug.</p>
+<ul>
+<li>The colored band shows the states of the selected player. Red marks hits, green marks new helpers and orange marks errors. Click to jump there</li>
+<li>Turn the mouse wheel over the timeline to zoom in and out around the pointer. While zoomed in, drag with the right button or use <code>Shift</code> + wheel to move sideways. With the pointer over the timeline or the buttons below it, <code>PageUp</code> zooms in and <code>PageDown</code> zooms out. You can change these two keys under <b>Keyboard shortcuts</b> in <b>Settings</b></li>
+<li>The timeline and buttons form a panel called <b>Playback controls</b>. Drag its heading, or use the window button on it, to make it a separate window</li>
+<li>Click a value on the right to graph it over the whole match</li>
+<li><b>Find previous</b> and <b>Find next</b> go to hits, state changes, the results of <b>Find by condition</b> and more</li>
+<li><b>Open this state</b> goes to the code that was running at that moment. Place this screen beside States and tick <b>Follow the running state</b> to move the code along with the replay</li>
+<li>After clicking the timeline, <code>←</code> and <code>→</code> move one frame, <code>Home</code> and <code>End</code> go to either end, and <code>Space</code> plays or stops</li>
+</ul>
+<h3 id="sound">Sound</h3>
+<p>Playing a recording also plays the sound effects and voices of the match, for both Reconstruction and Video. Set the level with <b>Volume</b>. The far left is silent.</p>
+<ul>
+<li>A recording only keeps which sound played, when and how loud. The sounds themselves are read from the SND files of the characters and the screenpack when you watch. Without the files, they stay silent</li>
+<li>Not played: recordings made with β11 or earlier, music, and matches where sound was off in M.U.G.E.N</li>
+<li>Stepping frame by frame is silent. Playing slower or faster does not change the pitch</li>
+</ul>
+<h3 id="export">Save as AVI or GIF</h3>
+<ol>
+<li>Drag from start to end on the strip near the bottom of the timeline, marked <b>Drag here to select a range to save</b>. Drag either end of the blue bar to adjust it. Click without dragging to clear it. With the keyboard, click the timeline, then press <code>I</code> at the start and <code>O</code> at the end, or <code>Delete</code> to clear</li>
+<li>Press <b>Save as GIF…</b> or <b>Save as AVI…</b> and choose the size and other options. Without a range, AVI saves the whole match. You can also save from the <b>Recorded matches</b> list</li>
+</ol>
+<ul>
+<li>GIF allows at most 50 frames per second, so for a 60 fps match you choose between dropping frames and playing slightly slow. Each frame has up to 255 colors. Beyond that, the nearest color is used</li>
+<li>AVI runs at 60 fps and contains every frame. <b>Compressed</b> smears colors slightly. If you mind, choose 200% or <b>Lossless</b>. Lossless takes about 3.3 GB per minute at 100%</li>
+<li>Large AVIs are split before they reach 2 GB, as <code>name_2.avi</code> and so on</li>
+<li>Neither format includes sound</li>
+</ul>
+<h3 id="search">Find by condition</h3>
+<p>Lists every frame where the chosen player or helper meets a condition.</p>
+<ol>
+<li>Choose the target in <b>Find by condition</b> at the lower right. Helpers are listed by ID, and all helpers with the same ID are searched together.</li>
+<li>Enter a condition, for example <code>stateno = 120</code>, <code>alive = 0</code>, <code>pos x = 65</code> or <code>life &lt; 500</code>.</li>
+<li>Press <b>Find</b>. Click a row to go to that frame. <code>79 - 115F (37)</code> means it stayed true for 37 frames, from 79 to 115.</li>
+</ol>
+<p>Decimal values such as positions rarely match exactly. With <code>=</code>, they are rounded to the number of digits you typed. A value that is jumped over within one frame is listed too, as <b>Passed 64.16 → 66.66</b>.</p>
+<p class="note">You cannot restart a match from the middle. Replay shows the values and pictures that were saved.</p>
+</section>
+<section>
+<h2 id="err">Errors</h2>
+<img src="img/en_err.png" alt="The Errors screen" loading="lazy">
+<p>When M.U.G.E.N crashes, freezes or reports an error or warning, MMT works out where the cause is likely to be. The <b>Errors</b> button turns red and <b>Show cause</b> appears in the match panel.</p>
+<ol>
+<li>Select the error in the list on the left.</li>
+<li><b>Location</b> shows the file and line, the state, the reason and how to fix it.</li>
+<li>Press <b>Open this line</b> to open that line in the code editor.</li>
+<li>Fix it, then test with <b>Save &amp; Rematch</b>.</li>
+</ol>
+<h3>"Located" and "Candidates"</h3>
+<p><b>Located</b> means one line was identified. <b>Candidates</b> means the traces were damaged, so the possible lines are listed with the most likely first. If <b>Repeat in precise mode</b> is shown, use it to run the same match again. It is slower, but usually finds the exact line.</p>
+<p><b>Just before the error</b> shows how states and variables changed leading up to it. If the match was recorded, <b>Watch the last moments</b> replays it.</p>
+<p class="note">The location is an estimate and can be wrong. MMT cannot be used together with another debugger such as x32dbg. In that case, turn off <b>Finding errors</b> in <b>Settings</b>.</p>
+</section>
+<section>
+<h2 id="keys">Keyboard shortcuts</h2>
+<p>These are the initial keys. All of them except the arrow keys, <code>Delete</code> and the rows between those two can be changed under <b>Shortcuts</b> in <b>Settings</b>. Click a key, press the one you want, then confirm with <b>OK</b> or <b>Apply</b>. You can reset one key or all of them. Keys already used for something else, and keys needed for typing, cannot be chosen.</p>
+<div class="wide"><table><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody>
+<tr><td><code>F9</code></td><td>Start or stop recording the match. Also works while you control the M.U.G.E.N window</td></tr>
+<tr><td><code>F8</code></td><td>Bring all windows to the center of the main monitor</td></tr>
+<tr><td><code>Ctrl+O</code> / <code>Ctrl+S</code></td><td>Open a character / Save</td></tr>
+<tr><td><code>Ctrl+Z</code> / <code>Ctrl+Y</code></td><td>Undo / Redo</td></tr>
+<tr><td><code>Ctrl+H</code></td><td>Work history</td></tr>
+<tr><td><code>Ctrl+F</code></td><td>Find and replace in the code</td></tr>
+<tr><td><code>F3</code> / <code>Shift+F3</code></td><td>Find next / Find previous</td></tr>
+<tr><td><code>Ctrl+/</code></td><td>Turn the selected lines into comments, or back</td></tr>
+<tr><td><code>Ctrl+Space</code></td><td>Show suggestions</td></tr>
+<tr><td><code>PageUp</code> / <code>PageDown</code></td><td>Zoom the playback bar in / out (with the pointer over it)</td></tr>
+<tr><td>Arrow keys / <code>Shift</code> + arrow keys</td><td>Move a sprite or box by 1 / 10 pixels</td></tr>
+<tr><td><code>Space</code> + drag</td><td>Move the axis while a drawing tool is chosen (Sprites)</td></tr>
+<tr><td><code>Shift</code> + right-drag</td><td>Move the background picture</td></tr>
+<tr><td><code>Ctrl</code> + click</td><td>Select several boxes (Animations)</td></tr>
+<tr><td><code>Ctrl+C</code> / <code>Ctrl+X</code> / <code>Ctrl+V</code></td><td>Copy, cut or paste sprites and frames. Boxes can be copied and pasted</td></tr>
+<tr><td><code>Delete</code></td><td>Delete the selected sprite, frame, box, sound and so on</td></tr>
+</tbody></table></div>
+</section>
+<section>
+<h2 id="help">Troubleshooting</h2>
+<h3>No values are shown</h3>
+<p>Values appear once a match starts. Also check that your M.U.G.E.N is marked <b>Supported</b> in <b>Settings</b>.</p>
+<h3>"Close any other debugger" appears</h3>
+<p>Close x32dbg or any similar tool, then launch M.U.G.E.N again.</p>
+<h3>M.U.G.E.N launches but does not continue</h3>
+<p>M.U.G.E.N sometimes cannot keep loading until it has been in front once. Click the MMT window to continue.</p>
+<h3>A tag match will not start</h3>
+<p>There are too many different characters. Set <code>PlayerCache</code> in <code>data\mugen.cfg</code> to at least the number shown in the message.</p>
+<h3>Command names look like "#3"</h3>
+<p>The number of commands in the CMD changed after M.U.G.E.N was launched. Launch it again.</p>
+<h3>Windows scans or warns about MMT at launch</h3>
+<p>MMT has no publisher signature, so Windows may check it the first time you run a new version. Wait for the check to finish. If this happens on every launch, or MMT is blocked as a virus, note the name shown and report it.</p>
+<h3>Where data is stored</h3>
+<div class="wide"><table><thead><tr><th>Contents</th><th>Location</th></tr></thead><tbody>
+<tr><td>Settings</td><td><code>MMT\data\settings.json</code></td></tr>
+<tr><td>Match recordings</td><td><code>MMT\data\recordings</code></td></tr>
+<tr><td>Character backups</td><td><code>MMT\data\backups</code></td></tr>
+<tr><td>Work history</td><td><code>MMT\data\history</code></td></tr>
+<tr><td>Unsaved work</td><td><code>MMT\data\unsaved</code></td></tr>
+</tbody></table></div>
+<p><code>MMT</code> is the folder that contains <code>MMT.exe</code>. Everything MMT keeps stays inside it. <code>AppData</code> and the registry are not used. Only the place for recordings can be changed to another folder in <b>Settings</b>.</p>
+<p>To move or remove the app, move or delete the whole <code>MMT</code> folder. Do not put it where it cannot write, such as Program Files. If M.U.G.E.N cannot be found after a move, add it again in <b>Settings</b>.</p>
+<p>Erase accumulated data by type under <b>Accumulated data</b> in <b>Settings</b>. Character files and settings are not erased.</p>
+</section>
+<section>
+<h2 id="terms">Terms of use and author</h2>
+<h3>Terms of use</h3>
+<ul>
+<li>Use this tool at your own risk. The author accepts no responsibility for any damage to your computer or data resulting from its use</li>
+<li>To prevent people from installing fake copies, please do not redistribute this tool</li>
+<li>You may distribute modified versions, such as a copy with added features. In that case, clearly name the person who made it, not me, as the author, and distribute it at your own risk</li>
+</ul>
+<h3>Author</h3>
+<p>MMT is made by anonymath. To get in touch, contact <a href="https://x.com/Unknown37564">コンコン @Unknown37564</a> on X.</p>
+<p>The author is Japanese. The English and Chinese text was produced by AI, and its accuracy is not guaranteed.</p>
+<p>You can also read this under <b>Help</b> → <b>Terms of use and author</b>.</p>
+</section>
+</main>
+</body>
+</html>

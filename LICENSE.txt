@@ -1,0 +1,40 @@
+M.U.G.E.N Master-Tool (MMT)
+
+[日本語]
+利用規約
+・使用は自己責任でお願いします。このツールを使ったことによるパソコンやデータの破損について、製作者は一切の責任を持ちません。
+・偽物がインストールされるのを防ぐため、このツールの再頒布はご遠慮ください。
+・複製して機能を追加したものなど、手を加えたものの配布は許可します。その場合は、製作者として、私ではなくそれを作った人の名前を明記し、自己責任で配布してください。
+
+この規約は、MMTのうち製作者が作った部分のものです。同梱しているほかの人のソフトウェアには、それぞれのライセンスが適用されます (package/THIRD-PARTY-NOTICES.txt)。
+
+製作者
+製作者: anonymath
+連絡先: X の コンコン @Unknown37564
+製作者は日本人です。英語と中国語の文章はAIに作らせたものなので、正確さは保証しません。
+
+[English]
+Terms of use
+• Use this tool at your own risk. The author accepts no responsibility for any damage to your computer or data resulting from its use.
+• To prevent people from installing fake copies, please do not redistribute this tool.
+• You may distribute modified versions, such as a copy with added features. In that case, clearly name the person who made it, not me, as the author, and distribute it at your own risk.
+
+These terms cover the parts of MMT made by its author. Bundled third-party software is under its own licenses (package/THIRD-PARTY-NOTICES.txt).
+
+Author
+Author: anonymath
+Contact: コンコン @Unknown37564 on X
+The author is Japanese. The English and Chinese text was produced by AI, and its accuracy is not guaranteed.
+
+[简体中文]
+使用条款
+• 请自行承担使用风险。因使用本工具造成的电脑或数据损坏，作者概不负责。
+• 为防止他人安装假冒版本，请不要再分发本工具。
+• 允许分发经过修改的版本，例如复制后添加了功能的版本。此时，请写明制作该版本的人的名字，而不是我的名字，并自行承担责任。
+
+本条款适用于 MMT 中由作者制作的部分。随附的第三方软件适用各自的许可证 (package/THIRD-PARTY-NOTICES.txt)。
+
+作者
+作者：anonymath
+联系方式：X 的 コンコン @Unknown37564
+作者是日本人。英文和中文由 AI 制作，不保证准确性。

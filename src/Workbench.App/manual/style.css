@@ -1,0 +1,30 @@
+*{box-sizing:border-box}
+:root{color-scheme:light dark;--ink:#1d2329;--sub:#59636e;--line:#d5dade;--paper:#fff;--side:#f3f5f7;--link:#1d5fa8;--note:#fff5dc;--mark:#c98a12}
+@media(prefers-color-scheme:dark){:root{--ink:#e3e6ea;--sub:#a0a8b2;--line:#3a4048;--paper:#1d2024;--side:#25292e;--link:#7ab5f5;--note:#352d18;--mark:#e0aa3e}}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;display:grid;grid-template-columns:230px minmax(0,1fr);background:var(--paper);color:var(--ink);font:16px/1.75 "Yu Gothic UI","Segoe UI",Meiryo,sans-serif}
+a{color:var(--link)}
+nav{position:sticky;top:0;height:100vh;overflow:auto;background:var(--side);border-right:1px solid var(--line);padding:22px 16px}
+body:lang(zh-Hans){font-family:"Microsoft YaHei UI","Segoe UI",sans-serif}
+nav strong{display:block;font-size:17px;line-height:1.35;margin-bottom:12px}
+nav a{display:block;padding:5px 8px;border-radius:4px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.4}
+nav a:hover{background:var(--line)}
+nav .lang{margin-top:16px;border-top:1px solid var(--line);padding-top:14px;color:var(--link)}
+main{max-width:920px;padding:34px 40px 90px}
+h1{font-size:30px;line-height:1.3;margin:0 0 26px}
+h2{font-size:24px;line-height:1.35;margin:60px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+h1+section h2{margin-top:0}
+h3{font-size:18px;margin:28px 0 6px}
+p{margin:8px 0;max-width:46em}
+ul,ol{margin:8px 0;padding-left:1.5em;max-width:46em}
+li{margin:5px 0}
+code{font:14px/1.5 Consolas,"MS Gothic",monospace;background:var(--side);border:1px solid var(--line);border-radius:3px;padding:1px 5px}
+img{display:block;width:100%;height:auto;border-radius:6px;margin:16px 0 18px}
+.note{background:var(--note);border-radius:4px;padding:10px 14px;margin:14px 0}
+.wide{overflow-x:auto}
+table{border-collapse:collapse;margin:12px 0}
+th,td{text-align:left;vertical-align:top;padding:7px 18px 7px 0;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--sub);font-weight:600}
+@media(max-width:800px){body{display:block}nav{position:static;height:auto}main{padding:24px 18px 60px}}
+@media print{body{display:block}nav{display:none}section{break-before:page}main{max-width:none;padding:0}}

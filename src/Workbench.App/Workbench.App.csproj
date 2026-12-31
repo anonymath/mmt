@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- 長く走り続ける計算がないので、実行しながらの測定と作り直しをやめる。 -->
+    <TieredPGO>false</TieredPGO>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- 1.9.0-beta.18 は、窓とzipの名前では β18、beta18 と出る。 -->
+    <Version>1.9.0-beta.18</Version>
+    <AssemblyName>MMT</AssemblyName>
+    <AssemblyTitle>M.U.G.E.N Master-Tool</AssemblyTitle>
+    <Product>M.U.G.E.N Master-Tool (MMT)</Product>
+    <RootNamespace>Workbench.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- ポータブル版は横の runtime フォルダーの.NETで動く。なければ、パソコンに入っているものを使う。 -->
+    <AppHostDotNetSearch>AppRelative;Global</AppHostDotNetSearch>
+    <AppHostRelativeDotNet>runtime</AppHostRelativeDotNet>
+    <NeutralLanguage>en</NeutralLanguage>
+    <SatelliteResourceLanguages>ja;zh-Hans</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="manual\**" CopyToOutputDirectory="PreserveNewest" />
+    <EmbeddedResource Include="Templates.txt" LogicalName="Workbench.App.Templates.txt" />
+    <PackageReference Include="AvalonEdit" Version="6.3.1.120" />
+    <ProjectReference Include="..\Workbench.Debug\Workbench.Debug.csproj" />
+  </ItemGroup>
+</Project>

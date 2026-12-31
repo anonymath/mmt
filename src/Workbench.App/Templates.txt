@@ -1,0 +1,234 @@
+## State
+[Statedef {n}]
+type = S
+movetype = I
+physics = S
+anim = {n}
+velset = 0, 0
+ctrl = 0
+
+[State {n}, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+## Attack
+[Statedef {n}]
+type = S
+movetype = A
+physics = S
+juggle = 1
+anim = {n}
+velset = 0, 0
+ctrl = 0
+poweradd = 10
+sprpriority = 2
+
+[State {n}, Swing]
+type = PlaySnd
+trigger1 = Time = 1
+value = 0, 0
+
+[State {n}, Hit]
+type = HitDef
+trigger1 = AnimElem = 2
+attr = S, NA
+animtype = Light
+damage = 23, 0
+guardflag = MA
+hitflag = MAF
+priority = 3, Hit
+pausetime = 8, 8
+sparkno = 0
+sparkxy = -10, -70
+hitsound = 5, 0
+guardsound = 6, 0
+ground.type = High
+ground.slidetime = 5
+ground.hittime = 12
+ground.velocity = -4
+air.velocity = -2, -3
+
+[State {n}, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+## Projectile
+[Statedef {n}]
+type = S
+movetype = A
+physics = S
+juggle = 4
+anim = {n}
+velset = 0, 0
+ctrl = 0
+poweradd = 40
+sprpriority = 2
+
+[State {n}, Shoot]
+type = Projectile
+trigger1 = AnimElem = 3
+projid = {n}
+projanim = {n+5}
+projhitanim = {n+6}
+projremove = 1
+projremovetime = -1
+velocity = 5, 0
+offset = 40, -50
+postype = p1
+attr = S, SP
+damage = 50, 5
+animtype = Medium
+guardflag = MA
+hitflag = MAF
+pausetime = 0, 8
+sparkno = -1
+hitsound = 5, 2
+guardsound = 6, 0
+ground.type = High
+ground.slidetime = 10
+ground.hittime = 14
+ground.velocity = -5
+air.velocity = -3, -4
+
+[State {n}, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+## Helper
+[State {n}, Helper]
+type = Helper
+trigger1 = Time = 0
+trigger1 = NumHelper({n}) = 0
+id = {n}
+name = "helper"
+stateno = {n}
+postype = p1
+pos = 0, 0
+ownpal = 1
+
+[Statedef {n}]
+type = S
+movetype = I
+physics = N
+anim = {n}
+ctrl = 0
+
+[State {n}, End]
+type = DestroySelf
+trigger1 = Time > 0
+trigger1 = AnimTime = 0
+## Throw
+[Statedef {n}]
+type = S
+movetype = A
+physics = S
+anim = {n}
+velset = 0, 0
+ctrl = 0
+sprpriority = 2
+
+[State {n}, Grab]
+type = HitDef
+trigger1 = Time = 0
+attr = S, NT
+hitflag = M-
+priority = 1, Miss
+sparkno = -1
+sprpriority = 1
+p1sprpriority = 1
+p1stateno = {n+1}
+p2stateno = {n+2}
+p2facing = 1
+fall = 1
+
+[State {n}, Miss]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+[Statedef {n+1}]
+type = S
+movetype = A
+physics = N
+anim = {n+1}
+velset = 0, 0
+
+[State {n+1}, Hold]
+type = TargetBind
+trigger1 = AnimElemTime(4) < 0
+pos = 30, 0
+
+[State {n+1}, Damage]
+type = TargetLifeAdd
+trigger1 = AnimElem = 4
+value = -80
+
+[State {n+1}, Release]
+type = TargetState
+trigger1 = AnimElem = 4
+value = {n+3}
+
+[State {n+1}, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+[Statedef {n+2}]
+type = A
+movetype = H
+physics = N
+velset = 0, 0
+
+[State {n+2}, Anim]
+type = ChangeAnim2
+trigger1 = Time = 0
+value = {n+2}
+
+[Statedef {n+3}]
+type = A
+movetype = H
+physics = N
+velset = 3, -7
+poweradd = 40
+
+[State {n+3}, Gravity]
+type = VelAdd
+trigger1 = 1
+y = .4
+
+[State {n+3}, Land]
+type = SelfState
+trigger1 = Vel Y > 0
+trigger1 = Pos Y >= 0
+value = 5100
+## Super
+[State {n}, Super]
+type = SuperPause
+trigger1 = AnimElem = 2
+time = 30
+anim = 100
+pos = 0, -60
+sound = 20, 0
+darken = 1
+poweradd = -1000
+
+[State {n}, Shadow]
+type = AfterImage
+trigger1 = Time = 0
+time = 40
+length = 20
+timegap = 1
+framegap = 4
+trans = Add
+
+[State {n}, Shake]
+type = EnvShake
+trigger1 = MoveHit = 1
+time = 15
+ampl = -5
+freq = 120
