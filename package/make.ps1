@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $dotnet = Split-Path (Get-Command dotnet).Source
 $version = ([xml](Get-Content "$root\src\Workbench.App\Workbench.App.csproj" -Encoding UTF8)).SelectSingleNode('//Version').InnerText
-$name = "MMT-$($version -replace '^.*-beta\.', 'beta')-portable"
+$name = "MMT-Ver$version-portable"
 # 前の残りが混ざらないよう、毎回新しい場所で組み立てる。
 $work = Join-Path $env:TEMP ('mmt-' + [guid]::NewGuid()); $out = "$work\MMT"
 # 前に作った部品には、このPCのフォルダーのパスが残っている。

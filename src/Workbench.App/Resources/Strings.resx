@@ -1512,7 +1512,7 @@ Open files and unsaved edits are kept.</value></data>
   <data name="Replay_NoBar" xml:space="preserve"><value>The playback bar and its controls appear here while you watch a recording.</value></data>
   <data name="Panel_ReplayBar" xml:space="preserve"><value>Playback controls</value></data>
   <data name="Replay_Volume" xml:space="preserve"><value>Volume</value></data>
-  <data name="Replay_VolumeNote" xml:space="preserve"><value>Volume of sound effects and voices. Far left is silent. Recordings made with β12 or later have sound. Music is not included.</value></data>
+  <data name="Replay_VolumeNote" xml:space="preserve"><value>Volume of sound effects and voices. Far left is silent. Music is not included.</value></data>
   <data name="Key_ZoomIn" xml:space="preserve"><value>Zoom in the playback bar (pointer over it)</value></data>
   <data name="Key_ZoomOut" xml:space="preserve"><value>Zoom out the playback bar (pointer over it)</value></data>
   <data name="Rec_ChooseWhole" xml:space="preserve"><value>Video (incl. character select)</value></data>

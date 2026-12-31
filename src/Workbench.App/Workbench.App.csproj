@@ -8,8 +8,8 @@
     <!-- 長く走り続ける計算がないので、実行しながらの測定と作り直しをやめる。 -->
     <TieredPGO>false</TieredPGO>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <!-- 1.9.0-beta.19 は、窓とzipの名前では β19、beta19 と出る。 -->
-    <Version>1.9.0-beta.19</Version>
+    <!-- 窓とzipの名前では Ver0.5 と出る。公開前は 1.9.0-beta.19 (β19) まで進んでいた。 -->
+    <Version>0.5</Version>
     <AssemblyName>MMT</AssemblyName>
     <AssemblyTitle>M.U.G.E.N Master-Tool</AssemblyTitle>
     <Product>M.U.G.E.N Master-Tool (MMT)</Product>

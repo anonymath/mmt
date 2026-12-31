@@ -49,7 +49,7 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         // どの版の話かが、画面の写しだけで分かるようにする。
-        Title += " β" + System.Diagnostics.FileVersionInfo.GetVersionInfo(typeof(App).Assembly.Location).ProductVersion!.Split("-beta.")[^1].Split('+')[0];
+        Title += " Ver" + System.Diagnostics.FileVersionInfo.GetVersionInfo(typeof(App).Assembly.Location).ProductVersion!.Split('+')[0];
         _settings = settings;
         _match = new MatchHost(Dispatcher) { SceneFiles = FilesOf, Volume = settings.ReplayVolume };
         _quickVs = new QuickVsView(settings, setup => StartMatch(setup), OpenSettings, SaveSettings, OpenListed);

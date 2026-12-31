@@ -4,7 +4,7 @@
 
 ## 日本語
 
-WinMUGEN 2002.04.14 のキャラを作る・直す・試すためのWindows用ツールです。**ベータ版**です。
+WinMUGEN 2002.04.14 のキャラを作る・直す・試すためのWindows用ツールです。今の版は **Ver0.5** です。
 
 ![MMT](src/Workbench.App/manual/img/ja_spr.png)
 
@@ -51,7 +51,7 @@ dotnet build src/Workbench.App -c Release
 
 ## English
 
-A Windows tool for making, fixing and testing WinMUGEN 2002.04.14 characters. This is a **beta**.
+A Windows tool for making, fixing and testing WinMUGEN 2002.04.14 characters. The current version is **Ver0.5**.
 
 ![MMT](src/Workbench.App/manual/img/en_spr.png)
 
@@ -98,7 +98,7 @@ dotnet build src/Workbench.App -c Release
 
 ## 简体中文
 
-用于制作、修改和测试 WinMUGEN 2002.04.14 角色的 Windows 工具。目前为**测试版**。
+用于制作、修改和测试 WinMUGEN 2002.04.14 角色的 Windows 工具。当前版本为 **Ver0.5**。
 
 ![MMT](src/Workbench.App/manual/img/zh-Hans_spr.png)
 
