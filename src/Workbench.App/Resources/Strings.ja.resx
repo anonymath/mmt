@@ -1609,4 +1609,17 @@ SFFは変えていません。</value></data>
 連絡先: X の コンコン @Unknown37564
 製作者は日本人です。英語と中国語の文章はAIに作らせたものなので、正確さは保証しません。</value></data>
   <data name="Terms_Ok" xml:space="preserve"><value>確認しました</value></data>
+  <data name="NewChar_Menu" xml:space="preserve"><value>新しいキャラを作る…</value></data>
+  <data name="NewChar_Title" xml:space="preserve"><value>新しいキャラを作る</value></data>
+  <data name="NewChar_Folder" xml:space="preserve"><value>フォルダーの名前 (半角の英数字と _ -)</value></data>
+  <data name="NewChar_Name" xml:space="preserve"><value>キャラの名前 (空ならフォルダーの名前と同じ)</value></data>
+  <data name="NewChar_Author" xml:space="preserve"><value>作者の名前</value></data>
+  <data name="NewChar_Note" xml:space="preserve"><value>chars に新しいフォルダーを作ります。立つ、歩く、跳ぶ、ガード、やられ、パンチとキックが入った、仮の人形のキャラです。すぐに試合で動かせるので、絵や技を自分のものに替えていってください。</value></data>
+  <data name="NewChar_Make" xml:space="preserve"><value>作る</value></data>
+  <data name="NewChar_BadFolder" xml:space="preserve"><value>フォルダーの名前は、半角の英数字と _ - で、30文字までにしてください。</value></data>
+  <data name="NewChar_BadName" xml:space="preserve"><value>キャラと作者の名前に、" と ; は使えません。</value></data>
+  <data name="NewChar_Exists" xml:space="preserve"><value>chars に {0} はもうあります。別の名前にしてください。</value></data>
+  <data name="NewChar_CannotEncode" xml:space="preserve"><value>名前に、{0} で書けない文字があります。</value></data>
+  <data name="NewChar_Failed" xml:space="preserve"><value>作れませんでした。{0}</value></data>
+  <data name="NewChar_NeedEngine" xml:space="preserve"><value>先に、設定の「MUGENの指定先」で Winmugen.exe を選んでください。</value></data>
 </root>

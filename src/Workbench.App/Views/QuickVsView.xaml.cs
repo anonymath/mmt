@@ -34,7 +34,7 @@ public partial class QuickVsView : UserControl
             side.Removing += Remove;
             side.Menu = ListMenu(side);
         }
-        var source = Ui.Combo("CharacterSource", ["Setup_FromChars", "Setup_FromSelect", "Setup_FromOwn"], (int)settings.CharacterSource, i => { _settings.CharacterSource = (CharacterSource)i; _save(); LoadCharacters(); });
+        var source = Ui.Combo("CharacterSource", ["Setup_FromChars", "Setup_FromSelect", "Setup_FromOwn"], (int)settings.CharacterSource, i => { _settings.CharacterSource = (CharacterSource)i; _save(); FindCharacters(); });
         source.SetBinding(ToolTipProperty, Loc.Bind("Setup_SourceNote"));
         (_add, _reset) = (Ui.Button("Setup_AddCharacters", AddCharacters), Ui.Button("Setup_ResetList", ResetList, "Setup_ResetListNote"));
         Ui.Fill(Listing, Ui.Field("Setup_Source", source), _add, _reset);
@@ -86,7 +86,7 @@ public partial class QuickVsView : UserControl
             _found = characters;
             ShowCharacters();
             // 探している間に選び直された。
-            if (source != _settings.CharacterSource) LoadCharacters();
+            if (source != _settings.CharacterSource) FindCharacters();
             Stage.ItemsSource = stages;
             Stage.SelectedItem = stages.Contains(_settings.LastMatch?.Stage ?? "") ? _settings.LastMatch!.Stage : stages.FirstOrDefault();
             Show(null);
@@ -114,7 +114,8 @@ public partial class QuickVsView : UserControl
     private bool IsOwn => _settings.CharacterSource == CharacterSource.Own;
 
     /// <summary>出すものを替えた。読み直すので、後から入れたキャラも出る。</summary>
-    private async void LoadCharacters()
+    /// <summary>使うMUGENの中から、キャラを探し直す。</summary>
+    public async void FindCharacters()
     {
         if (_install is not { } install) return;
         var source = _settings.CharacterSource;

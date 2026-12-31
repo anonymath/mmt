@@ -1,0 +1,355 @@
+; ---- Basic values ----
+[Data]
+life = 1000
+attack = 100
+defence = 100
+fall.defence_up = 50
+liedown.time = 60
+airjuggle = 15
+sparkno = 2
+guard.sparkno = 40
+KO.echo = 0
+volume = 0
+IntPersistIndex = 60
+FloatPersistIndex = 40
+
+[Size]
+xscale = 1
+yscale = 1
+ground.back = 15
+ground.front = 16
+air.back = 12
+air.front = 12
+height = 60
+attack.dist = 160
+proj.attack.dist = 90
+proj.doscale = 0
+head.pos = 5, -90
+mid.pos = 3, -60
+shadowoffset = 0
+draw.offset = 0, 0
+
+[Velocity]
+walk.fwd = 2.4
+walk.back = -2.2
+run.fwd = 4.6, 0
+run.back = -4.5, -3.8
+jump.neu = 0, -8.4
+jump.back = -2.55
+jump.fwd = 2.5
+runjump.back = -2.55, -8.1
+runjump.fwd = 4, -8.1
+airjump.neu = 0, -8.1
+airjump.back = -2.55
+airjump.fwd = 2.5
+
+[Movement]
+airjump.num = 0
+airjump.height = 35
+yaccel = .44
+stand.friction = .85
+crouch.friction = .82
+
+; ---- Win ----
+[Statedef 180]
+type = S
+movetype = I
+physics = S
+anim = 180
+velset = 0, 0
+ctrl = 0
+sprpriority = 1
+
+[State 180, Keep the next round waiting]
+type = AssertSpecial
+trigger1 = Time < 60
+flag = RoundNotOver
+
+; ---- Taunt ----
+[Statedef 195]
+type = S
+movetype = I
+physics = S
+anim = 195
+velset = 0, 0
+ctrl = 0
+
+[State 195, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+; ---- Standing punch ----
+[Statedef 200]
+type = S
+movetype = A
+physics = S
+juggle = 1
+anim = 200
+velset = 0, 0
+ctrl = 0
+poweradd = 20
+sprpriority = 2
+
+[State 200, Attack]
+type = HitDef
+trigger1 = AnimElem = 2
+attr = S, NA
+damage = 28, 0
+animtype = Light
+hitflag = MAF
+guardflag = MA
+pausetime = 8, 8
+guard.pausetime = 8, 8
+sparkno = 0
+guard.sparkno = 40
+sparkxy = -10, -78
+hitsound = 5, 0
+guardsound = 6, 0
+ground.type = High
+ground.slidetime = 6
+ground.hittime = 12
+guard.slidetime = 6
+guard.hittime = 12
+guard.ctrltime = 12
+airguard.ctrltime = 12
+ground.velocity = -4
+guard.velocity = -4
+air.velocity = -1.5, -3
+airguard.velocity = -1.5, -3
+air.hittime = 15
+getpower = 20, 10
+givepower = 20, 10
+
+[State 200, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+; ---- Standing kick ----
+[Statedef 230]
+type = S
+movetype = A
+physics = S
+juggle = 1
+anim = 230
+velset = 0, 0
+ctrl = 0
+poweradd = 35
+sprpriority = 2
+
+[State 230, Attack]
+type = HitDef
+trigger1 = AnimElem = 2
+attr = S, NA
+damage = 45, 0
+animtype = Medium
+hitflag = MAF
+guardflag = MA
+pausetime = 8, 8
+guard.pausetime = 8, 8
+sparkno = 1
+guard.sparkno = 40
+sparkxy = -10, -58
+hitsound = 5, 2
+guardsound = 6, 0
+ground.type = High
+ground.slidetime = 10
+ground.hittime = 15
+guard.slidetime = 10
+guard.hittime = 15
+guard.ctrltime = 15
+airguard.ctrltime = 15
+ground.velocity = -5.5
+guard.velocity = -5.5
+air.velocity = -1.5, -3
+airguard.velocity = -1.5, -3
+air.hittime = 15
+getpower = 35, 17
+givepower = 35, 17
+
+[State 230, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 0
+ctrl = 1
+
+; ---- Crouching punch ----
+[Statedef 400]
+type = C
+movetype = A
+physics = C
+juggle = 1
+anim = 400
+velset = 0, 0
+ctrl = 0
+poweradd = 20
+sprpriority = 2
+
+[State 400, Attack]
+type = HitDef
+trigger1 = AnimElem = 2
+attr = C, NA
+damage = 25, 0
+animtype = Light
+hitflag = MAF
+guardflag = MA
+pausetime = 8, 8
+guard.pausetime = 8, 8
+sparkno = 0
+guard.sparkno = 40
+sparkxy = -10, -53
+hitsound = 5, 0
+guardsound = 6, 0
+ground.type = Low
+ground.slidetime = 6
+ground.hittime = 12
+guard.slidetime = 6
+guard.hittime = 12
+guard.ctrltime = 12
+airguard.ctrltime = 12
+ground.velocity = -4
+guard.velocity = -4
+air.velocity = -1.5, -3
+airguard.velocity = -1.5, -3
+air.hittime = 15
+getpower = 20, 10
+givepower = 20, 10
+
+[State 400, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 11
+ctrl = 1
+
+; ---- Crouching kick ----
+[Statedef 430]
+type = C
+movetype = A
+physics = C
+juggle = 1
+anim = 430
+velset = 0, 0
+ctrl = 0
+poweradd = 20
+sprpriority = 2
+
+[State 430, Attack]
+type = HitDef
+trigger1 = AnimElem = 2
+attr = C, NA
+damage = 35, 0
+animtype = Light
+hitflag = MAF
+guardflag = L
+pausetime = 8, 8
+guard.pausetime = 8, 8
+sparkno = 0
+guard.sparkno = 40
+sparkxy = -10, -13
+hitsound = 5, 0
+guardsound = 6, 0
+ground.type = Low
+ground.slidetime = 8
+ground.hittime = 13
+guard.slidetime = 8
+guard.hittime = 13
+guard.ctrltime = 13
+airguard.ctrltime = 13
+ground.velocity = -5
+guard.velocity = -5
+air.velocity = -1.5, -3
+airguard.velocity = -1.5, -3
+air.hittime = 15
+getpower = 20, 10
+givepower = 20, 10
+
+[State 430, End]
+type = ChangeState
+trigger1 = AnimTime = 0
+value = 11
+ctrl = 1
+
+; ---- Jumping punch (common1.cns takes over on landing) ----
+[Statedef 600]
+type = A
+movetype = A
+physics = A
+juggle = 1
+anim = 600
+ctrl = 0
+poweradd = 20
+sprpriority = 2
+
+[State 600, Attack]
+type = HitDef
+trigger1 = AnimElem = 2
+attr = A, NA
+damage = 28, 0
+animtype = Light
+hitflag = MAF
+guardflag = HA
+pausetime = 8, 8
+guard.pausetime = 8, 8
+sparkno = 0
+guard.sparkno = 40
+sparkxy = -10, -58
+hitsound = 5, 0
+guardsound = 6, 0
+ground.type = High
+ground.slidetime = 6
+ground.hittime = 12
+guard.slidetime = 6
+guard.hittime = 12
+guard.ctrltime = 12
+airguard.ctrltime = 12
+ground.velocity = -4
+guard.velocity = -4
+air.velocity = -1.5, -3
+airguard.velocity = -1.5, -3
+air.hittime = 15
+getpower = 20, 10
+givepower = 20, 10
+
+; ---- Jumping kick (common1.cns takes over on landing) ----
+[Statedef 630]
+type = A
+movetype = A
+physics = A
+juggle = 1
+anim = 630
+ctrl = 0
+poweradd = 30
+sprpriority = 2
+
+[State 630, Attack]
+type = HitDef
+trigger1 = AnimElem = 2
+attr = A, NA
+damage = 42, 0
+animtype = Medium
+hitflag = MAF
+guardflag = HA
+pausetime = 8, 8
+guard.pausetime = 8, 8
+sparkno = 1
+guard.sparkno = 40
+sparkxy = -10, -35
+hitsound = 5, 2
+guardsound = 6, 0
+ground.type = High
+ground.slidetime = 9
+ground.hittime = 14
+guard.slidetime = 9
+guard.hittime = 14
+guard.ctrltime = 14
+airguard.ctrltime = 14
+ground.velocity = -5
+guard.velocity = -5
+air.velocity = -1.5, -3
+airguard.velocity = -1.5, -3
+air.hittime = 15
+getpower = 30, 15
+givepower = 30, 15

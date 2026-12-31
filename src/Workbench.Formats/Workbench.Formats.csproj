@@ -7,5 +7,6 @@
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="Words.tsv" LogicalName="Workbench.Formats.Words.tsv" />
+    <EmbeddedResource Include="NewCharacter.def;NewCharacter.cns;NewCharacter.cmd" LogicalName="Workbench.Formats.%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

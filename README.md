@@ -10,6 +10,7 @@ WinMUGEN 2002.04.14 のキャラを作る・直す・試すためのWindows用�
 
 ### できること
 
+- 新しいキャラを一から作成
 - 定義、演出、ステート、コマンドの編集
 - スプライト (SFF)、パレット (ACT)、アニメ (AIR)、音声 (SND) の編集
 - 対戦の設定、クイックVS、連続対戦
@@ -56,6 +57,7 @@ A Windows tool for making, fixing and testing WinMUGEN 2002.04.14 characters. Th
 
 ### Features
 
+- Create a new character from nothing
 - Edit definitions, effects, states and commands
 - Edit sprites (SFF), palettes (ACT), animations (AIR) and sounds (SND)
 - Match setup, Quick VS and consecutive matches
@@ -102,6 +104,7 @@ dotnet build src/Workbench.App -c Release
 
 ### 功能
 
+- 从零开始新建角色
 - 编辑定义、演出、状态和指令
 - 编辑精灵图 (SFF)、调色板 (ACT)、动画 (AIR) 和声音 (SND)
 - 对战设置、快速对战和连续对战

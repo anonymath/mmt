@@ -1,0 +1,22 @@
+[Info]
+name = "{title}"
+displayname = "{title}"
+versiondate = {date}
+mugenversion = 04,14,2002
+author = "{author}"
+pal.defaults = 1,2
+
+[Files]
+cmd = {name}.cmd
+cns = {name}.cns
+st = {name}.cns
+stcommon = common1.cns
+sprite = {name}.sff
+anim = {name}.air
+sound = {name}.snd
+pal1 = {name}1.act
+pal2 = {name}2.act
+
+[Arcade]
+intro.storyboard =
+ending.storyboard =

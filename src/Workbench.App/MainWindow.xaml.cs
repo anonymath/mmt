@@ -840,6 +840,14 @@ public partial class MainWindow : Window
         Go("code");
     }
 
+    private void MakeCharacter()
+    {
+        if (Install is not { } install) { App.ShowProblem(new Message("NewChar_NeedEngine")); return; }
+        if (NewCharacterWindow.Show(Path.Combine(install.Folder, "chars"), this) is not { } made) return;
+        _quickVs.FindCharacters();
+        if (_code.Open(made)) Go("code");
+    }
+
     private void OpenCause(string def, string path, int line)
     {
         _code.OpenCause(def, path, line);
@@ -1006,6 +1014,7 @@ public partial class MainWindow : Window
     private void OnFileMenu(object sender, RoutedEventArgs e)
     {
         FileMenu.Items.Clear();
+        AddItem(FileMenu, "NewChar_Menu", "", MakeCharacter);
         AddItem(FileMenu, "Code_OpenCharacter", Shortcuts.Current["Open"], OpenCharacter);
         AddItem(FileMenu, "Tool_Save", Shortcuts.Current["Save"], () => Save());
         FileMenu.Items.Add(new Separator());

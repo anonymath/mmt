@@ -1609,4 +1609,17 @@ SFF 没有改变。</value></data>
 联系方式：X 的 コンコン @Unknown37564
 作者是日本人。英文和中文由 AI 制作，不保证准确性。</value></data>
   <data name="Terms_Ok" xml:space="preserve"><value>我已阅读</value></data>
+  <data name="NewChar_Menu" xml:space="preserve"><value>新建角色…</value></data>
+  <data name="NewChar_Title" xml:space="preserve"><value>新建角色</value></data>
+  <data name="NewChar_Folder" xml:space="preserve"><value>文件夹名称（半角英文字母、数字、_ 和 -）</value></data>
+  <data name="NewChar_Name" xml:space="preserve"><value>角色名称（留空则与文件夹名称相同）</value></data>
+  <data name="NewChar_Author" xml:space="preserve"><value>作者名称</value></data>
+  <data name="NewChar_Note" xml:space="preserve"><value>在 chars 中新建文件夹。生成的是一个临时人偶角色，具有站立、行走、跳跃、防御、受击以及拳脚攻击。可以立即在对战中使用，请逐步替换成您自己的图片和招式。</value></data>
+  <data name="NewChar_Make" xml:space="preserve"><value>创建</value></data>
+  <data name="NewChar_BadFolder" xml:space="preserve"><value>文件夹名称请使用半角英文字母、数字、_ 和 -，最多 30 个字符。</value></data>
+  <data name="NewChar_BadName" xml:space="preserve"><value>角色和作者名称中不能使用 " 和 ;。</value></data>
+  <data name="NewChar_Exists" xml:space="preserve"><value>chars 中已存在 {0}。请使用其他名称。</value></data>
+  <data name="NewChar_CannotEncode" xml:space="preserve"><value>名称中含有 {0} 无法表示的字符。</value></data>
+  <data name="NewChar_Failed" xml:space="preserve"><value>无法创建。{0}</value></data>
+  <data name="NewChar_NeedEngine" xml:space="preserve"><value>请先在设置中选择 Winmugen.exe。</value></data>
 </root>

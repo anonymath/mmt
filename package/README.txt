@@ -41,6 +41,11 @@
   MMTを終了してから、新しいzipの中身を同じフォルダーに上書きします。
   data フォルダーはzipに入っていないので、設定はそのまま残ります。
 
+■ β19で変わったところ
+  ・新しいキャラを、何もない所から作れるようにしました。メニューの「ファイル」→
+    「新しいキャラを作る…」で、仮の人形のキャラができ、すぐに試合で動きます。
+    そこから、絵や技を自分のものに替えていきます。
+
 ■ β18で変わったところ
   ・大きい顔の絵 (9000,1) が、pal1〜12の色で化けて見えるキャラがあったのを
     直しました。MUGENのキャラセレクトと同じ、絵が持つ色で見せます。
@@ -188,6 +193,11 @@
 * Updating
   Close MMT, then extract the new zip over the same folder. The zip has no
   data folder, so your settings are kept.
+
+* New in beta 19
+  - You can now create a character from nothing. File > Create a new character...
+    makes a placeholder mannequin that works in a match right away. Then replace
+    its pictures and moves with your own.
 
 * New in beta 18
   - The large portrait (9000,1) of some characters was shown with the wrong
@@ -344,6 +354,10 @@
 ■ 更新到新版本
   关闭 MMT 后，把新zip的内容覆盖到同一文件夹。
   zip中没有 data 文件夹，因此设置会保留。
+
+■ β19 的变化
+  ・现在可以从零开始新建角色。在菜单“文件”→“新建角色…”中，会生成一个可以
+    立即用于对战的临时人偶角色，之后再替换成您自己的图片和招式。
 
 ■ β18 的变化
   ・修正了部分角色的大头像 (9000,1) 因套用 pal1-12 而颜色错乱的问题。现在与

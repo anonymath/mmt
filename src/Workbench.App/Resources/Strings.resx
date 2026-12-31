@@ -1609,4 +1609,17 @@ If you do not switch while MMT is running, only the compression is done now, and
 Contact: コンコン @Unknown37564 on X
 The author is Japanese. The English and Chinese text was produced by AI, and its accuracy is not guaranteed.</value></data>
   <data name="Terms_Ok" xml:space="preserve"><value>I have read this</value></data>
+  <data name="NewChar_Menu" xml:space="preserve"><value>Create a new character…</value></data>
+  <data name="NewChar_Title" xml:space="preserve"><value>Create a new character</value></data>
+  <data name="NewChar_Folder" xml:space="preserve"><value>Folder name (letters, digits, _ and -)</value></data>
+  <data name="NewChar_Name" xml:space="preserve"><value>Character name (same as the folder if empty)</value></data>
+  <data name="NewChar_Author" xml:space="preserve"><value>Author</value></data>
+  <data name="NewChar_Note" xml:space="preserve"><value>Makes a new folder in chars. You get a placeholder mannequin that can stand, walk, jump, guard, take hits, punch and kick. It works in a match right away, so replace its pictures and moves with your own.</value></data>
+  <data name="NewChar_Make" xml:space="preserve"><value>Create</value></data>
+  <data name="NewChar_BadFolder" xml:space="preserve"><value>Use up to 30 letters, digits, _ and - for the folder name.</value></data>
+  <data name="NewChar_BadName" xml:space="preserve"><value>The names cannot contain " or ;.</value></data>
+  <data name="NewChar_Exists" xml:space="preserve"><value>{0} already exists in chars. Choose another name.</value></data>
+  <data name="NewChar_CannotEncode" xml:space="preserve"><value>A name contains a character that {0} cannot represent.</value></data>
+  <data name="NewChar_Failed" xml:space="preserve"><value>Could not create it. {0}</value></data>
+  <data name="NewChar_NeedEngine" xml:space="preserve"><value>First choose Winmugen.exe in Settings.</value></data>
 </root>

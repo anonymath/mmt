@@ -46,9 +46,24 @@
 <li>Start <code>MMT.exe</code>. The first time, a window asks which language to use. Press <b>English</b>, <b>Japanese (日本語)</b> or <b>Chinese (简体中文)</b>.</li>
 <li>The terms of use and author window appears. Read it and press <b>I have read this</b>.</li>
 <li>Next, a window asks which M.U.G.E.N to use. Press <b>Choose M.U.G.E.N…</b> and pick your <code>Winmugen.exe</code>. If it says <b>Supported</b>, every feature is available. Press <b>Start</b>. If you press <b>Decide later</b>, choose it later in <b>Settings</b> with <b>Add M.U.G.E.N</b> under <b>M.U.G.E.N folder</b>.</li>
-<li>Press <b>Open</b> and choose the DEF file of the character you want to edit.</li>
+<li>Press <b>Open</b> and choose the DEF file of the character you want to edit. To start from nothing, see <a href="#newchar">Creating a new character</a>.</li>
 </ol>
 <p>You can change the language at any time in <b>Settings</b>. Names and comments written in the character's files are not translated.</p>
+<h3 id="newchar">Creating a new character</h3>
+<p>You can start from nothing, without another character to copy.</p>
+<ol>
+<li>In the menu, choose <b>File</b> → <b>Create a new character…</b>.</li>
+<li>Enter the folder name (letters, digits, <code>_</code> and <code>-</code>), the character name and the author, then press <b>Create</b>. A new folder is made in <code>chars</code> of the M.U.G.E.N you use, and the character opens.</li>
+<li>Choose it in <b>Quick VS</b> to try it in a match right away.</li>
+</ol>
+<p>The new character uses pictures of a placeholder mannequin. It can stand, walk, run, crouch, jump, guard, take hits, win and taunt, and has standing, crouching and jumping punches (<code>x</code> <code>y</code> <code>z</code>) and kicks (<code>a</code> <code>b</code> <code>c</code>). It has two colors.</p>
+<ul>
+<li>In <b>Sprites</b>, replace the mannequin with your own pictures. If you keep the numbers, the animations need no change</li>
+<li>In <b>Animations</b>, set the frames, their times, and the attack and hit boxes</li>
+<li>In <b>States</b> and <b>Commands</b>, add moves. <b>Insert template</b> has starting points for projectiles, throws and more</li>
+<li><b>Sounds</b> is empty. Add voices and effects there. Hit sounds come from M.U.G.E.N itself</li>
+</ul>
+<p class="note">MMT does not add anything to <code>select.def</code>. To show the character on the M.U.G.E.N select screen, add a line with its folder name under <code>[Characters]</code>. It is also not listed in Quick VS while its list is set to <b>From select.def</b> or <b>My own list</b>.</p>
 </section>
 <section>
 <h2 id="window">Finding your way around</h2>
