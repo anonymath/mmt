@@ -162,7 +162,7 @@ public sealed class ReplayPlayer : IDisposable
             if (frame == shown || _posted) { _wake.WaitOne(4); continue; }
             shown = frame;
             // コマを飛ばしても、音は飛ばさない。
-            while (active.Rate > 0 && heard < frame) _sound.Advance(++heard, _recording.ReadSounds(heard, _files), heard == active.Frame);
+            while (active.Rate > 0 && heard < frame) Hear(++heard, heard == active.Frame, active.Rate);
             var (snapshot, previous, screen) = (_recording.ReadSnapshot(frame), frame > 0 ? _recording.ReadSnapshot(frame - 1) : null, ToBitmap(_recording.HasScreens ? _recording.ReadScreen(frame) : _recording.ReadScene(frame, _files)));
             _posted = true;
             var version = active.Version;
@@ -179,6 +179,13 @@ public sealed class ReplayPlayer : IDisposable
         }
         _sound.Dispose();
         _recording.Dispose();
+    }
+
+    private void Hear(int frame, bool isFirst, double rate)
+    {
+        // 続きが途切れないよう、少し先の音も渡しておく。
+        if (_recording.HasSound) _sound.Follow(_recording.ReadSound(frame), _recording.ReadSound(Math.Min(Count - 1, frame + 30)), frame, rate, isFirst);
+        else _sound.Advance(frame, _recording.ReadSounds(frame, _files), isFirst);
     }
 
     private static BitmapSource? ToBitmap(ScreenImage? image)

@@ -9,12 +9,22 @@ namespace Workbench.Debug;
 /// <param name="Final">MUGEN自身が処理できず、このあと終了する。</param>
 public sealed record FaultInfo(uint Code, uint Address, uint? Target, bool IsWrite, bool Final);
 
+/// <summary>1コマごとに見張りを呼び、戻るまでエンジンを待たせるもの。</summary>
+internal interface IFrameGate
+{
+    bool WatchesScreen { get; set; }
+    uint MainThread { get; }
+    int CurrentTime { get; }
+    void Restart();
+    uint? Run(CancellationToken stop);
+}
+
 /// <summary>
 /// フレームが切り替わるたびにMUGENを止め、処理が済むまで待たせる。
 /// 試合時間が書き換わる瞬間をCPUのデータブレークポイントで捕まえる。この時点で前のフレームの処理はすべて終わっている。
 /// MUGENのコードやデータは書き換えない。
 /// </summary>
-internal sealed class FrameGate(int pid, MemoryView memory)
+internal sealed class FrameGate(int pid, MemoryView memory) : IFrameGate
 {
     /// <summary>引数は処理が終わったフレームの試合時間。戻るまでMUGENは止まっている。</summary>
     public required Action<int> FrameFinished { get; init; }
@@ -135,7 +145,7 @@ internal sealed class FrameGate(int pid, MemoryView memory)
             var isArmed = true;
             WithContext(t, DebugRegisters, context =>
             {
-                isArmed = BitConverter.ToUInt32(context, 4) == TimeAddress && BitConverter.ToUInt32(context, 8) == GamePointer && BitConverter.ToUInt32(context, 16) == Third && (BitConverter.ToUInt32(context, 24) & 0xFFFF00FF) == Wanted;
+                isArmed = BitConverter.ToUInt32(context, 4) == TimeAddress && BitConverter.ToUInt32(context, 8) == memory.Physical(GamePointer) && BitConverter.ToUInt32(context, 16) == Third && (BitConverter.ToUInt32(context, 24) & 0xFFFF00FF) == Wanted;
                 return false;
             });
             if (!isArmed) Arm(t);
@@ -146,11 +156,11 @@ internal sealed class FrameGate(int pid, MemoryView memory)
     {
         switch (e.ExceptionCode)
         {
-            case 0x80000004 or 0x4000001E when (uint)e.ExceptionAddress is Code.Print or Code.Execute:
-                ((uint)e.ExceptionAddress == Code.Print ? Printing : Executing)?.Invoke(e.ThreadId);
+            case 0x80000004 or 0x4000001E when (uint)e.ExceptionAddress == memory.Code.Print || (uint)e.ExceptionAddress == memory.Code.Execute:
+                ((uint)e.ExceptionAddress == memory.Code.Print ? Printing : Executing)?.Invoke(e.ThreadId);
                 Skip(e.ThreadId);
                 return Continue;
-            case 0x80000004 or 0x4000001E when (uint)e.ExceptionAddress is Code.Present:
+            case 0x80000004 or 0x4000001E when (uint)e.ExceptionAddress == memory.Code.Present:
                 Presenting?.Invoke();
                 Skip(e.ThreadId);
                 return Continue;
@@ -192,20 +202,20 @@ internal sealed class FrameGate(int pid, MemoryView memory)
     /// DR0に試合時間、DR1に試合データの場所を設定する。どちらも4バイトの書き込みを監視。
     /// 使う時だけ、DR2とDR3で処理の先頭の実行を監視する。
     /// </summary>
-    private void Arm(uint thread) => SetRegisters(thread, TimeAddress, GamePointer, _armedThird = Third, Wanted);
+    private void Arm(uint thread) => SetRegisters(thread, TimeAddress, memory.Physical(GamePointer), _armedThird = Third, Wanted);
 
     /// <summary>DR3は1つしかない。両方を頼まれた時は、試合中だけコントローラーの方を見る。使わない時は0。</summary>
-    private uint Third => WatchesScreen && (Executing is null || _isIdle) ? Code.Present : Executing is null ? 0 : Code.Execute;
+    private uint Third => WatchesScreen && (Executing is null || _isIdle) ? memory.Code.Present : Executing is null ? 0 : memory.Code.Execute;
 
     private const uint DebugRegisters = 0x00010010;
-    private uint TimeAddress => _game == 0 ? 0 : _game + Game.Time;
+    private uint TimeAddress => _game == 0 ? 0 : memory.Physical(_game + Game.Time);
     private uint Wanted => (_game == 0 ? 0x00D00004u : 0x00DD0005u) | (Printing is null ? 0 : 0x10u) | (Third == 0 ? 0 : 0x40u);
 
-    private static void SetRegisters(uint thread, uint dr0, uint dr1, uint dr3, uint dr7) => WithContext(thread, DebugRegisters, context =>
+    private void SetRegisters(uint thread, uint dr0, uint dr1, uint dr3, uint dr7) => WithContext(thread, DebugRegisters, context =>
     {
         BitConverter.TryWriteBytes(context.AsSpan(4), dr0);
         BitConverter.TryWriteBytes(context.AsSpan(8), dr1);
-        BitConverter.TryWriteBytes(context.AsSpan(12), Code.Print);
+        BitConverter.TryWriteBytes(context.AsSpan(12), memory.Code.Print);
         BitConverter.TryWriteBytes(context.AsSpan(16), dr3);
         BitConverter.TryWriteBytes(context.AsSpan(20), 0u);
         BitConverter.TryWriteBytes(context.AsSpan(24), dr7);

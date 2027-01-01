@@ -16,21 +16,21 @@ public partial class RecordingsView : UserControl
     private readonly MatchHost _match;
     private readonly AppSettings _settings;
     private readonly Storage _storage;
-    private (MatchState, bool) _state;
+    private (MatchState, bool, bool) _state;
 
     public RecordingsView(MatchHost match, AppSettings settings, Storage storage, Action<RecordingMode> record)
     {
         InitializeComponent();
         (_match, _settings, _storage) = (match, settings, storage);
-        Mode.SelectionChanged += (_, _) => { if (Mode.SelectedIndex >= 0 && Mode.SelectedIndex != (int)_settings.Recording) record((RecordingMode)Mode.SelectedIndex); };
+        Mode.SelectionChanged += (_, _) => { if (Mode.SelectedIndex >= 0 && Mode.SelectedIndex != (int)_match.Usable(_settings.Recording)) record((RecordingMode)Mode.SelectedIndex); };
         IsVisibleChanged += (_, _) => { if (IsVisible) Refresh(); };
         Loc.Current.PropertyChanged += (_, _) => Refresh();
         storage.ConvertingChanged += ShowConverting;
         storage.Changed += () => { if (IsVisible) Refresh(); };
         match.Changed += () =>
         {
-            if (_state == (match.State, match.IsRecording)) return;
-            _state = (match.State, match.IsRecording);
+            if (_state == (match.State, match.IsRecording, match.CanRebuild)) return;
+            _state = (match.State, match.IsRecording, match.CanRebuild);
             if (IsVisible) Refresh();
         };
         Refresh();
@@ -41,7 +41,8 @@ public partial class RecordingsView : UserControl
 
     private void Refresh()
     {
-        Mode.SelectedIndex = (int)_settings.Recording;
+        RecordDialog.Allow(Rebuild, _match.CanRebuild);
+        Mode.SelectedIndex = (int)_match.Usable(_settings.Recording);
         var chosen = Chosen?.Path ?? _match.Replay?.Path;
         var all = Library.List();
         var rows = all.ConvertAll(ToRow);

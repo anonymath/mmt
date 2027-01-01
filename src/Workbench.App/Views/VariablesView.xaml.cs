@@ -74,7 +74,7 @@ public partial class VariablesView : UserControl
         "hit" => EntityValue.Of(e, g, ValueGroup.HitVar),
         "command" => EntityValue.Of(e, g, ValueGroup.Command),
         "const" => EntityValue.Of(e, g, ValueGroup.Const),
-        "var" => EntityValue.Of(e, g, ValueGroup.Var),
+        "var" => [.. EntityValue.Of(e, g, ValueGroup.Var), .. EntityValue.Of(e, g, ValueGroup.Map)],
         "fvar" => EntityValue.Of(e, g, ValueGroup.FVar),
         _ => EntityValue.Of(e, g),
     };

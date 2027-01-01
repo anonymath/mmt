@@ -40,8 +40,8 @@ public sealed record Sprite
     internal sealed record Original(ReadOnlyMemory<byte> Header, ReadOnlyMemory<byte> Data, bool IsShared, SpriteImage Image, SpritePalette Palette, int CopyOf);
 }
 
-/// <summary>SFF (WinMUGENの第1版)。共有の決まりは WinMUGEN で実測したもの (m0/tools/survey_sprites.py)。</summary>
-public sealed class SpriteFile
+/// <summary>SFF。ここは WinMUGEN の第1版で、第2版は SpriteFile2.cs。共有の決まりは WinMUGEN で実測したもの (m0/tools/survey_sprites.py)。</summary>
+public sealed partial class SpriteFile
 {
     private const int HeaderSize = 512, SubHeaderSize = 32;
     private static readonly byte[] Signature = "ElecbyteSpr\0"u8.ToArray();
@@ -49,21 +49,27 @@ public sealed class SpriteFile
     private readonly byte[] _header;
     private readonly bool _endsWithZero, _hadRightGroups;
 
-    public IReadOnlyList<Sprite> Sprites { get; }
+    public SpriteList Sprites { get; }
 
-    private SpriteFile(byte[] header, bool endsWithZero, List<Sprite> sprites)
+    private SpriteFile(byte[] header, bool endsWithZero, IReadOnlyList<Sprite> sprites)
     {
-        (_header, _endsWithZero, Sprites) = (header, endsWithZero, sprites);
+        (_header, _endsWithZero, Sprites) = (header, endsWithZero, sprites as SpriteList ?? new(sprites, null));
         _hadRightGroups = BinaryPrimitives.ReadInt32LittleEndian(header.AsSpan(16)) == Groups(sprites);
     }
 
     private static int Groups(IEnumerable<Sprite> sprites) => sprites.Select(s => s.Group).Distinct().Count();
 
-    public static SpriteFile Empty()
+    /// <param name="isNew">第2版 (2.0.1) にする。</param>
+    public static SpriteFile Empty(bool isNew = false)
     {
         var header = new byte[HeaderSize];
         Signature.CopyTo(header, 0);
         (header[13], header[15], header[32]) = (1, 1, 1);
+        if (isNew)
+        {
+            (header[15], header[27], header[32]) = (2, 2, 0);
+            return new(header, false, new SpriteList([], []));
+        }
         BinaryPrimitives.WriteInt32LittleEndian(header.AsSpan(24), HeaderSize);
         BinaryPrimitives.WriteInt32LittleEndian(header.AsSpan(28), SubHeaderSize);
         return new(header, false, []);
@@ -74,7 +80,8 @@ public sealed class SpriteFile
     {
         if (file.Length == 0) return Empty(); // 空のファイルを置いたキャラもある
         if (file.Length < HeaderSize || !file.AsSpan().StartsWith(Signature)) throw new SpriteFileException(SpriteFileProblem.NotSprites);
-        if (file[15] != 1 || file[14] != 0) throw new SpriteFileException(SpriteFileProblem.NewVersion);
+        if (file[15] is not (1 or 2) || file[14] != 0) throw new SpriteFileException(SpriteFileProblem.NewVersion);
+        if (file[15] == 2) return new(file[..HeaderSize], false, ReadNew(file, file.Length, (at, length) => file.AsSpan((int)at, (int)length).ToArray()));
         List<Sprite> sprites = [];
         var palette = SpritePalette.Black;
         long at = BinaryPrimitives.ReadUInt32LittleEndian(file.AsSpan(24));
@@ -113,7 +120,8 @@ public sealed class SpriteFile
 
     /// <summary>ファイルを丸ごと読まずに、1枚だけ取り出す。前に書いた番号ほど優先する。なければ null。</summary>
     /// <exception cref="SpriteFileException">SFFではない、または新しい版。</exception>
-    public static Sprite? ReadOne(string path, params (int Group, int Number)[] wanted)
+    /// <param name="player">SFF第2版で、キャラの色を使う絵に付ける pal の番号。</param>
+    public static Sprite? ReadOne(string path, int player, params (int Group, int Number)[] wanted)
     {
         using var file = File.OpenHandle(path);
         var size = RandomAccess.GetLength(file);
@@ -125,6 +133,7 @@ public sealed class SpriteFile
             return bytes;
         }
         var header = Bytes(0, Math.Min(size, HeaderSize));
+        if (header.Length >= HeaderSize && header[15] == 2 && header.AsSpan().StartsWith(Signature)) return ReadNew(header, size, Bytes, wanted, player).FirstOrDefault();
         Read(header); // 形式の確認だけ
         if (header.Length == 0) return null;
         List<(long At, long End, int Group, int Number, int CopyOf, bool IsShared)> all = [];
@@ -208,10 +217,12 @@ public sealed class SpriteFile
 
     /// <summary>試合で pal1〜pal12 の色に置き換わるパレット。(0,0) と (9000,0) が使うもの。</summary>
     public static List<SpritePalette> Replaced(IReadOnlyList<Sprite> sprites)
-        => [.. new[] { 0, 9000 }.Select(g => sprites.FirstOrDefault(s => s.Group == g && s.Number == 0)?.Palette).OfType<SpritePalette>().Distinct()];
+        => sprites is SpriteList { Palettes: not null } list ? list.Player(1) is { } first ? [first] : []
+            : [.. new[] { 0, 9000 }.Select(g => sprites.FirstOrDefault(s => s.Group == g && s.Number == 0)?.Palette).OfType<SpritePalette>().Distinct()];
 
     public void Write(Stream file, IReadOnlyList<Sprite> sprites)
     {
+        if (IsNew) { WriteNew(file, sprites); return; }
         var header = _header.ToArray();
         if (sprites.Count != Sprites.Count || !ReferenceEquals(sprites, Sprites)) BinaryPrimitives.WriteInt32LittleEndian(header.AsSpan(20), sprites.Count);
         if (_hadRightGroups || sprites.Count != Sprites.Count) BinaryPrimitives.WriteInt32LittleEndian(header.AsSpan(16), Groups(sprites));

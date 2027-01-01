@@ -46,6 +46,7 @@
   <data name="Panel_Anim" xml:space="preserve"><value>动画</value></data>
   <data name="Panel_Frames" xml:space="preserve"><value>帧</value></data>
   <data name="Panel_Boxes" xml:space="preserve"><value>帧和判定框</value></data>
+  <data name="Panel_Blend" xml:space="preserve"><value>半透明</value></data>
   <data name="Panel_States" xml:space="preserve"><value>状态</value></data>
   <data name="Panel_Code" xml:space="preserve"><value>代码</value></data>
   <data name="Panel_Controllers" xml:space="preserve"><value>控制器</value></data>
@@ -75,6 +76,9 @@
   <data name="Settings_EngineSupported" xml:space="preserve"><value>支持</value></data>
   <data name="Settings_EngineUnknown" xml:space="preserve"><value>只能启动和观看</value></data>
   <data name="Settings_EngineUnknownNote" xml:space="preserve"><value>无法识别此版本，因此不能显示数值。</value></data>
+  <data name="Settings_EnginePartial" xml:space="preserve"><value>支持调试</value></data>
+  <data name="Settings_EngineIkemenNote" xml:space="preserve"><value>可以显示数值、进行操作、录制，以及定位错误。不能选择重现式录制。运行期间会在 IKEMEN 文件夹中放置一个小文件（external/mods/mmt_link.lua），结束后删除。</value></data>
+  <data name="Settings_EnginePartialNote" xml:space="preserve"><value>可以显示数值、进行操作、录制，以及定位错误。不能选择重现式录制。</value></data>
   <data name="Settings_EngineMissing" xml:space="preserve"><value>未找到</value></data>
   <data name="Settings_EngineFilter" xml:space="preserve"><value>程序</value></data>
   <data name="Settings_Recording" xml:space="preserve"><value>对战录制</value></data>
@@ -208,6 +212,7 @@
   <data name="Err_PreciseNote" xml:space="preserve"><value>记录每个控制器执行时的位置。速度会变慢，但再次崩溃时大多能找到准确的行。</value></data>
   <data name="Err_Copy" xml:space="preserve"><value>复制详细信息</value></data>
   <data name="Err_CopyFailed" xml:space="preserve"><value>无法复制：{0}</value></data>
+  <data name="Err_CandidateWarning" xml:space="preserve"><value>IKEMEN 的警告不包含行号。这里列出写有警告中提到的编号或对象的行作为候选。</value></data>
   <data name="Err_CandidateNote" xml:space="preserve"><value>崩溃留下的痕迹已损坏，无法确定是哪一行。这些候选来自有风险的写法和最后的状态。</value></data>
   <data name="Err_CandidateLoading" xml:space="preserve"><value>例如有多个相同的标题时，无法将位置缩小到一处。可能性最高的候选排在前面。</value></data>
   <data name="Err_Borrowed" xml:space="preserve"><value>执行者正在运行对手的状态。原因在拥有该状态的角色的文件中。</value></data>
@@ -284,6 +289,10 @@
   <data name="Fix_fmt.wide" xml:space="preserve"><value>请使用较小的宽度。</value></data>
   <data name="Why_fmt.close" xml:space="preserve"><value>文字没有用引号正确结束。</value></data>
   <data name="Fix_fmt.close" xml:space="preserve"><value>请用引号括住文字，并且不要在结尾的引号前直接写 \\。</value></data>
+  <data name="Why_fmt.bad" xml:space="preserve"><value>{0} 在 1.1 中不能使用，人物将无法载入。</value></data>
+  <data name="Fix_fmt.bad" xml:space="preserve"><value>可以使用 %d %i %f %e %g。字符串不能通过 params 传入，请直接写在 text 中。要显示 % 本身时写作 %%。</value></data>
+  <data name="Why_fmt.many" xml:space="preserve"><value>text 中有 {0} 个 %。1.1 最多允许 {1} 个，超过后人物无法载入。</value></data>
+  <data name="Fix_fmt.many" xml:space="preserve"><value>减少到 {1} 个以内，其余的放到另一个 AppendToClipboard 中。</value></data>
   <data name="Why_fmt.few" xml:space="preserve"><value>text 中有 {0} 个 % 占位符，但 params 只有 {1} 个值。</value></data>
   <data name="Fix_fmt.few" xml:space="preserve"><value>请在 params 中写 {0} 个值。要显示 % 本身，请写 %%。</value></data>
   <data name="Why_loop" xml:space="preserve"><value>状态 {0} 在一帧之内不断转到 {1} 又回来。</value></data>
@@ -295,7 +304,39 @@
   <data name="Why_run.freeze" xml:space="preserve"><value>引擎一直没有结束此 {0} 的执行。</value></data>
   <data name="Fix_run.freeze" xml:space="preserve"><value>请检查表达式和重定向。</value></data>
   <data name="Why_type.unknown" xml:space="preserve"><value>没有名为 {0} 的控制器。</value></data>
-  <data name="Fix_type.unknown" xml:space="preserve"><value>请检查 type 的拼写。</value></data>
+  <data name="Fix_type.unknown" xml:space="preserve"><value>请检查控制器名称的拼写。</value></data>
+  <data name="Why_other" xml:space="preserve"><value>{0} 不能在 {1} 中使用。可使用的引擎：{2}。</value></data>
+  <data name="Fix_other" xml:space="preserve"><value>改用 {1} 支持的写法。如果此角色用于 {2}，请在设置中重新选择引擎。</value></data>
+  <data name="Why_other.key" xml:space="preserve"><value>{2} 不读取 {0} 的 {1}。可使用的引擎：{3}。</value></data>
+  <data name="Fix_other.key" xml:space="preserve"><value>如果角色只用于 {2}，可以删除。如果也用于其他引擎，可以保留。</value></data>
+  <data name="Why_version" xml:space="preserve"><value>使用 {0} 需要 DEF 中的 mugenversion 为 {1} 或更高。目前角色无法读取。</value></data>
+  <data name="Fix_version" xml:space="preserve"><value>在 DEF 的 [Info] 中写入 mugenversion = {1}。部分动作会改变，请在对战中确认。</value></data>
+  <data name="Why_zss" xml:space="preserve"><value>{0} 是用 ZSS 编写的文件，{1} 无法读取。</value></data>
+  <data name="Fix_zss" xml:space="preserve"><value>改写为 CNS，或在 IKEMEN GO 中使用。</value></data>
+  <data name="Why_zss.token" xml:space="preserve"><value>这里应为 {0}，但写的是 {1}。读取会在此处停止。</value></data>
+  <data name="Fix_zss.token" xml:space="preserve"><value>请检查参数末尾的 ; 以及括号和 " 是否漏写。↵ 表示换行。</value></data>
+  <data name="Why_zss.twice" xml:space="preserve"><value>参数 {0} 写了两次。人物无法载入。</value></data>
+  <data name="Fix_zss.twice" xml:space="preserve"><value>删除其中一个。</value></data>
+  <data name="Why_zss.key" xml:space="preserve"><value>{0} 没有名为 {1} 的参数。在 ZSS 中，存在未知参数时人物无法载入。</value></data>
+  <data name="Fix_zss.key" xml:space="preserve"><value>检查拼写，或删除该参数。</value></data>
+  <data name="Why_zss.name" xml:space="preserve"><value>没有名为 {0} 的触发器或函数。人物无法载入。</value></data>
+  <data name="Fix_zss.name" xml:space="preserve"><value>检查拼写。</value></data>
+  <data name="Why_zss.state" xml:space="preserve"><value>同一文件中状态 {0} 定义了两次。人物无法载入。</value></data>
+  <data name="Fix_zss.state" xml:space="preserve"><value>更改其中一个编号，或合并为一个。</value></data>
+  <data name="Why_zss.function" xml:space="preserve"><value>同一文件中函数 {0} 定义了两次。人物无法载入。</value></data>
+  <data name="Fix_zss.function" xml:space="preserve"><value>更改其中一个名称。</value></data>
+  <data name="Why_zss.negative" xml:space="preserve"><value>负编号状态 {0} 的标题中有参数。v1.0.0 会忽略它们，更新的版本则无法载入人物。</value></data>
+  <data name="Fix_zss.negative" xml:space="preserve"><value>标题只保留 [StateDef {0}]。</value></data>
+  <data name="Why_zss.persistent" xml:space="preserve"><value>persistent 不能在负编号状态和函数中使用。</value></data>
+  <data name="Fix_zss.persistent" xml:space="preserve"><value>删除 persistent，改用变量或条件。</value></data>
+  <data name="Why_zss.loop" xml:space="preserve"><value>{0} 位于循环之外。</value></data>
+  <data name="Fix_zss.loop" xml:space="preserve"><value>移到 for 或 while 中，或将其删除。</value></data>
+  <data name="Why_zss.unused" xml:space="preserve"><value>“{0}”只读取数值，不产生任何效果。在 ZSS 中会导致人物无法载入。</value></data>
+  <data name="Fix_zss.unused" xml:space="preserve"><value>存入变量时使用 :=，作为条件时加上 if。</value></data>
+  <data name="Why_zss.local" xml:space="preserve"><value>{0} 尚未创建。</value></data>
+  <data name="Fix_zss.local" xml:space="preserve"><value>请先用 let 创建。每个状态和函数的名称各自独立。</value></data>
+  <data name="Why_sff.new" xml:space="preserve"><value>{0} 是新格式（第2版）的图像文件，WinMUGEN 无法读取。</value></data>
+  <data name="Fix_sff.new" xml:space="preserve"><value>使用第1版的 SFF，或在 M.U.G.E.N 1.1 或 IKEMEN GO 中使用。</value></data>
   <data name="Why_trigger.unknown" xml:space="preserve"><value>没有名为 {0} 的触发器。</value></data>
   <data name="Fix_trigger.unknown" xml:space="preserve"><value>请检查拼写。</value></data>
   <data name="Why_parenthesis" xml:space="preserve"><value>缺少右括号：{0}</value></data>
@@ -388,6 +429,7 @@
   <data name="Settings_RecChange" xml:space="preserve"><value>更改…</value></data>
   <data name="Rec_ChooseNone" xml:space="preserve"><value>不录制</value></data>
   <data name="Rec_ChooseValues" xml:space="preserve"><value>重现式</value></data>
+  <data name="Rec_ValuesOff" xml:space="preserve"><value>重现式 (仅限 WinMUGEN)</value></data>
   <data name="Rec_ChooseFull" xml:space="preserve"><value>录像式(仅对战)</value></data>
   <data name="Rec_StateOn" xml:space="preserve"><value>正在录制（按 {0} 也可停止）</value></data>
   <data name="Match_NeedsFront" xml:space="preserve"><value>M.U.G.E.N 需要在最前面显示一次才能完成读取。请点击此窗口继续。</value></data>
@@ -469,7 +511,7 @@
   <data name="Panel_SpriteList" xml:space="preserve"><value>精灵图</value></data>
   <data name="Visual_None" xml:space="preserve"><value>打开角色后会显示在这里。</value></data>
   <data name="Visual_Missing" xml:space="preserve"><value>找不到 DEF 中写的文件：{0}</value></data>
-  <data name="Visual_NewVersion" xml:space="preserve"><value>{0} 是 MUGEN 1.0 以后格式的 SFF。目前只能编辑 WinMUGEN 格式。</value></data>
+  <data name="Visual_NewVersion" xml:space="preserve"><value>{0} 是 MMT 不认识的 SFF 格式。</value></data>
   <data name="Visual_NotSprites" xml:space="preserve"><value>{0} 无法作为 SFF 读取。</value></data>
   <data name="Stage_Axis" xml:space="preserve"><value>轴线</value></data>
   <data name="Stage_Onion" xml:space="preserve"><value>洋葱皮</value></data>
@@ -511,6 +553,10 @@
   <data name="Spr_Pictures" xml:space="preserve"><value>图片</value></data>
   <data name="Spr_LoadFailed" xml:space="preserve"><value>无法作为图片读取：{0}</value></data>
   <data name="Spr_Palette" xml:space="preserve"><value>调色板</value></data>
+  <data name="Spr_PaletteNo" xml:space="preserve"><value>颜色编号：{0},{1}</value></data>
+  <data name="Spr_TrueColor" xml:space="preserve"><value>这是全彩图像，不能修改像素和颜色。可以修改编号、轴和顺序，也可以替换。</value></data>
+  <data name="Spr_TrueColorOld" xml:space="preserve"><value>全彩图像不能放入 WinMUGEN 格式的 SFF。</value></data>
+  <data name="Spr_NothingToExport" xml:space="preserve"><value>没有可以导出的图像。</value></data>
   <data name="Spr_IsShared" xml:space="preserve"><value>共用：与前一张颜色相同</value></data>
   <data name="Spr_IsOwn" xml:space="preserve"><value>独立：此图像自带颜色</value></data>
   <data name="Spr_IsCopy" xml:space="preserve"><value>副本：指向列表前面的同一图像</value></data>
@@ -604,7 +650,7 @@
   <data name="Air_FlipY" xml:space="preserve"><value>垂直翻转</value></data>
   <data name="Air_Loop" xml:space="preserve"><value>从此处循环</value></data>
   <data name="Air_LoopNote" xml:space="preserve"><value>动画重复时回到此帧</value></data>
-  <data name="Air_Blend" xml:space="preserve"><value>混合</value></data>
+  <data name="Air_Blend" xml:space="preserve"><value>半透明</value></data>
   <data name="Air_AddAttack" xml:space="preserve"><value>添加攻击框</value></data>
   <data name="Air_AddHurt" xml:space="preserve"><value>添加受击框</value></data>
   <data name="Air_CopyBefore" xml:space="preserve"><value>从前一帧复制框</value></data>
@@ -624,6 +670,7 @@
   <data name="Blend_Sub" xml:space="preserve"><value>减算 (S)</value></data>
   <data name="Blend_Custom" xml:space="preserve"><value>自定义</value></data>
   <data name="Blend_Note" xml:space="preserve"><value>图像和背景的比例，0 到 256。输入时画面会随之改变</value></data>
+  <data name="Blend_Kind" xml:space="preserve"><value>类型</value></data>
   <data name="Blend_Source" xml:space="preserve"><value>图像比例</value></data>
   <data name="Blend_Below" xml:space="preserve"><value>背景比例</value></data>
   <data name="Gif_Scale" xml:space="preserve"><value>倍率</value></data>
@@ -695,13 +742,14 @@
   <data name="Pal_AddFile" xml:space="preserve"><value>添加 ACT</value></data>
   <data name="Pal_AddFileNote" xml:space="preserve"><value>把已有的 ACT 添加到空闲编号。角色文件夹外的文件会被复制进来。</value></data>
   <data name="Pal_Remove" xml:space="preserve"><value>移除</value></data>
-  <data name="Pal_RemoveNote" xml:space="preserve"><value>从 DEF 中移除。ACT 文件会保留。</value></data>
+  <data name="Pal_RemoveNote" xml:space="preserve"><value>从列表中移除。ACT 文件会保留。</value></data>
   <data name="Pal_Up" xml:space="preserve"><value>移到前一个编号</value></data>
   <data name="Pal_Down" xml:space="preserve"><value>移到后一个编号</value></data>
   <data name="Pal_NotSaved" xml:space="preserve"><value>新建 - 尚未保存</value></data>
   <data name="Pal_BadFile" xml:space="preserve"><value>{0} 为空，或不是 ACT 文件。</value></data>
   <data name="Pal_None" xml:space="preserve"><value>DEF 中没有写调色板。游戏会使用 SFF 中的颜色。</value></data>
   <data name="Pal_Count" xml:space="preserve"><value>{0} / 12</value></data>
+  <data name="Pal_ActsToo" xml:space="preserve"><value>DEF 中也写有 ACT。MUGEN 1.1 使用这里的 SFF 颜色，而 IKEMEN GO 使用 ACT 的颜色。</value></data>
   <data name="Pal_Full" xml:space="preserve"><value>12 个编号都已使用。请先移除一个。</value></data>
   <data name="Pal_New" xml:space="preserve"><value>新调色板</value></data>
   <data name="Pal_Make" xml:space="preserve"><value>制作</value></data>
@@ -1429,7 +1477,7 @@ SFF 没有改变。</value></data>
   <data name="Air_Sort" xml:space="preserve"><value>按编号排序</value></data>
   <data name="Air_SortNote" xml:space="preserve"><value>按编号排序 AIR 中的动画。紧接在动画上方的注释会一起移动。</value></data>
   <data name="Look_More" xml:space="preserve"><value>显示</value></data>
-  <data name="Look_MoreNote" xml:space="preserve"><value>线的样式、背景图片的位置、透明色、混合，以及保存当前画面</value></data>
+  <data name="Look_MoreNote" xml:space="preserve"><value>线的样式、背景图片的位置、透明色、半透明，以及保存当前画面</value></data>
   <data name="Line_Solid" xml:space="preserve"><value>轴：实线</value></data>
   <data name="Line_Dash" xml:space="preserve"><value>轴：虚线</value></data>
   <data name="Line_Floor" xml:space="preserve"><value>轴：仅地面</value></data>
@@ -1440,7 +1488,7 @@ SFF 没有改变。</value></data>
   <data name="Back_Half" xml:space="preserve"><value>以一半大小显示背景图片</value></data>
   <data name="Back_Front" xml:space="preserve"><value>把背景图片显示在前面（纯黑为透明）</value></data>
   <data name="Look_Clear" xml:space="preserve"><value>显示透明色 (0)</value></data>
-  <data name="Look_Blend" xml:space="preserve"><value>显示混合（加算和减算）</value></data>
+  <data name="Look_Blend" xml:space="preserve"><value>显示半透明（加算和减算）</value></data>
   <data name="Look_Save" xml:space="preserve"><value>把当前画面存为图片…</value></data>
   <data name="Air_TrailLink" xml:space="preserve"><value>残影从结尾连到开头</value></data>
   <data name="Snd_WaveNote" xml:space="preserve"><value>在波形上拖动可选择，点击可放置标记，双击播放。滚轮缩放，按住右键拖动可左右移动。</value></data>
@@ -1512,7 +1560,7 @@ SFF 没有改变。</value></data>
   <data name="Replay_NoBar" xml:space="preserve"><value>观看录制时，播放条和操作按钮会显示在这里。</value></data>
   <data name="Panel_ReplayBar" xml:space="preserve"><value>播放控制</value></data>
   <data name="Replay_Volume" xml:space="preserve"><value>音量</value></data>
-  <data name="Replay_VolumeNote" xml:space="preserve"><value>音效和语音的音量。最左端为静音。不包含背景音乐。</value></data>
+  <data name="Replay_VolumeNote" xml:space="preserve"><value>回放声音的音量。最左端为静音。背景音乐只在 1.1b1 和 IKEMEN GO 的录制中播放。</value></data>
   <data name="Key_ZoomIn" xml:space="preserve"><value>放大播放条（鼠标在其上时）</value></data>
   <data name="Key_ZoomOut" xml:space="preserve"><value>缩小播放条（鼠标在其上时）</value></data>
   <data name="Rec_ChooseWhole" xml:space="preserve"><value>录像式(含选人画面)</value></data>
@@ -1622,4 +1670,20 @@ SFF 没有改变。</value></data>
   <data name="NewChar_CannotEncode" xml:space="preserve"><value>名称中含有 {0} 无法表示的字符。</value></data>
   <data name="NewChar_Failed" xml:space="preserve"><value>无法创建。{0}</value></data>
   <data name="NewChar_NeedEngine" xml:space="preserve"><value>请先在设置中选择 Winmugen.exe。</value></data>
+  <data name="Label" xml:space="preserve"><value>标签</value></data>
+  <data name="Label_Edit" xml:space="preserve"><value>添加标签</value></data>
+  <data name="Air_LabelNote" xml:space="preserve"><value>写入 AIR 中该动画上方的注释。按 Enter 确定，清空则删除。</value></data>
+  <data name="Air_LabelBad" xml:space="preserve"><value>“{0}”不能用作标签。请包含文字或数字，最多 80 个字符。不能以符号开头或结尾，也不能是“名称 = 值”的形式。</value></data>
+  <data name="Snd_LabelNote" xml:space="preserve"><value>SND 文件没有保存名称的位置，因此标签保存在 MMT 的设置中。更改编号后标签会跟随。按 Enter 确定。</value></data>
+  <data name="Box_Title" xml:space="preserve"><value>判定框</value></data>
+  <data name="Frames_No" xml:space="preserve"><value>No.</value></data>
+  <data name="Frames_Place" xml:space="preserve"><value>图像编号
+位置</value></data>
+  <data name="Frames_Time" xml:space="preserve"><value>时间
+(F)</value></data>
+  <data name="Frames_Attack" xml:space="preserve"><value>攻击
+框数</value></data>
+  <data name="Frames_Hurt" xml:space="preserve"><value>受击
+框数</value></data>
+  <data name="Blend_Short" xml:space="preserve"><value>图像 {0} / 背景 {1}</value></data>
 </root>

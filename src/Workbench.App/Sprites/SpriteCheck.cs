@@ -51,7 +51,7 @@ internal static class SpriteCheck
         Add("Check_SamePicture", "Check_SamePictureNote", samePictures.ConvertAll(p => p.Second), "Check_Merge", () => doc.Apply(SpriteEdits.Merge(items, samePictures)));
         Add("Check_Extra", "Check_ExtraNote", extra, "Check_Share", () => doc.Apply(SpriteEdits.SharePalettes(items, extra)));
         Add("Check_Loose", "Check_LooseNote", loose, "Check_Rebuild", () => doc.Apply(SpriteEdits.Rebuild(items), what: new("His_Rebuilt")));
-        Add("Check_Broken", "Check_BrokenNote", [.. Enumerable.Range(0, items.Count).Where(i => items[i].Image.IsBroken)], null, null);
+        Add("Check_Broken", "Check_BrokenNote", [.. Enumerable.Range(0, items.Count).Where(i => items[i].Image is { IsBroken: true, IsTrueColor: false })], null, null);
         Add("Check_Unused", "Check_UnusedNote", unused, null, null);
         var size = Ui.Plain("CheckSpread");
         size.Text = Loc.Current.Format("Check_Spread", spread.ToString("0.0"));

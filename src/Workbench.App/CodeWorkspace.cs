@@ -16,7 +16,7 @@ public sealed class CodeFile : IHistoried
     public CodeFile(TextFile source, bool isReadOnly)
     {
         (Source, IsReadOnly) = (source, isReadOnly);
-        Document = new TextDocument(source.Text);
+        Document = new TextDocument(source.Text) { FileName = source.Path }; // 色分けと候補は、名前で書き方を見分ける
         Document.UndoStack.SizeLimit = 5000;
         _history = new(Document);
     }
@@ -121,6 +121,8 @@ public sealed class OpenCharacter(string defPath, string dataFolder)
     public AirDocument? Anims { get; internal set; }
     /// <summary>DEFに書かれた pal1〜pal12。書かれていない番号は入らない。</summary>
     public List<PaletteSlot> Palettes { get; internal set; } = [];
+    /// <summary>DEFに pal1〜pal12 のACTが書かれている。</summary>
+    public bool HasActs { get; internal set; }
     /// <summary>これまでに読んだか作ったACT。DEFから外したものも、戻せるように残す。</summary>
     internal List<ActDocument> Acts { get; } = [];
     /// <summary>作ったあとDEFから外したものは、保存しない。</summary>
@@ -161,6 +163,8 @@ public sealed class CodeWorkspace
         _settings = settings;
         _timer = new DispatcherTimer(DispatcherPriority.Background, ui) { Interval = TimeSpan.FromMilliseconds(400) };
         _timer.Tick += (_, _) => { _timer.Stop(); foreach (var c in Characters) Read(c); };
+        // 使える書き方はエンジンで違うので、点検し直す。
+        Words.Changed += () => { foreach (var c in Characters) (c.IsStale, c.CheckTime) = (true, default); _timer.Start(); };
     }
 
     public List<OpenCharacter> Characters { get; } = [];
@@ -359,7 +363,16 @@ public sealed class CodeWorkspace
     private void Use(OpenCharacter character, SpriteDocument sprites)
     {
         sprites.MarkChanged += () => Changed?.Invoke();
+        // SFF第2版は、pal1〜pal12 を中に持つ。
+        sprites.Changed += () =>
+        {
+            // 色を動かす間は何度も呼ばれる。DEFを読み直すのは、番号が増減した時だけにする。
+            var (inside, slots) = (sprites.Palettes is not null, character.Palettes);
+            if (character.Sprites != sprites || (inside ? Enumerable.Range(1, 12).All(i => sprites.Player(i) is not null == slots.Exists(p => p.Number == i && p.Act?.Inside == sprites)) : !slots.Exists(p => p.Act?.Inside is not null))) return;
+            if (ReadPalettes(character) && character == Current) VisualsChanged?.Invoke();
+        };
         character.Sprites = sprites;
+        ReadPalettes(character);
     }
 
     private void Use(OpenCharacter character, SoundDocument sounds)
@@ -436,14 +449,21 @@ public sealed class CodeWorkspace
     /// <param name="name">DEFに書かれた名前。</param>
     public CodeFile? FileOf(OpenCharacter character, string name) => NowFiles(character).Find(name) is { } path ? Load(character, path) : null;
 
-    /// <summary>DEFの pal1〜pal12 を読み直す。編集画面で書き足した分も含む。</summary>
+    /// <summary>pal1〜pal12 を読み直す。DEFに編集画面で書き足した分も含む。</summary>
     /// <returns>前と変わったか。</returns>
     private bool ReadPalettes(OpenCharacter character)
     {
         var files = NowFiles(character);
         List<PaletteSlot> slots = [];
+        var hadActs = character.HasActs;
+        character.HasActs = Enumerable.Range(1, 12).Any(i => files.Named($"pal{i}") is not null);
         foreach (var i in Enumerable.Range(1, 12))
         {
+            if (character.Sprites is { Palettes: not null } sprites)
+            {
+                if (sprites.Player(i) is not null) slots.Add(new(i, $"{PalettePlace.PlayerGroup},{i}", character.Palettes.Find(p => p.Number == i && p.Act?.Inside == sprites)?.Act ?? new(sprites, i), null));
+                continue;
+            }
             if (files.Named($"pal{i}") is not { } name) continue;
             // 1つ読めなくても、ほかの色で見られる。
             try
@@ -461,7 +481,7 @@ public sealed class CodeWorkspace
             catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException) { slots.Add(new(i, name, null, new("Code_OpenFailed", name, e.Message))); }
         }
         // 読めない理由は毎回作るので、比べない。
-        if (slots.Select(s => (s.Number, s.File, s.Act)).SequenceEqual(character.Palettes.Select(s => (s.Number, s.File, s.Act)))) return false;
+        if (hadActs == character.HasActs && slots.Select(s => (s.Number, s.File, s.Act)).SequenceEqual(character.Palettes.Select(s => (s.Number, s.File, s.Act)))) return false;
         character.Palettes = slots;
         return true;
     }
@@ -658,8 +678,9 @@ public sealed class CodeWorkspace
             // 点検に時間のかかる大きなキャラでは、書いている途中には行わず、保存した時に行う。
             if (character.CheckTime < SlowCheck || !character.IsChanged)
             {
+                var engine = Words.Current.Engine;
                 var clock = Stopwatch.StartNew();
-                character.Findings = await Task.Run(() => CharacterCheck.Run(map.Files, CheckLimit));
+                character.Findings = await Task.Run(() => CharacterCheck.Run(map.Files, CheckLimit, engine));
                 character.CheckTime = clock.Elapsed;
                 if (character == Current) MapChanged?.Invoke();
             }

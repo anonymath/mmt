@@ -4,7 +4,7 @@ using Workbench.Formats;
 /// <summary>実在のキャラで、ファイルの読み書きの部品と見取り図を確かめる。書き込みはしない。</summary>
 internal static class FileProbe
 {
-    public static int Run(string folder)
+    public static int Run(string folder, EngineKind engine = EngineKind.WinMugen)
     {
         var options = new EnumerationOptions { RecurseSubdirectories = true, IgnoreInaccessible = true };
         var paths = new[] { "*.def", "*.cns", "*.cmd", "*.st", "*.air", "*.txt" }.SelectMany(p => Directory.EnumerateFiles(folder, p, options)).Distinct().ToList();
@@ -30,7 +30,7 @@ internal static class FileProbe
             var map = new CharacterMap(files);
             var ms = clock.Elapsed.TotalMilliseconds;
             var names = files.StateFiles();
-            results.Add((def, map.States.Count, ms, CharacterCheck.Run(files, TimeSpan.FromSeconds(6)), names.Sum(n => files.Blocks(n).Count(b => !b.IsStatedef)), names.Sum(n => files.Lines(n).Length)));
+            results.Add((def, map.States.Count, ms, CharacterCheck.Run(files, TimeSpan.FromSeconds(6), engine), names.Sum(n => files.Blocks(n).Count(b => !b.IsStatedef)), names.Sum(n => files.Lines(n).Length)));
             Parts(def, map, files);
         }));
         Console.WriteLine($"characters {results.Count} controllers {results.Sum(r => r.Controllers)}");
@@ -40,8 +40,8 @@ internal static class FileProbe
         foreach (var g in results.SelectMany(r => r.Found.Where(f => f.Rule == "type.unknown").Select(f => (Type: f.Values[0].ToString()!.ToLowerInvariant(), r.Def))).GroupBy(x => x.Type).OrderByDescending(g => g.Count()).Take(40))
             Console.WriteLine($"unknown {g.Key} x{g.Count()} e.g. {Path.GetFileName(g.First().Def)}");
         // 画面で「間違い」と出すもの。普通に動くキャラで出たら、規則の方を疑う。
-        foreach (var (def, f) in results.SelectMany(r => r.Found.Where(f => f.Rule is "need" or "def.missing" or "cmd.many" or "state.52" or "state.140" or "redirect" or "elem" or "proj").Select(f => (r.Def, f))).Take(40))
-            Console.WriteLine($"check {f.Rule} {def} {f.File}:{f.Line} {string.Join(", ", f.Values)}");
+        foreach (var (def, f) in results.SelectMany(r => r.Found.Where(f => f.Rule is "need" or "def.missing" or "cmd.many" or "state.52" or "state.140" or "redirect" or "elem" or "proj" or "other" or "version" or "zss" or "sff.new" or "other.key" || Environment.GetEnvironmentVariable("ALL") is not null).Select(f => (r.Def, f))).Take(Environment.GetEnvironmentVariable("ALL") is null ? 40 : int.MaxValue))
+            Console.WriteLine($"check {f.Rule}{(f.CanCrash ? "!" : "")} {def} {f.File}:{f.Line} {string.Join(", ", f.Values)}");
         return broken + _bad == 0 ? 0 : 1;
     }
 

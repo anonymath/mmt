@@ -66,7 +66,7 @@ public sealed class SpriteInfoView : ContentControl
         _x.Show(Same(s => s.AxisX));
         _y.Show(Same(s => s.AxisY));
         if (_visual.Sprites?.CurrentSprite is not { } now) { _facts.Text = _colors.Text = ""; return; }
-        _facts.Text = now.Image.IsBroken ? Loc.Current["Spr_Broken"] : Loc.Current.Format("Spr_Size", now.Image.Width, now.Image.Height, chosen.Count);
-        _colors.Text = Loc.Current[now.IsCopy ? "Spr_IsCopy" : now.IsShared ? "Spr_IsShared" : "Spr_IsOwn"] + "\n" + Loc.Current[_visual.Sprites.ShowsAct(now) ? "Spr_Changes" : "Spr_Stays"];
+        _facts.Text = now.Image is { IsBroken: true, IsTrueColor: false } ? Loc.Current["Spr_Broken"] : Loc.Current.Format("Spr_Size", now.Image.Width, now.Image.Height, chosen.Count);
+        _colors.Text = now.Image.IsTrueColor ? Loc.Current["Spr_TrueColor"] : (now.Palette.Place is { } place ? Loc.Current.Format("Spr_PaletteNo", place.Group, place.Number) + "\n" : "") + Loc.Current[now.IsCopy ? "Spr_IsCopy" : now.IsShared ? "Spr_IsShared" : "Spr_IsOwn"] + "\n" + Loc.Current[_visual.Sprites.ShowsAct(now) ? "Spr_Changes" : "Spr_Stays"];
     }
 }

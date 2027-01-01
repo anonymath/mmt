@@ -12,7 +12,7 @@ internal sealed class DamageWatcher : IDamageWatch
 {
     private const int IntervalMs = 2;
 
-    private readonly ProcessMemory _memory;
+    private readonly MemoryView _memory;
     private readonly Action<DamageEvent> _onDamage;
     private readonly Thread _thread;
     private volatile bool _stop;
@@ -29,7 +29,7 @@ internal sealed class DamageWatcher : IDamageWatch
     /// <summary>フレームごとに Poll を呼ぶ側がいる間は真。見落としがないので、時間を空けて読むのは休む。</summary>
     internal bool IsPolledByFrame { set { if (value) _alone.Reset(); else _alone.Set(); } }
 
-    public DamageWatcher(ProcessMemory memory, Action<DamageEvent> onDamage)
+    public DamageWatcher(MemoryView memory, Action<DamageEvent> onDamage)
     {
         (_memory, _onDamage) = (memory, onDamage);
         _thread = new Thread(Loop) { IsBackground = true, Name = "DamageWatcher" };
@@ -104,7 +104,7 @@ internal sealed class DamageWatcher : IDamageWatch
                 if (!atFrameEnd && time > p.Event.GameTime) (hitTime, isSettled) = (p.Event.GameTime + 1, true);
             }
             var attacker = _memory.Read(b.U32(Entity.Attacker) + Entity.PlayerId, 4)?.I32(0);
-            _pending[slot] = (b.I32(Entity.OwnTime), isSettled, new DamageEvent(hitTime, b.I32(Entity.PlayerId), attacker, b.I32(Entity.Damage), b.I32(Entity.Life)));
+            _pending[slot] = (b.I32(Entity.OwnTime), isSettled, new DamageEvent(hitTime, b.I32(Entity.PlayerId), attacker, b.I32(Entity.Damage), b.I32(Entity.Life) + (_memory.IsScripted ? b.I32(Entity.Damage) : 0))); // IKEMENでは、もう引かれている
         }
         return time;
     }
@@ -117,8 +117,8 @@ internal sealed class DamageWatcher : IDamageWatch
     }
 
     [DllImport("winmm")]
-    private static extern uint timeBeginPeriod(uint ms);
+    internal static extern uint timeBeginPeriod(uint ms);
 
     [DllImport("winmm")]
-    private static extern uint timeEndPeriod(uint ms);
+    internal static extern uint timeEndPeriod(uint ms);
 }

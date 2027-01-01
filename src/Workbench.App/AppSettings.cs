@@ -117,6 +117,9 @@ public sealed class AppSettings
     /// <summary>利用者が変数に付けた名前。DEFの場所ごと。</summary>
     public Dictionary<string, Dictionary<string, string>> VariableNames { get; set; } = [];
 
+    /// <summary>利用者が音に付けたラベル。DEFの場所ごと、「グループ,番号」ごと。SNDには名前を書く場所がない。</summary>
+    public Dictionary<string, Dictionary<string, string>> SoundLabels { get; set; } = [];
+
     /// <summary>利用者がパレットの部分に付けた名前。DEFの場所ごと。</summary>
     public Dictionary<string, List<PalettePart>> PaletteParts { get; set; } = [];
 

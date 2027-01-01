@@ -16,7 +16,10 @@ public sealed class EngineProcess : IDisposable
     private readonly nint _job;
     private bool _layered;
 
-    private EngineProcess(Process process, nint job, string path) => (_process, _job, Path) = (process, job, path);
+    private EngineProcess(Process process, nint job, string path, IkemenView? ikemen) => (_process, _job, Path, Ikemen) = (process, job, path, ikemen);
+
+    /// <summary>IKEMENから値を受け取る口。ほかのエンジンでは null。</summary>
+    internal IkemenView? Ikemen { get; }
 
     public string Path { get; }
 
@@ -42,7 +45,13 @@ public sealed class EngineProcess : IDisposable
 
     public static EngineProcess Start(MugenInstall install, IEnumerable<string> arguments)
     {
-        var process = Process.Start(new ProcessStartInfo(install.ExePath, arguments) { WorkingDirectory = install.Folder, UseShellExecute = false })!;
+        var start = new ProcessStartInfo(install.ExePath, arguments) { WorkingDirectory = install.Folder, UseShellExecute = false };
+        var ikemen = Workbench.Formats.Words.KindOf(install.ExePath) == Workbench.Formats.EngineKind.Ikemen ? new IkemenView(install.Folder) : null;
+        if (ikemen is not null) start.Environment[IkemenScript.PipeVariable] = ikemen.PipePath;
+        Process process;
+        try { process = Process.Start(start)!; }
+        catch { ikemen?.Dispose(); throw; }
+        ikemen?.Console = new(process);
         // ツールが落ちても、見えない場所にMUGENが残らないようにする。
         var job = CreateJobObject(0, null);
         var limit = new JobLimit { Flags = 0x2000 /* 閉じたら終わらせる */ };
@@ -52,9 +61,11 @@ public sealed class EngineProcess : IDisposable
             CloseHandle(job);
             if (!process.HasExited) process.Kill();
             process.Dispose();
+            ikemen?.Dispose();
             throw error;
         }
-        return new EngineProcess(process, job, install.ExePath);
+        ikemen?.ExitCode = () => process.HasExited ? unchecked((uint)process.ExitCode) : null;
+        return new EngineProcess(process, job, install.ExePath, ikemen);
     }
 
     /// <summary>
@@ -104,6 +115,7 @@ public sealed class EngineProcess : IDisposable
     public void Dispose()
     {
         CloseHandle(_job);
+        Ikemen?.Dispose();
         _process.Dispose();
     }
 

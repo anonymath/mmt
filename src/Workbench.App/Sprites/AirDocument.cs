@@ -264,6 +264,35 @@ public sealed class AirDocument
         Read();
     }
 
+    /// <summary>アニメのラベルを、一覧が名前として読む注釈に書く。なければ、見出しのすぐ上に足す。</summary>
+    /// <param name="label">空なら消す。</param>
+    /// <returns>ラベルとして読めない文字なら false。</returns>
+    public bool Label(int index, string label)
+    {
+        if (label.Length > 0 && CharacterMap.NameAt(["; " + label, "[Begin Action 0]"], 1)?.Name != label) return false;
+        Refresh();
+        if (File.IsReadOnly || index >= Actions.Count || Actions[index] is var action && action.Name == label) return true;
+        var document = File.Document;
+        var head = document.GetLineByNumber(action.Line);
+        _isEditing = true;
+        try
+        {
+            if (CharacterMap.NameAt(Lines(1, action.Line), action.Line - 1) is { } old)
+            {
+                var line = document.GetLineByNumber(old.Line + 1);
+                var text = document.GetText(line);
+                var note = text.IndexOf(';');
+                if (label.Length > 0) document.Replace(line.Offset + text.IndexOf(old.Name, note, StringComparison.Ordinal), old.Name.Length, label);
+                else if (line == head) document.Remove(line.Offset + text[..note].TrimEnd().Length, text.Length - text[..note].TrimEnd().Length);
+                else document.Remove(line.Offset, line.TotalLength);
+            }
+            else if (label.Length > 0) document.Insert(head.Offset, "; " + label + NewLine(action.Line));
+        }
+        finally { _isEditing = false; }
+        Read();
+        return true;
+    }
+
     /// <summary>選んだアニメの番号を、この番号から順に付け直す。</summary>
     public void Renumber(int first) => Renumber((k, _) => first + k);
 

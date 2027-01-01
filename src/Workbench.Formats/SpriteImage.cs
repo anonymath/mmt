@@ -3,7 +3,9 @@ using System.Buffers.Binary;
 namespace Workbench.Formats;
 
 /// <summary>256色。同じ1つを共有している絵は、同じ実体を指す。</summary>
-public sealed class SpritePalette(byte[] rgb)
+/// <param name="place">SFF第2版の色の表での番号。</param>
+/// <param name="alpha">SFF第2版の、色ごとの4つ目のバイト。</param>
+public sealed class SpritePalette(byte[] rgb, PalettePlace? place = null, byte[]? alpha = null)
 {
     public const int Size = 768;
 
@@ -12,10 +14,16 @@ public sealed class SpritePalette(byte[] rgb)
 
     /// <summary>赤緑青の順に256色。0番は透明。書き換えない。</summary>
     public byte[] Rgb => rgb;
+    public PalettePlace? Place => place;
+    public byte[]? Alpha => alpha;
 
     public bool IsSame(SpritePalette other) => ReferenceEquals(this, other) || rgb.AsSpan().SequenceEqual(other.Rgb);
 
-    public SpritePalette Copy() => new(rgb);
+    /// <summary>別の色として扱う写し。</summary>
+    public SpritePalette Copy() => new(rgb, null, alpha);
+
+    /// <summary>色を書き換えたもの。表での番号は引き継ぐ。</summary>
+    public SpritePalette Changed(byte[] colors) => new(colors, place, alpha);
 
     /// <summary>ACTは255番から逆の順に並ぶ。</summary>
     public static SpritePalette FromAct(ReadOnlySpan<byte> act)
@@ -55,8 +63,43 @@ public sealed class SpriteImage
     private readonly ReadOnlyMemory<byte> _data;
     private int _end;
 
-    /// <summary>PCXの、見出しと点のデータだけ。うしろの目印やパレットは含まない。</summary>
-    internal ReadOnlyMemory<byte> Pcx => _data[..End];
+    /// <summary>PCXの、見出しと点のデータだけ。うしろの目印やパレットは含まない。第2版の絵なら、PCXに作り直す。</summary>
+    internal ReadOnlyMemory<byte> Pcx => IsPackedNew ? Create(Pixels(), Width, Height)._data : _data[..End];
+
+    /// <summary>作業の履歴に残す形。コンストラクターで元に戻せる。</summary>
+    internal ReadOnlyMemory<byte> Stored => IsPackedNew ? _data : Pcx;
+
+    // ---- SFF第2版の絵。先頭の PackedHeader バイトに、目印の2、詰め方、色の深さ、置き場所、幅、高さ ----
+
+    private const int PackedHeader = 8;
+    private const byte PackedMark = 2;
+
+    internal static SpriteImage Packed(byte format, byte depth, byte flags, int width, int height, ReadOnlySpan<byte> data)
+    {
+        var made = new byte[PackedHeader + data.Length];
+        (made[0], made[1], made[2], made[3]) = (PackedMark, format, depth, flags);
+        BinaryPrimitives.WriteUInt16LittleEndian(made.AsSpan(4), (ushort)width);
+        BinaryPrimitives.WriteUInt16LittleEndian(made.AsSpan(6), (ushort)height);
+        data.CopyTo(made.AsSpan(PackedHeader));
+        return new(made);
+    }
+
+    internal bool IsPackedNew => _data.Length >= PackedHeader && _data.Span[0] == PackedMark;
+    internal int StoredWidth => IsPackedNew ? BinaryPrimitives.ReadUInt16LittleEndian(_data.Span[4..]) : Width;
+    internal int StoredHeight => IsPackedNew ? BinaryPrimitives.ReadUInt16LittleEndian(_data.Span[6..]) : Height;
+
+    /// <summary>色の番号を持たない、フルカラーの絵。IKEMEN GO と MUGEN 1.1 で使える。点は変えられない。</summary>
+    public bool IsTrueColor => IsPackedNew && _data.Span is var d && (d[2] > 8 || d[1] is PackedPixels.Png24 or PackedPixels.Png32);
+
+    /// <summary>フルカラーの絵の、PNGのファイルとしての中身。</summary>
+    public ReadOnlyMemory<byte>? Png => IsTrueColor && _data.Span[1] is PackedPixels.Png24 or PackedPixels.Png32 && _data.Length > PackedHeader + 4 ? _data[(PackedHeader + 4)..] : (ReadOnlyMemory<byte>?)null;
+
+    /// <summary>32番からの色を使うか、8ビットで詰めてある。</summary>
+    internal bool NeedsEightBits => IsPackedNew ? _data.Span[2] > 5 : !IsBroken && Pixels().Max() >= 32;
+
+    internal (ReadOnlyMemory<byte> Data, byte Format, byte Depth, byte Flags) ToPacked(bool isDeep)
+        => IsPackedNew && (IsBroken || isDeep == _data.Span[2] > 5) ? (_data[PackedHeader..], _data.Span[1], _data.Span[2], _data.Span[3]) : IsBroken ? (default, PackedPixels.Raw, (byte)8, (byte)0)
+            : !isDeep ? ((ReadOnlyMemory<byte>)PackedPixels.PackRle5(Pixels()), PackedPixels.Rle5, (byte)5, (byte)0) : ((ReadOnlyMemory<byte>)PackedPixels.PackRle8(Pixels()), PackedPixels.Rle8, (byte)8, (byte)0);
 
     /// <summary>点のデータの終わり。</summary>
     private int End
@@ -74,6 +117,12 @@ public sealed class SpriteImage
     internal SpriteImage(ReadOnlyMemory<byte> pcx)
     {
         _data = pcx;
+        if (IsPackedNew)
+        {
+            var (w, h2) = (StoredWidth, StoredHeight);
+            if (pcx.Length > PackedHeader && pcx.Span[1] is PackedPixels.Raw or PackedPixels.Rle8 or PackedPixels.Rle5 or PackedPixels.Lz5 or >= PackedPixels.Png8 and <= PackedPixels.Png32 && w > 0 && h2 > 0 && (long)w * h2 <= 64_000_000) (Width, Height) = (w, h2);
+            return;
+        }
         if (pcx.Length < HeaderSize) return;
         var h = pcx.Span;
         var (width, height) = (BinaryPrimitives.ReadUInt16LittleEndian(h[8..]) - BinaryPrimitives.ReadUInt16LittleEndian(h[4..]) + 1, BinaryPrimitives.ReadUInt16LittleEndian(h[10..]) - BinaryPrimitives.ReadUInt16LittleEndian(h[6..]) + 1);
@@ -81,15 +130,17 @@ public sealed class SpriteImage
         if (h[0] == 10 && h[3] == 8 && width > 0 && height > 0 && (long)width * height <= 64_000_000) (Width, Height) = (width, height);
     }
 
-    public bool IsBroken => Width == 0;
+    /// <summary>色の番号を並べられない絵。壊れているか、フルカラー。</summary>
+    public bool IsBroken => Width == 0 || IsTrueColor;
     /// <summary>点が圧縮されているか。</summary>
-    public bool IsPacked => !IsBroken && _data.Span[2] == 1;
+    public bool IsPacked => !IsBroken && (IsPackedNew || _data.Span[2] == 1);
 
     /// <summary>左上から並べた色の番号。</summary>
     public byte[] Pixels()
     {
         var pixels = new byte[Width * Height];
-        if (!IsBroken) _end = Decode(pixels);
+        if (IsPackedNew) PackedPixels.Unpack(_data.Span[1], _data.Span[PackedHeader..], pixels, Width, Height);
+        else if (!IsBroken) _end = Decode(pixels);
         return pixels;
     }
 

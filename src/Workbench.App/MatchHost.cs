@@ -27,6 +27,10 @@ public sealed class MatchHost(Dispatcher ui)
 
     /// <summary>使うMUGENが、値の位置のわかっている版か。</summary>
     public bool CanReadValues { get; private set; }
+    /// <summary>選んでいるMUGENで、再現式の記録ができるか。</summary>
+    public bool CanRebuild { get; set; } = true;
+    /// <summary>設定の方式が使えないMUGENでは、代わりに使う方式。設定は変えない。</summary>
+    public RecordingMode Usable(RecordingMode mode) => mode == RecordingMode.Values && !CanRebuild ? RecordingMode.Full : mode;
 
     /// <summary>MUGENが登録されていて、起動できるか。</summary>
     public bool CanStart { get; private set; }
@@ -217,11 +221,14 @@ public sealed class MatchHost(Dispatcher ui)
         (State, Window, _live, Message, RecordingProblem, IsRecording) = (MatchState.Starting, 0, null, null, null, false);
         (HasNewError, LastSetup, LastRecording, CanContinue, _next) = (false, setup, null, false, null);
         _runs++;
+        string? score = null;
         try
         {
-            _engine = EngineProcess.Start(install, setup is null ? [] : MugenInstall.Arguments(setup, log));
+            // 1.1b1 の -log は働かず、ファイル名をキャラとして読んで止まる。代わりに、こちらで勝敗を書く。
+            if (log is not null && MugenSession.SupportedName(install.ExePath) is { } name && !MugenSession.IsComplete(name)) (score, log) = (log, null);
+            _engine = EngineProcess.Start(install, setup is null ? [] : MugenInstall.Arguments(setup, log, install.IsIkemen));
         }
-        catch (Exception e) when (e is Win32Exception or InvalidOperationException)
+        catch (Exception e) when (e is Win32Exception or InvalidOperationException or IOException or UnauthorizedAccessException)
         {
             (State, Message) = (MatchState.Idle, new Message("Match_StartFailed", e.Message));
             Changed?.Invoke();
@@ -232,7 +239,7 @@ public sealed class MatchHost(Dispatcher ui)
         WillRecord = _recording is not null;
         Expect(install, setup);
         var events = Events(engine);
-        _thread = new Thread(() => Watch(engine, precise, events, setup, fast, chain)) { IsBackground = true, Name = "MUGEN watch" };
+        _thread = new Thread(() => Watch(engine, precise, events, setup, fast, chain, score)) { IsBackground = true, Name = "MUGEN watch" };
         _thread.Start();
         Changed?.Invoke();
     }
@@ -386,7 +393,7 @@ public sealed class MatchHost(Dispatcher ui)
         Warned = (capture, count) => Errors.Add(_expected!.Item1, capture, count, _expected.Item2),
     };
 
-    private void Watch(EngineProcess engine, bool precise, WatchEvents events, MatchSetup? setup, bool fast, bool chained)
+    private void Watch(EngineProcess engine, bool precise, WatchEvents events, MatchSetup? setup, bool fast, bool chained, string? score)
     {
         EngineProcess.UseEnginePixels();
         MugenSession? session = null;
@@ -398,6 +405,7 @@ public sealed class MatchHost(Dispatcher ui)
         var isSetUp = false;
         long? preparing = null;
         var round = 0;
+        var isScored = false;
         MatchChain? chain = null;
         // 試合が終わって次を待ち始めた時。0は試合中、-1はもう知らせた。
         var restedAt = 0L;
@@ -440,6 +448,12 @@ public sealed class MatchHost(Dispatcher ui)
                         else if (restedAt == 0 && chain is { IsWaiting: true }) restedAt = Environment.TickCount64;
                         snapshot = session.Read();
                         control = snapshot is null ? null : session.ReadControl();
+                        if (score is not null)
+                        {
+                            var winner = session.RoundWinner();
+                            if (winner is not null && !isScored) File.AppendAllText(score, $"winningteam = {winner}\n");
+                            isScored = winner is not null;
+                        }
                         if (setup is not null && snapshot is { RoundNo: > 0, RoundState: <= 2 } && snapshot.RoundNo != round)
                         {
                             round = snapshot.RoundNo;
@@ -470,7 +484,7 @@ public sealed class MatchHost(Dispatcher ui)
                         if (_watcher?.Error is { } error) message = new Message("Match_WatchFailed", error.Message);
                     }
                     catch (UnsupportedEngineException) { readable = false; }
-                    catch (Exception e) when (e is Win32Exception or InvalidOperationException or ArgumentException)
+                    catch (Exception e) when (e is Win32Exception or InvalidOperationException or ArgumentException or IOException or UnauthorizedAccessException)
                     {
                         if (engine.HasExited) break;
                         readable = false;

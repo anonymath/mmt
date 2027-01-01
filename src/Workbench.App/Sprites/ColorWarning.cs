@@ -31,7 +31,7 @@ internal static class ColorWarning
     internal static List<Message> Find(SpriteDocument doc, IReadOnlyList<Sprite> items, HashSet<int> added, Func<int, bool> follows, int reduced)
     {
         // 保存する形に直した後で比べる。前の絵と色が違ってしまった共有の絵は、ここで自分の色を持つようになる。
-        var after = SpriteFile.Arrange(items);
+        var after = doc.Arrange(items);
         var replaced = SpriteFile.Replaced(after).ToHashSet();
         var (changed, alone) = (0, 0);
         for (var i = 0; i < after.Count; i++)

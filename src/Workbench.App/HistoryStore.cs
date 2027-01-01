@@ -236,7 +236,7 @@ public sealed class HistoryStore(string root)
         object Read(BinaryReader from, object? before);
     }
 
-    private static IFormat FormatOf(object state) => FormatOf((byte)(state switch { ITextSource => 1, SpritePalette => 2, List<Sprite> => 3, List<Sound> => 4, _ => 0 }));
+    private static IFormat FormatOf(object state) => FormatOf((byte)(state switch { ITextSource => 1, SpritePalette => 2, SpriteList => 5, List<Sprite> => 3, List<Sound> => 4, _ => 0 }));
 
     private static IFormat FormatOf(byte kind)
     {
@@ -244,9 +244,10 @@ public sealed class HistoryStore(string root)
         {
             case 1: return new TextFormat();
             case 2: return new ColorsFormat();
-            case 3:
+            case 3: // 0.5 まで。色の表がない
                 var sprites = new SpriteLog();
                 return new ListFormat<Sprite>(kind, sprites.Write, sprites.Read);
+            case 5: return new SpritesFormat();
             case 4:
                 // 番号だけを変えた音は、同じ中身を指す。
                 var (ids, data) = (new Dictionary<ReadOnlyMemory<byte>, int>(), new List<byte[]>());
@@ -267,6 +268,27 @@ public sealed class HistoryStore(string root)
                     return new Sound(group, number, data[id]);
                 });
             default: throw new InvalidDataException();
+        }
+    }
+
+    private sealed class SpritesFormat : IFormat
+    {
+        private readonly SpriteLog _log = new();
+        private readonly ListFormat<Sprite> _list;
+        public SpritesFormat() => _list = new(Kind, _log.Write, _log.Read);
+        public byte Kind => 5;
+
+        public void Write(BinaryWriter to, object? before, object now)
+        {
+            _list.Write(to, before, now);
+            to.Write(((SpriteList)now).Palettes is not null);
+            if (((SpriteList)now).Palettes is { } table) _log.WriteTable(to, table);
+        }
+
+        public object Read(BinaryReader from, object? before)
+        {
+            var items = (List<Sprite>)_list.Read(from, before);
+            return new SpriteList(items, from.ReadBoolean() ? _log.ReadTable(from) : null);
         }
     }
 

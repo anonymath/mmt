@@ -15,7 +15,7 @@ internal static class ErrorProbe
         var precise = args[2] == "--precise";
         // 同時に読み込ませると互いに止まり合うため、起動は1つずつ。試合に入ってからは重ねる。
         using var loading = new SemaphoreSlim(1);
-        Parallel.ForEach(args.Skip(precise ? 3 : 2), new ParallelOptions { MaxDegreeOfParallelism = 4 }, name =>
+        Parallel.ForEach(args.Skip(precise ? 3 : 2), new ParallelOptions { MaxDegreeOfParallelism = Directory.Exists(Path.Combine(install.Folder, "Elecbyte.MUGEN.libs")) ? 1 : 4 }, name =>
         {
             var result = One(install, name, limit, precise, loading);
             lock (Format) Console.WriteLine(result);
@@ -31,8 +31,8 @@ internal static class ErrorProbe
         var clock = Stopwatch.StartNew();
         ErrorCapture? failed = null;
         var warnings = new List<(ErrorCapture Capture, WarningCount Count)>();
-        var setup = new MatchSetup(new PlayerSetup($"{name}/{name}.def"), new PlayerSetup($"{name}/{name}.def"), "GG-Justice-Gray");
-        using var engine = EngineProcess.Start(install, [.. MugenInstall.Arguments(setup), "-nosound"]);
+        var setup = new MatchSetup(new PlayerSetup($"{name}/{name}.def"), new PlayerSetup($"{name}/{name}.def"), Directory.Exists(Path.Combine(install.Folder, "Elecbyte.MUGEN.libs")) ? "kfm" : "GG-Justice-Gray");
+        using var engine = EngineProcess.Start(install, [.. MugenInstall.Arguments(setup, null, install.IsIkemen), "-nosound"]);
         try
         {
             using var session = MugenSession.Attach(engine);
@@ -55,7 +55,8 @@ internal static class ErrorProbe
                 }
                 Thread.Sleep(20);
             }
-            if (engine.HasExited) Thread.Sleep(50);
+            if (engine.HasExited) Thread.Sleep(500);
+            uint? exit = engine.HasExited ? engine.ExitCode : null;
             engine.Kill();
             var diagnoser = new Diagnoser(install.Folder, [$"chars/{name}/{name}.def"]);
             var after = Stopwatch.StartNew();
@@ -63,7 +64,7 @@ internal static class ErrorProbe
             return JsonSerializer.Serialize(new
             {
                 Name = name, Kind = failed?.Kind.ToString(), Text = failed?.Text, d?.IsCertain, d?.Site, d?.Reason, Others = d?.Others, failed?.Site?.State, failed?.Site?.Index,
-                Actor = failed?.Actor?.Name, failed?.Def, History = failed?.History.Count, DiagnoseMs = after.ElapsedMilliseconds, Seconds = Math.Round(clock.Elapsed.TotalSeconds, 1), Error = watcher.Error?.Message, Time = time,
+                Actor = failed?.Actor?.Name, failed?.Def, History = failed?.History.Count, DiagnoseMs = after.ElapsedMilliseconds, Exit = exit, Seconds = Math.Round(clock.Elapsed.TotalSeconds, 1), Error = watcher.Error?.Message, Time = time,
                 Warnings = warnings.Select(w => new { w.Capture.Text, w.Count.Count, Diagnosis = diagnoser.Diagnose(w.Capture) }).Select(w => new { w.Text, w.Count, w.Diagnosis.Site?.Line, w.Diagnosis.Site?.Header, w.Diagnosis.Reason.Rule }),
             }, Format);
         }

@@ -176,9 +176,9 @@ public partial class PlayerView : UserControl
         {
             var files = new CharacterFiles(Path.Combine(install.Folder, "chars", character), Path.Combine(install.Folder, "data"));
             if (files.Named("sprite") is not { } name || files.Find(name) is not { } path) return null;
-            if (SpriteFile.ReadOne(path, (0, 0), (9000, 0)) is not { } sprite) return null;
+            if (SpriteFile.ReadOne(path, color, (0, 0), (9000, 0)) is not { } sprite) return null;
             var colors = sprite.Palette;
-            if (files.Named($"pal{color}") is { } act && files.Find(act) is { } actPath) colors = SpritePalette.FromAct(File.ReadAllBytes(actPath));
+            if (colors.Place is null && files.Named($"pal{color}") is { } act && files.Find(act) is { } actPath) colors = SpritePalette.FromAct(File.ReadAllBytes(actPath));
             return Pictures.Of(sprite.Image, colors);
         }
         // 絵が出ないだけで、対戦は始められる。

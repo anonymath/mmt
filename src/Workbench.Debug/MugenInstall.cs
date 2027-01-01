@@ -25,6 +25,7 @@ public sealed record MatchSetup(PlayerSetup P1, PlayerSetup P2, string Stage, in
 public sealed partial class MugenInstall(string exePath)
 {
     public string ExePath => exePath;
+    public bool IsIkemen { get; } = Workbench.Formats.Words.KindOf(exePath) == Workbench.Formats.EngineKind.Ikemen;
     public string Folder { get; } = Path.GetDirectoryName(Path.GetFullPath(exePath))!;
 
     /// <summary>chars の中のキャラ。chars からの相対パスで返す。</summary>
@@ -47,14 +48,15 @@ public sealed partial class MugenInstall(string exePath)
 
     /// <summary>クイックVSの引数。MUGENの -h に載っているものだけを使う。</summary>
     /// <param name="log">勝敗を書いてもらうファイル。</param>
-    public static List<string> Arguments(MatchSetup setup, string? log = null)
+    public static List<string> Arguments(MatchSetup setup, string? log = null, bool isIkemen = false)
     {
-        List<string> args = [];
+        // -loadmotif がないと、値を送るLuaが読み込まれる前に試合が始まる。
+        List<string> args = isIkemen ? ["-loadmotif", "-windowed"] : [];
         foreach (var (n, p) in setup.Players())
         {
             args.AddRange([$"-p{n}", CharacterArgument(p.Character), $"-p{n}.color", $"{p.Color}"]);
-            if (p.IsAi) args.AddRange([$"-p{n}.ai", "1"]);
-            if (p.Life is { } life) args.AddRange([$"-p{n}.life", $"{life}"]);
+            if (p.IsAi) args.AddRange([$"-p{n}.ai", isIkemen ? "8" : "1"]);
+            if (p.Life is { } life) args.AddRange([isIkemen ? $"-p{n}.lifeMax" : $"-p{n}.life", $"{life}"]); // IKEMENの life は1本目だけに効く。MUGENは最大体力ごと変わる
             if (p.Power is { } power) args.AddRange([$"-p{n}.power", $"{power}"]);
         }
         args.AddRange(["-s", setup.Stage]);

@@ -57,6 +57,13 @@ public sealed class AnimCanvasView : DockPanel
         _stage.PictureMoved += (dx, dy, isLast) => { if (isLast) { Refresh(); commands.Move(dx, dy); } else Refresh(dx, dy); };
         _stage.BoxPicked += (box, isMore) => visual.Anims?.SelectBox(box, isMore);
         _stage.BoxMoved += commands.MoveBoxes;
+        var menu = BoxMenu(commands);
+        _stage.BoxMenu += box =>
+        {
+            // いくつも選んでいる時は、そのまとまりのまま。
+            if (visual.Anims?.Picked.Contains(box) == false) visual.Anims.SelectBox(box);
+            menu.IsOpen = true;
+        };
         _stage.CopyPressed += commands.CopyBoxes;
         _stage.PastePressed += () => commands.PasteBoxes(false);
         _stage.MovesToo = b => !_isPlaying && visual.Anims is { Box: not null } anims && (commands.Scope != BoxScope.Picked || anims.Picked.Contains(b));
@@ -71,6 +78,20 @@ public sealed class AnimCanvasView : DockPanel
         Loc.Current.PropertyChanged += (_, _) => Refresh();
         Unloaded += (_, _) => Stop();
         Refresh();
+    }
+
+    private ContextMenu BoxMenu(AnimCommands commands)
+    {
+        static MenuItem Title(string key) { var title = Ui.Item(key, () => { }); title.IsEnabled = false; return title; }
+        var menu = new ContextMenu { PlacementTarget = _stage };
+        foreach (var item in new object[]
+        {
+            Title("Panel_Frames"), Ui.Item("Air_AddFrame", commands.AddFrame), Ui.Item("Edit_Cut", () => { commands.CopyFrames(); commands.DeleteFrames(); }), Ui.Item("Edit_Copy", commands.CopyFrames), Ui.Item("Spr_Paste", commands.PasteFrames), Ui.Item("Air_DeleteFrame", commands.DeleteFrames),
+            new Separator(), Title("Box_Title"), Ui.Item("Box_Copy", commands.CopyBoxes, "Ctrl+C"), Ui.Item("Box_Paste", () => commands.PasteBoxes(false), "Ctrl+V"), Ui.Item("Box_PasteOver", () => commands.PasteBoxes(true)), Ui.Item("Air_DeleteBox", commands.DeleteBox, "Del"),
+            new Separator(), Ui.Item("Air_Grow", () => commands.Grow(1)), Ui.Item("Air_Shrink", () => commands.Grow(-1)), Ui.Item("Air_Turn", commands.Turn), Ui.Item("Box_Reshape", () => BoxShape.Show(_visual, commands, this)),
+            new Separator(), Ui.Item("Air_AddAttack", () => commands.AddBox(BoxKind.Attack)), Ui.Item("Air_AddHurt", () => commands.AddBox(BoxKind.Hurt)), Ui.Item("Air_CopyBefore", commands.CopyFromBefore), Ui.Item("Air_CopyAll", commands.CopyToAll),
+        }) menu.Items.Add(item);
+        return menu;
     }
 
     private MenuItem TrailLink()

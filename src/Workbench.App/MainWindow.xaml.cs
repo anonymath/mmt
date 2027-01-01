@@ -8,6 +8,7 @@ using Microsoft.Win32;
 using Workbench.App.Sprites;
 using Workbench.App.Views;
 using Workbench.Debug;
+using Workbench.Formats;
 
 namespace Workbench.App;
 
@@ -66,7 +67,7 @@ public partial class MainWindow : Window
         (_palettes, _spriteColors) = (new PaletteSession(_visual, settings, SaveSettings), new PaletteSession(_visual, settings, SaveSettings, followsSprite: true));
         _def = new(() => new DefView(_code, _visual, _palettes));
         _commands = new(() => new CommandView(_code, Go));
-        _sounds = new(() => new SoundView(_code, Go));
+        _sounds = new(() => new SoundView(_code, Go, _settings, SaveSettings));
         _story = new(() => new StoryView(_code));
         _match.SetConditions(settings.Conditions.Where(c => c.Enabled));
         _league = new LeagueRunner(_match, Path.Combine(settings.StatePlace, "league.json"));
@@ -402,6 +403,7 @@ public partial class MainWindow : Window
         "Panel_Anim" => new AnimCanvasView(_visual, _animCommands, _settings.OnionSkin),
         "Panel_Frames" => new FramesView(_visual, _animCommands),
         "Panel_Boxes" => new FrameEditView(_visual, _animCommands),
+        "Panel_Blend" => new BlendView(_visual, _animCommands),
         "Panel_Items" => _def.Value.Items,
         "Panel_FormFields" => _def.Value.Fields,
         "Panel_Appearance" => _def.Value.Appearance,
@@ -492,6 +494,7 @@ public partial class MainWindow : Window
 
     private RecordingOptions RecordTo(RecordingMode mode)
     {
+        mode = _match.Usable(mode);
         var (library, limit) = (_storage.Recordings, _settings.RecordingLimitMb * 1_000_000L);
         return new(() => library.NextPath(limit), mode != RecordingMode.Values) { Whole = mode == RecordingMode.Whole };
     }
@@ -502,20 +505,21 @@ public partial class MainWindow : Window
         if (RecordDialog.Raise() || !_match.CanReadValues) return;
         var (on, idle, fromGame) = (_match.RecordingOn, _match.State == MatchState.Idle, _match.HasFocus);
         var isHeld = _match.Hold();
-        RecordingMode? mode = on ? RecordingMode.None : _settings.RecordWith;
+        var usual = _match.Usable(_settings.RecordWith);
+        RecordingMode? mode = on ? RecordingMode.None : usual;
         // 次の起動で記録するのを取り消すだけなら、たずねない。
         if (_settings.AskRecording && !(on && idle)) mode = RecordDialog.Ask(_match, mode.Value, isHeld == true, fromGame, this);
         if (mode == RecordingMode.None) _match.StopRecording();
         else if (mode is { } chosen)
         {
             _match.StartRecording(RecordTo(chosen));
-            if (_settings.Recording != RecordingMode.None && _settings.Recording != chosen)
+            if (_settings.Recording != RecordingMode.None && chosen != usual)
             {
                 _settings.Recording = chosen;
                 SaveSettings();
                 UseEngine();
             }
-            else if (_settings.Recording == RecordingMode.None && _settings.RecordBy != chosen)
+            else if (_settings.Recording == RecordingMode.None && _settings.RecordBy != chosen && (_match.CanRebuild || chosen != usual))
             {
                 _settings.RecordBy = chosen;
                 SaveSettings();
@@ -626,15 +630,21 @@ public partial class MainWindow : Window
     /// <summary>MUGENの起動で始める方式。</summary>
     private RecordingMode _recordingMode;
 
+    /// <summary>選んでいるMUGENの版の名前。値の位置がわからない版なら null。</summary>
+    private string? _engineName;
+
     private void UseEngine()
     {
         var install = Install;
-        var canRead = false;
-        try { canRead = install is not null && MugenSession.IsSupported(install.ExePath); }
+        _engineName = null;
+        try { _engineName = install is null ? null : MugenSession.SupportedName(install.ExePath); }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
+        Words.Use(install is null ? EngineKind.WinMugen : Words.KindOf(install.ExePath));
         _match.FindErrors = _settings.FindErrors;
         _storage.PruneLists();
         _code.DataFolder = install is null ? null : Path.Combine(install.Folder, "data");
+        var canRead = _engineName is not null;
+        _match.CanRebuild = install is null || MugenSession.IsComplete(_engineName);
         var mode = _settings.AutoRecord ? _settings.Recording : RecordingMode.None;
         var recording = mode == RecordingMode.None ? null : RecordTo(mode);
         // 選び直した時だけ切り替える。設定の窓を閉じたり、自動の開始をやめたりしただけで、している記録は終えない。
@@ -687,7 +697,7 @@ public partial class MainWindow : Window
         FrameStatus.Text = _match.Snapshot is { } g
             ? Loc.Current.Format("Status_Frame", g.GameTime, g.Entities.FirstOrDefault(e => e.Side == 1 && !e.IsHelper)?.StateNo) : "";
         EngineStatus.Text = Install is { } install
-            ? Loc.Current.Format("Status_Engine", _match.CanReadValues ? MugenSession.SupportedName : Path.GetFileName(install.ExePath)) : Loc.Current["Status_NoEngine"];
+            ? Loc.Current.Format("Status_Engine", _engineName ?? Path.GetFileName(install.ExePath)) : Loc.Current["Status_NoEngine"];
     }
 
     private void OpenSettings()
@@ -773,7 +783,7 @@ public partial class MainWindow : Window
     private bool IsSpriteEdit => IsOn("spr") || _spriteList.HasFocus;
 
     /// <summary>パレットの画面で変えているもの。ACTがなければ、SFFの中の色。</summary>
-    private IHistoried? PaletteTarget => _palettes.Act ?? (_visual.Slot is null ? _visual.Sprites : (IHistoried?)null);
+    private IHistoried? PaletteTarget => _palettes.Act?.Inside ?? _palettes.Act ?? (IHistoried?)(_visual.Slot is null ? _visual.Sprites : (IHistoried?)null);
 
     private void Undo()
     {

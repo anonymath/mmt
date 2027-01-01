@@ -45,7 +45,7 @@ public partial class ErrorPlaceView : UserControl
         AddFact("Err_Header", site?.Header);
         AddFact("Err_Actor", entry.Actor);
         var borrowed = entry.Capture.Site is { IsBorrowed: true };
-        Note.Text = !entry.IsCertain && site is not null ? Loc.Current[found.Capture.GameTime is null ? "Err_CandidateLoading" : "Err_CandidateNote"] : borrowed ? Loc.Current["Err_Borrowed"] : "";
+        Note.Text = !entry.IsCertain && site is not null ? Loc.Current[entry.IsWarning ? "Err_CandidateWarning" : found.Capture.GameTime is null ? "Err_CandidateLoading" : "Err_CandidateNote"] : borrowed ? Loc.Current["Err_Borrowed"] : "";
         Note.Visibility = Note.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
         WhyText.Text = ErrorEntry.Why(found.Reason);
         FixText.Text = ErrorEntry.Fix(found.Reason);

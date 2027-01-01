@@ -1,3 +1,4 @@
+using static Workbench.Debug.Mugen11View;
 using static Workbench.Debug.WinMugenLayout;
 
 namespace Workbench.Debug;
@@ -9,6 +10,14 @@ namespace Workbench.Debug;
 internal sealed class EntityDetail(MemoryView memory, Block raw, Block game, Block? anim, Block? tail, int? power, int? powerMax, int? rootId, int? p2Id, int[] targetHitIds)
 {
     public Block Raw => raw;
+
+    /// <summary>エンジンが自分で答えたトリガーの値。IKEMENだけ。</summary>
+    public List<(string Name, string Value)>? Reported => _reported ??= memory.IsScripted ? IkemenView.Reported(memory, raw) : null;
+    private List<(string, string)>? _reported;
+
+    /// <summary>map変数。IKEMENだけ。</summary>
+    public List<(string Name, string Value)> Maps => _maps ??= memory.IsScripted ? IkemenView.Maps(memory, raw) : [];
+    private List<(string, string)>? _maps;
     public int? Power => power;
     public int? PowerMax => powerMax;
     public int? RootId => rootId;
@@ -84,6 +93,8 @@ internal sealed class EntityDetail(MemoryView memory, Block raw, Block game, Blo
 
     // ---- コマンド
 
+    public bool IsWide => memory.IsWide;
+
     public uint Character => raw.U32(Entity.Character);
 
     /// <summary>コマンドの名前と、今入力が成り立っているか。cmdに書かれた順。名前がわからなければ番号。</summary>
@@ -119,12 +130,22 @@ internal sealed class EntityDetail(MemoryView memory, Block raw, Block game, Blo
     public float WorldX => raw.F32(Entity.PosX);
     private int Facing => raw.I32(Entity.Facing);
 
-    public int DistX(EntityDetail to) => (int)((double)to.WorldX - WorldX) * Facing;
-    public float DistY(EntityDetail to) => to.Raw.F32(Entity.PosY) - raw.F32(Entity.PosY);
+    // 1.1b1 は小数のまま、自分の座標に直して返す。WinMUGENは整数。
+    private float WideX => raw.F32(Wide.X);
+    private float Scale => raw.F32(Wide.Scale);
+    private float WideHalf(bool front) => Half(front) * raw.F32(Wide.OwnScale);
+
+    public float DistX(EntityDetail to) => memory.IsWide ? (to.WideX - WideX) * Facing / Scale : (int)((double)to.WorldX - WorldX) * Facing;
+    public float DistY(EntityDetail to) => memory.IsWide ? (to.Raw.F32(Wide.Y) - raw.F32(Wide.Y)) / Scale : to.Raw.F32(Entity.PosY) - raw.F32(Entity.PosY);
 
     /// <summary>自分の前の端から、相手の近い方の端まで。</summary>
-    public int BodyDistX(EntityDetail to)
+    public float BodyDistX(EntityDetail to)
     {
+        if (memory.IsWide)
+        {
+            var isAhead = (WideX - to.WideX) * to.Facing > 0;
+            return (to.WideX + (isAhead ? 1 : -1) * to.WideHalf(isAhead) * to.Facing - (WideX + WideHalf(true) * Facing)) * Facing / Scale;
+        }
         var from = (double)Half(true) * Facing + WorldX;
         // 相手が自分の方を向いていれば相手の前の端、背を向けていれば後ろの端。
         var ahead = (int)((double)WorldX - to.WorldX) * to.Facing > 0;
@@ -137,6 +158,14 @@ internal sealed class EntityDetail(MemoryView memory, Block raw, Block game, Blo
     /// <summary>向いている側 (front) か後ろ側の、画面の端までの距離。</summary>
     public int EdgeDist(bool front, bool body)
     {
+        if (memory.IsWide)
+        {
+            var edge = game.F32((Facing == 1) == front ? Game.EdgeRight : Game.EdgeLeft);
+            if (!body) return (int)((front ? 1 : -1) * Facing * (edge - WideX) / Scale);
+            var kind = raw.I32(Entity.StateType);
+            var half = (float)Math.Floor(raw.I32(front ? Entity.WidthFront : Entity.WidthBack) * raw.F32(Wide.OwnScale) + 0.5) + (kind == 3 ? 1 : 0) + (kind == 4 ? 2 : 0);
+            return (int)(((front ? 1 : -1) * Facing * ((int)edge - WideX) - half) / Scale);
+        }
         var scale = raw.F32(Entity.EdgeScale);
         double Edge(bool right) => (int)((right ? Entity.ScreenCenterX - game.I32(Game.EdgeRight) : game.I32(Game.EdgeLeft) - Entity.ScreenCenterX) / (double)scale
             + game.I32(Game.CameraWhole) + Entity.ScreenCenterX);
@@ -146,14 +175,19 @@ internal sealed class EntityDetail(MemoryView memory, Block raw, Block game, Blo
             : (int)(Facing * (WorldX - Facing * width - Edge(Facing != 1)));
     }
 
-    public float ScreenX => WorldX - game.F32(Game.CameraX);
-    public float ScreenY => raw.F32(Entity.PosY) - game.F32(Game.CameraY) + game.I32(Game.GroundY);
+    /// <summary>hitvel の値。1.1b1 のトリガーは、自分の座標に直さずに答える。</summary>
+    public float HitVel(int at) => raw.F32(at) * (memory.IsWide ? Scale : 1);
+
+    public float ScreenX => memory.IsWide ? raw.F32(Wide.ScreenX) : WorldX - game.F32(Game.CameraX);
+    public float ScreenY => memory.IsWide ? raw.F32(Wide.ScreenY) : raw.F32(Entity.PosY) - game.F32(Game.CameraY) + game.I32(Game.GroundY);
 
     /// <summary>この相手の攻撃が、ガードの構えをとらせる距離にあるか。</summary>
     public bool Threatens(EntityDetail other, IEnumerable<ProjectileSnapshot> projectiles)
     {
         var mine = projectiles.Where(p => p.RootId == raw.I32(Entity.PlayerId)).ToList();
-        bool Near(double distance, int limit) => distance >= 0 && distance < limit;
+        bool Near(double distance, double limit) => distance >= 0 && distance < limit;
+        if (memory.IsWide) return raw.I32(Entity.MoveType) == 1 && Near((other.WideX - WideX) * Facing, raw.I32(Entity.GuardDist) * raw.F32(Wide.OwnScale))
+            || mine.Any(p => p.Raw.I32(Projectile.HasHit) != 0 && Near((other.WideX - p.Raw.F32(Wide.ProjectileX)) * p.Raw.I32(Projectile.Facing), p.Raw.I32(Projectile.GuardDist) * raw.F32(Wide.OwnScale)));
         if (mine.Count == 0) return raw.I32(Entity.MoveType) == 1 && Near((int)((double)other.WorldX - WorldX) * Facing, raw.I32(Entity.GuardDist));
         return mine.Any(p => p.Raw.I32(Projectile.HasHit) != 0 && Near((int)((double)other.WorldX - p.Raw.F32(Projectile.X)) * p.Raw.I32(Projectile.Facing), p.Raw.I32(Projectile.GuardDist)));
     }
@@ -186,7 +220,8 @@ internal sealed class EntityDetail(MemoryView memory, Block raw, Block game, Blo
         }
     }
 
-    public string TeamMode => TeamCount > 1 ? "turns" : raw.I32(Entity.TeamIndex) is not (>= 0 and < 4 and var team) ? "?" : game.I32(Game.TeamMode + team * Game.TeamModeStride) switch { 0 => "single", 1 => "simul", 3 => "turns", var n => $"?{n}" };
+    // ヘルパーは、チーム戦でも single と答える (WinMUGEN、1.1b1とも実測)。
+    public string TeamMode => TeamCount > 1 ? "turns" : raw.I32(Entity.TeamIndex) < 0 ? "single" : raw.I32(Entity.TeamIndex) is not (>= 0 and < 4 and var team) ? "?" : game.I32(Game.TeamMode + team * Game.TeamModeStride) switch { 0 => "single", 1 => "simul", 3 => "turns", var n => $"?{n}" };
     public bool IsHomeTeam => game.I32(Game.HomeTeam) is var home && Side == (home == 0 ? 1 : 3 - home);
     public int MatchNo => game.I32(Game.MatchNo);
     public int? TicksPerSecond => memory.Read(WinMugenLayout.TicksPerSecond, 4)?.I32(0);
@@ -196,6 +231,8 @@ internal sealed class EntityDetail(MemoryView memory, Block raw, Block game, Blo
     {
         ElementStarts();
         foreach (var self in (bool[])[false, true]) if (kept.Add(AnimTable(self))) AnimIndex(self);
+        _ = Reported;
+        _ = Maps;
         if (!kept.Add(Character)) return;
         _ = Author;
         CommandTable();

@@ -7,7 +7,8 @@
      (zipの中から直接起動したり、Program Files に置いたりすると動きません)
   2. MMT.exe を起動し、言語を選びます。
   3. 利用規約を読み、「確認しました」を押します。
-  4. 続いて出る画面で、お手持ちの Winmugen.exe を選びます。
+  4. 続いて出る画面で、お手持ちの Winmugen.exe、mugen.exe (1.1b1)、Ikemen_GO.exe の
+     どれかを選びます。
   使い方の説明は、メニューの「ヘルプ」→「取扱説明書」で開きます (manual\ja.html)。
 
 ■ 利用規約
@@ -26,7 +27,9 @@
 ■ 動作環境
   64ビット版の Windows。Windows 11 で確認しています。
   .NET のインストールは不要です (runtime フォルダーに入っています)。
-  MUGEN 本体は入っていません。WinMUGEN 2002.04.14 に対応しています。
+  MUGEN 本体は入っていません。WinMUGEN 2002.04.14、M.U.G.E.N 1.1b1、
+  IKEMEN GO (v1.0.0 で確認) に対応しています。1.1b1 と IKEMEN GO では使えない機能が
+  あります。取扱説明書の「本体ごとの違い」を読んでください。
 
 ■ データの置き場所
   設定、記録、バックアップは、すべて MMT.exe の横の data フォルダーに入ります。
@@ -41,6 +44,14 @@
   MMTを終了してから、新しいzipの中身を同じフォルダーに上書きします。
   data フォルダーはzipに入っていないので、設定はそのまま残ります。
 
+■ Ver0.8
+  ・M.U.G.E.N 1.1b1 と IKEMEN GO、SFF第2版、ZSSに対応しました。
+  ・アニメと音声のラベル、判定枠の右クリックメニュー、透過の欄を加えました。
+  ・使えない記録方式を選べないようにしました。
+  ・新しく作ったキャラがジャンプで固まる不具合を直しました。Ver0.5で作ったキャラは、
+    AIRの [Begin Action 40] の最後の行の時間 -1 を 3 にすると直ります。
+  ・再現式で記録している間、MUGENの動きが時々重くなるのを直しました。
+
 ■ Ver0.5
   ・最初の公開版です。
 
@@ -51,7 +62,8 @@
      (Do not run it from inside the zip or from Program Files.)
   2. Start MMT.exe and choose a language.
   3. Read the terms of use and press "I have read this".
-  4. In the next window, choose your Winmugen.exe.
+  4. In the next window, choose your Winmugen.exe, mugen.exe (1.1b1) or
+     Ikemen_GO.exe.
   To read the manual, choose Help > Manual in the app (manual\en.html).
 
 * Terms of use
@@ -71,7 +83,9 @@
 * Requirements
   64-bit Windows. Tested on Windows 11.
   .NET does not need to be installed; it is in the runtime folder.
-  M.U.G.E.N itself is not included. WinMUGEN 2002.04.14 is supported.
+  M.U.G.E.N itself is not included. WinMUGEN 2002.04.14, M.U.G.E.N 1.1b1 and
+  IKEMEN GO (tested with v1.0.0) are supported. Some features do not work with
+  1.1b1 and IKEMEN GO; see "Differences between engines" in the manual.
 
 * Where data is stored
   Settings, recordings and backups all go in the data folder next to MMT.exe.
@@ -85,6 +99,15 @@
   Close MMT, then extract the new zip over the same folder. The zip has no
   data folder, so your settings are kept.
 
+* Ver0.8
+  - Added support for M.U.G.E.N 1.1b1, IKEMEN GO, SFF v2 and ZSS.
+  - Added labels for animations and sounds, a right-click menu for collision
+    boxes, and a Transparency panel.
+  - Recording methods that do not work can no longer be chosen.
+  - Fixed new characters freezing when jumping. For a character made with Ver0.5,
+    change the time -1 in the last line of [Begin Action 40] in the AIR to 3.
+  - Fixed M.U.G.E.N slowing down at times during reconstruction recording.
+
 * Ver0.5
   - First public release.
 
@@ -95,7 +118,7 @@
      (请不要直接在zip中运行，也不要放在 Program Files 中)
   2. 启动 MMT.exe，按 Chinese (简体中文)。
   3. 阅读使用条款，按“我已阅读”。
-  4. 在接下来的窗口中，选择您自己的 Winmugen.exe。
+  4. 在接下来的窗口中，选择您自己的 Winmugen.exe、mugen.exe (1.1b1) 或 Ikemen_GO.exe。
   使用说明书可从菜单的“帮助”→“使用说明书”打开 (manual\zh-Hans.html)。
 
 ■ 使用条款
@@ -111,7 +134,9 @@
 ■ 所需环境
   64 位 Windows。在 Windows 11 上确认过。
   无需安装 .NET (已包含在 runtime 文件夹中)。
-  不包含 M.U.G.E.N 本体。支持 WinMUGEN 2002.04.14。
+  不包含 M.U.G.E.N 本体。支持 WinMUGEN 2002.04.14、M.U.G.E.N 1.1b1 和
+  IKEMEN GO (已在 v1.0.0 上确认)。1.1b1 和 IKEMEN GO 有部分功能不能使用，
+  请参阅说明书的“各本体的差异”。
 
 ■ 数据的保存位置
   设置、录制和备份全部保存在 MMT.exe 旁边的 data 文件夹中。
@@ -124,6 +149,14 @@
 ■ 更新到新版本
   关闭 MMT 后，把新zip的内容覆盖到同一文件夹。
   zip中没有 data 文件夹，因此设置会保留。
+
+■ Ver0.8
+  ・支持 M.U.G.E.N 1.1b1、IKEMEN GO、SFF 第 2 版和 ZSS。
+  ・新增动画和声音的标签、判定框的右键菜单、半透明面板。
+  ・不能再选择无法使用的录制方式。
+  ・修复了新建的角色在跳跃时卡住的问题。用 Ver0.5 制作的角色，把 AIR 中
+    [Begin Action 40] 最后一行的时间 -1 改为 3 即可修复。
+  ・修复了使用重现式录制时 M.U.G.E.N 有时变慢的问题。
 
 ■ Ver0.5
   ・首个公开版本。

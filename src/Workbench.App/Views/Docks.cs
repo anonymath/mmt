@@ -284,9 +284,10 @@ public sealed class Docks(Window owner, FrameworkElement area, Panel stored, App
     }
 
     /// <summary>ピンで固定したものを、押したウインドウより手前へ上げ直す。</summary>
-    public void RaisePinned() { foreach (var window in _floats.Where(f => f.IsPinned && !f.IsStored)) window.Raise(); }
+    public void RaisePinned() { foreach (var window in _floats.Where(f => f.IsPinned && !f.IsStored).ToList()) window.Raise(); }
 
-    public void Follow() { foreach (var window in _floats) window.Follow(); }
+    // 動かしている途中で、押された窓が一覧の最後へ移ることがある。
+    public void Follow() { foreach (var window in _floats.ToList()) window.Follow(); }
 
     private void Store(FloatWindow window)
     {

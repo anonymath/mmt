@@ -25,6 +25,7 @@ internal sealed class MatchRecorder : IDisposable
 
     private readonly RecordingWriter _writer;
     private readonly ScreenCapture? _capture;
+    private readonly SoundTrack? _sound;
     private readonly bool _scene;
     private FramePages? _lastFrame;
     private readonly HashSet<uint> _named = [];
@@ -40,13 +41,15 @@ internal sealed class MatchRecorder : IDisposable
     /// <summary>最後に残したフレーム。これより前の時間になったら、別の試合が始まっている。</summary>
     public int LastTime { get; private set; } = -1;
 
-    public MatchRecorder(string path, int pid, bool screen, bool scene, GameSnapshot? first)
+    public MatchRecorder(string path, int pid, bool screen, bool scene, GameSnapshot? first, string? engine = null)
     {
         Path = path;
         _writer = new RecordingWriter(path);
         _scene = scene;
         _capture = screen ? new ScreenCapture(pid) : null;
-        Info = new RecordingInfo(DateTime.Now, Side(first, 1), Side(first, 2), screen, HasScene: scene, IsRaw: screen);
+        // WinMUGENの音は、値と一緒に残る番号から鳴らせる。
+        if (engine is not null) _sound = new SoundTrack(pid, clip => _writer.Add(RecordKind.Sound, true, LastTime, () => clip));
+        Info = new RecordingInfo(DateTime.Now, Side(first, 1), Side(first, 2), screen, HasScene: scene, IsRaw: screen, Engine: engine);
         // 途中でこのツールが終わっても一覧に出せるよう、先に書いておく。
         Info.Save(path);
     }
@@ -71,6 +74,7 @@ internal sealed class MatchRecorder : IDisposable
             KeepNames(snapshot);
         }
         if (_capture is not null) AddScreen(time);
+        _sound?.AddFrame(_frames, start);
         (LastTime, _frames) = (time, _frames + 1);
         var ms = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
         _total += ms;
@@ -108,10 +112,11 @@ internal sealed class MatchRecorder : IDisposable
 
     private GameSnapshot? AddData(MemoryView memory, RecordKind kind, int time)
     {
-        var frame = new FramePages(memory) { CommandNames = memory.CommandNames };
-        var snapshot = new SnapshotReader(frame, keep: true).Read(); // 値を読むのに必要な場所がすべて写し取られる
+        var frame = new FramePages(memory.Raw, before: _lastFrame) { CommandNames = memory.CommandNames };
+        var view = memory.Over(frame);
+        var snapshot = new SnapshotReader(view, keep: true).Read(); // 値を読むのに必要な場所がすべて写し取られる
         // 音と絵のための場所がおかしくても、値の記録は続ける。
-        try { new SoundReader(frame).Read(); if (_scene) new SceneReader(frame).Draw(); }
+        try { new SoundReader(view).Read(); if (_scene) new SceneReader(view).Draw(); }
         catch (Exception e) when (e is ArgumentException or IndexOutOfRangeException or OverflowException) { }
         frame.Close();
         var previous = _frames % KeyInterval == 0 ? null : _lastFrame;
@@ -142,7 +147,11 @@ internal sealed class MatchRecorder : IDisposable
         if (_closed) return;
         _closed = true;
         StopCapture();
-        try { _writer.Dispose(); }
+        try
+        {
+            try { _sound?.Dispose(); }
+            finally { _writer.Dispose(); }
+        }
         finally { (Info with { Frames = _frames, Kept = RecordingInfo.Load(Path)?.Kept ?? false }).Save(Path); }
     }
 }

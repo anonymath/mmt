@@ -22,7 +22,7 @@ public static class PaletteEdits
     {
         var rgb = (byte[])from.Rgb.Clone();
         foreach (var (i, c) in changes) (rgb[i * 3], rgb[i * 3 + 1], rgb[i * 3 + 2]) = c;
-        return new(rgb);
+        return from.Changed(rgb);
     }
 
     public static SpritePalette Adjust(SpritePalette from, IReadOnlyCollection<int> chosen, ColorShift shift)

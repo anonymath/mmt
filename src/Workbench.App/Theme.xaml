@@ -28,7 +28,9 @@
     <Style TargetType="Separator">
         <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Separator"><Border Height="1" Background="{StaticResource Line}" /></ControlTemplate></Setter.Value></Setter>
     </Style>
+    <!-- 吹き出しの中身はどれも文字。長い説明が画面からはみ出さないよう折り返す。 -->
     <Style TargetType="ToolTip">
+        <Setter Property="MaxWidth" Value="560" /><Setter Property="ContentTemplate"><Setter.Value><DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap" /></DataTemplate></Setter.Value></Setter>
         <Setter Property="Background" Value="{StaticResource Raise}" /><Setter Property="Foreground" Value="{StaticResource Fore}" /><Setter Property="BorderBrush" Value="{StaticResource Line}" />
     </Style>
 
@@ -243,6 +245,7 @@
             <Border x:Name="B" Background="Transparent" Padding="8,3"><ContentPresenter /></Border>
             <ControlTemplate.Triggers>
                 <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="B" Property="Background" Value="{StaticResource Selected}" /></Trigger>
+                <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".45" /></Trigger>
             </ControlTemplate.Triggers>
         </ControlTemplate></Setter.Value></Setter>
     </Style>

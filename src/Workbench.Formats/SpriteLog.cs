@@ -6,7 +6,7 @@ namespace Workbench.Formats;
 /// </summary>
 public sealed class SpriteLog
 {
-    private const int New = -1, None = -2;
+    private const int New = -1, None = -2, NewPlaced = -3;
     private readonly Dictionary<object, int> _ids = new(ReferenceEqualityComparer.Instance);
     private readonly List<object> _made = [];
 
@@ -66,8 +66,27 @@ public sealed class SpriteLog
         Add(sprite);
     }
 
-    private void Write(BinaryWriter to, SpriteImage image) { if (IsNew(to, image)) { WriteBytes(to, image.Pcx.Span); Add(image); } }
-    private void Write(BinaryWriter to, SpritePalette palette) { if (IsNew(to, palette)) { to.Write(palette.Rgb); Add(palette); } }
+    private void Write(BinaryWriter to, SpriteImage image) { if (IsNew(to, image)) { WriteBytes(to, image.Stored.Span); Add(image); } }
+    private void Write(BinaryWriter to, SpritePalette palette)
+    {
+        if (palette.Place is not { } place || _ids.ContainsKey(palette)) { if (IsNew(to, palette)) { to.Write(palette.Rgb); Add(palette); } return; }
+        to.Write(NewPlaced);
+        // 色を書き換えた前と後は、同じ番号の実体を指す。
+        if (IsNew(to, place)) { foreach (var value in new[] { place.Group, place.Number, place.Count }) to.Write(value); Add(place); }
+        to.Write(palette.Alpha is not null);
+        if (palette.Alpha is { } alpha) to.Write(alpha);
+        to.Write(palette.Rgb);
+        Add(palette);
+    }
+
+    /// <summary>SFF第2版の色の表。</summary>
+    public void WriteTable(BinaryWriter to, IReadOnlyList<SpritePalette> table)
+    {
+        to.Write(table.Count);
+        foreach (var palette in table) Write(to, palette);
+    }
+
+    public List<SpritePalette> ReadTable(BinaryReader from) => from.ReadInt32() is >= 0 and <= ushort.MaxValue and var n ? [.. Enumerable.Range(0, n).Select(_ => ReadPalette(from))] : throw new InvalidDataException();
 
     public Sprite Read(BinaryReader from)
     {
@@ -89,5 +108,15 @@ public sealed class SpriteLog
     }
 
     private SpriteImage ReadImage(BinaryReader from) => IsNew(from, out var known) ? Add(new SpriteImage(ReadBytes(from))) : (SpriteImage)known;
-    private SpritePalette ReadPalette(BinaryReader from) => IsNew(from, out var known) ? Add(new SpritePalette(from.ReadBytes(SpritePalette.Size) is { Length: SpritePalette.Size } rgb ? rgb : throw new InvalidDataException())) : (SpritePalette)known;
+    private SpritePalette ReadPalette(BinaryReader from)
+    {
+        static byte[] Bytes(BinaryReader from, int length) => from.ReadBytes(length) is var bytes && bytes.Length == length ? bytes : throw new InvalidDataException();
+        var id = from.ReadInt32();
+        if (id >= 0) return id < _made.Count ? (SpritePalette)_made[id] : throw new InvalidDataException();
+        if (id == New) return Add(new SpritePalette(Bytes(from, SpritePalette.Size)));
+        if (id != NewPlaced) throw new InvalidDataException();
+        var place = IsNew(from, out var known) ? Add(new PalettePlace(from.ReadInt32(), from.ReadInt32(), from.ReadInt32())) : (PalettePlace)known;
+        var alpha = from.ReadBoolean() ? Bytes(from, 256) : null;
+        return Add(new SpritePalette(Bytes(from, SpritePalette.Size), place, alpha));
+    }
 }

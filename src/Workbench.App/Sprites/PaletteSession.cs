@@ -36,7 +36,7 @@ public sealed class PaletteSession
     /// <summary>変える相手のACT。null ならSFFの中の色。自分の色を持つ絵はACTの色にならないので、編集中の絵がそうなら、SFFの色を変える。</summary>
     public ActDocument? Act => _visual.Slot?.Act is { } act && (!_followsSprite || Sample is not { } s || _visual.Sprites!.ShowsAct(s)) ? act : null;
     /// <summary>読めないACTを選んでいる時は、知らずにSFFの色を変えないようにする。</summary>
-    public bool CanEdit => Act is not null || Sample is not null && (_followsSprite || _visual.Slot is null);
+    public bool CanEdit => Act is not null || Sample is { Image.IsTrueColor: false } && (_followsSprite || _visual.Slot is null);
     /// <summary>色を変えると、見た目が変わる絵の数。</summary>
     public int SharedCount => _visual.Sprites is not { } sprites ? 0 : Act is not null ? sprites.ReplacedCount : Sample is { } s ? sprites.Items.Count(x => ReferenceEquals(x.Palette, s.Palette)) : 0;
     /// <summary>見せる色。ACTがなければ、見本の絵の色。</summary>
@@ -122,7 +122,7 @@ public sealed class PaletteSession
             if (Act is { } act) { act.Apply(change(act.Colors), step); return; }
             var (sprites, old) = (_visual.Sprites!, Sample!.Palette);
             var next = change(old);
-            if (!next.IsSame(old)) sprites.Apply(sprites.Items.Select(s => ReferenceEquals(s.Palette, old) ? s with { Palette = next } : s), step: step, what: new("His_Colors", PaletteEdits.Differences(old, next)));
+            if (!next.IsSame(old)) sprites.Recolor(new Dictionary<SpritePalette, SpritePalette> { [old] = old.Changed(next.Rgb) }, step: step, what: new("His_Colors", PaletteEdits.Differences(old, next)));
         });
     }
 
@@ -180,7 +180,12 @@ public sealed class PaletteSession
     private (IReadOnlySet<SpritePalette> Colors, List<ActDocument> Acts, List<Sprite> Sprites)? Scope()
     {
         if (!CanEdit || _visual.Sprites is not { } sprites) return null;
-        var isReplaced = Act is not null || sprites.IsReplaced(Sample!);
+        var isReplaced = Act is not null || sprites.IsReplaced(Sample!) || Sample!.Palette.Place is { IsPlayer: true };
+        if (isReplaced && sprites.Palettes is { } table)
+        {
+            var players = table.Where(p => p.Place!.IsPlayer).ToHashSet();
+            return (players, [], [.. sprites.Items.Where(s => players.Contains(s.Palette))]);
+        }
         var colors = isReplaced ? sprites.Replaced : new HashSet<SpritePalette> { Sample!.Palette };
         return (colors, isReplaced ? [.. _visual.Character!.Palettes.Select(p => p.Act).OfType<ActDocument>().Distinct()] : [], [.. sprites.Items.Where(s => colors.Contains(s.Palette))]);
     }
@@ -201,7 +206,7 @@ public sealed class PaletteSession
         Keep(() => Turns.Together(_visual.Editable, () =>
         {
             foreach (var act in scope.Acts) act.Apply(change(act.Colors), what: new(what));
-            _visual.Sprites!.Apply(_visual.Sprites.Items.Select(s => !made.TryGetValue(s.Palette, out var colors) || image(s) is var drawn && ReferenceEquals(colors, s.Palette) && ReferenceEquals(drawn, s.Image) ? s : s with { Palette = colors, Image = image(s) }), what: new(what));
+            _visual.Sprites!.Recolor(made, image, what: new(what));
         }));
     }
 
@@ -275,10 +280,21 @@ public sealed class PaletteSession
     /// <summary>空いている番号。</summary>
     private List<int> Free() => _visual.Character is { } c ? [.. Enumerable.Range(1, 12).Where(i => !c.Palettes.Exists(p => p.Number == i))] : [];
 
+    /// <summary>SFF第2版は pal1〜pal12 の色を中に持ち、MUGEN 1.1 はDEFのACTを使わない。</summary>
+    private SpriteDocument? Inside => _visual.Sprites is { Palettes: not null } sprites ? sprites : null;
+
+    private void AddInside(SpriteDocument sprites, SpritePalette colors)
+    {
+        if (Free() is not [var number, ..]) { VisualContext.Say("Pal_Full"); return; }
+        sprites.SetPlayers([(number, colors)], new("His_Added", 1, $"pal{number}"));
+        _visual.UseAct($"pal{number}");
+    }
+
     /// <summary>今の色を写した、新しいACTを作る。</summary>
     public void Duplicate(FrameworkElement owner)
     {
         if (_visual.Character is not { } character || Colors is not { } colors) return;
+        if (Inside is { } sprites) { AddInside(sprites, colors); return; }
         Register(character, colors, _visual.Slot?.File ?? Path.GetFileNameWithoutExtension(_visual.Sprites?.Path ?? character.DefPath) + ".act", owner);
     }
 
@@ -291,6 +307,7 @@ public sealed class PaletteSession
         var folder = Path.GetDirectoryName(character.DefPath)!;
         var dialog = new OpenFileDialog { Filter = "ACT|*.act", InitialDirectory = folder };
         if (dialog.ShowDialog() != true) return;
+        if (Inside is { } sprites) { if (Read(dialog.FileName) is { } read) AddInside(sprites, read); return; }
         var inside = Path.GetRelativePath(folder, dialog.FileName);
         if (Path.IsPathRooted(inside) || inside.StartsWith(".."))
         {
@@ -336,7 +353,8 @@ public sealed class PaletteSession
     /// <summary>DEFから外すだけで、ファイルは残す。</summary>
     public void Remove()
     {
-        if (_visual.Character is { } character && _visual.Slot is { } slot) _visual.Code.SetPalettes(character, [(slot.Number, null)]);
+        if (Inside is { } sprites) { if (_visual.Slot is { Number: > 1 and var number }) sprites.SetPlayers([(number, null)], new("His_Removed", 1, $"pal{number}")); }
+        else if (_visual.Character is { } character && _visual.Slot is { } slot) _visual.Code.SetPalettes(character, [(slot.Number, null)]);
     }
 
     /// <summary>隣の番号と入れ替える。隣が空いていれば、そこへ移る。</summary>
@@ -344,6 +362,14 @@ public sealed class PaletteSession
     {
         if (_visual.Character is not { } character || _visual.Slot is not { } slot || slot.Number + by is < 1 or > 12) return;
         var to = slot.Number + by;
+        if (Inside is { } sprites)
+        {
+            // 元の色の1番は、なくせない。
+            if (slot.Act is not { } act || sprites.Player(to) is var other && other is null && slot.Number == 1) return;
+            sprites.SetPlayers([(to, act.Colors), (slot.Number, other)], new("His_Changed", 1, $"pal{to}"));
+            _visual.UseAct($"pal{to}");
+            return;
+        }
         if (_visual.Code.SetPalettes(character, [(to, slot.File), (slot.Number, character.Palettes.Find(p => p.Number == to)?.File)])) _visual.UseAct($"pal{to}");
     }
 
@@ -372,7 +398,7 @@ public sealed class PaletteSession
     public void Export()
     {
         if (Colors is not { } colors || _visual.Character is not { } character) return;
-        var dialog = new SaveFileDialog { Filter = "ACT|*.act", FileName = Act?.Name ?? character.Title + ".act" };
+        var dialog = new SaveFileDialog { Filter = "ACT|*.act", FileName = Act is { Inside: null } file ? file.Name : character.Title + ".act" };
         if (dialog.ShowDialog() != true) return;
         // 開いているACTに重ねて書くと、編集中のものと食い違う。
         if (character.Acts.Exists(a => CodeWorkspace.Same(a.Path, Path.GetFullPath(dialog.FileName)))) { VisualContext.Say("Pal_IsOpen", Path.GetFileName(dialog.FileName)); return; }

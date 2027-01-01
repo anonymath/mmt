@@ -33,6 +33,27 @@ internal static class SpriteProbe
         return count.Keys.Any(k => k.StartsWith("BAD")) ? 1 : 0;
     }
 
+    /// <summary>点と色を、ほかの道具の結果と比べられる形で書き出す (m0/tools/verify_sff2.py)。</summary>
+    /// <param name="changed">一部を消して、1枚おきに詰め直したSFFを書く場所。</param>
+    public static int Dump(string path, string to, string? changed)
+    {
+        var file = SpriteFile.Read(File.ReadAllBytes(path));
+        using var all = new BinaryWriter(File.Create(to));
+        foreach (var s in file.Sprites)
+        {
+            foreach (var value in new[] { s.Group, s.Number, s.AxisX, s.AxisY, s.Image.Width, s.Image.Height, s.Image.IsTrueColor ? 1 : 0, s.IsCopy ? 1 : 0 }) all.Write(value);
+            all.Write(s.Palette.Rgb);
+            all.Write(s.Image.Pixels());
+        }
+        if (changed is null) return 0;
+        var made = new Dictionary<SpriteImage, SpriteImage>();
+        var next = file.Sprites.Where((_, i) => i % 7 != 3).Select((s, i) => s.Image.IsBroken ? s : made.TryGetValue(s.Image, out var known) ? s with { Image = known }
+            : s with { Image = made[s.Image] = i % 2 == 0 ? s.Image : SpriteImage.Create(s.Image.Pixels(), s.Image.Width, s.Image.Height) });
+        using var written = File.Create(changed);
+        file.Write(written, file.Arrange(next, (file.Sprites as SpriteList)?.Palettes));
+        return 0;
+    }
+
     private static void Sff(string path, Action<string, string, int> note)
     {
         var bytes = File.ReadAllBytes(path);
@@ -42,7 +63,7 @@ internal static class SpriteProbe
         for (var i = 0; i < file.Sprites.Count; i += Math.Max(1, file.Sprites.Count / 25))
         {
             var s = file.Sprites.First(x => (x.Group, x.Number) == (file.Sprites[i].Group, file.Sprites[i].Number));
-            var one = SpriteFile.ReadOne(path, (-9, -9), (s.Group, s.Number));
+            var one = SpriteFile.ReadOne(path, 1, (-9, -9), (s.Group, s.Number));
             note(one is not null && one.Palette.IsSame(s.Palette) && one.Image.Pixels().AsSpan().SequenceEqual(s.Image.Pixels()) ? "read one" : "BAD read one", path, 1);
         }
         using var same = new MemoryStream(bytes.Length);
@@ -50,13 +71,14 @@ internal static class SpriteProbe
         var written = same.GetBuffer().AsSpan(0, (int)same.Length);
         note(written.SequenceEqual(bytes) ? "sff same bytes" : "sff other bytes", path, 1);
         Compare(file.Sprites, SpriteFile.Read(written.ToArray()).Sprites, path, note);
-        var arranged = SpriteFile.Arrange(file.Sprites);
+        IReadOnlyList<Sprite> Arrange(IEnumerable<Sprite> sprites) => file.Arrange(sprites, (file.Sprites as SpriteList)?.Palettes);
+        var arranged = Arrange(file.Sprites);
         if (!arranged.SequenceEqual(file.Sprites)) note("BAD arrange changed", path, 1);
         if (file.Sprites.Count is > 3 and < 20000)
         {
             // 並べ替えと削除をして書き、読み直した時に色と点が変わらないか。
             var random = new Random(file.Sprites.Count);
-            var mixed = SpriteFile.Arrange(file.Sprites.Where(_ => random.Next(8) > 0).OrderBy(s => s.Group).ThenBy(s => s.Number));
+            var mixed = Arrange(file.Sprites.Where(_ => random.Next(8) > 0).OrderBy(s => s.Group).ThenBy(s => s.Number));
             using var stream = new MemoryStream(bytes.Length);
             file.Write(stream, mixed);
             Compare(mixed, SpriteFile.Read(stream.ToArray()).Sprites, path, note);

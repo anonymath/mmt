@@ -454,11 +454,12 @@ public partial class CodeView : UserControl
         var last = document.GetLineByOffset(end);
         var until = last.LineNumber > first && last.Offset == end ? last.LineNumber - 1 : last.LineNumber;
         var lines = Enumerable.Range(first, until - first + 1).Select(document.GetLineByNumber).Where(l => document.GetText(l).Trim().Length > 0).ToList();
-        var remove = lines.TrueForAll(l => document.GetText(l).StartsWith(';'));
+        var mark = ScriptFile.Is(_file.Path) ? "#" : ";";
+        var remove = lines.TrueForAll(l => document.GetText(l).StartsWith(mark));
         using (document.RunUpdate())
             foreach (var line in Enumerable.Reverse(lines))
                 if (remove) document.Remove(line.Offset, 1);
-                else document.Insert(line.Offset, ";");
+                else document.Insert(line.Offset, mark);
     }
 
     private ContextMenu CreateMenu()
@@ -481,11 +482,14 @@ public partial class CodeView : UserControl
         if (_file is null) return;
         var line = CharacterFiles.Code(Editor.Document.GetText(Editor.Document.GetLineByNumber(Caret.Line)));
         if (AirBlock.Parse(line) is { } element) { _area.ShowSprite?.Invoke(element.Group, element.Number); return; }
+        if (ScriptFile.Is(_file.Path) && ScriptAnim().Match(line) is { Success: true } s && int.TryParse(s.Groups[1].Value, out var written)) { _area.ShowAnim?.Invoke(written); return; }
         if (AnimForm().Match(line) is { Success: true } m && int.TryParse(m.Groups[1].Value, out var number)) { _area.ShowAnim?.Invoke(number); return; }
         // ChangeAnim の value。
         if (ValueForm().Match(line) is { Success: true } v && int.TryParse(v.Groups[1].Value, out number) && IsAnimController()) { _area.ShowAnim?.Invoke(number); return; }
         App.ShowProblem(new Message("Code_NoPicture"));
     }
+
+    [System.Text.RegularExpressions.GeneratedRegex(@"(?:\banim|changeanim2?\s*\{\s*value)\s*:\s*[FfSs]?(\d+)", System.Text.RegularExpressions.RegexOptions.IgnoreCase)] private static partial System.Text.RegularExpressions.Regex ScriptAnim();
 
     private bool IsAnimController()
     {
@@ -541,14 +545,18 @@ public partial class CodeView : UserControl
     {
         if (_file is null) return;
         if (_file.IsReadOnly) { App.ShowProblem(new Message("Code_Shared")); return; }
+        if (ScriptFile.Is(_file.Path)) text = ScriptFile.FromCns(text);
         Follow.IsChecked = false;
         var document = _file.Document;
         var isState = text.TrimStart().StartsWith("[statedef", StringComparison.OrdinalIgnoreCase);
+        // ZSSは、コントローラーや条件の途中に入れると壊れる。カーソルを含むいちばん外側のものの後ろに入れる。
+        if (ScriptFile.Is(_file.Path) && !isState && ScriptEnd() is { } after) Editor.TextArea.Caret.Line = after;
         // 今の行から次の見出しまでで、最後に中身のある行。
         var last = Editor.TextArea.Caret.Line;
         for (var n = last; n <= document.LineCount; n++)
         {
-            var line = CharacterFiles.Code(document.GetText(document.GetLineByNumber(n))).Trim();
+            var line = CharacterFiles.Code(document.GetText(document.GetLineByNumber(n)), _file.Path).Trim();
+            if (ScriptFile.Is(_file.Path) && !isState && n > last) break;
             if (n > Editor.TextArea.Caret.Line && line.StartsWith(isState ? "[statedef" : "[", StringComparison.OrdinalIgnoreCase)) break;
             if (line.Length > 0) last = n;
         }
@@ -560,6 +568,13 @@ public partial class CodeView : UserControl
         var lead = at.Length == 0 && last == 1 ? "" : newline + newline;
         document.Insert(at.EndOffset, lead + body + gap);
         MoveTo(last + (lead.Length > 0 ? 2 : 0), focus: true);
+    }
+
+    /// <summary>カーソルを含む、いちばん外側の文の最後の行。</summary>
+    private int? ScriptEnd()
+    {
+        var line = Editor.TextArea.Caret.Line;
+        return new ScriptFile(CharacterFiles.Split(_file!.Document.Text)).Blocks.Find(b => b.Line <= line && line <= b.LastLine)?.LastLine;
     }
 
     /// <summary>まだ使っていないステートの番号。今のステートから後ろを探す。</summary>

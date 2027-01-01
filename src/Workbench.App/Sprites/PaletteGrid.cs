@@ -157,7 +157,7 @@ public sealed class SpritePaletteView : DockPanel
         _isShowing = false;
         var isReplaced = _session.Sample is { } s && visual.Sprites!.ShowsAct(s);
         _target.IsEnabled = isReplaced && slots.Count > 0;
-        _note.Text = _session.Sample is null ? "" : Loc.Current.Format("Pal_SharedCount", _session.SharedCount) + (act is null && slots.Count > 0 ? "\n" + Loc.Current[isReplaced ? "Pal_InMatch" : "Pal_FixedSprite"] : "");
+        _note.Text = _session.Sample is null ? "" : _session.Sample.Image.IsTrueColor ? Loc.Current["Spr_TrueColor"] : Loc.Current.Format("Pal_SharedCount", _session.SharedCount) + (act is null && slots.Count > 0 ? "\n" + Loc.Current[isReplaced ? "Pal_InMatch" : "Pal_FixedSprite"] : "");
     }
 }
 

@@ -16,7 +16,7 @@ public static partial class NewCharacter
         12|Crouch to stand|C|10,0,4
         20|Walking forwards|A|20,0,7 20,1,7 20,2,7 20,3,7
         21|Walking backwards|A|20,3,7 20,2,7 20,1,7 20,0,7
-        40|Jump start|A|10,0,-1
+        40|Jump start|A|10,0,3
         41|Jump up|J|41,0,-1
         42|Jump forwards|J|41,0,-1
         43|Jump backwards|J|41,0,-1

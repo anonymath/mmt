@@ -46,6 +46,7 @@
   <data name="Panel_Anim" xml:space="preserve"><value>Animation</value></data>
   <data name="Panel_Frames" xml:space="preserve"><value>Frames</value></data>
   <data name="Panel_Boxes" xml:space="preserve"><value>Frame &amp; boxes</value></data>
+  <data name="Panel_Blend" xml:space="preserve"><value>Transparency</value></data>
   <data name="Panel_States" xml:space="preserve"><value>States</value></data>
   <data name="Panel_Code" xml:space="preserve"><value>Code</value></data>
   <data name="Panel_Controllers" xml:space="preserve"><value>Controllers</value></data>
@@ -75,6 +76,9 @@
   <data name="Settings_EngineSupported" xml:space="preserve"><value>Supported</value></data>
   <data name="Settings_EngineUnknown" xml:space="preserve"><value>Launch and view only</value></data>
   <data name="Settings_EngineUnknownNote" xml:space="preserve"><value>This version is unknown, so values cannot be shown.</value></data>
+  <data name="Settings_EnginePartial" xml:space="preserve"><value>Debugging supported</value></data>
+  <data name="Settings_EngineIkemenNote" xml:space="preserve"><value>Values, controls, recording, and error locations work. Reconstruction recording cannot be chosen. While a match runs, a small file named external/mods/mmt_link.lua is placed in the IKEMEN folder and removed afterwards.</value></data>
+  <data name="Settings_EnginePartialNote" xml:space="preserve"><value>Values, controls, recording and locating errors work. Reconstruction recording cannot be chosen.</value></data>
   <data name="Settings_EngineMissing" xml:space="preserve"><value>Not found</value></data>
   <data name="Settings_EngineFilter" xml:space="preserve"><value>Programs</value></data>
   <data name="Settings_Recording" xml:space="preserve"><value>Match recording</value></data>
@@ -208,6 +212,7 @@
   <data name="Err_PreciseNote" xml:space="preserve"><value>Records the location of every controller as it runs. Slower, but if it crashes again the exact line can usually be found.</value></data>
   <data name="Err_Copy" xml:space="preserve"><value>Copy details</value></data>
   <data name="Err_CopyFailed" xml:space="preserve"><value>Could not copy: {0}</value></data>
+  <data name="Err_CandidateWarning" xml:space="preserve"><value>IKEMEN does not say which line the warning came from. These are the lines that contain the number or target named in the message.</value></data>
   <data name="Err_CandidateNote" xml:space="preserve"><value>The traces left by the crash are damaged, so the line cannot be pinned down. These candidates come from risky code and the last states.</value></data>
   <data name="Err_CandidateLoading" xml:space="preserve"><value>The location cannot be narrowed to one, for example because several headings are identical. The most likely candidates come first.</value></data>
   <data name="Err_Borrowed" xml:space="preserve"><value>The player was running the opponent's state. The cause is in the file of the character that owns the state.</value></data>
@@ -284,6 +289,10 @@
   <data name="Fix_fmt.wide" xml:space="preserve"><value>Use a smaller width.</value></data>
   <data name="Why_fmt.close" xml:space="preserve"><value>The text is not closed properly with a quotation mark.</value></data>
   <data name="Fix_fmt.close" xml:space="preserve"><value>Put the text in quotes, with no \\ directly before the closing quote.</value></data>
+  <data name="Why_fmt.bad" xml:space="preserve"><value>{0} cannot be used in 1.1. The character will not load.</value></data>
+  <data name="Fix_fmt.bad" xml:space="preserve"><value>Use %d, %i, %f, %e or %g. Strings cannot be passed through params, so write them in text. Write %% for a literal %.</value></data>
+  <data name="Why_fmt.many" xml:space="preserve"><value>text has {0} % specifiers. 1.1 allows at most {1}; with more, the character will not load.</value></data>
+  <data name="Fix_fmt.many" xml:space="preserve"><value>Use {1} or fewer, and move the rest to another AppendToClipboard.</value></data>
   <data name="Why_fmt.few" xml:space="preserve"><value>text has {0} % placeholders but params has {1} values.</value></data>
   <data name="Fix_fmt.few" xml:space="preserve"><value>Give {0} values in params. Write %% for a literal %.</value></data>
   <data name="Why_loop" xml:space="preserve"><value>State {0} changes to {1} and comes back again and again within one frame.</value></data>
@@ -295,7 +304,39 @@
   <data name="Why_run.freeze" xml:space="preserve"><value>The engine never finished running this {0}.</value></data>
   <data name="Fix_run.freeze" xml:space="preserve"><value>Check the expressions and redirections.</value></data>
   <data name="Why_type.unknown" xml:space="preserve"><value>There is no controller called {0}.</value></data>
-  <data name="Fix_type.unknown" xml:space="preserve"><value>Check the spelling of type.</value></data>
+  <data name="Fix_type.unknown" xml:space="preserve"><value>Check the spelling of the controller name.</value></data>
+  <data name="Why_other" xml:space="preserve"><value>{0} cannot be used in {1}. It works in {2}.</value></data>
+  <data name="Fix_other" xml:space="preserve"><value>Use something that {1} supports. If this character is for {2}, choose that engine in Settings.</value></data>
+  <data name="Why_other.key" xml:space="preserve"><value>{1} of {0} is not read by {2}. It works in {3}.</value></data>
+  <data name="Fix_other.key" xml:space="preserve"><value>Remove it if the character is only for {2}. You can keep it if other engines also use the character.</value></data>
+  <data name="Why_version" xml:space="preserve"><value>{0} needs mugenversion {1} or later in the DEF file. As it is, the character will not load.</value></data>
+  <data name="Fix_version" xml:space="preserve"><value>Write mugenversion = {1} in [Info] of the DEF file. Some behavior changes, so test it in a match.</value></data>
+  <data name="Why_zss" xml:space="preserve"><value>{0} is a ZSS file. {1} cannot read it.</value></data>
+  <data name="Fix_zss" xml:space="preserve"><value>Rewrite it as CNS, or use the character in IKEMEN GO.</value></data>
+  <data name="Why_zss.token" xml:space="preserve"><value>Expected {0} here but found {1}. Loading stops at this point.</value></data>
+  <data name="Fix_zss.token" xml:space="preserve"><value>Check for a missing ; after a parameter, or an unclosed bracket or ". ↵ means a line break.</value></data>
+  <data name="Why_zss.twice" xml:space="preserve"><value>The parameter {0} is written twice. The character will not load.</value></data>
+  <data name="Fix_zss.twice" xml:space="preserve"><value>Delete one of them.</value></data>
+  <data name="Why_zss.key" xml:space="preserve"><value>{0} has no parameter named {1}. In ZSS, an unknown parameter stops the character from loading.</value></data>
+  <data name="Fix_zss.key" xml:space="preserve"><value>Check the spelling or delete the parameter.</value></data>
+  <data name="Why_zss.name" xml:space="preserve"><value>There is no trigger or function named {0}. The character cannot be loaded.</value></data>
+  <data name="Fix_zss.name" xml:space="preserve"><value>Check the spelling.</value></data>
+  <data name="Why_zss.state" xml:space="preserve"><value>State {0} is defined twice in the same file. The character will not load.</value></data>
+  <data name="Fix_zss.state" xml:space="preserve"><value>Change one of the numbers, or merge the two states.</value></data>
+  <data name="Why_zss.function" xml:space="preserve"><value>The function {0} is defined twice in the same file. The character will not load.</value></data>
+  <data name="Fix_zss.function" xml:space="preserve"><value>Rename one of them.</value></data>
+  <data name="Why_zss.negative" xml:space="preserve"><value>Negative state {0} has parameters in its header. v1.0.0 ignores them, and newer builds refuse to load the character.</value></data>
+  <data name="Fix_zss.negative" xml:space="preserve"><value>Leave only [StateDef {0}] in the header.</value></data>
+  <data name="Why_zss.persistent" xml:space="preserve"><value>persistent cannot be used in negative states or functions.</value></data>
+  <data name="Fix_zss.persistent" xml:space="preserve"><value>Delete persistent and use a variable or condition instead.</value></data>
+  <data name="Why_zss.loop" xml:space="preserve"><value>{0} is outside a loop.</value></data>
+  <data name="Fix_zss.loop" xml:space="preserve"><value>Move it inside a for or while block, or delete it.</value></data>
+  <data name="Why_zss.unused" xml:space="preserve"><value>"{0}" only reads a value and does nothing. In ZSS, this stops the character from loading.</value></data>
+  <data name="Fix_zss.unused" xml:space="preserve"><value>Use := to store a value, or add if to make it a condition.</value></data>
+  <data name="Why_zss.local" xml:space="preserve"><value>{0} has not been created yet.</value></data>
+  <data name="Fix_zss.local" xml:space="preserve"><value>Create it with let first. Each state and function has its own names.</value></data>
+  <data name="Why_sff.new" xml:space="preserve"><value>{0} is a new-format (version 2) sprite file. WinMUGEN cannot read it.</value></data>
+  <data name="Fix_sff.new" xml:space="preserve"><value>Use a version 1 SFF, or use the character in M.U.G.E.N 1.1 or IKEMEN GO.</value></data>
   <data name="Why_trigger.unknown" xml:space="preserve"><value>There is no trigger called {0}.</value></data>
   <data name="Fix_trigger.unknown" xml:space="preserve"><value>Check the spelling.</value></data>
   <data name="Why_parenthesis" xml:space="preserve"><value>A closing parenthesis is missing: {0}</value></data>
@@ -388,6 +429,7 @@
   <data name="Settings_RecChange" xml:space="preserve"><value>Change…</value></data>
   <data name="Rec_ChooseNone" xml:space="preserve"><value>Do not record</value></data>
   <data name="Rec_ChooseValues" xml:space="preserve"><value>Reconstruction</value></data>
+  <data name="Rec_ValuesOff" xml:space="preserve"><value>Reconstruction (WinMUGEN only)</value></data>
   <data name="Rec_ChooseFull" xml:space="preserve"><value>Video (match only)</value></data>
   <data name="Rec_StateOn" xml:space="preserve"><value>Recording ({0} also stops it)</value></data>
   <data name="Match_NeedsFront" xml:space="preserve"><value>M.U.G.E.N cannot finish loading until it has been in front once. Click this window to continue.</value></data>
@@ -469,7 +511,7 @@ Save them?</value></data>
   <data name="Panel_SpriteList" xml:space="preserve"><value>Sprites</value></data>
   <data name="Visual_None" xml:space="preserve"><value>Open a character to see it here.</value></data>
   <data name="Visual_Missing" xml:space="preserve"><value>A file named in the DEF was not found: {0}</value></data>
-  <data name="Visual_NewVersion" xml:space="preserve"><value>{0} is an SFF in the format of MUGEN 1.0 or later. Only the WinMUGEN format can be edited for now.</value></data>
+  <data name="Visual_NewVersion" xml:space="preserve"><value>{0} is an SFF in a format MMT does not know.</value></data>
   <data name="Visual_NotSprites" xml:space="preserve"><value>{0} cannot be read as an SFF.</value></data>
   <data name="Stage_Axis" xml:space="preserve"><value>Axis lines</value></data>
   <data name="Stage_Onion" xml:space="preserve"><value>Onion skin</value></data>
@@ -511,6 +553,10 @@ Save them?</value></data>
   <data name="Spr_Pictures" xml:space="preserve"><value>Images</value></data>
   <data name="Spr_LoadFailed" xml:space="preserve"><value>Could not be read as images: {0}</value></data>
   <data name="Spr_Palette" xml:space="preserve"><value>Palette</value></data>
+  <data name="Spr_PaletteNo" xml:space="preserve"><value>Color number: {0},{1}</value></data>
+  <data name="Spr_TrueColor" xml:space="preserve"><value>A full-color picture. Its dots and colors cannot be edited. Its number, axis and order can, and it can be replaced.</value></data>
+  <data name="Spr_TrueColorOld" xml:space="preserve"><value>Full-color pictures cannot be put into an SFF in the WinMUGEN format.</value></data>
+  <data name="Spr_NothingToExport" xml:space="preserve"><value>None of these pictures can be exported.</value></data>
   <data name="Spr_IsShared" xml:space="preserve"><value>Shared: same colors as the sprite before</value></data>
   <data name="Spr_IsOwn" xml:space="preserve"><value>Own: this sprite holds its colors</value></data>
   <data name="Spr_IsCopy" xml:space="preserve"><value>Copy: points to the same picture earlier in the list</value></data>
@@ -604,7 +650,7 @@ Save them?</value></data>
   <data name="Air_FlipY" xml:space="preserve"><value>Flip V</value></data>
   <data name="Air_Loop" xml:space="preserve"><value>Loop from here</value></data>
   <data name="Air_LoopNote" xml:space="preserve"><value>The animation returns to this frame when it repeats</value></data>
-  <data name="Air_Blend" xml:space="preserve"><value>Blend</value></data>
+  <data name="Air_Blend" xml:space="preserve"><value>Transparency</value></data>
   <data name="Air_AddAttack" xml:space="preserve"><value>Add attack box</value></data>
   <data name="Air_AddHurt" xml:space="preserve"><value>Add hit box</value></data>
   <data name="Air_CopyBefore" xml:space="preserve"><value>Copy boxes from previous</value></data>
@@ -624,6 +670,7 @@ Save them?</value></data>
   <data name="Blend_Sub" xml:space="preserve"><value>Subtract (S)</value></data>
   <data name="Blend_Custom" xml:space="preserve"><value>Custom</value></data>
   <data name="Blend_Note" xml:space="preserve"><value>Share of the sprite and the background, 0 to 256. The picture changes as you type</value></data>
+  <data name="Blend_Kind" xml:space="preserve"><value>Type</value></data>
   <data name="Blend_Source" xml:space="preserve"><value>Sprite share</value></data>
   <data name="Blend_Below" xml:space="preserve"><value>Background share</value></data>
   <data name="Gif_Scale" xml:space="preserve"><value>Scale</value></data>
@@ -695,13 +742,14 @@ Save them?</value></data>
   <data name="Pal_AddFile" xml:space="preserve"><value>Add an ACT</value></data>
   <data name="Pal_AddFileNote" xml:space="preserve"><value>Adds an existing ACT to an empty number. A file outside the character's folder is copied in.</value></data>
   <data name="Pal_Remove" xml:space="preserve"><value>Remove</value></data>
-  <data name="Pal_RemoveNote" xml:space="preserve"><value>Removes it from the DEF. The ACT file is kept.</value></data>
+  <data name="Pal_RemoveNote" xml:space="preserve"><value>Removes it from the list. An ACT file is kept.</value></data>
   <data name="Pal_Up" xml:space="preserve"><value>Move to the previous number</value></data>
   <data name="Pal_Down" xml:space="preserve"><value>Move to the next number</value></data>
   <data name="Pal_NotSaved" xml:space="preserve"><value>New - not saved yet</value></data>
   <data name="Pal_BadFile" xml:space="preserve"><value>{0} is empty or not an ACT file.</value></data>
   <data name="Pal_None" xml:space="preserve"><value>The DEF lists no palettes. The game uses the colors inside the SFF.</value></data>
   <data name="Pal_Count" xml:space="preserve"><value>{0} of 12</value></data>
+  <data name="Pal_ActsToo" xml:space="preserve"><value>The DEF also lists ACT files. MUGEN 1.1 uses the SFF colors shown here, but IKEMEN GO uses the ACT files.</value></data>
   <data name="Pal_Full" xml:space="preserve"><value>All 12 numbers are in use. Remove one first.</value></data>
   <data name="Pal_New" xml:space="preserve"><value>New palette</value></data>
   <data name="Pal_Make" xml:space="preserve"><value>Create</value></data>
@@ -1429,7 +1477,7 @@ The SFF was not changed.</value></data>
   <data name="Air_Sort" xml:space="preserve"><value>Sort by number</value></data>
   <data name="Air_SortNote" xml:space="preserve"><value>Sorts the actions in the AIR by number. Comments right above an action move with it.</value></data>
   <data name="Look_More" xml:space="preserve"><value>View</value></data>
-  <data name="Look_MoreNote" xml:space="preserve"><value>Line style, placement of the background picture, transparent color, blending, and saving the view</value></data>
+  <data name="Look_MoreNote" xml:space="preserve"><value>Line style, placement of the background picture, transparent color, transparency, and saving the view</value></data>
   <data name="Line_Solid" xml:space="preserve"><value>Axis: solid line</value></data>
   <data name="Line_Dash" xml:space="preserve"><value>Axis: dashed line</value></data>
   <data name="Line_Floor" xml:space="preserve"><value>Axis: ground only</value></data>
@@ -1440,7 +1488,7 @@ The SFF was not changed.</value></data>
   <data name="Back_Half" xml:space="preserve"><value>Show the background picture at half size</value></data>
   <data name="Back_Front" xml:space="preserve"><value>Show the background picture in front (pure black is transparent)</value></data>
   <data name="Look_Clear" xml:space="preserve"><value>Show the transparent color (0)</value></data>
-  <data name="Look_Blend" xml:space="preserve"><value>Show blending (add and subtract)</value></data>
+  <data name="Look_Blend" xml:space="preserve"><value>Show transparency (add and subtract)</value></data>
   <data name="Look_Save" xml:space="preserve"><value>Save this view as an image…</value></data>
   <data name="Air_TrailLink" xml:space="preserve"><value>Link the trail from end to start</value></data>
   <data name="Snd_WaveNote" xml:space="preserve"><value>Drag on the wave to select, click to place a mark, double-click to play. Wheel zooms; right-drag scrolls.</value></data>
@@ -1512,7 +1560,7 @@ Open files and unsaved edits are kept.</value></data>
   <data name="Replay_NoBar" xml:space="preserve"><value>The playback bar and its controls appear here while you watch a recording.</value></data>
   <data name="Panel_ReplayBar" xml:space="preserve"><value>Playback controls</value></data>
   <data name="Replay_Volume" xml:space="preserve"><value>Volume</value></data>
-  <data name="Replay_VolumeNote" xml:space="preserve"><value>Volume of sound effects and voices. Far left is silent. Music is not included.</value></data>
+  <data name="Replay_VolumeNote" xml:space="preserve"><value>Volume of the replay. Far left is silent. Music plays only in 1.1b1 and IKEMEN GO recordings.</value></data>
   <data name="Key_ZoomIn" xml:space="preserve"><value>Zoom in the playback bar (pointer over it)</value></data>
   <data name="Key_ZoomOut" xml:space="preserve"><value>Zoom out the playback bar (pointer over it)</value></data>
   <data name="Rec_ChooseWhole" xml:space="preserve"><value>Video (incl. character select)</value></data>
@@ -1622,4 +1670,20 @@ The author is Japanese. The English and Chinese text was produced by AI, and its
   <data name="NewChar_CannotEncode" xml:space="preserve"><value>A name contains a character that {0} cannot represent.</value></data>
   <data name="NewChar_Failed" xml:space="preserve"><value>Could not create it. {0}</value></data>
   <data name="NewChar_NeedEngine" xml:space="preserve"><value>First choose Winmugen.exe in Settings.</value></data>
+  <data name="Label" xml:space="preserve"><value>Label</value></data>
+  <data name="Label_Edit" xml:space="preserve"><value>Edit label</value></data>
+  <data name="Air_LabelNote" xml:space="preserve"><value>Written to the comment above the animation in the AIR file. Press Enter to apply. Clear it to remove the label.</value></data>
+  <data name="Air_LabelBad" xml:space="preserve"><value>"{0}" cannot be a label. Use letters or digits, up to 80 characters. It cannot start or end with a symbol, or look like "name = value".</value></data>
+  <data name="Snd_LabelNote" xml:space="preserve"><value>SND files have no place for names, so labels are kept in MMT settings. They follow the sound when you renumber it. Press Enter to apply.</value></data>
+  <data name="Box_Title" xml:space="preserve"><value>Boxes</value></data>
+  <data name="Frames_No" xml:space="preserve"><value>No.</value></data>
+  <data name="Frames_Place" xml:space="preserve"><value>Sprite no.
+Position</value></data>
+  <data name="Frames_Time" xml:space="preserve"><value>Time
+(F)</value></data>
+  <data name="Frames_Attack" xml:space="preserve"><value>Attack
+boxes</value></data>
+  <data name="Frames_Hurt" xml:space="preserve"><value>Hit
+boxes</value></data>
+  <data name="Blend_Short" xml:space="preserve"><value>Sprite {0} / Background {1}</value></data>
 </root>

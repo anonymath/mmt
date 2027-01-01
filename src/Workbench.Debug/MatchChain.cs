@@ -7,7 +7,7 @@ namespace Workbench.Debug;
 /// 引数で始めたMUGENは、試合が終わると自分で終わる。その手前で待たせ、次の試合の引数を渡して、起動し直さずに続けさせる。
 /// 引数の読み取りとキャラの登録は、MUGEN自身の処理をもう一度通す (m0/tools/try_again.py)。
 /// </summary>
-public sealed class MatchChain
+public class MatchChain
 {
     /// <summary>こちらの処理を置く場所の中の位置。</summary>
     private const int State = 0, Order = 4, Count = 8, Code = 0x20, Table = 0x100, Text = 0x200, Size = 0x2000;
@@ -18,7 +18,7 @@ public sealed class MatchChain
     private readonly nint _process;
     private readonly uint _at;
 
-    private MatchChain(nint process, uint at) => (_process, _at) = (process, at);
+    protected MatchChain(nint process, uint at) => (_process, _at) = (process, at);
 
     /// <returns>見覚えのない中身なら、何も変えずに null。</returns>
     internal static MatchChain? Place(nint process)
@@ -32,13 +32,13 @@ public sealed class MatchChain
     }
 
     /// <summary>試合が終わって、次を待っている。</summary>
-    public bool IsWaiting => Read(_at + State) == 1;
+    public virtual bool IsWaiting => Read(_at + State) == 1;
 
     /// <summary>あと1試合分のキャラを登録できるか。登録は起動してから増え続け、上限はキャラセレクトの升の数で決まる。</summary>
-    public bool HasRoom => Read(GamePointer) is > 0 and var game && Read(game + Game.CharacterCount) + 4 <= Read(game + Game.CharacterRoom);
+    public virtual bool HasRoom => Read(GamePointer) is > 0 and var game && Read(game + Game.CharacterCount) + 4 <= Read(game + Game.CharacterRoom);
 
     /// <summary>次の試合を始めさせる。</summary>
-    public bool Next(MatchSetup setup)
+    public virtual bool Next(MatchSetup setup)
     {
         // 読み込み中を、前の試合のまま止まっていると見間違えないように。
         if (Read(GamePointer) is > 0 and var game) Write(game + Game.Time, new byte[4]);

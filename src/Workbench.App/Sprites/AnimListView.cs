@@ -24,6 +24,7 @@ public sealed class AnimListView : DockPanel
     private readonly SpriteListView.Rows _list = Ui.Id(new SpriteListView.Rows { SelectionMode = SelectionMode.Extended, BorderThickness = default, Background = System.Windows.Media.Brushes.Transparent, HorizontalContentAlignment = HorizontalAlignment.Stretch }, "AnimList");
     private readonly TextBox _filter = Ui.Id(new TextBox { Margin = new Thickness(0, 0, 0, 6) }, "AnimFilter");
     private readonly NumberBox _number = Ui.Id(new NumberBox { Minimum = int.MinValue, Maximum = int.MaxValue, Width = 76 }, "AnimNumber");
+    private readonly LabelBox _label = Ui.Id(new LabelBox(), "AnimLabel");
     private readonly TextBlock _problem = Ui.Plain("AnimProblem");
     private bool _isShowing;
 
@@ -35,7 +36,15 @@ public sealed class AnimListView : DockPanel
         _filter.TextChanged += (_, _) => { if (visual.Anims is { Chosen.Length: > 1 } anims) anims.Select(anims.Index); Fill(); };
         _number.Entered += v => visual.Anims?.Renumber(v);
         _number.Stepped += d => visual.Anims?.Renumber((_, now) => now + d);
-        var tools = Ui.Wrap(Ui.Field("Air_Number", _number), Ui.Lead(Ui.Button("Air_Add", commands.Add, "Air_AddNote")), Ui.Button("Air_Duplicate", commands.Duplicate), Ui.Button("Air_Delete", commands.Delete),
+        _label.SetBinding(ToolTipProperty, Loc.Bind("Air_LabelNote"));
+        _label.Entered += label =>
+        {
+            if (visual.Anims is not { } anims) return;
+            var index = anims.Index;
+            // 一覧を作り直すので、ほかの行を押して決めた時は、その行が選ばれた後にする。
+            Dispatcher.BeginInvoke(() => { if (!anims.Label(index, label)) { ShowSelection(); VisualContext.Say("Air_LabelBad", label); } });
+        };
+        var tools = Ui.Wrap(Ui.Field("Label", _label), Ui.Field("Air_Number", _number), Ui.Lead(Ui.Button("Air_Add", commands.Add, "Air_AddNote")), Ui.Button("Air_Duplicate", commands.Duplicate), Ui.Button("Air_Delete", commands.Delete),
             Ui.Button("Air_Required", () => RequiredAnims.Show(visual, this)), Ui.Button("Air_Gif", () => GifExport.Show(visual, this)), Ui.Button("Air_WhereUsed", WhereUsed), Ui.Button("Air_Sort", () => visual.Anims?.Sort(), "Air_SortNote"), Ui.Button("Air_Text", visual.ShowText));
         SetDock(_filter, Dock.Top);
         SetDock(_problem, Dock.Top);
@@ -70,7 +79,7 @@ public sealed class AnimListView : DockPanel
         {
             Action? press = (Keyboard.Modifiers, e.Key) switch
             {
-                (ModifierKeys.None, Key.Delete) => commands.Delete, (ModifierKeys.Control, Key.X) => commands.Cut, (ModifierKeys.Control, Key.C) => commands.Copy,
+                (ModifierKeys.None, Key.F2) => _label.Edit, (ModifierKeys.None, Key.Delete) => commands.Delete, (ModifierKeys.Control, Key.X) => commands.Cut, (ModifierKeys.Control, Key.C) => commands.Copy,
                 (ModifierKeys.Control, Key.V) => commands.Paste, (ModifierKeys.Control, Key.A) => SelectAll, _ => null,
             };
             if (press is null) return;
@@ -81,7 +90,7 @@ public sealed class AnimListView : DockPanel
         foreach (var item in new object[]
         {
             Ui.Item("Edit_Cut", commands.Cut, "Ctrl+X"), Ui.Item("Edit_Copy", commands.Copy, "Ctrl+C"), Ui.Item("Spr_Paste", commands.Paste, "Ctrl+V"), Ui.Item("Air_PasteOver", commands.PasteOver), Ui.Item("Air_Delete", commands.Delete, "Del"),
-            new Separator(), Ui.Item("Spr_SelectAll", SelectAll, "Ctrl+A"),
+            new Separator(), Ui.Item("Label_Edit", _label.Edit, "F2"), Ui.Item("Spr_SelectAll", SelectAll, "Ctrl+A"),
             new Separator(), Ui.Item("Air_Add", commands.Add), Ui.Item("Air_Duplicate", commands.Duplicate), Ui.Item("Air_Tidy", commands.Tidy), Ui.Item("Air_Sort", () => visual.Anims?.Sort()),
             new Separator(), Ui.Item("Air_Gif", () => GifExport.Show(visual, this)), Ui.Item("Air_WhereUsed", WhereUsed), Ui.Item("Air_Text", visual.ShowText),
         }) _list.ContextMenu.Items.Add(item);
@@ -107,6 +116,8 @@ public sealed class AnimListView : DockPanel
     private void ShowSelection()
     {
         _number.Show(_visual.Anims?.Current?.Number);
+        _label.Show(_visual.Anims?.Current?.Name ?? "");
+        _label.IsEnabled = _visual.Anims is { Current: not null, File.IsReadOnly: false };
         _isShowing = true;
         var rows = _list.ItemsSource as List<Row> ?? [];
         var chosen = (_visual.Anims?.Chosen ?? []).ToHashSet();

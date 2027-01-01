@@ -129,9 +129,12 @@ internal sealed class SnapshotReader(MemoryView memory, bool keep = false)
     }
 
     private IEnumerable<ProjectileSnapshot> ReadProjectiles(Block owner, float cameraX)
-        => PoolItems(memory.Pointer(owner.U32(Entity.ProjectilePool)), Projectile.Size).Select(p => new ProjectileSnapshot(
+    {
+        var scale = memory.IsWide ? owner.F32(Mugen11View.Wide.OwnScale) : 1;
+        return PoolItems(memory.Pointer(owner.U32(Entity.ProjectilePool)), Projectile.Size).Select(p => new ProjectileSnapshot(
             p.I32(Projectile.Id), owner.I32(Entity.PlayerId), p.I32(Projectile.AnimNo),
-            p.F32(Projectile.X) - cameraX, p.F32(Projectile.Y)) { Raw = p });
+            (p.F32(Projectile.X) - cameraX) / scale, p.F32(Projectile.Y) / scale) { Raw = p });
+    }
 
     private List<ExplodSnapshot> ReadExplods(Block g)
     {

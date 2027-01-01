@@ -18,6 +18,7 @@ internal sealed partial class CodeColors : DocumentColorizingTransformer
     public static void AddTo(TextEditor editor)
     {
         editor.TextArea.TextView.LineTransformers.Add(new CodeColors());
+        Words.Changed += editor.TextArea.TextView.Redraw;
         (editor.Background, editor.Foreground, editor.LineNumbersForeground) = (AppColors.Brush("EditBack"), AppColors.Brush("EditText"), AppColors.Brush("LineNumber"));
         var (area, view, line) = (editor.TextArea, editor.TextArea.TextView, AppColors.Brush("CurrentLine"));
         (area.SelectionBrush, area.SelectionForeground, area.SelectionBorder, area.Caret.CaretBrush) = (AppColors.Brush("Selection"), null, null, AppColors.Brush("EditText"));
@@ -41,6 +42,7 @@ internal sealed partial class CodeColors : DocumentColorizingTransformer
     {
         if (line.Length is 0 or > MaxLine) return;
         var text = CurrentContext.Document.GetText(line);
+        if (ScriptFile.Is(CurrentContext.Document.FileName)) { Script(line, text); return; }
         var code = CharacterFiles.Code(text);
         if (code.Length < text.Length) Paint(line, code.Length, text.Length, "Comment");
         var start = code.Length - code.TrimStart().Length;
@@ -57,15 +59,31 @@ internal sealed partial class CodeColors : DocumentColorizingTransformer
         {
             if (m.Groups["text"].Success) Paint(line, m.Index, m.Index + m.Length, "Text");
             else if (m.Groups["number"].Success) Paint(line, m.Index, m.Index + m.Length, "Number");
-            else if (Words.Triggers.ContainsKey(m.Value)) Paint(line, m.Index, m.Index + m.Length, "Trigger");
+            else if (Words.Current.Triggers.ContainsKey(m.Value)) Paint(line, m.Index, m.Index + m.Length, "Trigger");
         }
         if (!code[start..equal].Trim().Equals("type", StringComparison.OrdinalIgnoreCase)) return;
         var value = code[(equal + 1)..].Trim();
         // [Statedef] の type は S や C など1文字。
         if (value.Length < 2) return;
         var at = code.IndexOf(value, equal, StringComparison.Ordinal);
-        if (Words.Controllers.ContainsKey(value)) Paint(line, at, at + value.Length, "Controller");
+        if (Words.Current.Controllers.ContainsKey(value)) Paint(line, at, at + value.Length, "Controller");
         else ChangeLinePart(line.Offset + at, line.Offset + at + value.Length, e => e.TextRunProperties.SetTextDecorations(Wrong));
+    }
+
+    /// <summary>ZSS。1行に見出しも条件もコントローラーも書けるので、後ろに続く記号で見分ける。</summary>
+    private void Script(DocumentLine line, string text)
+    {
+        var code = ScriptFile.Code(text);
+        if (code.Length < text.Length) Paint(line, code.Length, text.Length, "Comment");
+        if (ScriptHead().Match(code) is { Success: true } head) { Paint(line, head.Index, head.Index + head.Length, "Header"); return; }
+        foreach (Match m in ScriptToken().Matches(code))
+        {
+            var color = m.Groups["text"].Success ? "Text" : m.Groups["number"].Success ? "Number" : m.Groups["local"].Success ? "Key"
+                : ScriptFile.IsWord(m.Value) ? "Header" : m.Groups["key"].Success ? "Key" : m.Groups["open"].Success && Words.Current.Controllers.ContainsKey(m.Value) ? "Controller" : Words.Current.Triggers.ContainsKey(m.Value) ? "Trigger" : null;
+            if (color is not null) Paint(line, m.Index, m.Index + m.Length, color);
+            // 「if time {」のように、{ の前は式の終わりのこともある。行の初めの名前だけを、コントローラーの間違いとみなす。
+            else if (m.Groups["open"].Success && code[..m.Index].TrimEnd() is "" or [.., '{' or '}']) ChangeLinePart(line.Offset + m.Index, line.Offset + m.Index + m.Length, e => e.TextRunProperties.SetTextDecorations(Wrong));
+        }
     }
 
     private void Paint(DocumentLine line, int from, int to, string color)
@@ -73,6 +91,8 @@ internal sealed partial class CodeColors : DocumentColorizingTransformer
         if (to > from) ChangeLinePart(line.Offset + from, line.Offset + to, e => e.TextRunProperties.SetForegroundBrush(AppColors.Brush(color)));
     }
 
+    [GeneratedRegex(@"^\s*\[\s*(statedef|function)\b.*", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)] private static partial Regex ScriptHead();
+    [GeneratedRegex(@"(?<text>""[^""]*""?)|(?<number>(?<![\w.])\d+(\.\d*)?|(?<![\w.])\.\d+)|(?<local>\$\w+)|(?<open>[A-Za-z_]\w*(?=\s*\{))|(?<key>(?<=[{;]\s*|^\s*)[A-Za-z_][\w.]*(?=\s*:(?!=)))|[A-Za-z_]\w*")] private static partial Regex ScriptToken();
     [GeneratedRegex(@"(?<text>""[^""]*""?)|(?<number>(?<![\w.])\d+(\.\d*)?|(?<![\w.])\.\d+)|[A-Za-z_]\w*")] private static partial Regex Token();
 }
 

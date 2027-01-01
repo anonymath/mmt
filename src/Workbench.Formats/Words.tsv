@@ -68,8 +68,8 @@ ctl	SprPriority	value=1		絵の重なる順を決める	Set the drawing order	�
 ctl	StateTypeSet		statetype,movetype,physics	立ち、攻撃、物理などの種類を変える	Change the state, move or physics type	更改状态、招式、物理的类型
 ctl	StopSnd	channel=0		音を止める	Stop a sound	停止声音
 ctl	SuperPause	time=30;anim=100;pos=0, -40;darken=1	sound,movetime,endcmdbuftime,p2defmul,poweradd,unhittable	超必殺技の演出で試合を止める	Pause for a super move	超必杀技的暂停
-ctl	TagIn	stateno=0	partnerstateno,ctrl	味方と交代して出る	Tag in	换人上场
-ctl	TagOut		stateno,ctrl	味方と交代して下がる	Tag out	换人下场
+ctl	TagIn	stateno=0	partnerstateno,ctrl	味方と交代して出る	Tag in	换人上场	wi
+ctl	TagOut		stateno,ctrl	味方と交代して下がる	Tag out	换人下场	wi
 ctl	TargetBind		time,id,pos	ターゲットを自分の位置に付ける	Attach the target to this player	使 target 附着到自身
 ctl	TargetDrop		excludeid,keepone	ターゲットを放す	Release targets	放开 target
 ctl	TargetFacing	value=1	id	ターゲットの向きを決める	Set the target's facing	设置 target 的朝向
@@ -355,3 +355,423 @@ val	attr	S,C,A,NA,NT,NP,SA,ST,SP,HA,HT,HP,AA,AT,AP
 val	const	data.life,data.power,data.attack,data.defence,data.fall.defence_mul,data.liedown.time,data.airjuggle,data.sparkno,data.guard.sparkno,data.KO.echo,data.IntPersistIndex,data.FloatPersistIndex,size.xscale,size.yscale,size.ground.back,size.ground.front,size.air.back,size.air.front,size.z.width,size.height,size.attack.dist,size.proj.attack.dist,size.proj.doscale,size.head.pos.x,size.head.pos.y,size.mid.pos.x,size.mid.pos.y,size.shadowoffset,size.draw.offset.x,size.draw.offset.y,size.attack.z.width.front,size.attack.z.width.back,velocity.walk.fwd.x,velocity.walk.back.x,velocity.walk.up.x,velocity.walk.down.x,velocity.run.fwd.x,velocity.run.fwd.y,velocity.run.back.x,velocity.run.back.y,velocity.run.up.x,velocity.run.up.y,velocity.run.down.x,velocity.run.down.y,velocity.jump.y,velocity.jump.neu.x,velocity.jump.back.x,velocity.jump.fwd.x,velocity.jump.up.x,velocity.jump.down.x,velocity.runjump.back.x,velocity.runjump.fwd.x,velocity.runjump.y,velocity.runjump.up.x,velocity.runjump.down.x,velocity.airjump.y,velocity.airjump.neu.x,velocity.airjump.back.x,velocity.airjump.fwd.x,velocity.airjump.up.x,velocity.airjump.down.x,movement.airjump.num,movement.airjump.height,movement.yaccel,movement.stand.friction,movement.crouch.friction
 val	gethitvar	xveladd,yveladd,type,animtype,airtype,groundtype,damage,hitcount,fallcount,hitshaketime,hittime,slidetime,ctrltime,recovertime,xoff,yoff,zoff,xvel,yvel,yaccel,chainid,guarded,isbound,fall,fall.damage,fall.xvel,fall.yvel,fall.recover,fall.time,fall.recovertime,fall.kill,fall.envshake.time,fall.envshake.freq,fall.envshake.ampl,fall.envshake.phase
 val	stagevar	info.name,info.displayname,info.author
+# 以下は、対象のエンジンで変わるもの。最後の列か3列目の文字: w WinMUGEN、1 1.1、i IKEMEN GO、n IKEMEN GOの開発版だけ
+ctl	RemapPal	source=1, 1;dest=1, 2		絵の色を別のパレットに替える	Replace one palette with another	把一个调色板换成另一个	1i
+add	RemapPal	in	redirectid
+ctl	VictoryQuote		value	勝った時のせりふを選ぶ	Choose the victory quote	选择胜利台词	1i
+add	VictoryQuote	in	redirectid
+ctl	Zoom		pos,scale,lag	画面を拡大、縮小する (このフレームだけ)	Zoom the screen for this frame	缩放画面（仅此帧）	1i
+add	Zoom	in	endlag,camerabound,time,stagebound
+ctl	AssertAnalogVector		redirectid,leftx,lefty,rightx,righty,lefttrigger,righttrigger	スティックを倒したことにする	Act as if an analog stick were tilted	视为摇杆已倾斜	i
+ctl	AssertCommand	name="x"	redirectid,buffer.time	コマンドを入力したことにする	Act as if a command were entered	视为已输入指令	i
+ctl	AssertInput	flag=U	redirectid,enabled	ボタンを押したことにする	Act as if buttons were pressed	视为已按下按键	i
+ctl	BindToPlayer	id=0	redirectid,time,facing,pos	(開発版だけ) 指定したプレイヤーの位置に付ける	(nightly builds only) Attach to the given player	（仅开发版）附着到指定玩家的位置	n
+ctl	Camera		followid,view,pos,scale,stagebound,camerabound,lag,endlag,time	カメラの位置や動き方を変える	Change how the camera moves	更改镜头的移动方式	i
+ctl	ChangeMovelist	value=1	redirectid	表示する技表を替える	Change the move list that is shown	更换显示的招式表	i
+ctl	CustomBoundSet		redirectid,left,right,ztop,zbottom,time,camerabound,postype	(開発版だけ) このキャラが動ける範囲を決める	(nightly builds only) Set how far this player can move	（仅开发版）设置此角色可移动的范围	n
+ctl	Depth	value=0, 0	redirectid,edge,player	奥行きの幅を変える (このフレームだけ)	Change the depth size for this frame	更改纵深宽度（仅此帧）	i
+ctl	DepthBound	value=1	redirectid,movecamera	(開発版だけ) ステージの奥行きの端で止まるかを決める	(nightly builds only) Choose whether the stage's depth limits apply	（仅开发版）设置是否受舞台纵深边界限制	n
+ctl	Dialogue	text1="..."	redirectid,hidebars,force	試合前の会話を出す	Show a dialogue before the fight	显示战斗前的对话	i
+ctl	DizzyPointsAdd	value=0	redirectid,absolute	気絶値に足す	Add to the dizzy points	增加眩晕值	i
+ctl	DizzyPointsSet	value=0	redirectid	気絶値を決める	Set the dizzy points	设置眩晕值	i
+ctl	DizzySet	value=1	redirectid	気絶の状態にする、解く	Turn the dizzy state on or off	开启或解除眩晕状态	i
+ctl	GetHitVarSet		redirectid,air.animtype,air.velocity.x,air.velocity.y,air.velocity.z,airguard.velocity.x,airguard.velocity.y,airguard.velocity.z,airtype,animtype,attr,chainid,crouch.friction,ctrltime,damage,dizzypoints,down.recover,down.recovertime,down.velocity.x,down.velocity.y,down.velocity.z,facing,fall,fall.animtype,fall.damage,fall.envshake.time,fall.envshake.freq,fall.envshake.phase,fall.envshake.ampl,fall.envshake.mul,fall.envshake.dir,fall.envshake.diradd,fall.envshake.decay,fall.kill,fall.recover,fall.recovertime,fall.time,fall.xvel,fall.yvel,fall.zvel,fallcount,ground.animtype,ground.velocity.x,ground.velocity.y,ground.velocity.z,groundtype,guard.velocity.x,guard.velocity.y,guard.velocity.z,guardcount,guarddamage,guarded,guardflag,guardko,guardpoints,guardpower,hit,hitcount,hitdamage,hitpower,hitshaketime,hittime,keepstate,kill,playerid,playerno,power,priority,projid,redlife,reversed,score,sparkx,sparky,stand.friction,slidetime,teamside,xoff,yoff,zoff,xvel,xveladd,xaccel,yaccel,zaccel,yvel,yveladd,zvel	くらった時の値 (GetHitVar) を直接変える	Change GetHitVar values directly	直接更改 GetHitVar 的值	i
+ctl	GroundLevelOffset	value=0	redirectid	地面とみなす高さを変える	Change the height treated as the ground	更改视为地面的高度	i
+ctl	GuardBreakSet	value=1	redirectid	ガードクラッシュの状態にする、解く	Turn the guard break state on or off	开启或解除破防状态	i
+ctl	GuardDef	stateno=120	redirectid,guardflag	(開発版だけ) ガードのしかたを決める	(nightly builds only) Define how attacks are guarded	（仅开发版）定义防御方式	n
+ctl	GuardPointsAdd	value=0	redirectid,absolute	ガードの耐久値に足す	Add to the guard points	增加防御值	i
+ctl	GuardPointsSet	value=0	redirectid	ガードの耐久値を決める	Set the guard points	设置防御值	i
+ctl	Height	value=0, 0	redirectid	押し合いの判定の高さを変える (このフレームだけ)	Change the push box height for this frame	更改推挤判定的高度（仅此帧）	i
+ctl	LifebarAction		redirectid,top,timemul,time,anim,spr,snd,text,font.no,font.bank,font.align,palfx.time,palfx.color,palfx.hue,palfx.scroll,palfx.add,palfx.mul,palfx.sinadd,palfx.sinmul,palfx.sincolor,palfx.sinhue,palfx.sinscroll,palfx.waveform,palfx.invertall,palfx.invertblend,font.color,refreshtype	体力バーの付近に文字や絵を出す	Show a message by the life bars	在血条附近显示文字或图像	i
+ctl	LoadFile	path="save.dat"	redirectid,savedata,maps,maps.include	保存した値をファイルから読む	Load saved values from a file	从文件读取已保存的值	i
+ctl	LoadState			SaveState で保存した試合の状態に戻す	Return to the match saved by SaveState	恢复到 SaveState 保存的对战状态	i
+ctl	MapAdd	map="name";value=1	redirectid,index	マップ (名前で呼ぶ変数) に足す	Add to a map (a named variable)	增加映射（按名称使用的变量）的值	i
+ctl	MapReset		redirectid,exclude	マップをすべて消す	Clear all maps	清除所有映射	i
+ctl	MapSet	map="name";value=0	redirectid,index	マップ (名前で呼ぶ変数) に値を入れる	Set a map (a named variable)	设置映射（按名称使用的变量）的值	i
+ctl	MatchRestart		reload,stagedef,p1def,p2def,p3def,p4def,p5def,p6def,p7def,p8def,preservevars,p1palette,p2palette,p3palette,p4palette,p5palette,p6palette,p7palette,p8palette,resetmatch	ラウンドか試合をやり直す	Restart the round or the match	重新开始回合或对战	i
+ctl	ModifyBGCtrl	id=0	time,value,x,y,source,dest,add,mul,sinadd,sinmul,sincolor,sinhue,sinscroll,invertall,invertblend,color,hue,scroll,waveform,shader.name,shader.tex1.anim,shader.tex1.spr,shader.tex2.anim,shader.tex2.spr	背景の動きの設定を変える	Change a background controller	更改背景控制器	i
+ctl	ModifyBGCtrl3D	id=0	time,value	3D背景の動きの設定を変える	Change a 3D background controller	更改3D背景控制器	i
+ctl	ModifyBgm		volume,loopstart,loopend,loopcount,freqmul,position	流れている曲の設定を変える	Change the music that is playing	更改正在播放的音乐	i
+ctl	ModifyHitDef		redirectid,attr,guardflag,hitflag,ground.type,air.type,animtype,air.animtype,fall.animtype,affectteam,teamside,id,chainid,kill,guard.kill,fall.kill,keepstate,hitonce,air.juggle,getpower,damage,givepower,numhits,hitsound,hitsound.channel,guardsound,guardsound.channel,priority,p1stateno,p2stateno,p2getp1state,missonoverride,p1sprpriority,sprpriority,p2sprpriority,forcestand,forcecrouch,forcenofall,fall.damage,fall.xvelocity,fall.yvelocity,fall.zvelocity,fall.recover,fall.recovertime,sparkno,sparkangle,guard.sparkno,guard.sparkangle,sparkxy,down.hittime,p1facing,p1getp2facing,mindist,maxdist,snap,p2facing,air.hittime,fall,air.fall,air.cornerpush.velmul,air.cornerpush.veloff,down.bounce,down.velocity,down.cornerpush.velmul,down.cornerpush.veloff,ground.hittime,guard.hittime,guard.dist.height,guard.dist.depth,pausetime,guard.pausetime,air.velocity,airguard.velocity,ground.slidetime,guard.slidetime,guard.ctrltime,airguard.ctrltime,ground.velocity,guard.velocity,ground.cornerpush.velmul,ground.cornerpush.veloff,guard.cornerpush.velmul,guard.cornerpush.veloff,airguard.cornerpush.velmul,airguard.cornerpush.veloff,xaccel,yaccel,zaccel,palfx.time,palfx.color,palfx.hue,palfx.scroll,palfx.add,palfx.mul,palfx.sinadd,palfx.sinmul,palfx.sincolor,palfx.sinhue,palfx.sinscroll,palfx.waveform,palfx.invertall,palfx.invertblend,envshake.time,envshake.ampl,envshake.freq,envshake.phase,envshake.mul,envshake.dir,envshake.diradd,envshake.decay,fall.envshake.time,fall.envshake.ampl,fall.envshake.freq,fall.envshake.phase,fall.envshake.mul,fall.envshake.dir,dizzypoints,guardpoints,redlife,score,p2clsncheck,p2clsnrequire,down.recover,down.recovertime,attack.depth,sparkscale,guard.sparkscale,unhittabletime,stand.friction,crouch.friction,ignorereversaldef	出している HitDef の設定を変える	Change the active HitDef	更改当前有效的 HitDef	i
+ctl	ModifyPlayer		redirectid,lifemax,powermax,dizzypointsmax,guardpointsmax,teamside,displayname,lifebarname,helpername,helpervar.id,movehit,moveguarded,movereversed,movecountered,hitpausetime,pausemovetime,supermovetime,unhittabletime,attack,defence,alive,ailevel	キャラの上限や名前などの値を変える	Change player values such as maximums and names	更改角色的上限、名称等数值	i
+ctl	ModifyProjectile		redirectid,id,index,postype,projid,projremove,projremovetime,projshadow,projreflection,projmisstime,projhits,projpriority,projhitanim,projremanim,projcancelanim,velocity,velmul,remvelocity,accel,projscale,projangle,projxangle,projyangle,projclsnscale,projclsnangle,projwindow,projxshear,projfocallength,projprojection,projection,attr,guardflag,hitflag,ground.type,air.type,animtype,air.animtype,fall.animtype,affectteam,teamside,chainid,kill,guard.kill,fall.kill,keepstate,hitonce,air.juggle,getpower,damage,givepower,numhits,hitsound,hitsound.channel,guardsound,guardsound.channel,priority,p1stateno,p2stateno,p2getp1state,missonoverride,p1sprpriority,sprpriority,p2sprpriority,forcestand,forcecrouch,forcenofall,fall.damage,fall.xvelocity,fall.yvelocity,fall.zvelocity,fall.recover,fall.recovertime,sparkno,sparkangle,guard.sparkno,guard.sparkangle,sparkxy,down.hittime,p1facing,p1getp2facing,mindist,maxdist,snap,p2facing,air.hittime,fall,air.fall,air.cornerpush.velmul,air.cornerpush.veloff,down.bounce,down.velocity,down.cornerpush.velmul,down.cornerpush.veloff,ground.hittime,guard.hittime,guard.dist.height,guard.dist.depth,pausetime,guard.pausetime,air.velocity,airguard.velocity,ground.slidetime,guard.slidetime,guard.ctrltime,airguard.ctrltime,ground.velocity,guard.velocity,ground.cornerpush.velmul,ground.cornerpush.veloff,guard.cornerpush.velmul,guard.cornerpush.veloff,airguard.cornerpush.velmul,airguard.cornerpush.veloff,xaccel,yaccel,zaccel,palfx.time,palfx.color,palfx.hue,palfx.scroll,palfx.add,palfx.mul,palfx.sinadd,palfx.sinmul,palfx.sincolor,palfx.sinhue,palfx.sinscroll,palfx.waveform,palfx.invertall,palfx.invertblend,envshake.time,envshake.ampl,envshake.freq,envshake.phase,envshake.mul,envshake.dir,envshake.diradd,envshake.decay,fall.envshake.time,fall.envshake.ampl,fall.envshake.freq,fall.envshake.phase,fall.envshake.mul,fall.envshake.dir,dizzypoints,guardpoints,redlife,score,p2clsncheck,p2clsnrequire,down.recover,down.recovertime,attack.depth,sparkscale,guard.sparkscale,unhittabletime,stand.friction,crouch.friction,ignorereversaldef,offset,projsprpriority,projlayerno,projstagebound,projedgebound,projheightbound,projdepthbound,projanim,supermovetime,pausemovetime,ownpal,remappal,afterimage.trans,afterimage.alpha,afterimage.time,afterimage.length,afterimage.timegap,afterimage.framegap,afterimage.palcolor,afterimage.palhue,afterimage.palscroll,afterimage.palinvertall,afterimage.palinvertblend,afterimage.palbright,afterimage.palcontrast,afterimage.palpostbright,afterimage.paladd,afterimage.palmul,afterimage.ignorehitpause,afterimage.shader.playerno,shader.name,shader.tex1.anim,shader.tex1.spr,shader.tex2.anim,shader.tex2.spr,shader.playerno,shader.time,shader.shadow,shader.reflection,shader.afterimage	出ている飛び道具の設定を変える	Change existing projectiles	更改已存在的飞行道具	i
+ctl	ModifyReflection		redirectid,animplayerno,spriteplayerno,anim,animelem,color,intensity,keeptransform,offset,window,xscale,xshear,yscale,angle,xangle,yangle,focallength,projection,shader.playerno,shader.name,shader.tex1.anim,shader.tex1.spr,shader.tex2.anim,shader.tex2.spr,shader.time	床に映る姿の設定を変える	Change the character's reflection	更改角色的倒影	i
+ctl	ModifyReversalDef		redirectid,reversal.attr,reversal.guardflag,reversal.guardflag.not,attr,guardflag,hitflag,ground.type,air.type,animtype,air.animtype,fall.animtype,affectteam,teamside,id,chainid,kill,guard.kill,fall.kill,keepstate,hitonce,air.juggle,getpower,damage,givepower,numhits,hitsound,hitsound.channel,guardsound,guardsound.channel,priority,p1stateno,p2stateno,p2getp1state,missonoverride,p1sprpriority,sprpriority,p2sprpriority,forcestand,forcecrouch,forcenofall,fall.damage,fall.xvelocity,fall.yvelocity,fall.zvelocity,fall.recover,fall.recovertime,sparkno,sparkangle,guard.sparkno,guard.sparkangle,sparkxy,down.hittime,p1facing,p1getp2facing,mindist,maxdist,snap,p2facing,air.hittime,fall,air.fall,air.cornerpush.velmul,air.cornerpush.veloff,down.bounce,down.velocity,down.cornerpush.velmul,down.cornerpush.veloff,ground.hittime,guard.hittime,guard.dist.height,guard.dist.depth,pausetime,guard.pausetime,air.velocity,airguard.velocity,ground.slidetime,guard.slidetime,guard.ctrltime,airguard.ctrltime,ground.velocity,guard.velocity,ground.cornerpush.velmul,ground.cornerpush.veloff,guard.cornerpush.velmul,guard.cornerpush.veloff,airguard.cornerpush.velmul,airguard.cornerpush.veloff,xaccel,yaccel,zaccel,palfx.time,palfx.color,palfx.hue,palfx.scroll,palfx.add,palfx.mul,palfx.sinadd,palfx.sinmul,palfx.sincolor,palfx.sinhue,palfx.sinscroll,palfx.waveform,palfx.invertall,palfx.invertblend,envshake.time,envshake.ampl,envshake.freq,envshake.phase,envshake.mul,envshake.dir,envshake.diradd,envshake.decay,fall.envshake.time,fall.envshake.ampl,fall.envshake.freq,fall.envshake.phase,fall.envshake.mul,fall.envshake.dir,dizzypoints,guardpoints,redlife,score,p2clsncheck,p2clsnrequire,down.recover,down.recovertime,attack.depth,sparkscale,guard.sparkscale,unhittabletime,stand.friction,crouch.friction,ignorereversaldef	出している ReversalDef の設定を変える	Change the active ReversalDef	更改当前有效的 ReversalDef	i
+ctl	ModifyShadow		redirectid,animplayerno,spriteplayerno,anim,animelem,color,intensity,keeptransform,offset,window,xscale,xshear,yscale,angle,xangle,yangle,focallength,projection,shader.playerno,shader.name,shader.tex1.anim,shader.tex1.spr,shader.tex2.anim,shader.tex2.spr,shader.time	影の設定を変える	Change the character's shadow	更改角色的影子	i
+ctl	ModifySnd	channel=0	redirectid,pan,abspan,volume,volumescale,freqmul,priority,loopstart,loopend,position,loop,loopcount,stopongethit,stoponchangestate	鳴っている音の設定を変える	Change a sound that is playing	更改正在播放的声音	i
+ctl	ModifyStageBG	id=0	index,actionno,delta.x,delta.y,layerno,pos.x,pos.y,spriteno,start.x,start.y,scalestart,trans,alpha,angle,xangle,yangle,velocity.x,velocity.y,xshear,focallength,projection,palfx.time,palfx.color,palfx.hue,palfx.scroll,palfx.add,palfx.mul,palfx.sinadd,palfx.sinmul,palfx.sincolor,palfx.sinhue,palfx.sinscroll,palfx.waveform,palfx.invertall,palfx.invertblend,shader.name,shader.tex1.anim,shader.tex1.spr,shader.tex2.anim,shader.tex2.spr	ステージの背景の部品を変える	Change a stage background element	更改舞台背景元素	i
+ctl	ModifyStageVar		camera.boundleft,camera.boundright,camera.boundhigh,camera.boundlow,camera.zboundtop,camera.zboundbot,camera.verticalfollow,camera.floortension,camera.tensionhigh,camera.tensionlow,camera.tension,camera.ztension,camera.tensionvel,camera.ztensionvel,camera.cuthigh,camera.cutlow,camera.startzoom,camera.zoomout,camera.zoomin,camera.zoomindelay,camera.zoominspeed,camera.zoomoutspeed,camera.yscrollspeed,camera.ytension.enable,camera.autocenter,camera.zautocenter,camera.lowestcap,playerinfo.leftbound,playerinfo.rightbound,playerinfo.topbound,playerinfo.botbound,playerinfo.p1startx,playerinfo.p1starty,playerinfo.p2startx,playerinfo.p2starty,playerinfo.p1startz,playerinfo.p2startz,playerinfo.p1facing,playerinfo.p2facing,scaling.topz,scaling.botz,scaling.topscale,scaling.botscale,bound.screenleft,bound.screenright,bound.zscreentop,bound.zscreenbottom,stageinfo.autoturn,stageinfo.resetbg,stageinfo.xscale,stageinfo.yscale,stageinfo.zoffset,stageinfo.zoffsetlink,shadow.intensity,shadow.color,shadow.yscale,shadow.ydelta,shadow.fade.range,shadow.angle,shadow.xangle,shadow.yangle,shadow.focallength,shadow.projection,projection,shadow.xshear,shadow.offset,shadow.window,shadow.shader.name,shadow.shader.tex1.anim,shadow.shader.tex1.spr,shadow.shader.tex2.anim,shadow.shader.tex2.spr,reflection.intensity,reflection.yscale,reflection.ydelta,reflection.fade.range,reflection.angle,reflection.xangle,reflection.yangle,reflection.focallength,reflection.projection,reflection.xshear,reflection.color,reflection.offset,reflection.window,reflection.shader.name,reflection.shader.tex1.anim,reflection.shader.tex1.spr,reflection.shader.tex2.anim,reflection.shader.tex2.spr	ステージの設定を変える	Change stage settings	更改舞台设置	i
+ctl	ModifyStoryboard		redirectid,id,space,pos,scale,facing,bindid,bindtime	(開発版だけ) 流しているストーリーボードの設定を変える	(nightly builds only) Change a storyboard that is playing	（仅开发版）更改正在播放的故事板	n
+ctl	ModifyText		redirectid,index,id,removetime,layerno,text,font,localcoord,bank,align,textspacing,textdelay,pos,velocity,maxdist,friction,accel,scale,shader.playerno,shader.name,shader.tex1.anim,shader.tex1.spr,shader.tex2.anim,shader.tex2.spr,shader.time,angle,xangle,yangle,palfx.time,palfx.color,palfx.hue,palfx.scroll,palfx.add,palfx.mul,palfx.sinadd,palfx.sinmul,palfx.sincolor,palfx.sinhue,palfx.sinscroll,palfx.waveform,palfx.invertall,palfx.invertblend,color,xshear,projection,focallength,hidewithbars	出ている文字の設定を変える	Change existing texts	更改已显示的文字	i
+ctl	OverrideClsn		redirectid,group,index,rect	アニメを変えずに判定の枠を変える	Change collision boxes without changing the animation	不更换动画而更改判定框	i
+ctl	ParentMapAdd	map="name";value=1	redirectid,index	親のマップに足す (ヘルパー用)	Add to the parent's map (helpers)	增加父角色映射的值（helper 用）	i
+ctl	ParentMapSet	map="name";value=0	redirectid,index	親のマップに値を入れる (ヘルパー用)	Set the parent's map (helpers)	设置父角色映射的值（helper 用）	i
+ctl	PlayBgm	bgm="music.mp3"	redirectid,source,volume,loop,loopstart,loopend,startposition,loopcount,freqmul	曲を流す	Play music	播放音乐	i
+ctl	PrintToConsole	text="value = %d";params=0	redirectid	デバッグ用の画面に文字を出す	Print a debug message to the console	在调试控制台显示文字	i
+ctl	RedLifeAdd	value=0	redirectid,absolute	赤い体力に足す	Add to the red life	增加红血	i
+ctl	RedLifeSet	value=0	redirectid	赤い体力を決める	Set the red life	设置红血	i
+ctl	RemapSprite	source=0, 0;dest=0, 1	redirectid,reset,preset	絵を別の絵に替える	Replace sprites with others	把图像换成其他图像	i
+ctl	RemoveStoryboard		redirectid,id	(開発版だけ) ストーリーボードを消す	(nightly builds only) Remove storyboards	（仅开发版）移除故事板	n
+ctl	RemoveText		redirectid,id,index	出した文字を消す	Remove texts	移除文字	i
+ctl	RootMapAdd	map="name";value=1	redirectid,index	大元のキャラのマップに足す (ヘルパー用)	Add to the root's map (helpers)	增加本体映射的值（helper 用）	i
+ctl	RootMapSet	map="name";value=0	redirectid,index	大元のキャラのマップに値を入れる (ヘルパー用)	Set the root's map (helpers)	设置本体映射的值（helper 用）	i
+ctl	RootVarAdd	v=0;value=1	redirectid,fv,sysv,sysfv	大元のキャラの変数に足す (ヘルパー用)	Add to the root's variable (helpers)	增加本体变量的值（helper 用）	i
+ctl	RootVarSet	v=0;value=0	redirectid,fv,sysv,sysfv	大元のキャラの変数に値を入れる (ヘルパー用)	Set the root's variable (helpers)	设置本体变量的值（helper 用）	i
+ctl	RoundTimeAdd	value=0	redirectid	残り時間に足す	Add to the round time	增加回合时间	i
+ctl	RoundTimeSet	value=0	redirectid	残り時間を決める	Set the round time	设置回合时间	i
+ctl	RunState	value=0	redirectid,playerno	(開発版だけ) 今のステートを変えずに、別のステートの中身を実行する	(nightly builds only) Run another state's code without changing state	（仅开发版）不切换状态而执行其他状态的内容	n
+ctl	SaveFile	path="save.dat"	redirectid,savedata,maps,maps.include	値をファイルに保存する	Save values to a file	把数值保存到文件	i
+ctl	SaveState			試合の状態を保存する	Save the state of the match	保存对战状态	i
+ctl	ScoreAdd	value=0	redirectid	得点に足す	Add to the score	增加得分	i
+ctl	ShaderSet	name="shader"	redirectid,playerno,tex1.anim,tex1.spr,tex2.anim,tex2.spr,time,shadow,reflection,afterimage	絵に特殊な描き方 (シェーダー) を使う	Apply a custom shader	使用自定义着色器	i
+ctl	ShiftInput	input=a;output=b	redirectid	ボタンの役目を入れ替える (このフレームだけ)	Change what a button does for this frame	更改按键的作用（仅此帧）	i
+ctl	Storyboard	path="intro.def"	redirectid,id,space,pos,scale,facing,bindid,bindtime	試合中にストーリーボードを流す	Play a storyboard during the match	在对战中播放故事板	i
+ctl	TargetAdd	playerid=0	redirectid	指定した相手をターゲットに加える	Add a player to the targets	把指定玩家加入目标	i
+ctl	TargetDizzyPointsAdd	value=0	redirectid,id,absolute	ターゲットの気絶値に足す	Add to the targets' dizzy points	增加目标的眩晕值	i
+ctl	TargetGuardPointsAdd	value=0	redirectid,id,absolute	ターゲットのガードの耐久値に足す	Add to the targets' guard points	增加目标的防御值	i
+ctl	TargetRedLifeAdd	value=0	redirectid,id,absolute	ターゲットの赤い体力に足す	Add to the targets' red life	增加目标的红血	i
+ctl	TargetScoreAdd	value=0	redirectid,id	ターゲットの得点に足す	Add to the targets' score	增加目标的得分	i
+ctl	TeamMapAdd	map="name";value=1	redirectid,index	味方全員のマップに足す	Add to every teammate's map	增加全队映射的值	i
+ctl	TeamMapSet	map="name";value=0	redirectid,index	味方全員のマップに値を入れる	Set every teammate's map	设置全队映射的值	i
+ctl	Text	text="..."	redirectid,id,removetime,layerno,font,localcoord,bank,align,textspacing,textdelay,pos,velocity,maxdist,friction,accel,scale,shader.playerno,shader.name,shader.tex1.anim,shader.tex1.spr,shader.tex2.anim,shader.tex2.spr,shader.time,angle,xangle,yangle,palfx.time,palfx.color,palfx.hue,palfx.scroll,palfx.add,palfx.mul,palfx.sinadd,palfx.sinmul,palfx.sincolor,palfx.sinhue,palfx.sinscroll,palfx.waveform,palfx.invertall,palfx.invertblend,color,xshear,projection,focallength,hidewithbars	画面に文字を出す	Show text on screen	在画面上显示文字	i
+ctl	TransformClsn		redirectid,group,index,scale,angle,pivot	判定の枠の大きさや角度を変える	Scale or rotate collision boxes	更改判定框的大小和角度	i
+ctl	TransformSprite		redirectid,window,xshear,focallength,projection	絵の見える範囲や傾きを変える	Deform the sprite	更改图像的可见范围和倾斜	i
+trg	AILevel			AIの強さ (0なら人が操作)	AI level (0 means a human player)	AI 强度（0 表示由人操作）	1i
+trg	BackEdge			背中側の画面の端の位置	Position of the screen edge behind	身后画面边缘的位置	1i
+trg	BottomEdge			画面の下の端の位置	Position of the bottom screen edge	画面下边缘的位置	1i
+trg	CameraPos	 X		カメラの位置 (X か Y)	Camera position (X or Y)	镜头位置（X 或 Y）	1i
+trg	CameraZoom			画面の拡大率	Camera zoom scale	镜头缩放比例	1i
+trg	Cond	(		条件に合う側だけを計算して返す (条件, 合う時, 合わない時)	Evaluate only the matching side (test, yes, no)	只计算符合条件的一侧（条件, 是, 否）	1i
+trg	Const240p	(		320x240 での長さを、このキャラの単位に直す	Convert a 240p length to this character's units	把 240p 的长度换算为此角色的单位	1i
+trg	Const480p	(		640x480 での長さを、このキャラの単位に直す	Convert a 480p length to this character's units	把 480p 的长度换算为此角色的单位	1i
+trg	Const720p	(		1280x720 での長さを、このキャラの単位に直す	Convert a 720p length to this character's units	把 720p 的长度换算为此角色的单位	1i
+trg	FrontEdge			前側の画面の端の位置	Position of the screen edge in front	身前画面边缘的位置	1i
+trg	GameHeight			試合の画面の高さ	Height of the game area	对战画面的高度	1i
+trg	GameWidth			試合の画面の幅	Width of the game area	对战画面的宽度	1i
+trg	LeftEdge			画面の左端の位置	Position of the left screen edge	画面左边缘的位置	1i
+trg	RightEdge			画面の右端の位置	Position of the right screen edge	画面右边缘的位置	1i
+trg	ScreenHeight			画面の高さ	Height of the screen	画面的高度	1i
+trg	ScreenWidth			画面の幅	Width of the screen	画面的宽度	1i
+trg	TopEdge			画面の上の端の位置	Position of the top screen edge	画面上边缘的位置	1i
+trg	Standby			控えている (タッグで交代中) か	Whether the player is standing by	是否处于待命状态	1i
+trg	AILevelF			AIの強さ (小数)	AI level as a decimal	AI 强度（小数）	i
+trg	AirJumpCount			空中ジャンプをした回数	Number of air jumps done	空中跳跃的次数	i
+trg	Alpha	 source		Trans で決めた透明度 (source か dest)	Alpha set by Trans (source or dest)	Trans 设置的透明度（source 或 dest）	i
+trg	Analog	(		スティックの倒れ具合	How far an analog stick is tilted	摇杆的倾斜程度	i
+trg	Angle			描画の角度	Drawing angle	绘制角度	i
+trg	XAngle			描画の角度 (横軸まわり)	Drawing angle around the x axis	绕 X 轴的绘制角度	i
+trg	YAngle			描画の角度 (縦軸まわり)	Drawing angle around the y axis	绕 Y 轴的绘制角度	i
+trg	AnimElemVar	(		今のコマの設定	A value of the current animation element	当前动画帧的设置	i
+trg	AnimLength			アニメ全体の長さ	Total length of the animation	动画的总长度	i
+trg	AnimLoopCount			(開発版だけ) アニメがくり返した回数	(nightly builds only) Number of times the animation has looped	（仅开发版）动画循环的次数	n
+trg	AnimPlayerNo			アニメの持ち主の番号	Player number of the animation's owner	动画所有者的编号	i
+trg	AnimPrefix			(開発版だけ) 共通のアニメなら、その頭の文字	(nightly builds only) Prefix of a common animation	（仅开发版）公用动画的前缀	n
+trg	Atan2	(		2つの値から角度を求める	Arc tangent of two values	由两个值求角度	i
+trg	Attack			今の攻撃力	Current attack value	当前攻击力	i
+trg	AttackMul			攻撃力の倍率	Attack multiplier	攻击力倍率	i
+trg	BgmVar	(		流れている曲の情報	Information about the music	正在播放的音乐的信息	i
+trg	BindID			(開発版だけ) 付いている相手のID	(nightly builds only) ID of the player this one is bound to	（仅开发版）所附着玩家的 ID	n
+trg	BotBoundBodyDist			手前の端までの距離 (体の幅を含む)	Distance from the body to the front depth limit	身体到前方纵深边界的距离	i
+trg	BotBoundDist			手前の端までの距離	Distance to the front depth limit	到前方纵深边界的距离	i
+trg	Clamp	(		値を2つの値の間に収める	Keep a value between two others	把值限制在两个值之间	i
+trg	ClsnOverlap	(		判定の枠が相手と重なっているか	Whether collision boxes overlap	判定框是否重叠	i
+trg	ClsnVar	(		判定の枠の位置	Position of a collision box	判定框的位置	i
+trg	ComboCount			続いているコンボの回数	Hits in the current combo	当前连击数	i
+trg	ConsecutiveWins			連勝の数	Number of wins in a row	连胜次数	i
+trg	Const1080p	(		1920x1080 での長さを、このキャラの単位に直す	Convert a 1080p length to this character's units	把 1080p 的长度换算为此角色的单位	i
+trg	CustomBoundLeft			(開発版だけ) 自分で決めた左の端	(nightly builds only) Custom left limit	（仅开发版）自定义的左边界	n
+trg	CustomBoundRight			(開発版だけ) 自分で決めた右の端	(nightly builds only) Custom right limit	（仅开发版）自定义的右边界	n
+trg	CustomBoundZTop			(開発版だけ) 自分で決めた奥の端	(nightly builds only) Custom back limit	（仅开发版）自定义的后方边界	n
+trg	CustomBoundZBottom			(開発版だけ) 自分で決めた手前の端	(nightly builds only) Custom front limit	（仅开发版）自定义的前方边界	n
+trg	DebugMode	(		デバッグ表示の状態	State of the debug display	调试显示的状态	i
+trg	DecisiveRound			勝てば試合が終わるラウンドか	Whether winning this round wins the match	是否为赢下即获胜的回合	i
+trg	Defence			今の防御力	Current defence value	当前防御力	i
+trg	DefenceMul			防御力の倍率	Defence multiplier	防御力倍率	i
+trg	Deg	(		ラジアンを度に直す	Convert radians to degrees	把弧度换算为角度	i
+trg	DialogueVar	(		(開発版だけ) 会話で出ている文の情報	(nightly builds only) Information about the dialogue text	（仅开发版）对话文字的信息	n
+trg	DisplayName	 = "		キャラの表示名	Displayed name	角色的显示名称	i
+trg	Dizzy			気絶しているか	Whether the player is dizzy	是否眩晕	i
+trg	DizzyPoints			気絶値	Dizzy points	眩晕值	i
+trg	DizzyPointsMax			気絶値の上限	Maximum dizzy points	眩晕值上限	i
+trg	DrawPal	(		描くのに使っているパレット	Palette used for drawing	绘制所用的调色板	i
+trg	EnvShakeVar	(		画面の揺れの情報	Information about the screen shake	画面震动的信息	i
+trg	ExplodVar	(		出している Explod の情報	Information about an Explod	Explod 的信息	i
+trg	FightScreenState	(		ラウンド開始やKOの表示が出ているか	Whether a fight screen message is shown	是否正在显示回合或 KO 的提示	i
+trg	FightScreenVar	(		体力バーなどの設定	A fight screen setting	对战界面的设置	i
+trg	FightTime			戦い始めてからの時間	Time since the fight started	战斗开始后的时间	i
+trg	FirstAttack			最初に攻撃を当てたか	Whether this player hit first	是否首先命中	i
+trg	Float	(		小数に直す	Convert to a decimal number	转换为小数	i
+trg	GameMode	 = "		ゲームの種類	Current game mode	当前游戏模式	i
+trg	GameOption	(		ゲームの設定	A game option	游戏设置	i
+trg	GameVar	(		システムの値	A system value	系统数值	i
+trg	GroundAngle			乗っている足場の角度	Angle of the platform below	所站平台的角度	i
+trg	GroundLevel			地面とみなしている高さ	Height treated as the ground	视为地面的高度	i
+trg	GuardBreak			ガードクラッシュしているか	Whether the guard is broken	是否被破防	i
+trg	GuardCount			今の技をガードされた回数	Times the current attack was guarded	当前招式被防御的次数	i
+trg	GuardPoints			ガードの耐久値	Guard points	防御值	i
+trg	GuardPointsMax			ガードの耐久値の上限	Maximum guard points	防御值上限	i
+trg	HelperIndexExist	(		その順番のヘルパーがいるか	Whether the helper with that index exists	该序号的 helper 是否存在	i
+trg	HelperName	 = "		ヘルパーの名前	Helper's name	helper 的名称	i
+trg	HelperVar	(		ヘルパーの設定	A helper setting	helper 的设置	i
+trg	HitByAttr	 = 		その属性の攻撃が当たるか	Whether an attack with that attribute can hit	该属性的攻击能否命中	i
+trg	HitDefVar	(		出している HitDef の設定	A value of the active HitDef	当前 HitDef 的设置	i
+trg	HitOverridden			HitOverride が働いたか	Whether HitOverride took effect	HitOverride 是否生效	i
+trg	IkemenVersion	(		DEFの ikemenversion の値	The character's ikemenversion	角色的 ikemenversion	i
+trg	InCustomAnim			相手のアニメを使っているか	Whether another player's animation is used	是否使用对手的动画	i
+trg	InCustomState			相手のステートに入れられているか	Whether in another player's state	是否处于对手的状态中	i
+trg	Index			プレイヤーの通し番号	Player's index	玩家的序号	i
+trg	InputTime	(		ボタンを押している、離している時間	Time a button has been held or released	按键按住或松开的时间	i
+trg	InRunState			(開発版だけ) RunState で実行中か	(nightly builds only) Whether run by RunState	（仅开发版）是否由 RunState 执行	n
+trg	Int	(		(開発版だけ) 整数に直す	(nightly builds only) Convert to an integer	（仅开发版）转换为整数	n
+trg	IntroState			登場の場面の進み具合	Current intro step	开场的阶段	i
+trg	IsAsserted	(		AssertSpecial の flag が有効か	Whether an AssertSpecial flag is on	AssertSpecial 标志是否有效	i
+trg	IsClsnProxy			判定の代わりをするヘルパーか	Whether the helper is a collision proxy	是否为代替判定的 helper	i
+trg	IsHost			通信対戦で部屋を立てた側か	Whether this is the online host	是否为联机主机	i
+trg	JugglePoints	(		残りの空中連続技の点	Remaining juggle points	剩余的浮空连击点数	i
+trg	LastPlayerID			最後に出たプレイヤーかヘルパーのID	ID of the last player or helper created	最后出现的玩家或 helper 的 ID	i
+trg	LayerNo			描かれている層の番号	Layer the player is drawn on	绘制所在的图层	i
+trg	Lerp	(		2つの値の間の値を求める	Interpolate between two values	求两个值之间的值	i
+trg	LocalCoord	 X		DEFの localcoord (X か Y)	The character's localcoord (X or Y)	角色的 localcoord（X 或 Y）	i
+trg	Map	(		マップ (名前で呼ぶ変数) の値	Value of a map (a named variable)	映射（按名称使用的变量）的值	i
+trg	Max	(		大きい方	The larger value	较大的值	i
+trg	MemberNo			チームの何番目か	Position in the team	在队伍中的位置	i
+trg	Min	(		小さい方	The smaller value	较小的值	i
+trg	MotifState	(		試合後などの画面が出ているか	Whether a post-match screen is shown	是否正在显示赛后等画面	i
+trg	MotifVar	(		画面の設定 (system.def)	A system.def setting	system.def 的设置	i
+trg	MoveCountered			攻撃が相手の攻撃を止めたか	Whether the move interrupted an attack	是否打断了对手的攻击	i
+trg	MoveHitVar	(		当てた攻撃の情報	Information about the hit that landed	命中攻击的信息	i
+trg	MugenVersion	(		DEFの mugenversion の値	The character's mugenversion	角色的 mugenversion	i
+trg	NumPlayer			いるプレイヤーとヘルパーの数	Number of players and helpers	玩家与 helper 的数量	i
+trg	NumStageBG	(		その番号の背景の数	Number of background elements with that ID	该编号的背景元素数量	i
+trg	NumText	(		出している文字の数	Number of texts shown	已显示的文字数量	i
+trg	Offset	 X		描画の位置のずれ (X か Y)	Drawing offset (X or Y)	绘制偏移（X 或 Y）	i
+trg	OutroState			決着のあとの場面の進み具合	Current step after the round ends	回合结束后的阶段	i
+trg	P5Name	 = "		3人目の味方の名前	Name of the third teammate	第三名队友的名称	i
+trg	P6Name	 = "		3人目の相手の名前	Name of the third opponent	第三名对手的名称	i
+trg	P7Name	 = "		4人目の味方の名前	Name of the fourth teammate	第四名队友的名称	i
+trg	P8Name	 = "		4人目の相手の名前	Name of the fourth opponent	第四名对手的名称	i
+trg	PalFXVar	(		PalFX の情報	Information about PalFX	PalFX 的信息	i
+trg	ParentExist			親がいるか (ヘルパー用)	Whether the parent exists (helpers)	父角色是否存在（helper 用）	i
+trg	PauseTime			一時停止の残り時間	Time left in a Pause or SuperPause	暂停的剩余时间	i
+trg	Physics	 = 		今の物理の種類	Current physics type	当前的物理类型	i
+trg	PlayerIndexExist	(		その通し番号のプレイヤーがいるか	Whether a player with that index exists	该序号的玩家是否存在	i
+trg	PlayerNo			プレイヤーの番号	Player number	玩家编号	i
+trg	PlayerNoExist	(		その番号のプレイヤーがいるか	Whether that player number is in use	该编号的玩家是否存在	i
+trg	PrevAnim			前のアニメ	Previous animation	上一个动画	i
+trg	PrevMoveType	 = 		前のステートの movetype	Previous move type	上一个 movetype	i
+trg	PrevStateType	 = 		前のステートの type	Previous state type	上一个状态类型	i
+trg	ProjClsnOverlap	(		飛び道具の判定が相手と重なっているか	Whether a projectile's boxes overlap a player	飞行道具的判定是否与玩家重叠	i
+trg	ProjVar	(		出している飛び道具の情報	Information about a projectile	飞行道具的信息	i
+trg	Rad	(		度をラジアンに直す	Convert degrees to radians	把角度换算为弧度	i
+trg	RandomRange	(		2つの値の間の乱数	Random integer between two values	两个值之间的随机整数	i
+trg	ReceivedDamage			続いているコンボで受けたダメージ	Damage taken in the current combo	当前连击中受到的伤害	i
+trg	ReceivedHits			続いているコンボで受けた回数	Hits taken in the current combo	当前连击中受到的次数	i
+trg	RedLife			赤い体力	Red life	红血	i
+trg	ReversalDefAttr	 = 		出している ReversalDef の属性	Attribute of the active ReversalDef	当前 ReversalDef 的属性	i
+trg	Round	(		四捨五入する	Round a number	四舍五入	i
+trg	RoundsWon			取ったラウンドの数	Rounds won	赢得的回合数	i
+trg	RoundTime			ラウンドが始まってからの時間	Time since the round started	回合开始后的时间	i
+trg	RunOrder			処理される順番	Processing order	处理顺序	i
+trg	Scale	 X		描画の倍率 (X、Y、Z)	Drawing scale (X, Y or Z)	绘制倍率（X、Y、Z）	i
+trg	Score			このラウンドの得点	Score in this round	本回合的得分	i
+trg	ScoreTotal			得点の合計	Total score	总得分	i
+trg	SelfCommand	 = "		自分のコマンドとして入力されたか	Whether the player's own command was entered	是否输入了自己的指令	i
+trg	SelfStatenoExist	(		自分にそのステートがあるか	Whether the player's own state exists	自身是否有该状态	i
+trg	Shader	 = "		使っているシェーダーの名前	Name of the shader in use	使用中的着色器名称	i
+trg	Sign	(		正なら1、負なら-1、0なら0	1, -1 or 0 according to the sign	正为 1，负为 -1，零为 0	i
+trg	SoundVar	(		鳴っている音の情報	Information about a sound	声音的信息	i
+trg	SpritePlayerNo			絵の持ち主の番号	Player number of the sprite's owner	图像所有者的编号	i
+trg	SpriteVar	(		今の絵の情報	Information about the current sprite	当前图像的信息	i
+trg	SprPriority			描画の優先度	Drawing priority	绘制优先级	i
+trg	StageBackEdgeDist			背中側のステージの端までの距離	Distance to the stage edge behind	到身后舞台边缘的距离	i
+trg	StageBGVar	(		背景の部品の情報	Information about a background element	背景元素的信息	i
+trg	StageConst	(		ステージの [Constants] の値	A value from the stage's [Constants]	舞台 [Constants] 的值	i
+trg	StageFrontEdgeDist			前側のステージの端までの距離	Distance to the stage edge in front	到身前舞台边缘的距离	i
+trg	StageTime			ステージの時間	Stage time	舞台时间	i
+trg	String	(		(開発版だけ) 文字に直す	(nightly builds only) Convert to text	（仅开发版）转换为文字	n
+trg	TeamLeader			チームの先頭の番号	Player number of the team leader	队长的编号	i
+trg	TeamSize			チームの人数	Team size	队伍人数	i
+trg	TimeElapsed			残り時間の表示が減った量	Time used on the round timer	回合计时已用的时间	i
+trg	TimeRemaining			時間切れまでの残り	Time left on the round timer	回合计时的剩余时间	i
+trg	TimeTotal			これまでの時間の合計	Total time so far	累计时间	i
+trg	TopBoundBodyDist			奥の端までの距離 (体の幅を含む)	Distance from the body to the back depth limit	身体到后方纵深边界的距离	i
+trg	TopBoundDist			奥の端までの距離	Distance to the back depth limit	到后方纵深边界的距离	i
+trg	WinClutch			体力がわずかな状態で勝ったか	Whether the round was won with little life	是否以极少体力获胜	i
+trg	WinHyper			超必殺技で勝ったか	Whether the round was won by a hyper	是否以超必杀技获胜	i
+trg	WinSpecial			必殺技で勝ったか	Whether the round was won by a special	是否以必杀技获胜	i
+trg	Xshear			絵の傾き	Sprite shear	图像的倾斜	i
+trg	ZoomVar	(		Zoom の情報	Information about Zoom	Zoom 的信息	i
+red	P2	, 		相手 (P2で始まるトリガーと同じ相手)	Opponent used by the P2 triggers	对手（与 P2 开头的触发器相同）	i
+red	Player	(		その番号のプレイヤー	Player with that number	该编号的玩家	i
+red	PlayerIndex	(		その通し番号のプレイヤー	Player with that index	该序号的玩家	i
+red	HelperIndex	(		その順番のヘルパー	Helper with that index	该序号的 helper	i
+red	StateOwner	, 		今のステートの持ち主	Owner of the current state	当前状态的所有者	i
+add	Explod	1	space,angle,xangle,yangle,remappal,bindid
+add	ModifyExplod	1	space,angle,xangle,yangle,remappal,bindid
+add	Helper	1	remappal
+add	HitDef	1	forcenofall
+add	Projectile	1	ownpal,remappal
+add	PlaySnd	1	volumescale
+add	DestroySelf	1	recursive,removeexplods
+add	AfterImageTime	1	value
+add	Explod	i	shader
+del	PlaySnd	1	volume
+add	AfterImage	in	redirectid,alpha,palhue,palinvertblend,ignorehitpause,shader.tex1.anim,shader.tex1.spr,shader.tex2.anim,shader.tex2.spr
+add	AfterImageTime	in	redirectid,value
+add	AllPalFX	in	hue,scroll,sinmul,sincolor,sinhue,sinscroll,waveform,invertblend
+add	AngleAdd	in	redirectid,xangle,yangle
+add	AngleDraw	in	redirectid,xangle,yangle
+add	AngleMul	in	redirectid,xangle,yangle
+add	AngleSet	in	redirectid,xangle,yangle
+add	AppendToClipboard	in	redirectid
+add	AssertSpecial	in	redirectid,enabled,flag4,flag5,flag6,flag7,flag8
+add	AttackDist	in	redirectid,width,height,depth
+add	AttackMulSet	in	redirectid,damage,redlife,dizzypoints,guardpoints
+add	BGPalFX	in	id,index,hue,scroll,sinmul,sincolor,sinhue,sinscroll,waveform,invertblend
+add	BindToParent	in	redirectid
+add	BindToRoot	in	redirectid
+add	BindToTarget	in	redirectid,index,posz
+add	ChangeAnim	in	redirectid,animplayerno,spriteplayerno,readplayerid,elemtime
+add	ChangeAnim2	in	redirectid,animplayerno,spriteplayerno,readplayerid,elemtime
+add	ChangeState	in	redirectid,continue,readplayerid
+add	ClearClipboard	in	redirectid
+add	CtrlSet	in	redirectid
+add	DefenceMulSet	in	multype
+add	DestroySelf	in	redirectid,recursive,removeexplods,removetexts
+add	DisplayToClipboard	in	redirectid
+add	EnvShake	in	mul,dir,diradd,decay
+add	Explod	in	redirectid,remappal,space,velocity,friction,projection,synclayer,syncparams,syncid,shader.name,shader.tex1.anim,shader.tex1.spr,shader.tex2.anim,shader.tex2.spr,shader.time,bindid,under,layerno,reflection,removeonchangestate,hidewithbars,palfx.time,palfx.color,palfx.hue,palfx.scroll,palfx.add,palfx.mul,palfx.sinadd,palfx.sinmul,palfx.sincolor,palfx.sinhue,palfx.sinscroll,palfx.waveform,palfx.invertall,palfx.invertblend,window,afterimage.trans,afterimage.alpha,afterimage.time,afterimage.length,afterimage.timegap,afterimage.framegap,afterimage.palcolor,afterimage.palhue,afterimage.palscroll,afterimage.palinvertall,afterimage.palinvertblend,afterimage.palbright,afterimage.palcontrast,afterimage.palpostbright,afterimage.paladd,afterimage.palmul,afterimage.ignorehitpause,afterimage.shader.playerno,animplayerno,spriteplayerno,animelem,animelemtime,animfreeze,angle,yangle,xangle,xshear,focallength,interpolation.time,interpolation.animelem,interpolation.scale,interpolation.angle,interpolation.xangle,interpolation.yangle,interpolation.alpha,interpolation.offset,interpolation.focallength,interpolation.xshear,interpolation.palfx.mul,interpolation.palfx.add,interpolation.palfx.color,interpolation.palfx.hue,interpolation.palfx.scroll
+add	ExplodBindTime	in	redirectid
+add	FallEnvShake	in	redirectid
+add	ForceFeedback	in	redirectid,lo,hi
+add	GameMakeAnim	in	redirectid
+add	Gravity	in	redirectid
+add	Helper	in	redirectid,clsnproxy,size.depth,size.weight,size.pushfactor,remappal,extendsmap,inheritjuggle,inheritchannels,immortal,kovelocity,preserve,standby,ownclsnscale,ownprojectile
+add	HitAdd	in	redirectid
+add	HitBy	in	redirectid,attr,playerno,playerid,slot,stack
+add	HitDef	in	redirectid,teamside,keepstate,hitsound.channel,guardsound.channel,missonoverride,forcecrouch,forcenofall,fall.zvelocity,sparkangle,guard.sparkangle,air.cornerpush.velmul,down.cornerpush.velmul,guard.dist.height,guard.dist.depth,ground.cornerpush.velmul,guard.cornerpush.velmul,airguard.cornerpush.velmul,xaccel,zaccel,palfx.hue,palfx.scroll,palfx.sinmul,palfx.sincolor,palfx.sinhue,palfx.sinscroll,palfx.waveform,palfx.invertblend,envshake.mul,envshake.dir,envshake.diradd,envshake.decay,fall.envshake.mul,fall.envshake.dir,dizzypoints,guardpoints,redlife,score,p2clsncheck,p2clsnrequire,down.recover,down.recovertime,attack.depth,sparkscale,guard.sparkscale,unhittabletime,stand.friction,crouch.friction,ignorereversaldef
+add	HitFallDamage	in	redirectid
+add	HitFallSet	in	redirectid,velocity
+add	HitFallVel	in	redirectid
+add	HitOverride	in	redirectid,keepstate,forceguard,guardflag,guardflag.not
+add	HitVelSet	in	redirectid,z
+add	LifeAdd	in	redirectid
+add	LifeSet	in	redirectid
+add	MakeDust	in	redirectid
+add	ModifyExplod	in	redirectid,index,remappal,space,velocity,friction,projection,synclayer,syncparams,syncid,shader.playerno,shader.name,shader.tex1.anim,shader.tex1.spr,shader.tex2.anim,shader.tex2.spr,shader.time,shader.shadow,shader.reflection,shader.afterimage,bindid,under,layerno,reflection,removeonchangestate,hidewithbars,palfx.time,palfx.color,palfx.hue,palfx.scroll,palfx.add,palfx.mul,palfx.sinadd,palfx.sinmul,palfx.sincolor,palfx.sinhue,palfx.sinscroll,palfx.waveform,palfx.invertall,palfx.invertblend,window,afterimage.trans,afterimage.alpha,afterimage.time,afterimage.length,afterimage.timegap,afterimage.framegap,afterimage.palcolor,afterimage.palhue,afterimage.palscroll,afterimage.palinvertall,afterimage.palinvertblend,afterimage.palbright,afterimage.palcontrast,afterimage.palpostbright,afterimage.paladd,afterimage.palmul,afterimage.ignorehitpause,afterimage.shader.playerno,animplayerno,spriteplayerno,animelem,animelemtime,animfreeze,angle,yangle,xangle,xshear,focallength,interpolation.time,interpolation.animelem,interpolation.scale,interpolation.angle,interpolation.xangle,interpolation.yangle,interpolation.alpha,interpolation.offset,interpolation.focallength,interpolation.xshear,interpolation.palfx.mul,interpolation.palfx.add,interpolation.palfx.color,interpolation.palfx.hue,interpolation.palfx.scroll
+add	MoveHitReset	in	redirectid
+add	NotHitBy	in	redirectid,attr,playerno,playerid,slot,stack,clsn.group,clsn.index
+add	Offset	in	redirectid
+add	PalFX	in	redirectid,hue,sinmul,sincolor,sinhue,invertblend
+add	ParentVarAdd	in	redirectid,sysv,sysfv
+add	ParentVarSet	in	redirectid,sysv,sysfv
+add	Pause	in	redirectid
+add	PlayerPush	in	redirectid,priority,affectteam
+add	PlaySnd	in	redirectid,volumescale,priority,loopstart,loopend,startposition,loopcount,stopongethit,stoponchangestate
+add	PosAdd	in	redirectid,z
+add	PosFreeze	in	redirectid
+add	PosSet	in	redirectid,z
+add	PowerAdd	in	redirectid
+add	PowerSet	in	redirectid
+add	Projectile	in	projreflection,projangle,projxangle,projyangle,projclsnscale,projclsnangle,projwindow,projxshear,projfocallength,projprojection,projection,projlayerno,projdepthbound,ownpal,remappal,afterimage.trans,afterimage.alpha,afterimage.timegap,afterimage.framegap,afterimage.palcolor,afterimage.palhue,afterimage.palscroll,afterimage.palinvertall,afterimage.palinvertblend,afterimage.palbright,afterimage.palcontrast,afterimage.palpostbright,afterimage.paladd,afterimage.palmul,afterimage.ignorehitpause,afterimage.shader.playerno,shader.name,shader.tex1.anim,shader.tex1.spr,shader.tex2.anim,shader.tex2.spr,shader.time
+add	RemoveExplod	in	redirectid,index
+add	ReversalDef	in	reversal.guardflag,reversal.guardflag.not
+add	ScreenBound	in	redirectid,stagebound
+add	SelfState	in	redirectid,continue,readplayerid
+add	SndPan	in	redirectid
+add	SprPriority	in	redirectid,layerno
+add	StateTypeSet	in	redirectid,value
+add	StopSnd	in	redirectid
+add	SuperPause	in	redirectid,pausebg,brightness
+add	TagIn	in	redirectid,self,partner,memberno,partnerctrl,leader
+add	TagOut	in	redirectid,self,partner,memberno,partnerstateno
+add	TargetBind	in	redirectid,index
+add	TargetDrop	in	redirectid
+add	TargetFacing	in	redirectid,index
+add	TargetLifeAdd	in	redirectid,index,dizzy,redlife
+add	TargetPowerAdd	in	redirectid,index
+add	TargetState	in	redirectid,index
+add	TargetVelAdd	in	redirectid,index,z
+add	TargetVelSet	in	redirectid,index,z
+add	Trans	in	redirectid
+add	Turn	in	redirectid
+add	VarAdd	in	redirectid,sysv,sysfv
+add	VarRandom	in	redirectid
+add	VarRangeSet	in	redirectid
+add	VarSet	in	redirectid,sysv,sysfv
+add	VelAdd	in	redirectid,z
+add	VelMul	in	redirectid,z
+add	VelSet	in	redirectid,z
+add	Width	in	redirectid
+must	assertcommand	in	name
+must	assertinput	in	flag
+must	assertspecial	in	flag
+must	camera	in	view
+must	changestate	in	value
+must	ctrlset	in	value
+must	depth	in	value/edge/player
+must	dizzypointsadd	in	value
+must	dizzypointsset	in	value
+must	dizzyset	in	value
+must	groundleveloffset	in	value
+must	guardbreakset	in	value
+must	guardpointsadd	in	value
+must	guardpointsset	in	value
+must	height	in	value
+must	hitadd	in	value
+must	lifeadd	in	value
+must	lifeset	in	value
+must	loadfile	in	path
+must	modifybgctrl	in	id
+must	modifybgctrl3d	in	id
+must	poweradd	in	value
+must	powerset	in	value
+must	redlifeadd	in	value
+must	redlifeset	in	value
+must	remappal	in	dest
+must	reversaldef	in	reversal.attr
+must	roundtimeadd	in	value
+must	roundtimeset	in	value
+must	runstate	in	value
+must	savefile	in	path
+must	scoreadd	in	value
+must	selfstate	in	value
+must	shiftinput	in	input,output
+must	sndpan	in	channel
+must	stopsnd	in	channel
+must	storyboard	in	path
+must	targetadd	in	playerid
+must	targetdizzypointsadd	in	value
+must	targetguardpointsadd	in	value
+must	targetlifeadd	in	value
+must	targetpoweradd	in	value
+must	targetredlifeadd	in	value
+must	targetscoreadd	in	value
+must	targetstate	in	value
+must	varrandom	in	v
+must	width	in	value/edge/player
+ver	AILevel	1	1.0
+ver	StageVar	1	1.0
+ver	VictoryQuote	1	1.0
+ver	CameraZoom	1	1.1
+ver	ScreenWidth	1	1.1
+ver	ScreenHeight	1	1.1
+ver	BackEdge	1	1.1
+ver	FrontEdge	1	1.1
+ver	LeftEdge	1	1.1
+ver	RightEdge	1	1.1
+ver	TopEdge	1	1.1
+ver	BottomEdge	1	1.1
+ver	Zoom	1	1.1
+addval	const	1	velocity.air.gethit.airrecover.add.x,velocity.air.gethit.airrecover.add.y,velocity.air.gethit.airrecover.back,velocity.air.gethit.airrecover.down,velocity.air.gethit.airrecover.fwd,velocity.air.gethit.airrecover.mul.x,velocity.air.gethit.airrecover.mul.y,velocity.air.gethit.airrecover.up,velocity.air.gethit.groundrecover.x,velocity.air.gethit.groundrecover.y,movement.stand.friction.threshold,movement.crouch.friction.threshold,movement.air.gethit.groundlevel,movement.air.gethit.groundrecover.ground.threshold,movement.air.gethit.groundrecover.groundlevel,movement.air.gethit.airrecover.threshold,movement.air.gethit.airrecover.yaccel,movement.air.gethit.trip.groundlevel,movement.down.bounce.offset.x,movement.down.bounce.offset.y,movement.down.bounce.yaccel,movement.down.bounce.groundlevel,movement.down.friction.threshold
+addval	space	1	stage,screen
+addval	const	in	data.dizzypoints,data.guardpoints,data.fall.defence_up,data.hitsound.channel,data.guardsound.channel,data.volume,size.attack.dist.width.front,size.attack.dist.width.back,size.attack.dist.height.top,size.attack.dist.height.bottom,size.attack.dist.depth.top,size.attack.dist.depth.bottom,size.attack.depth.top,size.attack.depth.bottom,size.proj.attack.dist.width.front,size.proj.attack.dist.width.back,size.proj.attack.dist.height.top,size.proj.attack.dist.height.bottom,size.proj.attack.dist.depth.top,size.proj.attack.dist.depth.bottom,size.depth.top,size.depth.bottom,size.weight,size.pushfactor,velocity.air.gethit.airrecover.add.x,velocity.air.gethit.airrecover.add.y,velocity.air.gethit.airrecover.back,velocity.air.gethit.airrecover.down,velocity.air.gethit.airrecover.fwd,velocity.air.gethit.airrecover.mul.x,velocity.air.gethit.airrecover.mul.y,velocity.air.gethit.airrecover.up,velocity.air.gethit.groundrecover.x,velocity.air.gethit.groundrecover.y,velocity.air.gethit.ko.add.x,velocity.air.gethit.ko.add.y,velocity.air.gethit.ko.ymin,velocity.airjump.down.y,velocity.airjump.down.z,velocity.airjump.up.y,velocity.airjump.up.z,velocity.ground.gethit.ko.add.x,velocity.ground.gethit.ko.add.y,velocity.ground.gethit.ko.xmul,velocity.ground.gethit.ko.ymin,velocity.jump.down.y,velocity.jump.down.z,velocity.jump.up.y,velocity.jump.up.z,velocity.run.down.z,velocity.run.up.z,velocity.runjump.back.y,velocity.runjump.down.y,velocity.runjump.down.z,velocity.runjump.up.y,velocity.runjump.up.z,velocity.walk.down.y,velocity.walk.down.z,velocity.walk.up.y,velocity.walk.up.z,movement.stand.friction.threshold,movement.crouch.friction.threshold,movement.air.gethit.groundlevel,movement.air.gethit.groundrecover.ground.threshold,movement.air.gethit.groundrecover.groundlevel,movement.air.gethit.airrecover.threshold,movement.air.gethit.airrecover.yaccel,movement.air.gethit.trip.groundlevel,movement.down.bounce.offset.x,movement.down.bounce.offset.y,movement.down.bounce.yaccel,movement.down.bounce.groundlevel,movement.down.gethit.offset.x,movement.down.gethit.offset.y,movement.down.friction.threshold
+addval	gethitvar	in	air.animtype,ground.animtype,fall.animtype,guardcount,stand.friction,crouch.friction,down.recovertime,zvel,xaccel,zaccel,hitid,fall.zvel,fall.envshake.mul,fall.envshake.dir,fall.envshake.diradd,fall.envshake.decay,attr,dizzypoints,guardpoints,playerid,id,playerno,redlife,score,hitdamage,guarddamage,power,hitpower,guardpower,kill,priority,facing,ground.velocity.x,ground.velocity.y,ground.velocity.z,air.velocity.x,air.velocity.y,air.velocity.z,down.velocity.x,down.velocity.y,down.velocity.z,guard.velocity.x,guard.velocity.y,guard.velocity.z,airguard.velocity.x,airguard.velocity.y,airguard.velocity.z,frame,down.recover,guardflag,keepstate,projid,guardko,teamside
+addval	stagevar	in	info.ikemenversion.major,info.ikemenversion.minor,info.ikemenversion.patch,info.mugenversion.major,info.mugenversion.minor,camera.boundleft,camera.boundright,camera.boundhigh,camera.boundlow,camera.zboundtop,camera.zboundbot,camera.verticalfollow,camera.floortension,camera.tensionhigh,camera.tensionlow,camera.tension,camera.ztension,camera.tensionvel,camera.ztensionvel,camera.cuthigh,camera.cutlow,camera.startzoom,camera.zoomout,camera.zoomin,camera.zoomindelay,camera.zoominspeed,camera.zoomoutspeed,camera.yscrollspeed,camera.ytension.enable,camera.autocenter,camera.zautocenter,camera.lowestcap,playerinfo.leftbound,playerinfo.rightbound,playerinfo.topbound,playerinfo.botbound,playerinfo.p1startx,playerinfo.p2startx,playerinfo.p1starty,playerinfo.p2starty,playerinfo.p1startz,playerinfo.p2startz,playerinfo.p1facing,playerinfo.p2facing,scaling.topz,scaling.botz,scaling.topscale,scaling.botscale,bound.screenleft,bound.screenright,bound.zscreentop,bound.zscreenbottom,stageinfo.autoturn,stageinfo.localcoord.x,stageinfo.localcoord.y,stageinfo.resetbg,stageinfo.zoffset,stageinfo.zoffsetlink,stageinfo.xscale,stageinfo.yscale,shadow.intensity,shadow.color.r,shadow.color.g,shadow.color.b,shadow.yscale,shadow.ydelta,shadow.fade.range.begin,shadow.fade.range.end,shadow.xshear,shadow.offset.x,shadow.offset.y,shadow.shader,reflection.intensity,reflection.yscale,reflection.ydelta,reflection.fade.range.begin,reflection.fade.range.end,reflection.offset.x,reflection.offset.y,reflection.xshear,reflection.color.r,reflection.color.g,reflection.color.b,reflection.shader
+addval	flag	in	AnimateHitpause,AnimFreeze,AutoGuard,drawunder,NoAIButtonJam,NoAICheat,NoAiLevel,NoAirJump,NoBrake,NoComboDisplay,NoCornerPush,NoCrouch,NoDizzyPointsDamage,NoFaceDisplay,NoFaceP2,NoFallCount,NoFallDefenceUp,NoFallHitflag,NoFastRecoverFromLieDown,NoGetUpFromLieDown,NoGuardBarDisplay,NoGuardDamage,NoGuardKo,NoGuardPointsDamage,NoHardcodedKeys,NoHitDamage,NoInput,NoIntroReset,NoJump,NoKoFall,NoKoVelocity,NoLifeBarAction,NoLifeBarDisplay,NoMakeDust,NoNameDisplay,NoPowerBarDisplay,NoRedLifeDamage,NoScore,NoStand,NoStunBarDisplay,NoTurnTarget,NoWinIconDisplay,PostRoundInput,ProjTypeCollision,RunFirst,RunLast,SizePushOnly,NoDestroySelf,CameraFreeze,NoTimeDisplay,GlobalNoKo,RoundNotSkip,RoundFreeze,SkipFightDisplay,SkipKoDisplay,SkipRoundDisplay,SkipWinDisplay
+addval	trans	in	subadd
+addval	postype	in	none
+addval	space	in	auto,stage,screen,motif
+addval	projection	in	orthographic,perspective,perspective2
+quiet	-	w	affectteam,afterimage.time,air.animtype,alpha,animelem,animelemtime,attr,auto,crouch.friction,damage,depth,enabled,facing,fall.animtype,fall.envshake.dir,guardflag,height,hi,hue,id,ignorehitpause,kill,layerno,loopstart,motif,mul,none,ownpal,palfx.add,palfx.color,palfx.invertall,palfx.mul,palfx.sinadd,palfx.time,partner,partnerstateno,pausebg,playerid,power,priority,projid,reflection,slot,stage,stand.friction,standby,teamside,time,under,value,velocity,width,window,z
+quiet	-	1	affectteam,afterimage.time,air.animtype,alpha,angle,animelem,animelemtime,attr,auto,bindid,continue,crouch.friction,damage,depth,enabled,facing,fall.animtype,fall.envshake.dir,forcenofall,guardflag,height,hi,id,ignorehitpause,index,kill,layerno,lo,loopstart,motif,movement.air.gethit.airrecover.threshold,movement.air.gethit.airrecover.yaccel,movement.air.gethit.groundlevel,movement.air.gethit.groundrecover.ground.threshold,movement.air.gethit.groundrecover.groundlevel,movement.air.gethit.trip.groundlevel,movement.crouch.friction.threshold,movement.down.bounce.groundlevel,movement.down.bounce.offset.x,movement.down.bounce.offset.y,movement.down.bounce.yaccel,movement.down.friction.threshold,movement.stand.friction.threshold,mul,none,ownpal,palfx.add,palfx.color,palfx.invertall,palfx.mul,palfx.sinadd,palfx.time,partner,partnerstateno,pausebg,playerid,power,priority,projid,recursive,reflection,remappal,removeexplods,screen,self,slot,space,stage,stand.friction,standby,teamside,time,under,value,velocity,velocity.air.gethit.airrecover.add.x,velocity.air.gethit.airrecover.add.y,velocity.air.gethit.airrecover.back,velocity.air.gethit.airrecover.down,velocity.air.gethit.airrecover.fwd,velocity.air.gethit.airrecover.mul.x,velocity.air.gethit.airrecover.mul.y,velocity.air.gethit.airrecover.up,velocity.air.gethit.groundrecover.x,velocity.air.gethit.groundrecover.y,volumescale,width,window,xangle,xshear,yangle,z

@@ -10,8 +10,38 @@ internal abstract class MemoryView
     /// <summary>読めない場所なら null。試合の切り替わりで普通に起こる。</summary>
     public abstract Block? Read(uint address, int size);
 
+    /// <summary>用意した入れ物に読む。読めなければ偽で、中身は決まらない。</summary>
+    public virtual bool Read(uint address, byte[] buffer)
+    {
+        if (Read(address, buffer.Length) is not { } read) return false;
+        read.Data.CopyTo(buffer, 0);
+        return true;
+    }
+
     /// <summary>キャラの住所、コマンドの表の住所、件数から、書かれた順の名前。わからなければ空。</summary>
     public Func<uint, uint, int, string[]> CommandNames { get; init; } = (_, _, _) => [];
+
+    /// <summary>位置や間合いが、WinMUGENの320ドット幅ではなく、MUGENの中の座標で入っている版。</summary>
+    public virtual bool IsWide => false;
+
+    /// <summary>メモリを読むのではなく、エンジンの中のLuaから値を受け取っている (IKEMEN)。</summary>
+    public virtual bool IsScripted => false;
+
+    /// <summary>WinMUGENでなければ、記録に残すエンジンの名前。</summary>
+    public virtual string? EngineName => null;
+
+    public virtual EngineCode Code => WinMugenLayout.Code;
+
+    /// <summary>並びを直す前のメモリ。記録にはこちらを残す。</summary>
+    public virtual MemoryView Raw => this;
+
+    /// <summary>ほかのメモリを、これと同じ版として読む。</summary>
+    public virtual MemoryView Over(MemoryView other) => other;
+
+    /// <summary>MUGENの中での本当の住所。わからない場所は0。</summary>
+    public virtual uint Physical(uint address) => address;
+
+    protected virtual int RecordSize => WinMugenLayout.CharacterCache.Size;
 
     public uint Pointer(uint address) => Read(address, 4)?.U32(0) ?? 0;
 
@@ -23,7 +53,7 @@ internal abstract class MemoryView
         List<uint> found = [];
         for (var i = 0; i < capacity && found.Count < count; i++)
         {
-            var at = pool.U32(0) + (uint)(i * WinMugenLayout.CharacterCache.Size);
+            var at = pool.U32(0) + (uint)(i * RecordSize);
             if (IsUsed(at)) found.Add(at);
         }
         return [.. found];
@@ -53,8 +83,11 @@ internal sealed class ProcessMemory : MemoryView, IDisposable
     {
         if (address < 0x10000 || _closed) return null;
         var buffer = new byte[size];
-        return ReadProcessMemory(_handle, (nint)address, buffer, size, out var read) && read == size ? new Block(buffer) : null;
+        return Read(address, buffer) ? new Block(buffer) : null;
     }
+
+    public override bool Read(uint address, byte[] buffer)
+        => address >= 0x10000 && !_closed && ReadProcessMemory(_handle, (nint)address, buffer, buffer.Length, out var read) && read == buffer.Length;
 
     private volatile Tuple<uint, uint[]>? _records;
 
@@ -94,6 +127,14 @@ internal readonly struct Block(byte[] data)
     public uint U32(int at) => BinaryPrimitives.ReadUInt32LittleEndian(data.AsSpan(at));
     public float F32(int at) => BinaryPrimitives.ReadSingleLittleEndian(data.AsSpan(at));
     public byte U8(int at) => data[at];
+
+    /// <param name="at">負なら、小数として書く。</param>
+    public void Put(int at, double value)
+    {
+        if (at < 0) BinaryPrimitives.WriteSingleLittleEndian(data.AsSpan(-at), (float)value);
+        else BinaryPrimitives.WriteInt32LittleEndian(data.AsSpan(at), (int)Math.Clamp(value, int.MinValue, int.MaxValue));
+    }
+
     public ReadOnlySpan<byte> Bytes(int at, int length) => data.AsSpan(at, length);
     public T[] Array<T>(int at, int count) where T : unmanaged
         => MemoryMarshal.Cast<byte, T>(data.AsSpan(at, count * 4)).ToArray();

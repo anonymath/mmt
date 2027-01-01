@@ -16,15 +16,30 @@ public static class Pictures
 
     private static readonly ConditionalWeakTable<SpriteImage, Entry> Made = [];
 
-    /// <summary>0番は透ける。壊れた絵は null。</summary>
+    /// <summary>0番は透ける。壊れた絵は null。フルカラーの絵は、自分の色で出す。</summary>
     public static BitmapSource? Of(SpriteImage image, SpritePalette colors)
     {
-        if (image.IsBroken) return null;
+        if (image.IsBroken && image.Png is null) return null;
+        if (image.IsTrueColor) colors = SpritePalette.Black;
         var entry = Made.GetOrCreateValue(image);
         if (ReferenceEquals(entry.Colors, colors) && entry.Picture is { } known && known.TryGetTarget(out var picture)) return picture;
-        picture = Make(image.Pixels(), image.Width, image.Height, colors);
+        if (image.Png is not { } png) picture = Make(image.Pixels(), image.Width, image.Height, colors);
+        else
+            try { picture = Decode(png.ToArray()); }
+            catch (Exception e) when (e is NotSupportedException or System.IO.IOException or FormatException or OverflowException or ArgumentException or System.Runtime.InteropServices.COMException) { return null; }
         (entry.Colors, entry.Picture) = (colors, new(picture));
         return picture;
+    }
+
+    /// <summary>PNGに書かれた解像度は使わない。</summary>
+    private static BitmapSource Decode(byte[] png)
+    {
+        var read = new FormatConvertedBitmap(BitmapFrame.Create(new System.IO.MemoryStream(png), BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad), PixelFormats.Bgra32, null, 0);
+        var points = new byte[read.PixelWidth * read.PixelHeight * 4];
+        read.CopyPixels(points, read.PixelWidth * 4, 0);
+        var made = BitmapSource.Create(read.PixelWidth, read.PixelHeight, 96, 96, PixelFormats.Bgra32, null, points, read.PixelWidth * 4);
+        made.Freeze();
+        return made;
     }
 
     public static BitmapSource Make(byte[] pixels, int width, int height, SpritePalette colors, bool isClear = true)

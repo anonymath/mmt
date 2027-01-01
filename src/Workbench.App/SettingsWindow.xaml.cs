@@ -39,7 +39,6 @@ public partial class SettingsWindow : Window
         (settings.Language switch { "ja" => Japanese, "zh-Hans" => Chinese, _ => English }).IsChecked = true;
         FindErrors.IsChecked = settings.FindErrors;
         AskBackup.IsChecked = settings.AskBackup;
-        (settings.Recording switch { RecordingMode.None => RecNone, RecordingMode.Values => RecValues, RecordingMode.Whole => RecWhole, _ => RecFull }).IsChecked = true;
         AskRecording.IsChecked = settings.AskRecording;
         AutoRecord.IsChecked = settings.AutoRecord;
         AskLimit.IsChecked = settings.AskLimit;
@@ -116,7 +115,20 @@ public partial class SettingsWindow : Window
         return Problem.Text.Length == 0;
     }
 
-    private void OnRecording(object sender, RoutedEventArgs e) => _draft.Recording = RecNone.IsChecked == true ? RecordingMode.None : RecValues.IsChecked == true ? RecordingMode.Values : RecWhole.IsChecked == true ? RecordingMode.Whole : RecordingMode.Full;
+    private bool _showingRecording;
+    /// <summary>選んでいるMUGENでできる方式を見せる。できない方式の設定も、選び直すまでは残す。</summary>
+    private void ShowRecording()
+    {
+        bool can;
+        try { can = _draft.Engine is not { } path || MugenSession.IsComplete(MugenSession.SupportedName(path)); }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { can = true; }
+        RecordDialog.Allow(RecValues, can);
+        _showingRecording = true;
+        (_draft.Recording switch { RecordingMode.None => RecNone, RecordingMode.Values when can => RecValues, RecordingMode.Whole => RecWhole, _ => RecFull }).IsChecked = true;
+        _showingRecording = false;
+    }
+
+    private void OnRecording(object sender, RoutedEventArgs e) { if (!_showingRecording) _draft.Recording = RecNone.IsChecked == true ? RecordingMode.None : RecValues.IsChecked == true ? RecordingMode.Values : RecWhole.IsChecked == true ? RecordingMode.Whole : RecordingMode.Full; }
 
     private void OnAutoRecord(object sender, RoutedEventArgs e) => _draft.AutoRecord = AutoRecord.IsChecked == true;
 
@@ -383,7 +395,7 @@ public partial class SettingsWindow : Window
             if (note is not null) status.SetBinding(ToolTipProperty, Loc.Bind(note));
             var choose = new RadioButton { GroupName = "exe", IsChecked = path == _draft.Engine, ToolTip = path, Margin = new Thickness(),
                 Content = new TextBlock { Text = path, TextTrimming = TextTrimming.CharacterEllipsis } };
-            choose.Checked += (_, _) => _draft.Engine = path;
+            choose.Checked += (_, _) => { _draft.Engine = path; ShowRecording(); };
             DockPanel.SetDock(remove, Dock.Right);
             DockPanel.SetDock(status, Dock.Right);
             row.Children.Add(remove);
@@ -391,13 +403,15 @@ public partial class SettingsWindow : Window
             row.Children.Add(choose);
             Engines.Children.Add(row);
         }
+        ShowRecording();
     }
 
     internal static (string Key, string? Note, string Color) Describe(string path)
     {
         try
         {
-            return MugenSession.IsSupported(path) ? ("Settings_EngineSupported", null, "Green") : ("Settings_EngineUnknown", "Settings_EngineUnknownNote", "Run");
+            return MugenSession.SupportedName(path) is not { } name ? ("Settings_EngineUnknown", "Settings_EngineUnknownNote", "Run")
+                : MugenSession.IsComplete(name) ? ("Settings_EngineSupported", null, "Green") : ("Settings_EnginePartial", name == "IKEMEN GO" ? "Settings_EngineIkemenNote" : "Settings_EnginePartialNote", "Green");
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return ("Settings_EngineMissing", null, "Red"); }
     }

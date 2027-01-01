@@ -3,7 +3,7 @@
     <DockPanel Margin="10,6">
         <ComboBox x:Name="Mode" DockPanel.Dock="Top" Margin="0,0,0,8" ToolTip="{l:T Settings_RecNote}" AutomationProperties.AutomationId="RecordingMode">
             <ComboBoxItem Content="{l:T Rec_ChooseNone}" />
-            <ComboBoxItem Content="{l:T Rec_ChooseValues}" ToolTip="{l:T Rec_AboutValues}" ToolTipService.ShowDuration="60000" />
+            <ComboBoxItem x:Name="Rebuild" Content="{l:T Rec_ChooseValues}" ToolTip="{l:T Rec_AboutValues}" ToolTipService.ShowDuration="60000" />
             <ComboBoxItem Content="{l:T Rec_ChooseFull}" ToolTip="{l:T Rec_AboutFull}" ToolTipService.ShowDuration="60000" />
             <ComboBoxItem Content="{l:T Rec_ChooseWhole}" ToolTip="{l:T Rec_AboutWhole}" ToolTipService.ShowDuration="60000" />
         </ComboBox>

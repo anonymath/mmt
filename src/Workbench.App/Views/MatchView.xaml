@@ -18,7 +18,7 @@
                     <Button x:Name="ChooseRecording" Content="{l:T Replay_Choose}" Click="OnChooseRecording" />
                     <ComboBox x:Name="Recording" Width="210" Margin="0,0,10,0" ToolTip="{l:T Settings_RecNote}" SelectionChanged="OnRecording" VerticalAlignment="Center" AutomationProperties.AutomationId="Recording">
                         <ComboBoxItem Content="{l:T Rec_ChooseNone}" />
-                        <ComboBoxItem Content="{l:T Rec_ChooseValues}" ToolTip="{l:T Rec_AboutValues}" ToolTipService.ShowDuration="60000" />
+                        <ComboBoxItem x:Name="Rebuild" Content="{l:T Rec_ChooseValues}" ToolTip="{l:T Rec_AboutValues}" ToolTipService.ShowDuration="60000" />
                         <ComboBoxItem Content="{l:T Rec_ChooseFull}" ToolTip="{l:T Rec_AboutFull}" ToolTipService.ShowDuration="60000" />
                         <ComboBoxItem Content="{l:T Rec_ChooseWhole}" ToolTip="{l:T Rec_AboutWhole}" ToolTipService.ShowDuration="60000" />
                     </ComboBox>

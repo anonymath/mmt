@@ -47,9 +47,16 @@ if (compareAt >= 0) return SceneProbe.Run(args[compareAt + 1], args[compareAt + 
 var errorsAt = Array.IndexOf(args, "--errors");
 if (errorsAt >= 0) return ErrorProbe.Run(args[(errorsAt + 1)..]);
 var filesAt = Array.IndexOf(args, "--files");
-if (filesAt >= 0) return FileProbe.Run(args[filesAt + 1]);
+if (filesAt >= 0) return FileProbe.Run(args[filesAt + 1], args.Length > filesAt + 2 ? Enum.Parse<Workbench.Formats.EngineKind>(args[filesAt + 2]) : default);
+var ikemenAt = Array.IndexOf(args, "--ikemen");
+if (ikemenAt >= 0) return IkemenProbe.Run(args[(ikemenAt + 1)..]);
+var scriptAt = Array.IndexOf(args, "--to-zss");
+if (scriptAt >= 0) { File.WriteAllText(args[scriptAt + 2], Workbench.Formats.ScriptFile.FromCns(Workbench.Formats.CharacterFiles.Decode(File.ReadAllBytes(args[scriptAt + 1])))); return 0; }
+if (args.Contains("--engines")) return EngineProbe.Run();
 var spritesAt = Array.IndexOf(args, "--sprites");
 if (spritesAt >= 0) return SpriteProbe.Run(args[spritesAt + 1], args.Length > spritesAt + 2 ? int.Parse(args[spritesAt + 2]) : 60);
+var dumpAt = Array.IndexOf(args, "--sff-dump");
+if (dumpAt >= 0) return SpriteProbe.Dump(args[dumpAt + 1], args[dumpAt + 2], args.Length > dumpAt + 3 ? args[dumpAt + 3] : null);
 var json = args.Contains("--json");
 var at = Array.IndexOf(args, "--pid");
 int pid;
@@ -87,7 +94,7 @@ try
         using var cancel = new CancellationTokenSource();
         Console.CancelKeyPress += (_, e) => { e.Cancel = true; cancel.Cancel(); };
         if (Console.IsInputRedirected) _ = Task.Run(() => { while (Console.In.ReadLine() is not null) { } cancel.Cancel(); });
-        Console.WriteLine(JsonSerializer.Serialize(session.Record(args[recordAt + 1], !args.Contains("--no-screen"), cancel.Token, args.Contains("--both"))));
+        Console.WriteLine(JsonSerializer.Serialize(session.Record(args[recordAt + 1], !args.Contains("--no-screen"), cancel.Token, args.Contains("--both"), args.Contains("--whole"))));
         return 0;
     }
     var controlAt = Array.IndexOf(args, "--control");

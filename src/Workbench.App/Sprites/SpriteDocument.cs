@@ -7,11 +7,11 @@ namespace Workbench.App.Sprites;
 public sealed class SpriteDocument : IHistoried, ITurned
 {
     private const int MaxSteps = 1000;
-    private sealed record State(List<Sprite> Items, int[] Selected, int Current, long Turn = 0);
+    private sealed record State(SpriteFile File, SpriteList Items, int[] Selected, int Current, long Turn = 0);
 
     private readonly List<State> _undo = [], _redo = [];
     private SpriteFile _file;
-    private List<Sprite> _items, _saved;
+    private SpriteList _items, _saved;
     private HashSet<SpritePalette>? _replaced;
     private string? _lastStep;
     private (DateTime, long) _stamp;
@@ -19,22 +19,28 @@ public sealed class SpriteDocument : IHistoried, ITurned
     private SpriteDocument(string path, SpriteFile file)
     {
         (Path, _file, _stamp) = (path, file, SafeFile.Stamp(path));
-        _items = _saved = [.. file.Sprites];
+        _items = _saved = file.Sprites;
         Current = _items.Count > 0 ? 0 : -1;
         Selected = Current < 0 ? [] : [0];
         History = new(_items);
     }
 
     public WorkHistory History { get; }
-    public void ReturnTo(HistoryEntry entry) => Return((List<Sprite>)entry.Load(), entry.TimeText);
-    public void ReturnToFile(FileCopy copy) => Return([.. SpriteFile.Read(copy.Read()).Sprites], $"{copy.Time:MM/dd HH:mm}");
+    public void ReturnTo(HistoryEntry entry) => Return(null, entry.Load() is var made && made is SpriteList list ? list : new((List<Sprite>)made, null), new("His_Returned", entry.TimeText));
+    public void ReturnToFile(FileCopy copy)
+    {
+        var file = SpriteFile.Read(copy.Read());
+        Return(file, file.Sprites, new("His_Returned", $"{copy.Time:MM/dd HH:mm}"));
+    }
 
-    private void Return(List<Sprite> items, string time)
+    /// <param name="file">中身と一緒に読んだファイル。null なら、形式の版だけを中身に合わせる。</param>
+    private void Return(SpriteFile? file, SpriteList items, Message what)
     {
         if (ReferenceEquals(items, _items)) return;
-        _undo.Add(new(_items, Selected, Current, Turns.Next()));
+        file ??= _file.IsNew == items.Palettes is not null ? _file : SpriteFile.Empty(items.Palettes is not null);
+        _undo.Add(new(_file, _items, Selected, Current, Turns.Next()));
         _redo.Clear();
-        Show(new(items, Selected, Current), new("His_Returned", time));
+        Show(new(file, items, Selected, Current), what);
     }
 
     private static Message Describe(IReadOnlyList<Sprite> before, IReadOnlyList<Sprite> after) => ListChange.Describe(before, after, s => $"{s.Group},{s.Number}", (a, b) =>
@@ -46,6 +52,12 @@ public sealed class SpriteDocument : IHistoried, ITurned
     public string Path { get; }
     public string Name => System.IO.Path.GetFileName(Path);
     public IReadOnlyList<Sprite> Items => _items;
+    /// <summary>SFF第2版の色の表。第1版なら null。</summary>
+    public IReadOnlyList<SpritePalette>? Palettes => _items.Palettes;
+    /// <summary>SFF第2版の中の、pal1〜pal12 の色。</summary>
+    public SpritePalette? Player(int number) => _items.Player(number);
+    /// <summary>保存できる形にした並び。</summary>
+    public SpriteList Arrange(IReadOnlyList<Sprite> items) => _file.Arrange(items, (items as SpriteList)?.Palettes ?? Palettes);
     /// <summary>作業欄に出している絵。なければ -1。</summary>
     public int Current { get; private set; }
     public Sprite? CurrentSprite => Current >= 0 && Current < _items.Count ? _items[Current] : null;
@@ -92,17 +104,43 @@ public sealed class SpriteDocument : IHistoried, ITurned
     /// <param name="step">続けて起きた同じ種類の変更 (軸を1ずつ動かすなど) を、1回分としてまとめるための名前。</param>
     public void Apply(IEnumerable<Sprite> items, IEnumerable<int>? selected = null, int? current = null, string? step = null, Message? what = null)
     {
-        var next = SpriteFile.Arrange(items);
-        if (next.Count == _items.Count && next.SequenceEqual(_items, ReferenceEqualityComparer.Instance)) return;
+        var list = items as IReadOnlyList<Sprite> ?? items.ToList();
+        if (!_file.IsNew && list.Any(s => s.Image.IsTrueColor)) { VisualContext.Say("Spr_TrueColorOld"); return; }
+        var next = Arrange(list);
+        if (next.Count == _items.Count && next.SequenceEqual(_items, ReferenceEqualityComparer.Instance) && (next.Palettes ?? []).SequenceEqual(Palettes ?? [])) return;
         if (step is null || step != _lastStep)
         {
-            _undo.Add(new(_items, Selected, Current, Turns.Next()));
+            _undo.Add(new(_file, _items, Selected, Current, Turns.Next()));
             if (_undo.Count > MaxSteps) _undo.RemoveAt(0);
         }
         _redo.Clear();
         // 続けた変更は1件にまとめ、始める前からの違いを書く。
-        Show(new(next, selected?.ToArray() ?? Selected, current ?? Current), what ?? Describe(_undo[^1].Items, next), step is null ? null : $"{step} {_undo.Count}");
+        Show(new(_file, next, selected?.ToArray() ?? Selected, current ?? Current), what ?? Describe(_undo[^1].Items, next), step is null ? null : $"{step} {_undo.Count}");
         _lastStep = step;
+    }
+
+    /// <summary>色を替える。その色を使う絵は、みな一緒に変わる。</summary>
+    /// <param name="image">色と一緒に替える絵。</param>
+    public void Recolor(IReadOnlyDictionary<SpritePalette, SpritePalette> made, Func<Sprite, SpriteImage>? image = null, string? step = null, Message? what = null) => Apply(new SpriteList(_items.Select(s =>
+    {
+        if (!made.TryGetValue(s.Palette, out var colors)) return s;
+        var drawn = image?.Invoke(s) ?? s.Image;
+        return ReferenceEquals(colors, s.Palette) && ReferenceEquals(drawn, s.Image) ? s : s with { Palette = colors, Image = drawn };
+    }), Palettes?.Select(p => made.GetValueOrDefault(p, p)).ToList()), step: step, what: what);
+
+    /// <summary>SFF第2版の中の pal1〜pal12 を変える。</summary>
+    /// <param name="colors">null なら表から消す。</param>
+    public void SetPlayers(IEnumerable<(int Number, SpritePalette? Colors)> colors, Message what, string? step = null)
+    {
+        var (table, made) = (Palettes!.ToList(), new Dictionary<SpritePalette, SpritePalette>());
+        foreach (var (number, next) in colors)
+        {
+            var old = Player(number);
+            if (old is null) { if (next is not null) table.Insert(table.FindLastIndex(p => p.Place!.IsPlayer) + 1, new(next.Rgb, new(PalettePlace.PlayerGroup, number, 256), next.Alpha)); }
+            else if (next is null) table.Remove(old);
+            else table[table.IndexOf(old)] = made[old] = old.Changed(next.Rgb);
+        }
+        Apply(new SpriteList(_items.Select(s => made.TryGetValue(s.Palette, out var next) ? s with { Palette = next } : s), table), step: step, what: what);
     }
 
     /// <summary>選んでいる絵だけを変える。</summary>
@@ -122,7 +160,7 @@ public sealed class SpriteDocument : IHistoried, ITurned
     {
         if (from.Count == 0) return;
         var state = from[^1];
-        to.Add(new(_items, Selected, Current, state.Turn));
+        to.Add(new(_file, _items, Selected, Current, state.Turn));
         from.RemoveAt(from.Count - 1);
         Show(state, new("His_Undo", "", "", ""), "move");
     }
@@ -130,7 +168,7 @@ public sealed class SpriteDocument : IHistoried, ITurned
     private void Show(State state, Message what, string? merge = null)
     {
         History.Add(what, state.Items, merge);
-        (_items, _replaced, _lastStep) = (state.Items, null, null);
+        (_file, _items, _replaced, _lastStep) = (state.File, state.Items, null, null);
         Selected = [.. state.Selected.Where(i => i >= 0 && i < _items.Count).Distinct().Order()];
         Current = _items.Count == 0 ? -1 : Math.Clamp(state.Current, 0, _items.Count - 1);
         if (Selected.Length == 0 && Current >= 0) Selected = [Current];
@@ -155,7 +193,8 @@ public sealed class SpriteDocument : IHistoried, ITurned
     public void Restore(byte[] unsaved, string print)
     {
         if (print != Print) _stamp = default;
-        Apply(SpriteFile.Read(unsaved).Sprites, what: new("His_Restored"));
+        var file = SpriteFile.Read(unsaved);
+        Return(file, file.Sprites, new("His_Restored"));
     }
 
     /// <summary>今の中身を書く作業。裏のスレッドから呼べる。</summary>
@@ -167,11 +206,11 @@ public sealed class SpriteDocument : IHistoried, ITurned
     /// <summary>ほかのソフトが保存した中身に替える。元に戻すこともできる。</summary>
     public void Reload()
     {
-        _file = SpriteFile.Read(File.ReadAllBytes(Path));
-        _undo.Add(new(_items, Selected, Current, Turns.Next()));
+        var file = SpriteFile.Read(File.ReadAllBytes(Path));
+        _undo.Add(new(_file, _items, Selected, Current, Turns.Next()));
         _redo.Clear();
-        _saved = [.. _file.Sprites];
+        _saved = file.Sprites;
         _stamp = SafeFile.Stamp(Path);
-        Show(new(_saved, Selected, Current), new("His_Reloaded"));
+        Show(new(file, _saved, Selected, Current), new("His_Reloaded"));
     }
 }

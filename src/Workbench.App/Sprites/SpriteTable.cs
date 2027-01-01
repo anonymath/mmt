@@ -23,13 +23,15 @@ public static class SpriteTable
     /// <summary>色はSFFの中のものを使う。表は、全部の画像を書き終えてから書く。</summary>
     public static void Write(string path, IReadOnlyList<Sprite> items)
     {
+        SpritePalette? before = null;
         var (folder, files) = (Path.GetDirectoryName(Path.GetFullPath(path))!, Files(items));
         var text = new StringBuilder().AppendLine(Head);
         for (var i = 0; i < items.Count; i++)
         {
             var s = items[i];
             if (!s.IsCopy && files[i].Length > 0) ImageFiles.Save(Path.Combine(folder, files[i]), s, s.Palette);
-            text.AppendLine($"{files[i]},{s.Group},{s.Number},{s.AxisX},{s.AxisY},{(s.IsShared ? "shared" : "own")}");
+            text.AppendLine($"{files[i]},{s.Group},{s.Number},{s.AxisX},{s.AxisY},{((s.IsCopy ? s.IsShared : ReferenceEquals(s.Palette, before)) ? "shared" : "own")}");
+            if (!s.IsCopy) before = s.Palette;
         }
         // 表計算ソフトが文字コードを間違えないよう、BOMを付ける。
         SafeFile.Write(path, f => f.Write([.. Encoding.UTF8.Preamble, .. Encoding.UTF8.GetBytes(text.ToString())]), null);
@@ -68,6 +70,21 @@ public static class SpriteTable
             sprites.Add(made);
         }
         return sprites.Count == 0 ? ([], new("Spr_TableEmpty")) : (sprites, null);
+    }
+
+    /// <summary>SFF第2版では、同じ番号の絵が使っていた色の番号を引き継ぐ。</summary>
+    public static List<Sprite> Placed(IReadOnlyList<Sprite> sprites, SpriteDocument doc)
+    {
+        var (known, taken) = (new Dictionary<SpritePalette, SpritePalette>(), new Dictionary<SpritePalette, SpritePalette>());
+        foreach (var s in sprites)
+        {
+            if (known.ContainsKey(s.Palette)) continue;
+            var old = doc.Find(s.Group, s.Number) is { Image.IsTrueColor: false } there ? there.Palette : null;
+            if (old is null) known[s.Palette] = s.Palette;
+            else if (taken.TryGetValue(old, out var first)) known[s.Palette] = first.IsSame(s.Palette) ? first : s.Palette;
+            else known[s.Palette] = taken[old] = old.IsSame(s.Palette) ? old : old.Changed(s.Palette.Rgb);
+        }
+        return [.. sprites.Select(s => s with { Palette = known[s.Palette] })];
     }
 
     private static readonly SpriteImage Blank = SpriteImage.Create([0], 1, 1);

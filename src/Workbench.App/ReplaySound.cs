@@ -47,13 +47,63 @@ internal sealed class ReplaySound : IDisposable
                 if ((!isFirst || h.IsLoop) && !_playing.Exists(p => p.Sound.Id == h.Id)) _playing.Add(new(h, frame));
                 // 途中からの音も覚えておかないと、次のフレームで、今始まった音に見える。
                 else if (isFirst && !h.IsLoop) _playing.Add(new(h, frame - (int)(h.Seconds * 60)) { At = double.MaxValue });
-            if (_playing.Count == 0 || _output is not null) return;
-            _output = new Thread(Run) { IsBackground = true, Name = "ReplaySound", Priority = ThreadPriority.AboveNormal };
-            _output.Start();
+            if (_playing.Count > 0) Start();
         }
     }
 
-    public void Silence() { lock (_lock) _playing.Clear(); }
+    private void Start()
+    {
+        if (_output is not null) return;
+        _output = new Thread(Run) { IsBackground = true, Name = "ReplaySound", Priority = ThreadPriority.AboveNormal };
+        _output.Start();
+    }
+
+    // ---- 録った音 ----
+
+    /// <summary>鳴らし始めてから聞こえるまでの遅れの分だけ、先を読む。</summary>
+    private const int Lead = BlockLength * (BlockCount - 1);
+    private readonly SoundClip?[] _clips = new SoundClip?[2];
+    private double _cursor, _speed;
+
+    /// <summary>録った音を、フレームに合わせて流す。速さを変えると、音の高さも変わる。</summary>
+    /// <param name="clip">そのフレームの音。なければ鳴らさない。</param>
+    /// <param name="next">少し先の音。</param>
+    public void Follow(SoundClip? clip, SoundClip? next, int frame, double rate, bool isFirst)
+    {
+        lock (_lock)
+        {
+            if (clip is not { IsSteady: true }) { Stop(); return; }
+            var target = clip.From + clip.Places[frame - clip.FirstFrame] + Lead;
+            var gap = target - _cursor;
+            // 少しのずれは、気付かない程度に速さを変えて直す。
+            if (isFirst || _clips[0] is null || Math.Abs(gap) > OutputRate * .15 * Math.Max(1, rate)) (_cursor, gap) = (target, 0);
+            _speed = rate * (1 + Math.Clamp(gap / OutputRate * .5, -.02, .02));
+            (_clips[0], _clips[1]) = (clip, next is { IsSteady: true } ? next : null);
+            Start();
+        }
+    }
+
+    private void Stop() => Array.Clear(_clips);
+
+    /// <summary>録った音を足す。範囲の外は無音。</summary>
+    private void Play(Span<double> sum)
+    {
+        if (_clips[0] is null) return;
+        var clip = _clips[0];
+        for (var i = 0; i + 1 < sum.Length; i += 2, _cursor += _speed)
+        {
+            var at = (long)_cursor;
+            if (at < clip!.From || at >= clip.End) clip = Array.Find(_clips, c => c is not null && at >= c.From && at < c.End) ?? clip;
+            if (at < clip.From || at >= clip.End) continue;
+            var (here, part) = ((int)(at - clip.From) * 2, _cursor - at);
+            var after = here + 2 < clip.Samples.Length ? here + 2 : here;
+            // ほかの音は左右に半分ずつ入っていて、後で2倍する。
+            sum[i] += (clip.Samples[here] + (clip.Samples[after] - clip.Samples[here]) * part) / 2;
+            sum[i + 1] += (clip.Samples[here + 1] + (clip.Samples[after + 1] - clip.Samples[here + 1]) * part) / 2;
+        }
+    }
+
+    public void Silence() { lock (_lock) { _playing.Clear(); Stop(); } }
 
     /// <summary>左右を交互に並べて埋める。</summary>
     public void Mix(Span<short> output)
@@ -77,6 +127,7 @@ internal sealed class ReplaySound : IDisposable
                     sum[i + 1] += Value(s.Channels - 1) * s.Right;
                 }
             }
+            Play(sum);
             _playing.RemoveAll(p => p.IsLeaving && p.At >= p.Sound.Samples.Length / p.Sound.Channels);
         }
         // 真ん中の音は、左右に半分ずつ入っている。

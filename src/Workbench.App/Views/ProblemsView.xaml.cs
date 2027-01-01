@@ -11,7 +11,8 @@ public partial class ProblemsView : UserControl
 {
     private const int Limit = 2000;
     /// <summary>読み込みに失敗する、または必ず正しく動かない書き方。ほかは、動いているキャラにもよくある。</summary>
-    private static readonly HashSet<string> Certain = ["type.unknown", "need", "def.missing", "cmd.many", "state.52", "state.140"];
+    private static readonly HashSet<string> Certain = ["type.unknown", "need", "def.missing", "cmd.many", "state.52", "state.140", "version", "fmt.bad", "fmt.many",
+        "zss.token", "zss.twice", "zss.key", "zss.state", "zss.function", "zss.name", "zss.persistent", "zss.loop", "zss.unused", "zss.local"];
 
     private sealed record Row(Finding Finding, string Place, string Why, string Tip, Brush Color);
 

@@ -4,14 +4,14 @@
 
 ## 日本語
 
-WinMUGEN 2002.04.14 のキャラを作る・直す・試すためのWindows用ツールです。今の版は **Ver0.5** です。
+M.U.G.E.N (WinMUGEN 2002.04.14、1.1b1) と IKEMEN GO のキャラを作る・直す・試すためのWindows用ツールです。今の版は **Ver0.8** です。
 
 ![MMT](src/Workbench.App/manual/img/ja_spr.png)
 
 ### できること
 
 - 新しいキャラを一から作成
-- 定義、演出、ステート、コマンドの編集
+- 定義、演出、ステート (CNS、ZSS)、コマンドの編集
 - スプライト (SFF)、パレット (ACT)、アニメ (AIR)、音声 (SND) の編集
 - 対戦の設定、クイックVS、連続対戦
 - 試合のデバッグ、記録、リプレイ
@@ -21,9 +21,41 @@ WinMUGEN 2002.04.14 のキャラを作る・直す・試すためのWindows用�
 
 1. [Releases](../../releases) から `MMT-…-portable.zip` を入手し、書き込める場所に展開します。
 2. `MMT.exe` を起動し、言語を選び、利用規約を読みます。
-3. お手持ちの `Winmugen.exe` を選びます。MUGEN本体は入っていません。
+3. お手持ちの `Winmugen.exe`、`mugen.exe` (1.1b1)、`Ikemen_GO.exe` のどれかを選びます。MUGEN本体は入っていません。
+
+すべての機能を使えるのはWinMUGENです。1.1b1とIKEMEN GOでは、再現式の記録が使えません。詳しくは取扱説明書の「本体ごとの違い」で。
 
 64ビット版のWindowsで動きます (Windows 11で確認)。.NETのインストールは不要です。設定や記録は `MMT.exe` の横の `data` フォルダーに入ります。詳しくは「ヘルプ」→「取扱説明書」で。
+
+### 更新履歴
+
+#### Ver0.8
+
+追加したもの
+
+- M.U.G.E.N 1.1b1 と IKEMEN GO (v1.0.0で確認) に対応。値の表示、一時停止と1F進める、録画式の記録と音付きのリプレイ、エラーの場所の特定ができます
+- SFF第2版の読み込み、編集、保存
+- IKEMEN GOのZSSの編集 (色分け、入力の候補、点検)
+- 選んだ本体に合わせて、使えるステートコントローラーとトリガー、エラーの条件が切り替わるように
+- アニメと音声のラベル。アニメのラベルはAIRの注釈に、音声のラベルはMMTの設定に残ります
+- アニメの判定枠の右クリックメニュー
+
+変えたもの
+
+- アニメの「合成」を「透過」に改名し、独立した欄に
+- アニメのコマの一覧に枠線と見出しを付け、時間、判定の数、透過がわかるように
+- 1.1b1 と IKEMEN GO では、使えない記録方式「再現式」を選べないように
+- 取扱説明書に「本体ごとの違い」を追加 (リプレイの違いなど)
+
+直したもの
+
+- 「新しいキャラを作る」で作ったキャラが、ジャンプで固まる。Ver0.5で作ったキャラは、AIRの `[Begin Action 40]` の最後の行の時間 `-1` を `3` にすると直ります
+- 長い吹き出しが画面からはみ出す
+- 再現式で記録している間、MUGENの動きが時々重くなる
+
+#### Ver0.5
+
+- 最初の公開版
 
 ### 利用規約
 
@@ -51,14 +83,14 @@ dotnet build src/Workbench.App -c Release
 
 ## English
 
-A Windows tool for making, fixing and testing WinMUGEN 2002.04.14 characters. The current version is **Ver0.5**.
+A Windows tool for making, fixing and testing characters for M.U.G.E.N (WinMUGEN 2002.04.14 and 1.1b1) and IKEMEN GO. The current version is **Ver0.8**.
 
 ![MMT](src/Workbench.App/manual/img/en_spr.png)
 
 ### Features
 
 - Create a new character from nothing
-- Edit definitions, effects, states and commands
+- Edit definitions, effects, states (CNS, ZSS) and commands
 - Edit sprites (SFF), palettes (ACT), animations (AIR) and sounds (SND)
 - Match setup, Quick VS and consecutive matches
 - Match debugging, recording and replay
@@ -68,9 +100,41 @@ A Windows tool for making, fixing and testing WinMUGEN 2002.04.14 characters. Th
 
 1. Get `MMT-…-portable.zip` from [Releases](../../releases) and extract it to a writable folder.
 2. Start `MMT.exe`, choose a language and read the terms of use.
-3. Choose your own `Winmugen.exe`. MUGEN itself is not included.
+3. Choose your own `Winmugen.exe`, `mugen.exe` (1.1b1) or `Ikemen_GO.exe`. MUGEN itself is not included.
+
+Every feature works with WinMUGEN. With 1.1b1 and IKEMEN GO, reconstruction recording is not available. See Differences between engines in the manual.
 
 Runs on 64-bit Windows (checked on Windows 11). No .NET installation is needed. Settings and recordings are kept in the `data` folder next to `MMT.exe`. See Help in the menu for the manual.
+
+### Changes
+
+#### Ver0.8
+
+Added
+
+- Support for M.U.G.E.N 1.1b1 and IKEMEN GO (tested with v1.0.0): values, pause and frame step, video recording, replay with sound, and locating errors
+- Opening, editing and saving SFF v2
+- Editing IKEMEN GO ZSS code (colors, suggestions and checks)
+- Available state controllers, triggers and error conditions now follow the engine you choose
+- Labels for animations and sounds. Animation labels are kept as comments in the AIR file, and sound labels in MMT's settings
+- A right-click menu for collision boxes in animations
+
+Changed
+
+- Blending in animations is now called Transparency and has its own panel
+- The frame list has grid lines and headings, and shows the time, the number of boxes and the transparency
+- Reconstruction recording, which does not work with 1.1b1 and IKEMEN GO, can no longer be chosen with them
+- The manual has a new section, Differences between engines, including replay
+
+Fixed
+
+- Characters made with Create a new character froze when jumping. For a character made with Ver0.5, change the time `-1` in the last line of `[Begin Action 40]` in the AIR file to `3`
+- Long tooltips ran off the screen
+- M.U.G.E.N slowed down at times during reconstruction recording
+
+#### Ver0.5
+
+- First public release
 
 ### Terms of use
 
@@ -98,14 +162,14 @@ dotnet build src/Workbench.App -c Release
 
 ## 简体中文
 
-用于制作、修改和测试 WinMUGEN 2002.04.14 角色的 Windows 工具。当前版本为 **Ver0.5**。
+用于制作、修改和测试 M.U.G.E.N（WinMUGEN 2002.04.14、1.1b1）和 IKEMEN GO 角色的 Windows 工具。当前版本为 **Ver0.8**。
 
 ![MMT](src/Workbench.App/manual/img/zh-Hans_spr.png)
 
 ### 功能
 
 - 从零开始新建角色
-- 编辑定义、演出、状态和指令
+- 编辑定义、演出、状态（CNS、ZSS）和指令
 - 编辑精灵图 (SFF)、调色板 (ACT)、动画 (AIR) 和声音 (SND)
 - 对战设置、快速对战和连续对战
 - 对战的调试、记录和回放
@@ -115,9 +179,41 @@ dotnet build src/Workbench.App -c Release
 
 1. 从 [Releases](../../releases) 下载 `MMT-…-portable.zip`，解压到可写入的文件夹。
 2. 启动 `MMT.exe`，选择语言并阅读使用条款。
-3. 选择您自己的 `Winmugen.exe`。本工具不包含 MUGEN 本体。
+3. 选择您自己的 `Winmugen.exe`、`mugen.exe`（1.1b1）或 `Ikemen_GO.exe`。本工具不包含 MUGEN 本体。
+
+只有 WinMUGEN 可以使用所有功能。1.1b1 和 IKEMEN GO 不能使用重现式录制。详情请见说明书的“各本体的差异”。
 
 可在 64 位 Windows 上运行（已在 Windows 11 上确认），无需安装 .NET。设置和记录保存在 `MMT.exe` 旁边的 `data` 文件夹中。说明书请见菜单中的“帮助”。
+
+### 更新记录
+
+#### Ver0.8
+
+新增
+
+- 支持 M.U.G.E.N 1.1b1 和 IKEMEN GO（已在 v1.0.0 上确认）：数值显示、暂停与逐帧前进、录像式录制与带声音的回放、错误定位
+- 读取、编辑和保存 SFF 第 2 版
+- 编辑 IKEMEN GO 的 ZSS（着色、输入候选、检查）
+- 可用的状态控制器、触发器和错误条件会随所选本体切换
+- 动画和声音的标签。动画的标签保存为 AIR 的注释，声音的标签保存在 MMT 的设置中
+- 动画判定框的右键菜单
+
+更改
+
+- 动画的“合成”改名为“半透明”，并成为独立的面板
+- 动画的帧列表增加了边框和标题，可以看清时间、判定框数量和半透明
+- 使用 1.1b1 和 IKEMEN GO 时，不能再选择无法使用的“重现式”录制
+- 说明书新增“各本体的差异”（包括回放的差异）
+
+修复
+
+- 用“新建角色”制作的角色在跳跃时卡住。用 Ver0.5 制作的角色，把 AIR 中 `[Begin Action 40]` 最后一行的时间 `-1` 改为 `3` 即可修复
+- 较长的提示会超出画面
+- 使用重现式录制时，M.U.G.E.N 有时会变慢
+
+#### Ver0.5
+
+- 首个公开版本
 
 ### 使用条款
 

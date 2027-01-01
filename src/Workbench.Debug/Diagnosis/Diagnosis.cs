@@ -23,6 +23,7 @@ public sealed record Diagnosis(ErrorCapture Capture, bool IsCertain, SourceSite?
 /// <summary>捕まえた異常を、キャラのファイルの行と理由に結び付ける。ファイルは読み取るだけ。</summary>
 public sealed partial class Diagnoser(string engineFolder, IEnumerable<string>? expected = null)
 {
+    private readonly EngineKind _engine = Words.KindOf(Path.Combine(engineFolder, "mugen.exe"));
     private static readonly TimeSpan CheckLimit = TimeSpan.FromSeconds(6);
     private readonly Dictionary<string, (DateTime Stamp, CharacterFiles Files, Lazy<List<Finding>> Findings)> _characters = new(StringComparer.OrdinalIgnoreCase);
     private readonly Lock _lock = new();
@@ -49,7 +50,12 @@ public sealed partial class Diagnoser(string engineFolder, IEnumerable<string>? 
                 return new(capture, true, At(own, def.File, def.Block, line), header, [new(site, RunningReason(capture, at.Block))], own.DefPath);
             return new(capture, true, site, RunningReason(capture, at.Block), [], own.DefPath);
         }
-        if (capture.Kind == ProblemKind.Warning) return new(capture, false, null, WarningReason(capture.Text), [], Open(capture.Def)?.DefPath);
+        if (capture.Kind == ProblemKind.Warning)
+        {
+            var files = Open(capture.Def);
+            var found = files is null ? [] : FromWarning(capture.Text, files);
+            return new(capture, false, found.FirstOrDefault()?.Site, WarningReason(capture.Text), found.Count > 0 ? found[1..] : [], files?.DefPath);
+        }
         foreach (var files in Suspects(capture))
         {
             var sites = FromText(capture.Text, files);
@@ -91,6 +97,9 @@ public sealed partial class Diagnoser(string engineFolder, IEnumerable<string>? 
         List<string> defs = [];
         if (capture.Def is { } own) defs.Add(own);
         if (LoadingDef().Match(capture.Text) is { Success: true } m) defs.Add(m.Groups[1].Value);
+        // IKEMENの文面にはDEFではなく、読んでいたファイルの場所が出る。
+        if (_engine == EngineKind.Ikemen && IkemenError().Match(capture.Text) is { Success: true } told && Path.GetDirectoryName(Full(told.Groups["file"].Value.Trim())) is { } folder && Directory.Exists(folder))
+            defs.AddRange((expected ?? []).Concat(Directory.EnumerateFiles(folder, "*.def")).Where(d => Same(Path.GetDirectoryName(Full(d)) ?? "", folder)));
         defs.AddRange(capture.Strings.SelectMany(s => AnyDef().Matches(s)).Select(x => x.Value));
         // 無限ループの文面には、キャラの名前だけが書かれている。
         if (LoopText().Match(capture.Text) is { Success: true } loop) defs.AddRange(capture.Characters.Where(c => c.Name == loop.Groups[2].Value.Trim()).Select(c => c.Def));
@@ -114,7 +123,7 @@ public sealed partial class Diagnoser(string engineFolder, IEnumerable<string>? 
         if (_characters.TryGetValue(path, out var known)) return known.Files;
         if (!File.Exists(path)) return null;
         var files = new CharacterFiles(path, Path.Combine(engineFolder, "data"));
-        _characters[path] = (DateTime.UtcNow, files, new(() => CharacterCheck.Run(files, CheckLimit)));
+        _characters[path] = (DateTime.UtcNow, files, new(() => CharacterCheck.Run(files, CheckLimit, _engine)));
         return files;
     }
 
@@ -164,6 +173,7 @@ public sealed partial class Diagnoser(string engineFolder, IEnumerable<string>? 
         if ((m = Regex.Match(text, @"Player has too many commands\. Only (\d+)")).Success) return new("cmd.many", m.Groups[1].Value);
         if ((m = Regex.Match(text, @"Missing closing parenthesis: (.+)")).Success) return new("parenthesis", m.Groups[1].Value.Trim());
         if ((m = Regex.Match(text, @"Invalid (attr|reversal\.attr|type|trans type|bind position)?:? ?(.+)")).Success && !text.Contains("Invalid menu")) return new("value.invalid", m.Groups[2].Value.Trim());
+        if ((m = Regex.Match(text, @"Invalid format specifier in (.+)")).Success) return new("fmt.bad", m.Groups[1].Value.Trim());
         if (text.Contains("Type mismatch detected: 27")) return new("mod");
         if (text.Contains("malformed expression")) return new("expression");
         if (text.Contains("array.h")) return new("array");
@@ -173,10 +183,30 @@ public sealed partial class Diagnoser(string engineFolder, IEnumerable<string>? 
         return null;
     }
 
+    /// <summary>IKEMENの警告に出るのは、その時にいたステートまでで、負の番号のステートや共通のファイルから出たこともある。文面の相手や番号が書かれた行を挙げる。</summary>
+    private static List<Suspect> FromWarning(string text, CharacterFiles files)
+    {
+        if (Regex.Match(text, @"^WARNING: .* in state (-?\d+): (.*)$", RegexOptions.Singleline) is not { Success: true } m) return [];
+        var (state, why) = (int.Parse(m.Groups[1].Value), m.Groups[2].Value);
+        var number = Regex.Match(why, @"-?\d+(,-?\d+)?").Value.Replace(",", @"\s*,\s*");
+        var who = Regex.Match(why, "has no (?:nearest )?(enemy|partner|helper|parent|root|target)").Groups[1].Value;
+        if (number.Length == 0 && who.Length == 0) return [];
+        var wanted = new Regex(who.Length == 0 ? $@"(?<![\w.]){number}(?![\w.])" : number.Length == 0 ? $@"\b{who}\w*\s*," : $@"\b{who}\s*\(\s*{number}\s*[,)]", RegexOptions.IgnoreCase);
+        var reason = WarningReason(text);
+        return [.. (from file in files.StateFiles()
+                    let comment = file.EndsWith(".zss", StringComparison.OrdinalIgnoreCase) ? '#' : ';'
+                    from line in files.Lines(file).Select((t, i) => (Text: t.Split(comment)[0], No: i + 1))
+                    where wanted.IsMatch(line.Text)
+                    let block = files.BlockAt(file, line.No)
+                    where block is { State: not null }
+                    orderby block.State == state ? 0 : block.State < 0 ? 1 : 2
+                    select new Suspect(At(files, file, block, line.No), reason)).Take(20)];
+    }
+
     private static Reason WarningReason(string text)
     {
         Match m;
-        if ((m = Regex.Match(text, @"has no (?:(-?\d+)-th )?(nearest enemy|enemy|partner|helper|parent|root|target)(?: with hit ID)? ?(-?\d+)?")).Success)
+        if ((m = Regex.Match(text, @"has no (?:(-?\d+)-th )?(nearest enemy|enemy|partner|helper|parent|root|target)(?: with (?:hit ID|ID|index))? ?(-?\d+)?")).Success)
             return new("warn.redirect", m.Groups[2].Value + (m.Groups[1].Success ? $"({m.Groups[1].Value})" : m.Groups[3].Success ? $"({m.Groups[3].Value})" : ""));
         if ((m = Regex.Match(text, @"non-existent player with ID (-?\d+)")).Success) return new("warn.redirect", $"playerid({m.Groups[1].Value})");
         if ((m = Regex.Match(text, @"invalid state (-?\d+)")).Success) return new("warn.state", m.Groups[1].Value);
@@ -185,34 +215,64 @@ public sealed partial class Diagnoser(string engineFolder, IEnumerable<string>? 
         if (text.Contains("index out of range") || text.Contains("var out of range") || text.Contains("var range")) return new("warn.var");
         if (text.Contains("truncated")) return new("warn.truncated");
         if (text.Contains("negative")) return new("warn.negative");
-        if (Regex.IsMatch(text, "illegal|invalid", RegexOptions.IgnoreCase)) return new("warn.illegal");
+        if (Regex.IsMatch(text, "illegal|invalid|<= 0", RegexOptions.IgnoreCase)) return new("warn.illegal");
         return new("warn.other");
     }
 
     private List<Suspect> FromText(string text, CharacterFiles files)
     {
         if (text.Length == 0) return [];
+        if (_engine == EngineKind.Ikemen && IkemenError().Match(text) is { Success: true } told) return FromIkemen(told, files);
         if (LoopText().Match(text) is { Success: true } loop) return Loop(files, int.Parse(loop.Groups[1].Value));
         if (Regex.Match(text, @"state (-?\d+).*max of 512", RegexOptions.IgnoreCase) is { Success: true } many)
             return files.Statedef(int.Parse(many.Groups[1].Value)) is { } def ? [new(At(files, def.File, def.Block, def.Block.Line), new("state.many", many.Groups[1].Value))] : [];
-        var file = ErrorIn().Match(text) is { Success: true } e ? e.Groups[1].Value.Trim() : null;
-        return file is not null && files.Find(file) is not null ? FromParser(text, file, files) : FromDef(text, file, files);
+        var at = ErrorIn().Match(text);
+        var file = at.Success ? at.Groups[1].Value.Trim() : null;
+        return file is not null && files.Find(file) is not null ? FromParser(text, file, files, at.Groups[2].Success ? int.Parse(at.Groups[2].Value) : null) : FromDef(text, file, files);
+    }
+
+    /// <summary>IKEMENは、ファイルと行と理由を、いつも同じ形で書く。</summary>
+    private List<Suspect> FromIkemen(Match told, CharacterFiles files)
+    {
+        // 本体のフォルダーから数えた場所なので、キャラの中の名前になるまで前を削る。
+        var file = told.Groups["file"].Value.Trim().Replace('\\', '/');
+        while (files.Find(file) is null && !Same(file, files.DefName) && file.IndexOf('/') is >= 0 and var cut) file = file[(cut + 1)..];
+        var (message, isDef) = (told.Groups["why"].Value.Trim(), Same(file, files.DefName));
+        if (!told.Groups["line"].Success)
+        {
+            var wanted = message.Replace('\\', '/');
+            var item = files.Items.Values.FirstOrDefault(i => Same(Path.GetFileName(i.Value.Trim('"')), Path.GetFileName(wanted)));
+            return isDef && told.Value.Contains("open ") ? [new(new(files.DefPath, files.DefName, item?.Line), new("file.missing", wanted))] : [];
+        }
+        if (files.Find(file) is not { } path) return [];
+        // 言われた行は、書き終わりの次の行のことがある。
+        var line = Math.Min(int.Parse(told.Groups["line"].Value), files.Lines(file).Length);
+        var block = files.Blocks(file).LastOrDefault(b => b.Line <= line);
+        var known = Findings(files).Where(f => Same(f.File, file) && f.Rule != "anim.missing" && f.Line is { } at && (Math.Abs(at - line) <= 1 || block is not null && at >= block.Line && at <= line)).MaxBy(f => f.Line);
+        var name = Regex.Match(message, @"^Invalid (?<of>data|state controller): (?<name>.+)") is { Success: true } m ? m : null;
+        Reason reason = name is not null ? new(name.Groups["of"].Value == "data" && known?.Rule != "type.unknown" ? "trigger.unknown" : "type.unknown", name.Groups["name"].Value.Trim())
+            : known is not null ? new(known.Rule, known.Values) : TextReason(message) ?? new("unreadable", block?.Value("type") ?? block?.Header ?? message);
+        if (known?.Line is { } exact) line = exact;
+        else if (name is not null && block?.Items.Find(i => i.Value.Contains(name.Groups["name"].Value.Trim(), StringComparison.OrdinalIgnoreCase)) is { } item) line = item.Line;
+        return [new(block is null ? new(path, file, line) : At(files, file, block, line), reason)];
     }
 
     /// <summary>ステートを読み込んでいる時のエラー。文面にファイル、[Statedef]、[State]、トリガーが並ぶ。</summary>
-    private List<Suspect> FromParser(string text, string file, CharacterFiles files)
+    /// <param name="told">1.1 が文面に書いた行。読み終えた最後の行なので、原因はその行か、すぐ下にある。</param>
+    private List<Suspect> FromParser(string text, string file, CharacterFiles files, int? told)
     {
         var reason = TextReason(text);
-        if (reason?.Rule == "cmd.many") return [new(new(files.Find(file), file, null), reason)];
+        if (reason?.Rule == "cmd.many") return [new(new(files.Find(file), file, told), reason)];
         var statedef = Regex.Match(text, @"Error in \[Statedef\s+(-?\d+)", RegexOptions.IgnoreCase);
         var head = Regex.Match(text, @"Error parsing (\[State [^\]]*\])", RegexOptions.IgnoreCase);
         var trigger = Regex.Match(text, @"Error parsing (trigger\w+)(?:, *(\d+))?", RegexOptions.IgnoreCase);
         List<Suspect> found = [];
         foreach (var block in files.Blocks(file))
         {
+            if (told is { } last && (last < block.Line || last > block.LastLine)) continue;
             if (head.Success ? block.IsStatedef || Squeeze(block.Header) != Squeeze(head.Groups[1].Value) : !block.IsStatedef) continue;
             if (statedef.Success && block.State != int.Parse(statedef.Groups[1].Value)) continue;
-            int? line = block.Line;
+            int? line = told ?? block.Line;
             var why = reason;
             if (trigger.Success)
                 line = block.Items.Where(i => i.Key == trigger.Groups[1].Value.ToLowerInvariant()).ElementAtOrDefault(trigger.Groups[2].Success ? int.Parse(trigger.Groups[2].Value) - 1 : 0)?.Line ?? line;
@@ -234,9 +294,9 @@ public sealed partial class Diagnoser(string engineFolder, IEnumerable<string>? 
         int? Uses(string name) => files.Items.Values.Where(i => Same(i.Value.Trim('"').Replace('\\', '/'), name) || Same(Path.GetFileName(i.Value.Trim('"')), Path.GetFileName(name))).Select(i => (int?)i.Line).FirstOrDefault();
 
         if (Regex.Match(text, @"String value for (\w+) must be in quotes") is { Success: true } quote) return One(Line($@"^\s*{quote.Groups[1].Value}\s*="), new("def.quote", quote.Groups[1].Value));
-        if (Regex.Match(text, @"Cannot find parameter: (\S+)") is { Success: true } lost) return One(Line($@"^\s*{Regex.Escape(lost.Groups[1].Value)}\b"), new("def.missing", lost.Groups[1].Value));
+        if (Regex.Match(text, @"Cannot find parameter: (\S+?)(?=Error loading|\s|$)") is { Success: true } lost) return One(Line($@"^\s*{Regex.Escape(lost.Groups[1].Value)}\b"), new("def.missing", lost.Groups[1].Value));
         if (Regex.Match(text, @"Can't access (Info|Files)\b") is { Success: true } section) return One(null, new("def.missing", $"[{section.Groups[1].Value}]"));
-        if (Regex.Match(text, @"Can't (?:load|open file|find file)[: ]+(.+)") is { Success: true } missing && missing.Groups[1].Value.Trim() is { Length: > 0 } wanted && Uses(wanted.Replace('\\', '/')) is { } used)
+        if (Regex.Match(text, @"(?:Can't|Could not) (?:load|(?:open|find|read) file|open)[: ]+(.+?)\s*(?=Error loading|$)", RegexOptions.Multiline) is { Success: true } missing && missing.Groups[1].Value.Trim() is { Length: > 0 } wanted && Uses(wanted.Replace('\\', '/')) is { } used)
             return One(used, text.Contains("Out of memory") ? new("memory") : new("file.missing", wanted));
         if (file is not null && Uses(file.Replace('\\', '/')) is { } named) return One(named, new("file.missing", file));
         if (file is null && LoadingDef().IsMatch(text))
@@ -269,7 +329,8 @@ public sealed partial class Diagnoser(string engineFolder, IEnumerable<string>? 
                 if (to == state) return [.. next.Path, at];
                 if (seen.Add(to)) todo.Enqueue((to, [.. next.Path, at]));
             }
-        return [];
+        // 行き先が式か、MUGENが自分で戻している (140番など)。くり返したステートまでは確か。
+        return files.Statedef(state) is { } own ? [new(At(files, own.File, own.Block, own.Block.Line), new("loop", state, state))] : [];
     }
 
     // ---- 読み込み中に落ちた時、スタックに残った文字列から ----
@@ -326,7 +387,8 @@ public sealed partial class Diagnoser(string engineFolder, IEnumerable<string>? 
     private static string Squeeze(string s) => Spaces().Replace(CharacterFiles.Code(s), " ").Trim().ToLowerInvariant();
 
     [GeneratedRegex(@"\s+")] private static partial Regex Spaces();
-    [GeneratedRegex(@"^Error in (?!\[)(.+\.\w+)\s*$", RegexOptions.Multiline)] private static partial Regex ErrorIn();
+    [GeneratedRegex(@"^Error in (?!\[)(.+?\.\w+)(?::(\d+))?\s*$", RegexOptions.Multiline)] private static partial Regex ErrorIn();
+    [GeneratedRegex(@"(?<file>[^\s:][^:\r\n]*\.\w+):(?:(?<line>\d+):)?[ \t]*\r?\n(?<why>[^\r\n]+)(\r?\n[^\r\n]*)?")] private static partial Regex IkemenError();
     [GeneratedRegex(@"Error loading (.+?\.def)", RegexOptions.IgnoreCase)] private static partial Regex LoadingDef();
     [GeneratedRegex(@"chars/.+?\.def", RegexOptions.IgnoreCase)] private static partial Regex AnyDef();
     [GeneratedRegex(@"stuck in loop.*?: (-?\d+) for ([^\r\n]*)")] private static partial Regex LoopText();

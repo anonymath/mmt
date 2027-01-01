@@ -90,7 +90,7 @@ public sealed class SpriteCommands(VisualContext visual)
     /// <summary>コピーした最初の絵の色を、選んだ絵に持たせる。点の番号は変えない。</summary>
     public void PasteColors()
     {
-        if (Doc is not { Selected.Length: > 0 } d || visual.Clipboard.Count == 0) return;
+        if (Doc is not { Selected.Length: > 0 } d || visual.Clipboard.Count == 0 || visual.Clipboard[0].Image.IsTrueColor) return;
         var (colors, first) = (visual.Clipboard[0].Palette.Copy(), d.Selected[0]);
         var chosen = d.Selected.ToHashSet();
         d.Apply(d.Items.Select((s, i) => chosen.Contains(i) ? s with { Palette = colors, IsShared = i != first, IsCopy = false } : s));
@@ -160,6 +160,8 @@ public sealed class SpriteCommands(VisualContext visual)
         return result;
     }
 
+    private static SpritePalette? ColorsOf(Sprite sprite) => sprite.Image.IsTrueColor ? null : sprite.Palette;
+
     public void Add(IReadOnlyList<string> paths, int at)
     {
         if (Doc is not { } d || paths.Count == 0) return;
@@ -169,7 +171,7 @@ public sealed class SpriteCommands(VisualContext visual)
         var used = SpriteEdits.Used(d.Items);
         var (group, next) = (near?.Group ?? 0, near is null ? 0 : near.Number + 1);
         List<Sprite> made = [];
-        var colored = Colored(loaded, near?.Palette);
+        var colored = Colored(loaded, near is null ? null : ColorsOf(near));
         foreach (var ((image, palette, isShared, _), (_, path)) in colored.Zip(loaded))
         {
             var named = ImageFiles.NumberOf(path) is { } g && !used.Contains(g) ? g : ((int, int)?)null;
@@ -188,7 +190,8 @@ public sealed class SpriteCommands(VisualContext visual)
         var loaded = Load(paths);
         if (loaded.Count == 0) return;
         var items = d.Items.ToList();
-        var made = Colored(loaded, items[targets[0]].IsShared ? items[targets[0]].Palette : targets[0] > 0 ? items[targets[0] - 1].Palette : null);
+        // SFF第2版の絵は、並びに関係なく色の番号を持つ。
+        var made = Colored(loaded, d.Palettes is not null || items[targets[0]].IsShared ? ColorsOf(items[targets[0]]) : targets[0] > 0 ? items[targets[0] - 1].Palette : null);
         for (var k = 0; k < Math.Min(targets.Length, made.Count); k++)
             items[targets[k]] = items[targets[k]] with { Image = made[k].Image, Palette = made[k].Palette, IsShared = made[k].IsShared, IsCopy = false };
         var last = targets[^1];
@@ -211,7 +214,8 @@ public sealed class SpriteCommands(VisualContext visual)
     public void Export(bool isSameSize = false)
     {
         if (Doc is not { Selected.Length: > 0 } d) return;
-        var chosen = d.Selected.Select(i => d.Items[i]).Where(s => !s.Image.IsBroken).ToList();
+        var chosen = d.Selected.Select(i => d.Items[i]).Where(s => !s.Image.IsBroken || !isSameSize && s.Image.Png is not null).ToList();
+        if (chosen.Count == 0) { VisualContext.Say("Spr_NothingToExport"); return; }
         var colors = chosen.ConvertAll(visual.ColorsOf);
         if (isSameSize)
         {
@@ -264,7 +268,7 @@ public sealed class SpriteCommands(VisualContext visual)
         var read = Slowly(() => SpriteTable.Read(path), path, "Code_OpenFailed");
         if (read.Sprites is null) return;
         if (read.Problem is { } problem) App.ShowProblem(problem);
-        else d.Apply(read.Sprites, [0], 0);
+        else d.Apply(d.Palettes is null ? read.Sprites : SpriteTable.Placed(read.Sprites, d), [0], 0);
     }
 
     private static T? Slowly<T>(Func<T> work, string path, string failed)
@@ -396,7 +400,7 @@ public sealed class SpriteCommands(VisualContext visual)
     private SpritePalette? Before()
     {
         if (Doc is not { Selected.Length: > 0 } d) return null;
-        for (var i = d.Selected[0] - 1; i >= 0; i--) if (!d.Items[i].IsCopy) return d.Items[i].Palette;
+        for (var i = d.Selected[0] - 1; i >= 0; i--) if (d.Items[i] is { IsCopy: false, Image.IsTrueColor: false } s) return s.Palette;
         return null;
     }
 
@@ -444,13 +448,13 @@ public sealed class SpriteCommands(VisualContext visual)
     /// <summary>今の絵と、同じ色を共有している絵すべての色を、ACTの色に替える。</summary>
     public void LoadAct()
     {
-        if (Doc?.CurrentSprite is not { } now) return;
+        if (Doc?.CurrentSprite is not { Image.IsTrueColor: false } now) return;
         var dialog = new OpenFileDialog { Filter = "ACT|*.act" };
         if (dialog.ShowDialog() != true) return;
         try
         {
             var colors = SpritePalette.FromAct(File.ReadAllBytes(dialog.FileName));
-            Doc.Apply(Doc.Items.Select(s => ReferenceEquals(s.Palette, now.Palette) ? s with { Palette = colors } : s));
+            Doc.Recolor(new Dictionary<SpritePalette, SpritePalette> { [now.Palette] = now.Palette.Changed(colors.Rgb) });
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException) { VisualContext.Say("Code_OpenFailed", dialog.FileName, e.Message); }
     }

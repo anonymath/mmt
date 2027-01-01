@@ -20,21 +20,22 @@ public sealed record TrailSite(uint Entity, int State, int Index, bool IsBorrowe
 internal sealed class StackTrail
 {
     private const int MaxStack = 0x40000;
-    private readonly MemoryView _memory;
+    private readonly MemoryView _memory, _raw;
+    private readonly EngineCode _code;
     private readonly HashSet<uint> _toRunState = [], _toTest = [], _toExecute = [];
 
     public StackTrail(MemoryView memory)
     {
-        _memory = memory;
-        if (memory.Read(Code.Start, Code.Size) is not { } code) return;
-        for (var i = 0; i < Code.Size - 5; i++)
+        (_memory, _raw, _code) = (memory, memory.Raw, memory.Code);
+        if (_raw.Read(_code.Start, _code.Size) is not { } code) return;
+        for (var i = 0; i < _code.Size - 5; i++)
         {
             if (code.U8(i) != 0xE8) continue; // 関数の呼び出し
-            var next = Code.Start + (uint)i + 5;
+            var next = _code.Start + (uint)i + 5;
             var to = next + code.U32(i + 1);
-            if (to == Code.RunSpecialStates) _toRunState.Add(next);
-            else if (to == Code.TestTriggers) _toTest.Add(next);
-            else if (to == Code.Execute) _toExecute.Add(next);
+            if (to == _code.RunSpecialStates) _toRunState.Add(next);
+            else if (to == _code.TestTriggers) _toTest.Add(next);
+            else if (to == _code.Execute) _toExecute.Add(next);
         }
     }
 
@@ -44,7 +45,7 @@ internal sealed class StackTrail
         for (var a = esp; words.Count * 4 < limit;)
         {
             var n = (int)(0x1000 - (a & 0xFFF));
-            if (_memory.Read(a, n) is not { } b) break;
+            if (_raw.Read(a, n) is not { } b) break;
             for (var i = 0; i + 4 <= n; i += 4) words.Add(b.U32(i));
             a += (uint)n;
         }
@@ -62,9 +63,11 @@ internal sealed class StackTrail
             if (!test && !_toExecute.Contains(w[i])) continue;
             for (var o = i + 12; o <= i + 14; o++) // 積まれたままの引数の数で、間隔が変わる
             {
-                var special = w[i] >= Code.RunSpecialStates && w[i] < Code.RunSpecialStatesEnd && _toRunState.Contains(w[o]);
-                if (!special && !Code.AfterRunCurrentState.Contains(w[o])) continue;
+                var special = w[i] >= _code.RunSpecialStates && w[i] < _code.RunSpecialStatesEnd && _toRunState.Contains(w[o]);
+                if (!special && !_code.AfterRunCurrentState.Contains(w[o])) continue;
                 var entity = w[o + 1];
+                // 1.1 は、今のステートを実行する間、ここを「実行済みの印」の位置 (実体の中、コントローラーごとに1バイト) に書き換える。
+                if (!special && _code.DoneMarks != 0) entity = Array.Find(w[Math.Max(0, i - 80)..o], a => w[o + 1] - a - _code.DoneMarks < 512);
                 if (_memory.Read(entity + Entity.StateNo, 4) is not { } state) continue;
                 yield return (new Step(w[i], entity, special ? (int)w[o + 2] : state.I32(0), w[i + 2]), i, o);
             }
@@ -89,7 +92,7 @@ internal sealed class StackTrail
     {
         if (w.Length < 8 || _memory.Read(w[1] + Entity.StateNo, 4) is not { } current) return null;
         var state = current.I32(0);
-        if (w[0] >= Code.RunSpecialStates && w[0] < Code.RunSpecialStatesEnd)
+        if (w[0] >= _code.RunSpecialStates && w[0] < _code.RunSpecialStatesEnd)
             for (var i = 0; i < w.Length - 2; i++)
                 if (_toRunState.Contains(w[i]) && w[i + 1] == w[1]) { state = (int)w[i + 2]; break; }
         return Controller(w[1], state, [w[2]], false);
@@ -113,7 +116,7 @@ internal sealed class StackTrail
                 if (size is <= 0 or >= 0x1000 || count is <= 0 or > 100_000) continue;
                 var triggers = new Dictionary<uint, int>();
                 if (test && _memory.Read(first, size * Math.Min(count, 600)) is { } items)
-                    for (var j = Math.Min(count, 600) - 1; j >= 0; j--) triggers[items.U32(j * size)] = j;
+                    for (var j = Math.Min(count, 600) - 1; j >= 0; j--) triggers[items.U32(j * size + _code.TriggerAt)] = j;
                 foreach (var a in candidates)
                 {
                     int n;
@@ -140,7 +143,7 @@ internal sealed class StackTrail
         }
         for (var i = 0; i < Math.Min(w.Length, 14000); i++)
         {
-            if (w[i] <= 0x10000 || _memory.Read(w[i], 200) is not { } b) continue;
+            if (w[i] <= 0x10000 || _raw.Read(w[i], 200) is not { } b) continue;
             var n = 0;
             while (n < 200 && IsText(b.U8(n))) n++;
             if (n >= 4) found.Add((i * 4, Encoding.Latin1.GetString(b.Bytes(0, n))));
@@ -163,6 +166,9 @@ internal sealed partial class WarningText(MemoryView memory)
         if (!_formats.TryGetValue(address, out var format)) _formats[address] = format = Text(address);
         return format.Contains("arning") ? format : null;
     }
+
+    /// <summary>行番号の付いた警告は、中身の文がいつも同じ場所に作られる。文で見分ける。</summary>
+    public uint Detail(string format, uint[] w) => format.Contains("(line") ? (uint)Text(w[8]).GetHashCode() : w[7];
 
     /// <param name="w">関数の先頭でのスタック。戻り先、表示先、書式、値の順。</param>
     public string Fill(string format, uint[] w)
@@ -188,7 +194,7 @@ internal sealed partial class WarningText(MemoryView memory)
     {
         for (var size = 512; size >= 32; size /= 2)
         {
-            if (memory.Read(address, size) is not { } b) continue;
+            if (memory.Raw.Read(address, size) is not { } b) continue;
             var end = b.Bytes(0, size).IndexOf((byte)0);
             return EngineText.Ansi.GetString(b.Bytes(0, end < 0 ? size : end));
         }

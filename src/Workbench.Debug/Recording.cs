@@ -32,8 +32,11 @@ public sealed class Recording : IDisposable
     private readonly SafeFileHandle _file;
     private readonly List<Item> _data = [], _screens = [];
     private readonly List<ValueBlock> _blocks = [];
+    private readonly List<(Item Item, int FirstFrame, int Count)> _sounds = [];
+    private readonly List<(int Index, SoundClip? Clip)> _heard = [];
     private readonly byte[]?[] _recent = new byte[]?[2];
     private readonly Func<uint, uint, int, string[]> _names;
+    private readonly bool _isWide, _isScripted;
     private readonly Chain<FramePages> _frameChain;
     private readonly Chain<ScreenImage> _screenChain;
     private readonly List<(int First, IEnumerator<ScreenImage> Reader, List<ScreenImage> Images)> _clips = [];
@@ -45,6 +48,8 @@ public sealed class Recording : IDisposable
     public IReadOnlyList<(int Frame, RecordedEvent Event)> Events { get; }
 
     public bool HasScreens => _screens.Count > 0;
+    /// <summary>MUGENが出した音を、そのまま残してある。</summary>
+    public bool HasSound => _sounds.Count > 0;
 
     /// <exception cref="InvalidDataException">記録のファイルではない、または1フレームも入っていない。</exception>
     public Recording(string path)
@@ -64,7 +69,9 @@ public sealed class Recording : IDisposable
             _file.Dispose();
             throw;
         }
-        var names = RecordingInfo.Load(path)?.Commands ?? [];
+        var info = RecordingInfo.Load(path);
+        (_isWide, _isScripted) = (info?.Engine == Mugen11View.Name, info?.Engine == IkemenView.Name);
+        var names = info?.Commands ?? [];
         _names = (character, _, count) => names.TryGetValue(character, out var found) && found?.Length == count && !found.Contains(null) ? found : [];
         _frameChain = new(this, _data, DecodeFrame);
         _screenChain = new(this, _screens, DecodeScreen);
@@ -101,6 +108,10 @@ public sealed class Recording : IDisposable
                         foreach (var (frame, i) in ((RecordKind)h.U8(0) switch { RecordKind.Video => VideoClip.Read(clip).Frames, RecordKind.Movie => HardwareClip.Read(clip).Frames, _ => ScreenClip.FramesOf(clip) }).Select((f, i) => (f, i))) { _screens.Add(item with { IsKey = i == 0, Start = i }); shown.Add((frame, _screens.Count - 1)); }
                     }
                     catch (InvalidDataException) { }
+                    break;
+                case RecordKind.Sound:
+                    var place = new byte[SoundClip.HeadSize];
+                    if (item.Packed >= place.Length && RandomAccess.Read(_file, place, item.At) == place.Length) _sounds.Add((item, BitConverter.ToInt32(place), BitConverter.ToInt32(place, 4)));
                     break;
                 case RecordKind.Screen:
                     _screens.Add(item);
@@ -181,7 +192,7 @@ public sealed class Recording : IDisposable
         // 1件は数MB。Deflate は1000倍ほどまでしか縮まない。大きさを偽った小さなファイルに、メモリを使い切らされないようにする。
         if (item.Block >= 0) return DataOf(item.Block)?[item.Start..(item.Start + item.Raw)];
         if (item.Raw > Math.Min(256 << 20, item.Packed * 1100L + 100) || ReadPacked(item) is not { } packed) return null;
-        if (KindOf(item) is RecordKind.Video or RecordKind.Screens or RecordKind.Movie) return packed;
+        if (KindOf(item) is RecordKind.Video or RecordKind.Screens or RecordKind.Movie or RecordKind.Sound) return packed;
         var raw = new byte[item.Raw];
         using var z = new DeflateStream(new MemoryStream(packed), CompressionMode.Decompress);
         z.ReadExactly(raw);
@@ -206,7 +217,10 @@ public sealed class Recording : IDisposable
         return RandomAccess.Read(_file, crc, item.At - 4) == 4 ? BitConverter.ToUInt32(crc) : 0;
     }
 
-    private FramePages DecodeFrame(byte[] raw, FramePages? previous) => FramePages.Decode(raw, previous, _names);
+    /// <summary>記録したMUGENの版に合わせて読む。</summary>
+    private MemoryView View(FramePages pages) => _isWide ? new Mugen11View(pages) { CommandNames = pages.CommandNames } : pages;
+
+    private FramePages DecodeFrame(byte[] raw, FramePages? previous) => FramePages.Decode(raw, previous, _names, _isScripted);
 
     private static ScreenImage DecodeScreen(byte[] raw, ScreenImage? previous)
     {
@@ -218,18 +232,19 @@ public sealed class Recording : IDisposable
     }
 
     /// <summary>画面からの読み出し。1つのスレッドだけで使う。</summary>
-    public GameSnapshot? ReadSnapshot(int frame) => _frameChain.Read(Frames[frame].Data) is { } pages ? new SnapshotReader(pages).Read() : null;
+    public GameSnapshot? ReadSnapshot(int frame) => _frameChain.Read(Frames[frame].Data) is { } pages ? new SnapshotReader(View(pages)).Read() : null;
 
     /// <summary>そのフレームの画面。写せなかった時は、直前の画面。</summary>
     public ScreenImage? ReadScreen(int frame) => Frames[frame].Screen is >= 0 and var at ? KindOf(_screens[at]) == RecordKind.Screen ? _screenChain.Read(at) : ReadClip(at) : null;
 
     /// <summary>記録した時のMUGENのフォルダー。分からなければ空。</summary>
-    public string EngineFolder => Frames.Count > 0 && _frameChain.Read(Frames[0].Data) is { } pages && pages.Read(pages.Pointer(WinMugenLayout.GamePointer) + WinMugenLayout.Scene.EngineFolder, 260) is { } name
+    public string EngineFolder => Frames.Count > 0 && _frameChain.Read(Frames[0].Data) is { } pages && !_isWide && !_isScripted && pages.Read(pages.Pointer(WinMugenLayout.GamePointer) + WinMugenLayout.Scene.EngineFolder, 260) is { } name
         ? EngineText.Ansi.GetString(name.Data).Split('\0')[0] : "";
 
     /// <summary>値から描き直した画面。描き直すための値を残していない記録では null。</summary>
     public ScreenImage? ReadScene(int frame, SceneFiles files)
     {
+        if (_isWide || _isScripted) return null;
         while (frame > 0 && _frameChain.Read(Frames[frame].Data) is { } skipped && SceneReader.IsSkipped(skipped)) frame--;
         if (_frameChain.Read(Frames[frame].Data) is not { } pages || !SceneReader.IsKept(pages) || SceneReader.SizeOf(pages) is not { } size) return null;
         var canvas = new SceneCanvas(size.Width, size.Height);
@@ -238,7 +253,20 @@ public sealed class Recording : IDisposable
     }
 
     /// <summary>そのフレームで鳴っている音。音の値を残していない、β11までの記録では空。</summary>
-    public List<HeardSound> ReadSounds(int frame, SceneFiles files) => _frameChain.Read(Frames[frame].Data) is { } pages ? new SoundReader(pages, files).Read() : [];
+    public List<HeardSound> ReadSounds(int frame, SceneFiles files) => _frameChain.Read(Frames[frame].Data) is { } pages ? new SoundReader(View(pages), files).Read() : [];
+
+    /// <summary>そのフレームの時の音の一続き。残っていなければ null。</summary>
+    public SoundClip? ReadSound(int frame)
+    {
+        var (low, high) = (0, _sounds.Count - 1);
+        while (low < high) { var middle = (low + high + 1) / 2; if (_sounds[middle].FirstFrame <= frame) low = middle; else high = middle - 1; }
+        if (_sounds.Count == 0 || frame < _sounds[low].FirstFrame || frame - _sounds[low].FirstFrame >= _sounds[low].Count) return null;
+        if (_heard.Find(h => h.Index == low && h.Clip is not null).Clip is { } kept) return kept;
+        var clip = Read<SoundClip>(_sounds[low].Item, (raw, _) => SoundClip.Read(raw), null);
+        _heard.Add((low, clip));
+        if (_heard.Count > 3) _heard.RemoveAt(0);
+        return clip;
+    }
 
     /// <summary>1コマずつ戻しても待たせないよう、戻した絵を2つの一続き分だけ取っておく。</summary>
     private ScreenImage? ReadClip(int index)
@@ -276,7 +304,7 @@ public sealed class Recording : IDisposable
                 stop.ThrowIfCancellationRequested();
                 pages = Read(_data[i], DecodeFrame, pages);
                 if (pages is null) return;
-                if (frameOf.TryGetValue(i, out var frame) && new SnapshotReader(pages).Read() is { } snapshot) visit(frame, snapshot);
+                if (frameOf.TryGetValue(i, out var frame) && new SnapshotReader(View(pages)).Read() is { } snapshot) visit(frame, snapshot);
             }
         });
     }

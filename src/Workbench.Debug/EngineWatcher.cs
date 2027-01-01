@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Text;
+using System.Text.RegularExpressions;
 using static Workbench.Debug.WinMugenLayout;
 
 namespace Workbench.Debug;
@@ -28,7 +29,7 @@ public sealed partial class EngineWatcher : IDisposable
     private readonly MugenControl _control;
     private readonly DamageWatcher? _damage;
     private readonly WatchEvents _events;
-    private readonly FrameGate _gate;
+    private readonly IFrameGate _gate;
     private readonly CancellationTokenSource _stop = new();
     private readonly Thread _thread;
     private readonly Queue<GameSnapshot> _history = [];
@@ -73,7 +74,7 @@ public sealed partial class EngineWatcher : IDisposable
     }
 
     /// <summary>MUGENが終わるまで待つ。</summary>
-    internal void WaitForEnd(CancellationToken stop) { while (!stop.IsCancellationRequested && !_thread.Join(50)) { } }
+    public void WaitForEnd(CancellationToken stop) { while (!stop.IsCancellationRequested && !_thread.Join(50)) { } }
 
     /// <summary>こちらからMUGENを終わらせる前に立てる。突然の終了として知らせない。</summary>
     public bool ExitExpected { get => _exitExpected; set => _exitExpected = value; }
@@ -84,7 +85,7 @@ public sealed partial class EngineWatcher : IDisposable
     {
         _recording = _asked = recording;
         (_pid, _memory, _control, _damage, _events, _warnings) = (pid, memory, control, damage, events, new WarningText(memory));
-        _gate = new FrameGate(pid, memory)
+        _gate = memory is IkemenView ikemen ? new IkemenGate(ikemen, OnFrame, OnPresent, OnIdle, code => OnExit(code, 0)) { WatchesScreen = recording is { Whole: true } } : new FrameGate(pid, memory)
         {
             FrameFinished = OnFrame,
             Faulted = OnFault,
@@ -98,6 +99,8 @@ public sealed partial class EngineWatcher : IDisposable
         _thread = new Thread(() =>
         {
             EngineProcess.UseEnginePixels(); // 画面を撮る大きさを、MUGENの窓に合わせる
+            // 止めている間の短い休みが、時計の刻み (約15ミリ秒) まで延びないようにする。
+            DamageWatcher.timeBeginPeriod(1);
             try
             {
                 _damage?.IsPolledByFrame = true;
@@ -112,10 +115,11 @@ public sealed partial class EngineWatcher : IDisposable
             finally
             {
                 _damage?.IsPolledByFrame = false;
+                DamageWatcher.timeEndPeriod(1);
                 CloseRecording();
                 _closing.Wait();
             }
-        }) { IsBackground = true, Name = "EngineWatcher" };
+        }) { IsBackground = true, Name = "EngineWatcher", Priority = ThreadPriority.Highest }; // MUGENを止めている間に、ほかの処理へ順番を譲らない
         _thread.Start();
     }
 
@@ -147,6 +151,7 @@ public sealed partial class EngineWatcher : IDisposable
             Array.Clear(_met);
             return;
         }
+        if (_memory is IkemenView { Console: { } console }) foreach (var line in console.Read()) OnConsole(line, game);
         // 次の試合が始まったら、前の試合の分は捨てる。
         if (_history.Count > 0 && _history.Last().GameTime > game.GameTime) _history.Clear();
         _history.Enqueue(game.WithoutDetail());
@@ -170,7 +175,7 @@ public sealed partial class EngineWatcher : IDisposable
     /// <summary>試合の外でも、窓に出す1枚ごとに残す。試合中は、OnFrame がもう残している。</summary>
     private void OnPresent()
     {
-        var isFramed = _isFramed;
+        var isFramed = _isFramed && !_memory.IsScripted; // IKEMENの1枚は、OnFrame が残したものの次
         _isFramed = false;
         if (isFramed || _recording is not { Whole: true }) return;
         // 止めている間は、同じ画面が出続けるだけ。
@@ -192,7 +197,7 @@ public sealed partial class EngineWatcher : IDisposable
             {
                 var path = wanted.NextPath();
                 if (IsLow(path)) return first;
-                (_recorder, _used) = (new MatchRecorder(path, _pid, wanted.Screen, wanted.Scene, first) { IsWhole = wanted.Whole }, wanted);
+                (_recorder, _used) = (new MatchRecorder(path, _pid, wanted.Screen, wanted.Scene && _memory.EngineName is null, first, _memory.EngineName) { IsWhole = wanted.Whole }, wanted);
             }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException)
             {
@@ -200,8 +205,8 @@ public sealed partial class EngineWatcher : IDisposable
                 return first;
             }
         }
-        // 空き容量を調べるのは、10秒に1回で足りる。
-        if (_recorder.Frames % 600 == 0 && IsLow(_recorder.Path)) CloseRecording();
+        // 空き容量を調べるのは、10秒に1回で足りる。眠っているディスクやネットワークの先では時間がかかるので、MUGENを待たせずに調べる。足りなければ、次のフレームで閉じる。
+        if (_recorder.Frames % 600 == 599) { var path = _recorder.Path; Task.Run(() => IsLow(path)); }
         GameSnapshot? game = null;
         TryRecord(r => game = r.AddFrame(_memory, time));
         _isFramed = true;
@@ -277,7 +282,7 @@ public sealed partial class EngineWatcher : IDisposable
     private void OnExit(uint code, uint thread)
     {
         if (code == _fault?.Fault?.Code) Report();
-        else if (code != 0 && !_exitExpected && _dialog is null && !_frozen && !_stop.IsCancellationRequested) Fail(Capture(ProblemKind.QuietExit, $"{code:X8}", null, null, Trail.Words(FrameGate.StackPointer(thread))));
+        else if (code != 0 && !_exitExpected && _dialog is null && !_frozen && !_stop.IsCancellationRequested) Fail(Capture(ProblemKind.QuietExit, $"{code:X8}", null, null, _memory.IsScripted ? [] : Trail.Words(FrameGate.StackPointer(thread))));
     }
 
     /// <summary>フレームが進まない間、くり返し呼ばれる。MUGENは動いている。</summary>
@@ -300,6 +305,8 @@ public sealed partial class EngineWatcher : IDisposable
         if (_recorder is not null && !ReferenceEquals(_recording, _used)) CloseRecording();
         // 試合が終わってタイトルなどに戻った。次の試合を待たずに閉じる。
         if (_recorder is { IsWhole: false } && idleMs > 500 && new SnapshotReader(_memory).Read() is null) CloseRecording();
+        // IKEMENは、試合の外のコマを数えていない。固まったかは、窓の応答だけで決める。
+        if (_memory.IsScripted && !Windows.IsHung(_pid)) return;
         if (_frozen || idleMs < FreezeMs || _memory.Read(Paused, 1) is not { } paused || paused.U8(0) != 0 || _control.IsPacing) return;
         var time = _gate.CurrentTime;
         if (time == 0 && (idleMs < LoadFreezeMs || _memory.Pointer(ScreenPointer) == 0)) return; // 前面になるのを待っているだけのことがある
@@ -307,6 +314,7 @@ public sealed partial class EngineWatcher : IDisposable
         var sites = new List<TrailSite>();
         for (var i = 0; i < Samples; i++)
         {
+            if (_memory.IsScripted) break;
             if (Hold().Site is { } site) sites.Add(site);
             else Thread.Sleep(10);
         }
@@ -327,6 +335,7 @@ public sealed partial class EngineWatcher : IDisposable
     /// <summary>動いているMUGENを一瞬だけ止めて、足跡を読む。</summary>
     private (TrailSite? Site, uint[] Words) Hold()
     {
+        if (_memory.IsScripted) return (null, []);
         using var hold = FrameGate.Suspend(_gate.MainThread);
         var words = Trail.Words(FrameGate.StackPointer(_gate.MainThread));
         return (Trail.Find(words), words);
@@ -335,11 +344,14 @@ public sealed partial class EngineWatcher : IDisposable
     private void OnPrint(uint thread)
     {
         var words = Trail.Words(FrameGate.StackPointer(thread), WarningStack);
+        // 1.1b1 は、表示先をスタックに積まない。
+        if (_memory.IsWide && words.Length > 0) words = [words[0], 0, .. words[1..]];
         if (words.Length < 20 || _warnings.Format(words[2]) is not { } format) return;
+        var detail = _warnings.Detail(format, words);
         StackTrail.Step step = default;
         foreach (var s in Trail.Steps(words)) { step = s.Step; break; }
         // 毎フレーム出る警告が多いので、2回目からは数えるだけにする。
-        if (_seen.TryGetValue((words[2], words[7], step), out var known)) { known.Add(); return; }
+        if (_seen.TryGetValue((words[2], detail, step), out var known)) { known.Add(); return; }
         var site = Trail.Find(words);
         var text = _warnings.Fill(format, words);
         var capture = Capture(ProblemKind.Warning, text, null, site, words);
@@ -347,10 +359,28 @@ public sealed partial class EngineWatcher : IDisposable
         var key = (Digits().Replace(text, "#"), capture.Def, capture.Site?.State ?? 0, capture.Site?.Index ?? -1);
         var isNew = !_warned.TryGetValue(key, out var count);
         if (isNew) _warned[key] = count = new WarningCount();
-        if (Trail.IsExact(step)) _seen[(words[2], words[7], step)] = count!;
+        if (Trail.IsExact(step)) _seen[(words[2], detail, step)] = count!;
         count!.Add();
         if (isNew) _events.Warned(capture, count);
     }
+
+    /// <summary>IKEMENの警告。文面にあるのは、キャラと、その時にいたステートまで。</summary>
+    private void OnConsole(string line, GameSnapshot game)
+    {
+        if (IkemenWarning().Match(line) is not { Success: true } m) return;
+        var (text, why) = (m.Groups["text"].Value, m.Groups["why"].Value);
+        // 負の番号のステートの警告は、いるステートを変えながら出続けるので、ステートでは分けない。playerid は出すたびに変わる。
+        var key = (why.Contains("player with") ? Digits().Replace(why, "#") : why, (string?)m.Groups["name"].Value, 0, -1);
+        if (_warned.TryGetValue(key, out var count)) { count.Add(); return; }
+        _warned[key] = count = new WarningCount();
+        count.Add();
+        var (capture, id) = (Capture(ProblemKind.Warning, text, null, null, []), int.Parse(m.Groups["id"].Value));
+        var actor = game.WithoutDetail().Entities.FirstOrDefault(e => e.PlayerId == id);
+        _events.Warned(capture with { Actor = actor, Def = capture.Characters.Find(c => c.PlayerIds.Contains(actor?.StateOwnerId ?? id))?.Def }, count);
+    }
+
+    [GeneratedRegex(@"^\d+: (?<text>WARNING: (?<name>.*) \((?<id>\d+)\) in state -?\d+: (?<why>.*))$", RegexOptions.Singleline)]
+    private static partial Regex IkemenWarning();
 
     private ErrorCapture Capture(ProblemKind kind, string text, FaultInfo? fault, TrailSite? site, uint[] words)
     {
@@ -388,7 +418,7 @@ public sealed partial class EngineWatcher : IDisposable
         return new CharacterList(_memory).DefOf(entity.U32(Entity.Character));
     }
 
-    [System.Text.RegularExpressions.GeneratedRegex(@"-?\d+(\.\d+)?")] private static partial System.Text.RegularExpressions.Regex Digits();
+    [GeneratedRegex(@"-?\d+(\.\d+)?")] private static partial Regex Digits();
 
     public void Dispose()
     {

@@ -10,7 +10,9 @@ public sealed record CnsItem(int Line, string Key, string Value);
 /// <param name="State">属するステートの番号。[Statedef] より前にある [State] は null。</param>
 public sealed record CnsBlock(int Line, bool IsStatedef, int? State, string Header, List<CnsItem> Items)
 {
-    public int LastLine => Items.Count == 0 ? Line : Items[^1].Line;
+    /// <summary>閉じる } の行。CNSにはないので0。</summary>
+    public int End { get; set; }
+    public int LastLine => Math.Max(End, Items.Count == 0 ? Line : Items[^1].Line);
     public CnsItem? Item(string key) => Items.Find(i => i.Key == key);
     public string? Value(string key) => Item(key)?.Value;
 }
@@ -22,6 +24,7 @@ public sealed partial class CharacterFiles(string defPath, string dataFolder, Fu
 {
     private readonly Dictionary<string, string[]> _lines = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, List<CnsBlock>> _blocks = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, ScriptFile> _scripts = new(StringComparer.OrdinalIgnoreCase);
     private Dictionary<string, CnsItem>? _items;
 
     static CharacterFiles() => Encoding.RegisterProvider(CodePagesEncodingProvider.Instance);
@@ -54,7 +57,7 @@ public sealed partial class CharacterFiles(string defPath, string dataFolder, Fu
         for (var i = 0; i < lines.Length; i++)
         {
             if (SectionOf(lines[i]) is { } section) todo.Remove(section, out keys);
-            else if (keys is not null && DefItem().Match(lines[i]) is { Success: true } m && m.Groups[1].Value.ToLowerInvariant() is var key && keys.Contains(key)) items.TryAdd(key, new(i + 1, key, m.Groups[2].Value.Trim()));
+            else if (keys is not null && DefItem().Match(lines[i]) is { Success: true } m && m.Groups[1].Value.ToLowerInvariant() is var key && (keys.Contains(key) || key == "ikemenversion")) items.TryAdd(key, new(i + 1, key, m.Groups[2].Value.Trim()));
         }
         return items;
     }
@@ -72,8 +75,25 @@ public sealed partial class CharacterFiles(string defPath, string dataFolder, Fu
     public static string PathIn(string folder, string name) => name is ['/' or '\\', '/' or '\\' or '?', ..] ? "" : Path.Combine(folder, name);
 
     /// <summary>ステートが書かれたファイル。MUGENが読む順に並べる。同じ番号のステートは、先に読んだものだけが使われる (実測)。</summary>
+    // IKEMENは、書かれた名前のファイルがなければ、.zss を足した名前を読む。
     public List<string> StateFiles() => [.. StateKeys.Concat(["cmd", "stcommon", "cns"])
-        .Select(Named).OfType<string>().Distinct(StringComparer.OrdinalIgnoreCase)];
+        .Select(Named).OfType<string>().Select(n => Find(n) is null && Find(n + ".zss") is not null ? n + ".zss" : n).Distinct(StringComparer.OrdinalIgnoreCase)];
+
+    /// <summary>IKEMENのmap変数の名前。小文字で、書かれた順。DEFの [Map] と、ステートに書かれたもの。</summary>
+    // shortcut: 実行中に組み立てる名前は拾えない。v1.0.0のLuaに一覧を返す関数がないため。新しい版では playerVariables が使える。
+    public List<string> MapNames()
+    {
+        List<string> names = [];
+        string? section = null;
+        foreach (var line in Lines(DefName))
+            if (SectionOf(line) is { } found) section = found;
+            else if (section is not null && (section == "map" || section.EndsWith(".map")) && DefItem().Match(line) is { Success: true } m) names.Add(m.Groups[1].Value);
+        names.AddRange(StateFiles().SelectMany(Lines).SelectMany(l => MapName().Matches(l)).Select(m => m.Groups[1].Value));
+        return [.. names.Select(n => n.ToLowerInvariant()).Distinct()];
+    }
+
+    [GeneratedRegex("""\bmap\s*(?:\(\s*|[:=]\s*")([^)"\s]+)""", RegexOptions.IgnoreCase)]
+    private static partial Regex MapName();
 
     /// <summary>DEFに書かれた名前から、実際の場所。キャラのフォルダー、共通の data の順に探す。なければ null。</summary>
     public string? Find(string name)
@@ -128,6 +148,7 @@ public sealed partial class CharacterFiles(string defPath, string dataFolder, Fu
             if (Find(name) is not { } path || path != earlier.Find(name) || changed(path)) continue;
             _lines[name] = lines;
             if (earlier._blocks.TryGetValue(name, out var blocks)) _blocks[name] = blocks;
+            if (earlier._scripts.TryGetValue(name, out var script)) _scripts[name] = script;
         }
     }
 
@@ -139,6 +160,7 @@ public sealed partial class CharacterFiles(string defPath, string dataFolder, Fu
     public List<CnsBlock> Blocks(string name)
     {
         if (_blocks.TryGetValue(name, out var known)) return known;
+        if (ScriptFile.Is(name)) return _blocks[name] = (_scripts[name] = new ScriptFile(Lines(name))).Blocks;
         List<CnsBlock> blocks = [];
         CnsBlock? current = null;
         int? state = null;
@@ -158,11 +180,21 @@ public sealed partial class CharacterFiles(string defPath, string dataFolder, Fu
         return _blocks[name] = blocks;
     }
 
+    /// <summary>ZSSの、読み込みが止まる書き方。</summary>
+    public List<ScriptProblem> ScriptProblems(string name)
+    {
+        if (!_scripts.ContainsKey(name)) { _blocks.Remove(name); Blocks(name); }
+        return _scripts[name].Problems;
+    }
+
     /// <summary>[Statedef] が1つでもあるか。なければ、MUGENは st に書かれたファイルを「見つからない」とみなして止まる (実測)。</summary>
     public bool HasStates(string name) => Array.Exists(Lines(name), l => l.TrimStart().StartsWith("[statedef", StringComparison.OrdinalIgnoreCase));
 
     /// <summary>行から注釈を除いたもの。</summary>
     public static string Code(string line) => line.IndexOf(';') is >= 0 and var at ? line[..at] : line;
+
+    /// <param name="file">ファイルの名前。ZSSは # から後ろが注釈。</param>
+    public static string Code(string line, string? file) => ScriptFile.Is(file) ? ScriptFile.Code(line) : Code(line);
 
     /// <summary>ステートの、書かれた順で index 番目 (0から) のコントローラー。</summary>
     public (string File, CnsBlock Block)? Controller(int state, int index)

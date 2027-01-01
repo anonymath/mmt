@@ -238,7 +238,7 @@ public sealed class DefView
     {
         if (_file is not { IsReadOnly: false } file || _now is not { } now) return;
         var isState = CharacterFiles.StateKeys.Contains(key);
-        var filter = isState ? "*.cns;*.st" : Extensions[key];
+        var filter = isState ? Words.Current == Words.For(EngineKind.Ikemen) ? "*.cns;*.st;*.zss" : "*.cns;*.st" : Extensions[key];
         var dialog = new OpenFileDialog { Filter = $"{filter}|{filter}|*.*|*.*", CheckFileExists = !isState, InitialDirectory = now.Named(key) is { } old && now.Find(old) is { } at ? Path.GetDirectoryName(Path.GetFullPath(at)) : now.Folder };
         if (dialog.ShowDialog() != true) return;
         var name = NameFrom(now.Folder, dialog.FileName) ?? NameFrom(_code.Current!.DataFolder, dialog.FileName);
@@ -257,7 +257,7 @@ public sealed class DefView
                 if (!App.Ask(new Message("Def_ConfirmNew", name))) return;
                 // 本体は、コントローラーのあるステートが1つもないファイルでは起動しない (実測、survey_empty.py)。
                 var number = Enumerable.Range(9000, 10000).First(n => now.Statedef(n) is null);
-                File.WriteAllText(path, $"[Statedef {number}]\r\ntype = S\r\n\r\n[State {number}, 0]\r\ntype = Null\r\ntrigger1 = 1\r\n");
+                File.WriteAllText(path, ScriptFile.Is(path) ? $"[StateDef {number}; type: S;]\r\n" : $"[Statedef {number}]\r\ntype = S\r\n\r\n[State {number}, 0]\r\ntype = Null\r\ntrigger1 = 1\r\n");
             }
         }
         catch (Exception e) when (e is IOException or UnauthorizedAccessException) { VisualContext.Say("Code_SaveFailed", path, e.Message); return; }
@@ -273,7 +273,7 @@ public sealed class DefView
     private void ShowPortraits()
     {
         if (!Appearance.IsVisible) return;
-        ImageSource? Of(int number) => _visual.Sprites?.Find(9000, number) is { Image.IsBroken: false } s ? Pictures.Of(s.Image, _visual.ColorsOf(s)) : null;
+        ImageSource? Of(int number) => _visual.Sprites?.Find(9000, number) is { } s ? Pictures.Of(s.Image, _visual.ColorsOf(s)) : null;
         (_small.Source, _large.Source) = (Of(0), Of(1));
         var missing = new[] { (_small, "9000,0"), (_large, "9000,1") }.Where(p => p.Item1.Source is null).Select(p => p.Item2).ToList();
         _portraitNote.Text = _visual.Character is not { } c ? "" : c.IsReadingSprites ? Loc.Current["Code_Reading"] : c.SpriteProblem?.ToString() ?? (missing.Count > 0 ? Loc.Current.Format("Def_NoPortrait", string.Join(" / ", missing)) : "");

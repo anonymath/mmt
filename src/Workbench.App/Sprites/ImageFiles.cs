@@ -220,7 +220,9 @@ public static partial class ImageFiles
     public static void Save(string path, Sprite sprite, SpritePalette colors)
     {
         byte[] bytes;
-        if (Path.GetExtension(path).ToLowerInvariant() is ".pcx") bytes = SpriteImage.Create(sprite.Image.Pixels(), sprite.Image.Width, sprite.Image.Height).ToPcx(colors);
+        // shortcut: フルカラーの絵は、選んだ形式に関わらずPNGのまま書く。ほかの形式が要ると言われたら直す。
+        if (sprite.Image.Png is { } png) (path, bytes) = (Path.ChangeExtension(path, ".png"), png.ToArray());
+        else if (Path.GetExtension(path).ToLowerInvariant() is ".pcx") bytes = SpriteImage.Create(sprite.Image.Pixels(), sprite.Image.Width, sprite.Image.Height).ToPcx(colors);
         else if (Path.GetExtension(path).ToLowerInvariant() is ".gif")
         {
             using var memory = new MemoryStream();

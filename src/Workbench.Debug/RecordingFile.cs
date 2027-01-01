@@ -25,6 +25,8 @@ public enum RecordKind : byte
     Screens = 7,
     /// <summary>画面の動画の一続き。グラフィックボードで作ったH.264。</summary>
     Movie = 8,
+    /// <summary>MUGENが出した音の一続き (SoundClip)。音を値から鳴らせない、1.1b1 と IKEMEN の記録に入る。</summary>
+    Sound = 9,
 }
 
 /// <summary>1件の値。Values のかたまりの中に、続けて入っている。</summary>
@@ -48,7 +50,7 @@ internal sealed class RecordingWriter : IDisposable
     private const int BlockFrames = 300;
 
     /// <param name="Frame">画面が、記録の何番目のフレームのものか。</param>
-    private readonly record struct Raw(RecordKind Kind, bool IsKey, int GameTime, byte[]? Data, int Frame = 0, ScreenImage? Image = null);
+    private readonly record struct Raw(RecordKind Kind, bool IsKey, int GameTime, ArraySegment<byte> Data, int Frame = 0, ScreenImage? Image = null);
 
     private readonly FileStream _file;
     private readonly BlockingCollection<Task<Raw>> _queue = new(QueueLimit);
@@ -78,12 +80,13 @@ internal sealed class RecordingWriter : IDisposable
         _thread.Start();
     }
 
+    /// <param name="encode">Frame と Fault の中身は、書き終えると ArrayPool に返す。</param>
     /// <exception cref="IOException">書き込みに失敗していた場合。黙って欠けさせない。</exception>
-    public void Add(RecordKind kind, bool isKey, int gameTime, Func<byte[]> encode) => Put(() => new(kind, isKey, gameTime, encode()));
+    public void Add(RecordKind kind, bool isKey, int gameTime, Func<ArraySegment<byte>> encode) => Put(() => new(kind, isKey, gameTime, encode()));
 
     /// <param name="frame">記録の何番目のフレームか。</param>
     /// <exception cref="IOException">書き込みに失敗していた場合。</exception>
-    public void AddScreen(int gameTime, int frame, ScreenImage image) => Put(() => new(RecordKind.Screens, true, gameTime, null, frame, image));
+    public void AddScreen(int gameTime, int frame, ScreenImage image) => Put(() => new(RecordKind.Screens, true, gameTime, default, frame, image));
 
     private void Put(Func<Raw> make)
     {
@@ -134,7 +137,10 @@ internal sealed class RecordingWriter : IDisposable
             case RecordKind.Event:
                 // 出来事は、それまでに終わったフレームの後に置く。
                 CloseValues();
-                Append(r.Kind, true, r.GameTime, r.Data!.Length, Deflate(r.Data));
+                Append(r.Kind, true, r.GameTime, r.Data.Count, Deflate(r.Data));
+                break;
+            case RecordKind.Sound:
+                Append(r.Kind, true, r.GameTime, r.Data.Count, [.. r.Data]);
                 break;
             default:
                 AddValues(r);
@@ -170,8 +176,9 @@ internal sealed class RecordingWriter : IDisposable
     private void AddValues(Raw r)
     {
         if (_heads.Count == 0) _brotli = new BrotliEncoder(5, 24);
-        _heads.Add(new(r.Kind, r.IsKey, r.GameTime, r.Data!.Length));
+        _heads.Add(new(r.Kind, r.IsKey, r.GameTime, r.Data.Count));
         Squeeze(ref _brotli, _values, r.Data, false);
+        ArrayPool<byte>.Shared.Return(r.Data.Array!);
         if (_heads.Count >= BlockFrames) CloseValues();
     }
 
@@ -228,7 +235,7 @@ internal sealed class RecordingWriter : IDisposable
         _last = null;
     }
 
-    private static byte[] Deflate(byte[] raw)
+    private static byte[] Deflate(ReadOnlySpan<byte> raw)
     {
         var output = new MemoryStream();
         using (var z = new DeflateStream(output, CompressionLevel.Fastest, true)) z.Write(raw);

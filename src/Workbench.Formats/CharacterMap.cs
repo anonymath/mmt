@@ -52,8 +52,8 @@ public sealed partial class CharacterMap
             {
                 if (blocks[i] is not { IsStatedef: true, State: { } number } block) continue;
                 var end = i + 1;
-                while (end < blocks.Count && !blocks[end].IsStatedef) end++;
-                States.Add(new(number, file, block.Line, blocks[end - 1].LastLine, block.Value("type")?.ToUpperInvariant() ?? "", NameOf(lines, block.Line - 1), !known.Add(number)));
+                while (end < blocks.Count && !blocks[end].IsStatedef && blocks[end].State == number) end++; // ZSSの [Function] は、どのステートでもない
+                States.Add(new(number, file, block.Line, blocks[end - 1].LastLine, block.Value("type")?.ToUpperInvariant() ?? "", NameOf(lines, block.Line - 1, ScriptFile.Is(file)), !known.Add(number)));
             }
         }
         States = [.. States.OrderBy(s => s.Number).ThenBy(s => s.IsIgnored)];
@@ -63,24 +63,28 @@ public sealed partial class CharacterMap
     }
 
     /// <param name="at">見出しの行 (0から)。</param>
-    internal static string NameOf(string[] lines, int at)
+    internal static string NameOf(string[] lines, int at, bool isScript = false) => NameAt(lines, at, isScript)?.Name ?? "";
+
+    /// <summary>名前と、それが書かれた行 (0から)。</summary>
+    public static (int Line, string Name)? NameAt(string[] lines, int at, bool isScript = false)
     {
         var head = lines[at];
-        if (HeaderName().Match(head) is { Success: true } inside && inside.Groups[1].Value.Trim() is { Length: > 0 } title) return title;
-        if (head.IndexOf(';') is >= 0 and var c && Clean(head[c..]) is { } side) return side;
+        if (!isScript && HeaderName().Match(head) is { Success: true } inside && inside.Groups[1].Value.Trim() is { Length: > 0 } title) return (at, title);
+        if (!isScript && head.IndexOf(';') is >= 0 and var c && Clean(head[c..]) is { } side) return (at, side);
+        if (isScript && ScriptFile.Code(head) is var code && code.Length < head.Length && Clean(head[code.Length..]) is { } noted) return (at, noted);
         // 注釈のかたまりの、最初の行を名前とみなす。区切り線があれば、その下から数える。
-        string? name = null;
+        (int, string)? name = null;
         for (int i = at - 1, blanks = 0; i >= 0 && at - i < 40; i--)
         {
             var line = lines[i].Trim();
             if (line.Length == 0) { if (name is not null || ++blanks > 1) break; continue; }
-            if (line[0] != ';') break;
-            var body = line.TrimStart(';').Trim();
+            if (line[0] != (isScript ? '#' : ';')) break;
+            var body = line.TrimStart(';', '#').Trim();
             if (CodeLine().IsMatch(body)) break; // 使うのをやめたコード
-            if (Clean(line) is { } text) name = text;
+            if (Clean(line) is { } text) name = (i, text);
             else if (name is not null) break;
         }
-        return name ?? "";
+        return name;
     }
 
     private static string? Clean(string comment)

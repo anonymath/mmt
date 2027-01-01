@@ -19,14 +19,15 @@ internal sealed class CommandNames(MemoryView memory, string engineFolder)
         }
     }
 
-    private string[]? Load(uint character)
+    private string[]? Load(uint character) => new CharacterList(memory).DefOf(character) is { } def ? Load(engineFolder, def) : null;
+
+    public static string[]? Load(string engineFolder, string def) => From(engineFolder, def, files => files.Named("cmd") is { } cmd ? [.. new CommandFile(files.Lines(cmd)).Commands.Select(c => c.Name)] : null);
+
+    public static string[] Maps(string engineFolder, string def) => From(engineFolder, def, files => [.. files.MapNames()]) ?? [];
+
+    private static string[]? From(string engineFolder, string def, Func<CharacterFiles, string[]?> names)
     {
-        if (new CharacterList(memory).DefOf(character) is not { } def) return null;
-        try
-        {
-            var files = new CharacterFiles(Path.GetFullPath(Path.Combine(engineFolder, def.Replace('/', '\\'))), Path.Combine(engineFolder, "data"));
-            return files.Named("cmd") is { } cmd ? [.. new CommandFile(files.Lines(cmd)).Commands.Select(c => c.Name)] : null;
-        }
+        try { return names(new CharacterFiles(Path.GetFullPath(Path.Combine(engineFolder, def.Replace('/', '\\'))), Path.Combine(engineFolder, "data"))); }
         catch (Exception e) when (e is ArgumentException or IOException or UnauthorizedAccessException) { return null; }
     }
 }

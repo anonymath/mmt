@@ -8,7 +8,7 @@ namespace Workbench.Debug;
 /// <param name="Problem">その試合で起きた異常。</param>
 /// <param name="Kept">自動で消さない。</param>
 /// <param name="IsRaw">画面が劣化なしのままで、まだ動画にしていない。</param>
-public sealed record RecordingInfo(DateTime Started, string Side1, string Side2, bool HasScreens, int? Frames = null, ProblemKind? Problem = null, bool Kept = false, Dictionary<uint, string[]>? Commands = null, bool HasScene = false, bool IsRaw = false)
+public sealed record RecordingInfo(DateTime Started, string Side1, string Side2, bool HasScreens, int? Frames = null, ProblemKind? Problem = null, bool Kept = false, Dictionary<uint, string[]>? Commands = null, bool HasScene = false, bool IsRaw = false, string? Engine = null)
 {
     public static string PathOf(string recording) => System.IO.Path.ChangeExtension(recording, ".json");
 

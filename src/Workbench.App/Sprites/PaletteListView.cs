@@ -76,12 +76,16 @@ public sealed class PaletteListView : DockPanel
         _list.SelectedIndex = slots.FindIndex(s => s.Number == _session.Visual.Slot?.Number);
         _isShowing = false;
         var (character, slot) = (_session.Visual.Character, _session.Visual.Slot);
-        _note.Text = character is null ? Loc.Current["Visual_None"] : slots.Count == 0 ? Loc.Current["Pal_None"] : Loc.Current.Format("Pal_Count", slots.Count);
+        _note.Text = character is null ? Loc.Current["Visual_None"] : slots.Count == 0 ? Loc.Current["Pal_None"] : Loc.Current.Format("Pal_Count", slots.Count) + (HasUnusedActs(character) ? "\n" + Loc.Current["Pal_ActsToo"] : "");
         _new.IsEnabled = character is not null && slots.Count < 12 && _session.Colors is not null;
-        _remove.IsEnabled = slot is not null;
-        (_up.IsEnabled, _down.IsEnabled) = (slot is { Number: > 1 }, slot is { Number: < 12 });
+        var isInside = slot?.Act?.Inside is not null;
+        _remove.IsEnabled = slot is not null && (!isInside || slot.Number > 1);
+        (_up.IsEnabled, _down.IsEnabled) = (slot is { Number: > 1 }, slot is { Number: < 12 } && (!isInside || slot.Number > 1 || slots.Exists(s => s.Number == 2)));
         foreach (var gone in _pictures.Keys.Where(a => !slots.Exists(s => s.Act == a)).ToList()) _pictures.Remove(gone);
     }
+
+    /// <summary>SFF第2版でDEFにもACTがある時、MUGEN 1.1 はSFFの色を、IKEMEN GO はACTを使う (どちらも実測)。</summary>
+    private static bool HasUnusedActs(OpenCharacter character) => character.HasActs && character.Sprites?.Palettes is not null;
 
     private BitmapSource PictureOf(ActDocument act, SpriteImage image)
     {

@@ -46,6 +46,7 @@
   <data name="Panel_Anim" xml:space="preserve"><value>アニメ</value></data>
   <data name="Panel_Frames" xml:space="preserve"><value>コマ</value></data>
   <data name="Panel_Boxes" xml:space="preserve"><value>コマと判定</value></data>
+  <data name="Panel_Blend" xml:space="preserve"><value>透過</value></data>
   <data name="Panel_States" xml:space="preserve"><value>ステート一覧</value></data>
   <data name="Panel_Code" xml:space="preserve"><value>コード</value></data>
   <data name="Panel_Controllers" xml:space="preserve"><value>コントローラー</value></data>
@@ -75,6 +76,9 @@
   <data name="Settings_EngineSupported" xml:space="preserve"><value>対応済み</value></data>
   <data name="Settings_EngineUnknown" xml:space="preserve"><value>起動と表示だけ</value></data>
   <data name="Settings_EngineUnknownNote" xml:space="preserve"><value>未確認の版です。値の表示はできません。</value></data>
+  <data name="Settings_EnginePartial" xml:space="preserve"><value>デバッグに対応</value></data>
+  <data name="Settings_EngineIkemenNote" xml:space="preserve"><value>値の表示、操作、記録、エラーの場所の特定ができます。再現式の記録は選べません。動かしている間だけ、IKEMENのフォルダーに小さなファイル (external/mods/mmt_link.lua) を置き、終わると消します。</value></data>
+  <data name="Settings_EnginePartialNote" xml:space="preserve"><value>値の表示、操作、記録、エラーの場所の特定ができます。再現式の記録は選べません。</value></data>
   <data name="Settings_EngineMissing" xml:space="preserve"><value>見つかりません</value></data>
   <data name="Settings_EngineFilter" xml:space="preserve"><value>実行ファイル</value></data>
   <data name="Settings_Recording" xml:space="preserve"><value>試合の記録</value></data>
@@ -208,6 +212,7 @@
   <data name="Err_PreciseNote" xml:space="preserve"><value>コントローラーを1つ実行するたびに場所を控えます。動きは遅くなりますが、もう一度落ちれば行までわかる見込みです。</value></data>
   <data name="Err_Copy" xml:space="preserve"><value>内容をコピー</value></data>
   <data name="Err_CopyFailed" xml:space="preserve"><value>コピーできませんでした: {0}</value></data>
+  <data name="Err_CandidateWarning" xml:space="preserve"><value>IKEMENの警告には、行が書かれていません。文面にある番号や相手が書かれた行を、候補に挙げています。</value></data>
   <data name="Err_CandidateNote" xml:space="preserve"><value>落ちた時の手がかりが壊れていて、行を1つに決められません。危険な書き方と直前のステートから候補を挙げています。</value></data>
   <data name="Err_CandidateLoading" xml:space="preserve"><value>同じ見出しが並んでいるなどの理由で、場所を1つに決められません。見込みの高い順に候補を挙げています。</value></data>
   <data name="Err_Borrowed" xml:space="preserve"><value>相手のステートを実行していました。原因は、そのステートを書いた側のファイルにあります。</value></data>
@@ -284,6 +289,10 @@
   <data name="Fix_fmt.wide" xml:space="preserve"><value>幅を小さくします。</value></data>
   <data name="Why_fmt.close" xml:space="preserve"><value>文字列が " で正しく閉じられていません。</value></data>
   <data name="Fix_fmt.close" xml:space="preserve"><value>text の値を " " で囲みます。閉じる " の直前に \\ を置かないようにします。</value></data>
+  <data name="Why_fmt.bad" xml:space="preserve"><value>{0} は、1.1 では使えない書き方です。キャラを読み込めません。</value></data>
+  <data name="Fix_fmt.bad" xml:space="preserve"><value>使えるのは %d %i %f %e %g です。文字列は params で渡せないので、text に直接書きます。文字としての % は %% と書きます。</value></data>
+  <data name="Why_fmt.many" xml:space="preserve"><value>text の % が {0}個あります。1.1 では {1}個までで、超えるとキャラを読み込めません。</value></data>
+  <data name="Fix_fmt.many" xml:space="preserve"><value>{1}個以下にします。残りは別の AppendToClipboard に分けます。</value></data>
   <data name="Why_fmt.few" xml:space="preserve"><value>text の % が {0}個あるのに、params は {1}個です。</value></data>
   <data name="Fix_fmt.few" xml:space="preserve"><value>params を {0}個にします。文字としての % は %% と書きます。</value></data>
   <data name="Why_loop" xml:space="preserve"><value>ステート {0} から {1} へ移り、同じフレームの中で元に戻り続けています。</value></data>
@@ -295,7 +304,39 @@
   <data name="Why_run.freeze" xml:space="preserve"><value>この {0} を実行したまま、処理が終わっていません。</value></data>
   <data name="Fix_run.freeze" xml:space="preserve"><value>値の式と参照先を確かめます。</value></data>
   <data name="Why_type.unknown" xml:space="preserve"><value>{0} というコントローラーはありません。</value></data>
-  <data name="Fix_type.unknown" xml:space="preserve"><value>type の綴りを確かめます。</value></data>
+  <data name="Fix_type.unknown" xml:space="preserve"><value>コントローラーの名前の綴りを確かめます。</value></data>
+  <data name="Why_other" xml:space="preserve"><value>{0} は {1} では使えません。使えるのは {2} です。</value></data>
+  <data name="Fix_other" xml:space="preserve"><value>{1} で使える書き方に変えます。{2} 用のキャラなら、設定で対象のエンジンを選び直します。</value></data>
+  <data name="Why_other.key" xml:space="preserve"><value>{0} の {1} は {2} では読まれません。使えるのは {3} です。</value></data>
+  <data name="Fix_other.key" xml:space="preserve"><value>{2} だけで使うキャラなら消します。ほかのエンジンでも使うなら、残してかまいません。</value></data>
+  <data name="Why_version" xml:space="preserve"><value>{0} を使うには、DEFの mugenversion が {1} 以上でなければなりません。今のままではキャラが読み込まれません。</value></data>
+  <data name="Fix_version" xml:space="preserve"><value>DEFの [Info] に mugenversion = {1} と書きます。動きが変わる所もあるので、試合で確かめます。</value></data>
+  <data name="Why_zss" xml:space="preserve"><value>{0} は ZSS で書かれたファイルです。{1} では読み込めません。</value></data>
+  <data name="Fix_zss" xml:space="preserve"><value>CNSで書き直すか、IKEMEN GO で使います。</value></data>
+  <data name="Why_zss.token" xml:space="preserve"><value>{0} が来る所に {1} があります。ここで読み込みが止まります。</value></data>
+  <data name="Fix_zss.token" xml:space="preserve"><value>項目の終わりの ; 、かっこの閉じ忘れ、" の閉じ忘れを確かめます。↵ は改行です。</value></data>
+  <data name="Why_zss.twice" xml:space="preserve"><value>項目 {0} が2回書かれています。キャラを読み込めません。</value></data>
+  <data name="Fix_zss.twice" xml:space="preserve"><value>どちらか1つを消します。</value></data>
+  <data name="Why_zss.key" xml:space="preserve"><value>{0} に {1} という項目はありません。ZSSでは、知らない項目があるとキャラを読み込めません。</value></data>
+  <data name="Fix_zss.key" xml:space="preserve"><value>綴りを確かめるか、項目を消します。</value></data>
+  <data name="Why_zss.name" xml:space="preserve"><value>{0} というトリガーや関数はありません。キャラを読み込めません。</value></data>
+  <data name="Fix_zss.name" xml:space="preserve"><value>綴りを確かめます。</value></data>
+  <data name="Why_zss.state" xml:space="preserve"><value>ステート {0} が、同じファイルに2回書かれています。キャラを読み込めません。</value></data>
+  <data name="Fix_zss.state" xml:space="preserve"><value>どちらかの番号を変えるか、1つにまとめます。</value></data>
+  <data name="Why_zss.function" xml:space="preserve"><value>関数 {0} が、同じファイルに2回書かれています。キャラを読み込めません。</value></data>
+  <data name="Fix_zss.function" xml:space="preserve"><value>どちらかの名前を変えます。</value></data>
+  <data name="Why_zss.negative" xml:space="preserve"><value>負の番号のステート {0} の見出しに項目があります。v1.0.0 では無視され、それより新しい版ではキャラを読み込めません。</value></data>
+  <data name="Fix_zss.negative" xml:space="preserve"><value>見出しを [StateDef {0}] だけにします。</value></data>
+  <data name="Why_zss.persistent" xml:space="preserve"><value>persistent は、負の番号のステートと関数の中では使えません。</value></data>
+  <data name="Fix_zss.persistent" xml:space="preserve"><value>persistent を消し、変数や条件で回数を決めます。</value></data>
+  <data name="Why_zss.loop" xml:space="preserve"><value>{0} が、くり返しの外にあります。</value></data>
+  <data name="Fix_zss.loop" xml:space="preserve"><value>for か while の中に移すか、消します。</value></data>
+  <data name="Why_zss.unused" xml:space="preserve"><value>「{0}」は値を調べるだけで、何も起きません。ZSSでは、キャラを読み込めません。</value></data>
+  <data name="Fix_zss.unused" xml:space="preserve"><value>変数に入れる時は := を使います。条件なら if を付けます。</value></data>
+  <data name="Why_zss.local" xml:space="preserve"><value>{0} は、まだ作られていません。</value></data>
+  <data name="Fix_zss.local" xml:space="preserve"><value>先に let で作ります。名前は、ステートや関数ごとに別です。</value></data>
+  <data name="Why_sff.new" xml:space="preserve"><value>{0} は新しい形式 (第2版) の絵のファイルです。WinMUGEN では読み込めません。</value></data>
+  <data name="Fix_sff.new" xml:space="preserve"><value>第1版のSFFを使うか、M.U.G.E.N 1.1 か IKEMEN GO で使います。</value></data>
   <data name="Why_trigger.unknown" xml:space="preserve"><value>{0} というトリガーはありません。</value></data>
   <data name="Fix_trigger.unknown" xml:space="preserve"><value>綴りを確かめます。</value></data>
   <data name="Why_parenthesis" xml:space="preserve"><value>かっこが閉じていません: {0}</value></data>
@@ -388,6 +429,7 @@
   <data name="Settings_RecChange" xml:space="preserve"><value>変更…</value></data>
   <data name="Rec_ChooseNone" xml:space="preserve"><value>記録しない</value></data>
   <data name="Rec_ChooseValues" xml:space="preserve"><value>再現式</value></data>
+  <data name="Rec_ValuesOff" xml:space="preserve"><value>再現式 (WinMUGENだけ)</value></data>
   <data name="Rec_ChooseFull" xml:space="preserve"><value>録画式(試合のみ)</value></data>
   <data name="Rec_StateOn" xml:space="preserve"><value>記録中です（{0}でも終えられます）</value></data>
   <data name="Match_NeedsFront" xml:space="preserve"><value>MUGENは、一度前面に出るまで読み込みを続けられません。このアプリの窓を押すと続きます。</value></data>
@@ -469,7 +511,7 @@
   <data name="Panel_SpriteList" xml:space="preserve"><value>絵の一覧</value></data>
   <data name="Visual_None" xml:space="preserve"><value>キャラを開くと、ここに出ます。</value></data>
   <data name="Visual_Missing" xml:space="preserve"><value>DEFに書かれたファイルが見つかりません: {0}</value></data>
-  <data name="Visual_NewVersion" xml:space="preserve"><value>{0} は MUGEN 1.0 以降の形式のSFFです。今は WinMUGEN の形式だけを編集できます。</value></data>
+  <data name="Visual_NewVersion" xml:space="preserve"><value>{0} は、MMTが知らない形式のSFFです。</value></data>
   <data name="Visual_NotSprites" xml:space="preserve"><value>{0} はSFFとして読めません。</value></data>
   <data name="Stage_Axis" xml:space="preserve"><value>軸線</value></data>
   <data name="Stage_Onion" xml:space="preserve"><value>オニオンスキン</value></data>
@@ -511,6 +553,10 @@
   <data name="Spr_Pictures" xml:space="preserve"><value>画像</value></data>
   <data name="Spr_LoadFailed" xml:space="preserve"><value>画像として読めませんでした: {0}</value></data>
   <data name="Spr_Palette" xml:space="preserve"><value>パレット</value></data>
+  <data name="Spr_PaletteNo" xml:space="preserve"><value>色の番号: {0},{1}</value></data>
+  <data name="Spr_TrueColor" xml:space="preserve"><value>フルカラーの絵です。点と色は変えられません。番号、軸、並び、置き換えは変えられます。</value></data>
+  <data name="Spr_TrueColorOld" xml:space="preserve"><value>フルカラーの絵は、WinMUGEN の形式のSFFには入れられません。</value></data>
+  <data name="Spr_NothingToExport" xml:space="preserve"><value>書き出せる絵がありません。</value></data>
   <data name="Spr_IsShared" xml:space="preserve"><value>共有: 前の絵と同じ色</value></data>
   <data name="Spr_IsOwn" xml:space="preserve"><value>独自: この絵が自分の色を持つ</value></data>
   <data name="Spr_IsCopy" xml:space="preserve"><value>写し: 前にある同じ絵を指す</value></data>
@@ -604,7 +650,7 @@
   <data name="Air_FlipY" xml:space="preserve"><value>上下反転</value></data>
   <data name="Air_Loop" xml:space="preserve"><value>ここからループ</value></data>
   <data name="Air_LoopNote" xml:space="preserve"><value>くり返す時に、このコマへ戻ります</value></data>
-  <data name="Air_Blend" xml:space="preserve"><value>合成</value></data>
+  <data name="Air_Blend" xml:space="preserve"><value>透過</value></data>
   <data name="Air_AddAttack" xml:space="preserve"><value>攻撃判定を追加</value></data>
   <data name="Air_AddHurt" xml:space="preserve"><value>くらい判定を追加</value></data>
   <data name="Air_CopyBefore" xml:space="preserve"><value>前コマの判定を写す</value></data>
@@ -624,6 +670,7 @@
   <data name="Blend_Sub" xml:space="preserve"><value>減算 (S)</value></data>
   <data name="Blend_Custom" xml:space="preserve"><value>割合を指定</value></data>
   <data name="Blend_Note" xml:space="preserve"><value>絵と背景の割合。0〜256。打つとすぐ絵に反映されます</value></data>
+  <data name="Blend_Kind" xml:space="preserve"><value>種類</value></data>
   <data name="Blend_Source" xml:space="preserve"><value>絵の濃さ</value></data>
   <data name="Blend_Below" xml:space="preserve"><value>背景の濃さ</value></data>
   <data name="Gif_Scale" xml:space="preserve"><value>倍率</value></data>
@@ -695,13 +742,14 @@
   <data name="Pal_AddFile" xml:space="preserve"><value>ACTを追加</value></data>
   <data name="Pal_AddFileNote" xml:space="preserve"><value>すでにあるACTを、空いている番号に加えます。キャラのフォルダーの外にあるものは、写しを作ります。</value></data>
   <data name="Pal_Remove" xml:space="preserve"><value>外す</value></data>
-  <data name="Pal_RemoveNote" xml:space="preserve"><value>DEFから外します。ACTのファイルは残ります。</value></data>
+  <data name="Pal_RemoveNote" xml:space="preserve"><value>一覧から外します。ACTのファイルは残ります。</value></data>
   <data name="Pal_Up" xml:space="preserve"><value>1つ前の番号へ</value></data>
   <data name="Pal_Down" xml:space="preserve"><value>1つ後の番号へ</value></data>
   <data name="Pal_NotSaved" xml:space="preserve"><value>新規・未保存</value></data>
   <data name="Pal_BadFile" xml:space="preserve"><value>{0} は空か、ACTではありません。</value></data>
   <data name="Pal_None" xml:space="preserve"><value>DEFにパレットが書かれていません。試合ではSFFの中の色が使われます。</value></data>
   <data name="Pal_Count" xml:space="preserve"><value>{0} / 12 個</value></data>
+  <data name="Pal_ActsToo" xml:space="preserve"><value>DEFにもACTが書かれています。MUGEN 1.1 はここにあるSFFの色を使いますが、IKEMEN GO はACTの色を使います。</value></data>
   <data name="Pal_Full" xml:space="preserve"><value>12個すべて使っています。先にどれかを外してください。</value></data>
   <data name="Pal_New" xml:space="preserve"><value>新しいパレット</value></data>
   <data name="Pal_Make" xml:space="preserve"><value>作る</value></data>
@@ -1429,7 +1477,7 @@ SFFは変えていません。</value></data>
   <data name="Air_Sort" xml:space="preserve"><value>番号順に並べる</value></data>
   <data name="Air_SortNote" xml:space="preserve"><value>AIRの中のアニメを番号順に並べ替えます。すぐ上に書いた注釈も一緒に動きます。</value></data>
   <data name="Look_More" xml:space="preserve"><value>見え方</value></data>
-  <data name="Look_MoreNote" xml:space="preserve"><value>線の種類、置いた画像の並べ方、透明色と合成の見せ方、画面の画像保存</value></data>
+  <data name="Look_MoreNote" xml:space="preserve"><value>線の種類、置いた画像の並べ方、透明色と透過の見せ方、画面の画像保存</value></data>
   <data name="Line_Solid" xml:space="preserve"><value>軸線: 実線</value></data>
   <data name="Line_Dash" xml:space="preserve"><value>軸線: 点線</value></data>
   <data name="Line_Floor" xml:space="preserve"><value>軸線: 地面だけ</value></data>
@@ -1440,7 +1488,7 @@ SFFは変えていません。</value></data>
   <data name="Back_Half" xml:space="preserve"><value>置いた画像を半分の大きさにする</value></data>
   <data name="Back_Front" xml:space="preserve"><value>置いた画像を手前に出す (真っ黒は透ける)</value></data>
   <data name="Look_Clear" xml:space="preserve"><value>透明な色 (0番) も見せる</value></data>
-  <data name="Look_Blend" xml:space="preserve"><value>合成 (加算や減算) を見せる</value></data>
+  <data name="Look_Blend" xml:space="preserve"><value>透過 (加算や減算) を見せる</value></data>
   <data name="Look_Save" xml:space="preserve"><value>今の見え方を画像で保存…</value></data>
   <data name="Air_TrailLink" xml:space="preserve"><value>残像を、終わりと始まりでつなぐ</value></data>
   <data name="Snd_WaveNote" xml:space="preserve"><value>波形を引くと範囲を選び、押すと印が付きます。ダブルクリックで再生。ホイールで拡大、右ボタンで引くと横へ動きます。</value></data>
@@ -1512,7 +1560,7 @@ SFFは変えていません。</value></data>
   <data name="Replay_NoBar" xml:space="preserve"><value>記録を見ている間、ここに再生のバーと操作が出ます。</value></data>
   <data name="Panel_ReplayBar" xml:space="preserve"><value>再生の操作</value></data>
   <data name="Replay_Volume" xml:space="preserve"><value>音量</value></data>
-  <data name="Replay_VolumeNote" xml:space="preserve"><value>試合の効果音と声の大きさです。左端で音が消えます。BGMは入りません。</value></data>
+  <data name="Replay_VolumeNote" xml:space="preserve"><value>リプレイの音の大きさです。左端で音が消えます。BGMが鳴るのは、1.1b1とIKEMEN GOの記録だけです。</value></data>
   <data name="Key_ZoomIn" xml:space="preserve"><value>再生のバーを拡大する (バーにマウスを近づけて)</value></data>
   <data name="Key_ZoomOut" xml:space="preserve"><value>再生のバーを縮小する (バーにマウスを近づけて)</value></data>
   <data name="Rec_ChooseWhole" xml:space="preserve"><value>録画式(キャラセレ含む)</value></data>
@@ -1622,4 +1670,20 @@ SFFは変えていません。</value></data>
   <data name="NewChar_CannotEncode" xml:space="preserve"><value>名前に、{0} で書けない文字があります。</value></data>
   <data name="NewChar_Failed" xml:space="preserve"><value>作れませんでした。{0}</value></data>
   <data name="NewChar_NeedEngine" xml:space="preserve"><value>先に、設定の「MUGENの指定先」で Winmugen.exe を選んでください。</value></data>
+  <data name="Label" xml:space="preserve"><value>ラベル</value></data>
+  <data name="Label_Edit" xml:space="preserve"><value>ラベルを付ける</value></data>
+  <data name="Air_LabelNote" xml:space="preserve"><value>AIRの中の、アニメの上にある注釈に書きます。Enter で決まります。空にすると消えます。</value></data>
+  <data name="Air_LabelBad" xml:space="preserve"><value>「{0}」は、ラベルにできません。文字か数字を入れて、80字までにしてください。記号で始まるか終わるもの、「名前 = 値」の形は使えません。</value></data>
+  <data name="Snd_LabelNote" xml:space="preserve"><value>SNDには名前を書く場所がないので、MMTの設定に残します。番号を変えても付いて行きます。Enter で決まります。</value></data>
+  <data name="Box_Title" xml:space="preserve"><value>判定</value></data>
+  <data name="Frames_No" xml:space="preserve"><value>No.</value></data>
+  <data name="Frames_Place" xml:space="preserve"><value>絵の番号
+位置</value></data>
+  <data name="Frames_Time" xml:space="preserve"><value>時間
+(F)</value></data>
+  <data name="Frames_Attack" xml:space="preserve"><value>攻撃
+判定数</value></data>
+  <data name="Frames_Hurt" xml:space="preserve"><value>くらい
+判定数</value></data>
+  <data name="Blend_Short" xml:space="preserve"><value>絵 {0} / 背景 {1}</value></data>
 </root>

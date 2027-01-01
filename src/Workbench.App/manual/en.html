@@ -23,6 +23,7 @@
 <a href="#dbg">Debug</a>
 <a href="#rep">Replay</a>
 <a href="#err">Errors</a>
+<a href="#engines">Differences between engines</a>
 <a href="#keys">Keyboard shortcuts</a>
 <a href="#help">Troubleshooting</a>
 <a href="#terms">Terms of use and author</a>
@@ -38,14 +39,14 @@
 <ul>
 <li>Windows (tested on Windows 11)</li>
 <li>The .NET 10 Desktop Runtime. The portable version already has it in its <code>runtime</code> folder, so there is nothing to install</li>
-<li>WinMUGEN (<code>Winmugen.exe</code>, version 2002.04.14). It is not included with MMT, so use your own copy</li>
+<li>A M.U.G.E.N engine: WinMUGEN (<code>Winmugen.exe</code>, version 2002.04.14), M.U.G.E.N 1.1b1 or IKEMEN GO. None is included with MMT, so use your own copy</li>
 </ul>
-<p class="note">Other versions of M.U.G.E.N can only be launched and viewed. Values, recording and error analysis are not available for them. Only the WinMUGEN sprite format (SFF v1) can be edited.</p>
+<p class="note">Every feature works with WinMUGEN. Some do not work with 1.1b1 and IKEMEN GO; see <a href="#engines">Differences between engines</a>. Other versions, such as 1.0, can only be launched and viewed.</p>
 <h3>First steps</h3>
 <ol>
 <li>Start <code>MMT.exe</code>. The first time, a window asks which language to use. Press <b>English</b>, <b>Japanese (日本語)</b> or <b>Chinese (简体中文)</b>.</li>
 <li>The terms of use and author window appears. Read it and press <b>I have read this</b>.</li>
-<li>Next, a window asks which M.U.G.E.N to use. Press <b>Choose M.U.G.E.N…</b> and pick your <code>Winmugen.exe</code>. If it says <b>Supported</b>, every feature is available. Press <b>Start</b>. If you press <b>Decide later</b>, choose it later in <b>Settings</b> with <b>Add M.U.G.E.N</b> under <b>M.U.G.E.N folder</b>.</li>
+<li>Next, a window asks which M.U.G.E.N to use. Press <b>Choose M.U.G.E.N…</b> and pick your <code>Winmugen.exe</code>, <code>mugen.exe</code> or <code>Ikemen_GO.exe</code>. If it says <b>Supported</b>, every feature is available. 1.1b1 and IKEMEN GO say <b>Debugging supported</b>, and <a href="#engines">some features differ</a>. Press <b>Start</b>. If you press <b>Decide later</b>, choose it later in <b>Settings</b> with <b>Add M.U.G.E.N</b> under <b>M.U.G.E.N folder</b>.</li>
 <li>Press <b>Open</b> and choose the DEF file of the character you want to edit. To start from nothing, see <a href="#newchar">Creating a new character</a>.</li>
 </ol>
 <p>You can change the language at any time in <b>Settings</b>. Names and comments written in the character's files are not translated.</p>
@@ -251,7 +252,7 @@
 <h3>Layers</h3>
 <p>Tick <b>Layers</b> to overlay any number of other sprites. <b>+ Prev</b> and <b>+ Next</b> add neighbours, and <b>+ Selected</b> adds what is selected in the list. Use ↑ and ↓ to change the order, and the slider to set opacity. This only changes the view and is never written to a file.</p>
 <h3 id="look">Changing the view</h3>
-<p><b>View</b> above the picture sets the style of the axis lines, the placement of the background picture, and how the transparent color and blending are shown. Hold <code>Shift</code> and drag with the right button to move the background picture. <b>Save this view as an image</b> saves exactly what you see. The Animations screen has the same menu. None of this changes the character's files.</p>
+<p><b>View</b> above the picture sets the style of the axis lines, the placement of the background picture, and how the transparent color and transparency are shown. Hold <code>Shift</code> and drag with the right button to move the background picture. <b>Save this view as an image</b> saves exactly what you see. The Animations screen has the same menu. None of this changes the character's files.</p>
 <h3>Shared colors</h3>
 <p>A sprite marked <b>Share</b> uses the colors of the sprite before it. Sprites labelled <b>Recolored by pal1-12</b> are the ones that change with the chosen palette.</p>
 <h3 id="csv">Exporting and rebuilding with CSV</h3>
@@ -306,15 +307,17 @@
 <ul>
 <li>You can select several animations in the list. Right-click for cut, copy, paste, duplicate, renumber and more. Copied animations can be pasted into another character. A number already in use becomes the next free one</li>
 <li><b>Paste over (keep numbers)</b> replaces only the frames and keeps the number and name</li>
+<li>Type in <b>Label</b> and press <code>Enter</code> to name an animation (<code>F2</code> moves to the box). The label is written to the comment above the animation in the AIR file. SND files have no place for names, so <b>Label</b> on the Sounds screen is kept in the MMT settings</li>
 </ul>
 <h3>Changing the sprite of a frame</h3>
 <p>Select a frame, type the group and number in <b>Sprite</b> below the frame list and press <code>Enter</code>. The up and down keys step by one. With several frames selected, all of them change. If the SFF has no such sprite, the picture of the frame is empty.</p>
 <h3>Making it translucent</h3>
-<p>Choose <b>Custom</b> in <b>Blend</b>, then set <b>Sprite share</b> and <b>Background share</b> from 0 to 256. The picture changes as you type, or as you use the up and down keys or the wheel inside the box. 256 and 0 is the normal look.</p>
+<p>In the <b>Transparency</b> panel, set <b>Sprite share</b> and <b>Background share</b> from 0 to 256. The picture changes as you type, or as you use the up and down keys or the wheel inside the box. 256 and 0 is the normal look. Add and subtract are in the <b>Type</b> list. The frame list also shows the transparency of each frame.</p>
 <h3>Boxes</h3>
 <ul>
 <li><b>Add attack box</b> and <b>Add hit box</b> create boxes. Red is attack, blue is hit</li>
 <li>With <b>Draw attack box</b> or <b>Draw hit box</b> chosen, the rectangle you drag on the picture becomes a box. It is added to every selected frame. Go back to <b>Select and move</b> when you are done</li>
+<li>Right-click a box for a menu of frame and box commands</li>
 <li>Drag a box to move it, or drag a corner to resize it. The arrow keys work too. Hold <code>Ctrl</code> and click to select several boxes</li>
 <li><b>Boxes to change</b> decides what is moved, deleted, or changed with <b>Scale and rotate</b>: the selected boxes, all boxes in this frame, or all boxes in the selected frames</li>
 <li>With <b>Move boxes with the sprite</b> ticked, dragging the picture moves the boxes of that frame by the same amount</li>
@@ -443,6 +446,7 @@
 <tr><td><b>Video (match only)</b></td><td>Keeps values and a video of the M.U.G.E.N screen.<br>Pros: shows what was on screen, even without the character and stage files or after they change.<br>Cons: about 5–15 MB per minute, on the larger side with hardware encoding. Sound is played from the character files when you watch. It is converted to video in the background when recording stops, and takes about 110 MB per minute until then</td></tr>
 <tr><td><b>Video (incl. character select)</b></td><td>Keeps one video from the moment you start recording until you stop or close M.U.G.E.N. The title, character select, stories and the time between matches are included. Matches played in a row all go into one recording.<br>Outside matches, variables, states and other values are blank. Nothing is kept while paused. While M.U.G.E.N does not redraw its screen, such as during loading, the wait is shortened in playback.<br>If you press Record while M.U.G.E.N is not running, recording starts with the screen at the next launch.</td></tr>
 </tbody></table></div>
+<p class="note"><b>Reconstruction</b> can be chosen only with WinMUGEN. With 1.1b1 and IKEMEN GO it is grayed out as <b>Reconstruction (WinMUGEN only)</b>. If it was already set, MMT records with Video (match only) instead. The setting is kept, so reconstruction comes back when you return to WinMUGEN.</p>
 <p class="note">All M.U.G.E.N debug keys, such as <code>F1</code> (Player 2's life to zero), work as usual. M.U.G.E.N does not use <code>F9</code>. While M.U.G.E.N is paused, pressing any key in its window resumes it. To keep it paused, use the buttons in MMT.</p>
 <p>Both kinds keep variables, states and other values for every frame. MMT looks for the characters and stages of a reconstruction, and for replay sounds, in the M.U.G.E.N folder used for the recording. If they are somewhere else, use <b>Add folder</b> under <b>Match recording</b> in <b>Settings</b>. Sprites that cannot be found appear as white frames. Sounds that cannot be found stay silent.</p>
 <p id="convert">During the match, a video recording keeps the screen at full quality. When recording stops, MMT converts it to video in the background, even while M.U.G.E.N is still open, and shows <b>Converting to video 45%</b> in the <b>Recorded matches</b> panel. With hardware encoding, this takes less time than the match itself. Without it, expect about two to three times the length of the match. Until then the recording is marked <b>Not converted yet</b>, but you can already watch it. If you close MMT before it finishes, the conversion starts over the next time you open MMT. Recordings not converted yet count toward the space limit at their expected converted size.</p>
@@ -494,10 +498,19 @@
 </ul>
 <h3 id="sound">Sound</h3>
 <p>Playing a recording also plays the sound effects and voices of the match, for both Reconstruction and Video. Set the level with <b>Volume</b>. The far left is silent.</p>
+<h4>WinMUGEN recordings</h4>
 <ul>
 <li>A recording only keeps which sound played, when and how loud. The sounds themselves are read from the SND files of the characters and the screenpack when you watch. Without the files, they stay silent</li>
 <li>Not played: music, and matches where sound was off in M.U.G.E.N</li>
 <li>Stepping frame by frame is silent. Playing slower or faster does not change the pitch</li>
+</ul>
+<h4>1.1b1 and IKEMEN GO recordings</h4>
+<ul>
+<li>The sound the engine plays is recorded as it is: effects, voices and also music. Sound from other apps is not included. The SND files are not needed for watching</li>
+<li>Music and voices cannot be turned off separately. To leave music out, turn it off in the engine's settings before recording</li>
+<li>Playing slower or faster also changes the pitch. Stepping frame by frame is silent</li>
+<li>Parts of a match that ran fast or in slow motion are silent, because their sound does not fit normal speed</li>
+<li>Sound is not kept on Windows versions before Windows 10 version 2004. Recordings made before MMT 0.8 are also silent</li>
 </ul>
 <h3 id="export">Save as AVI or GIF</h3>
 <ol>
@@ -536,6 +549,49 @@
 <p class="note">The location is an estimate and can be wrong. MMT cannot be used together with another debugger such as x32dbg. In that case, turn off <b>Finding errors</b> in <b>Settings</b>.</p>
 </section>
 <section>
+<h2 id="engines">Differences between engines</h2>
+<p>Choose the engine in <b>Settings</b> under <b>M.U.G.E.N folder</b>. Code colors, suggestions and checks follow the engine you choose.</p>
+<div class="wide"><table><thead><tr><th>Feature</th><th>WinMUGEN (2002.04.14)</th><th>M.U.G.E.N 1.1b1</th><th>IKEMEN GO</th></tr></thead><tbody>
+<tr><td>Values, pause, frame step, break conditions</td><td>Yes</td><td>Yes</td><td>Yes (see below)</td></tr>
+<tr><td>Recording: Reconstruction</td><td>Yes</td><td>No, cannot be chosen</td><td>No, cannot be chosen</td></tr>
+<tr><td>Recording: Video (match only, incl. character select)</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Replay picture, values, graphs and search</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Replay sound</td><td>Yes</td><td>Yes, with music</td><td>Yes, with music</td></tr>
+<tr><td>Location of errors</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Location of warnings</td><td>Yes</td><td>Yes</td><td>Candidates only (the engine's warnings do not give a line)</td></tr>
+<tr><td>Consecutive matches without restarting</td><td>Yes</td><td>No, it restarts every time even if the option is cleared</td><td>Yes</td></tr>
+<tr><td>SFF versions</td><td>v1</td><td>v1 and v2</td><td>v1 and v2</td></tr>
+<tr><td>ACT files in <code>pal1</code>–<code>pal12</code> of the DEF, for a character with an SFF v2</td><td>–</td><td>Ignored. The colors in the SFF are used</td><td>Used</td></tr>
+<tr><td>ZSS code</td><td>No</td><td>No</td><td>Yes</td></tr>
+</tbody></table></div>
+<h3>Replay</h3>
+<ul>
+<li>1.1b1 and IKEMEN GO have video recording only. The picture comes from the video, and variables and states come from the saved values. You can watch the match as it was even after changing the character or stage files</li>
+<li>With WinMUGEN, sound is played again from the SND files. With 1.1b1 and IKEMEN GO, the recorded sound is played. See <a href="#sound">Sound</a> for the differences</li>
+<li>Video takes more space than reconstruction, about 5–15 MB per minute. With 1.1b1 and IKEMEN GO, sound adds about 3 MB per minute. If you reach the <a href="#limit">limit</a> too soon, raise it</li>
+<li><b>The replays IKEMEN GO makes by itself are not MMT recordings.</b> IKEMEN GO makes them (<code>.replay</code> files in <code>save/replays</code>) automatically, but only for online matches. They hold key inputs and are watched from <b>REPLAY</b> on the IKEMEN GO title screen. MMT cannot open them, and IKEMEN GO cannot open MMT recordings (<code>.mwrec</code>)</li>
+</ul>
+<h3>M.U.G.E.N 1.1b1</h3>
+<ul>
+<li>If <code>mugenversion</code> in the DEF is old, some of what was added in 1.0 and 1.1 cannot be loaded. MMT's checks tell you</li>
+<li>Some constants added in 1.1b1 do not appear in the list of values</li>
+</ul>
+<h3>IKEMEN GO</h3>
+<ul>
+<li>Tested with v1.0.0. Other versions, tag matches and matches with three or more players have not been tested</li>
+<li>While a match runs, MMT places <code>external/mods/mmt_link.lua</code> in the IKEMEN GO folder and removes it afterwards. Nothing is added when you start IKEMEN GO without MMT</li>
+<li><b>For online matches, start IKEMEN GO directly, not from MMT.</b> MMT receives values on every frame, so the two sides could fall out of step. Online play through MMT has not been tested</li>
+<li><code>map</code> variables are shown. The time left for <code>hitby</code> and <code>hitoverride</code> is not</li>
+<li>Values cover up to 8 projectiles per character, 32 explods and 128 commands</li>
+<li>Save files that contain Japanese or other non-English text as <b>UTF-8</b>. In Shift_JIS, IKEMEN GO may show the text garbled</li>
+</ul>
+<h3>What MMT cannot do with SFF v2</h3>
+<ul>
+<li>Convert between v1 and v2</li>
+<li>Paint on full-color sprites (viewing, changing numbers and axes, sorting and replacing do work)</li>
+</ul>
+</section>
+<section>
 <h2 id="keys">Keyboard shortcuts</h2>
 <p>These are the initial keys. All of them except the arrow keys, <code>Delete</code> and the rows between those two can be changed under <b>Shortcuts</b> in <b>Settings</b>. Click a key, press the one you want, then confirm with <b>OK</b> or <b>Apply</b>. You can reset one key or all of them. Keys already used for something else, and keys needed for typing, cannot be chosen.</p>
 <div class="wide"><table><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody>
@@ -560,7 +616,7 @@
 <section>
 <h2 id="help">Troubleshooting</h2>
 <h3>No values are shown</h3>
-<p>Values appear once a match starts. Also check that your M.U.G.E.N is marked <b>Supported</b> in <b>Settings</b>.</p>
+<p>Values appear once a match starts. Also check that your M.U.G.E.N is marked <b>Supported</b> or <b>Debugging supported</b> in <b>Settings</b>.</p>
 <h3>"Close any other debugger" appears</h3>
 <p>Close x32dbg or any similar tool, then launch M.U.G.E.N again.</p>
 <h3>M.U.G.E.N launches but does not continue</h3>

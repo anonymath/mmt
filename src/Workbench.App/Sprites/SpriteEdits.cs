@@ -103,7 +103,7 @@ public static class SpriteEdits
         for (var i = 0; i < items.Count; i++)
         {
             var s = items[i];
-            if (s.IsCopy) continue;
+            if (s.IsCopy || s.Image.IsTrueColor) continue;
             if (!s.IsShared && s.Group != 9000 && before is not null && s.Palette.IsSame(before) && replaced.Contains(s.Palette) == replaced.Contains(before)) found.Add(i);
             else before = s.Palette;
         }
@@ -116,7 +116,7 @@ public static class SpriteEdits
         SpritePalette? before = null;
         for (var i = 0; i < items.Count; i++)
             if (chosen.Contains(i)) moved[items[i].Palette] = before!;
-            else if (!items[i].IsCopy && !moved.ContainsKey(items[i].Palette)) before = items[i].Palette;
+            else if (!items[i].IsCopy && !items[i].Image.IsTrueColor && !moved.ContainsKey(items[i].Palette)) before = items[i].Palette;
         return [.. items.Select((s, i) => moved.TryGetValue(s.Palette, out var to) ? s with { Palette = to, IsShared = s.IsShared || chosen.Contains(i) } : s)];
     }
 

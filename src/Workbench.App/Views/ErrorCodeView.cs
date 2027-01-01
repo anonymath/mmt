@@ -67,7 +67,7 @@ public sealed class ErrorCodeView : DockPanel
     private Border Row(int number, string line, bool isCause)
     {
         if (line.Length > MaxLine) line = line[..MaxLine] + " …";
-        var code = CharacterFiles.Code(line);
+        var code = CharacterFiles.Code(line, _errors.Shown?.Path);
         var text = new TextBlock();
         AppFonts.Code(text);
         text.Inlines.Add(new Run($"{number,5}  ") { Foreground = (Brush)FindResource("SubFore") });

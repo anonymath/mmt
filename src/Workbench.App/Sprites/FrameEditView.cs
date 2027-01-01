@@ -7,16 +7,11 @@ namespace Workbench.App.Sprites;
 /// <summary>選んだコマと判定の値。</summary>
 public sealed class FrameEditView : ContentControl
 {
-    private static readonly string[] Blends = ["", "A", "A1", "S"];
-
     private readonly VisualContext _visual;
     private readonly NumberBox _group = Ui.Id(new NumberBox(), "FrameGroup"), _number = Ui.Id(new NumberBox(), "FrameNumber"), _x = Ui.Id(new NumberBox(), "FrameX"), _y = Ui.Id(new NumberBox(), "FrameY"),
         _time = Ui.Id(new NumberBox { Minimum = -1, Maximum = int.MaxValue }, "FrameTime");
     private readonly NumberBox[] _box = [.. Enumerable.Range(1, 4).Select(i => Ui.Id(new NumberBox { Width = 50 }, $"Box{i}"))];
     private readonly CheckBox _flipX, _flipY, _loop;
-    private readonly ComboBox _blend;
-    private readonly NumberBox _source = Ui.Id(new NumberBox { Width = 50, Minimum = 0, Maximum = 256, IsLive = true }, "FrameSource"), _below = Ui.Id(new NumberBox { Width = 50, Minimum = 0, Maximum = 256, IsLive = true }, "FrameBelow");
-    private readonly StackPanel _mix;
     private readonly TextBlock _boxes = Ui.Plain("FrameBoxes");
     private readonly StackPanel _body;
     private readonly WrapPanel _boxTools;
@@ -40,24 +35,13 @@ public sealed class FrameEditView : ContentControl
         _flipX = Ui.Check("Air_FlipX", false, on => { if (!_isShowing) commands.Change(e => e with { Flip = (on ? "H" : "") + (e.FlipY ? "V" : "") }); });
         _flipY = Ui.Check("Air_FlipY", false, on => { if (!_isShowing) commands.Change(e => e with { Flip = (e.FlipX ? "H" : "") + (on ? "V" : "") }); });
         _loop = Ui.Check("Air_Loop", false, _ => { if (!_isShowing) commands.ToggleLoop(); }, "Air_LoopNote");
-        _blend = Ui.Combo("FrameBlend", ["Blend_None", "Blend_Add", "Blend_Half", "Blend_Sub", "Blend_Custom"], 0, i =>
-        {
-            if (_isShowing) return;
-            if (i < 4) commands.Change(e => e with { Blend = Blends[i] });
-            else commands.Change(e => e with { Blend = $"AS{e.Mix.Source}D{e.Mix.Below}" });
-        });
-        BindMix(commands, _source, m => m.Source, (m, v) => (v, m.Below));
-        BindMix(commands, _below, m => m.Below, (m, v) => (m.Source, v));
-        _mix = new StackPanel { Orientation = Orientation.Horizontal };
-        _mix.SetBinding(ToolTipProperty, Loc.Bind("Blend_Note"));
-        Ui.Fill(_mix, Ui.Field("Blend_Source", _source), Ui.Field("Blend_Below", _below));
         _boxTools = Ui.Wrap(Ui.Field("Air_Box", [.. _box]), Ui.Button("Air_Grow", () => commands.Grow(1)), Ui.Button("Air_Shrink", () => commands.Grow(-1)), Ui.Button("Air_Turn", commands.Turn), Ui.Button("Box_Reshape", () => BoxShape.Show(visual, commands, this)), Ui.Button("Air_DeleteBox", commands.DeleteBox));
         var scope = Ui.Combo("BoxScope", ["Box_Picked", "Box_Frame", "Box_Frames"], 0, i => commands.Scope = (BoxScope)i);
         scope.SetBinding(ToolTipProperty, Loc.Bind("Box_ScopeNote"));
         _hasTarget = () => commands.HasTarget;
         commands.ScopeChanged += Refresh;
         _body = Ui.Stack(
-            Ui.Wrap(Ui.Field("Air_Sprite", _group, _number), Ui.Field("Air_Place", _x, _y), Ui.Field("Air_Length", _time), _flipX, _flipY, _loop, Ui.Field("Air_Blend", _blend), _mix),
+            Ui.Wrap(Ui.Field("Air_Sprite", _group, _number), Ui.Field("Air_Place", _x, _y), Ui.Field("Air_Length", _time), _flipX, _flipY, _loop),
             Ui.Wrap(Ui.Button("Air_AddAttack", () => commands.AddBox(BoxKind.Attack)), Ui.Button("Air_AddHurt", () => commands.AddBox(BoxKind.Hurt)), Ui.Button("Air_CopyBefore", commands.CopyFromBefore), Ui.Button("Air_CopyAll", commands.CopyToAll, "Air_CopyAllNote"),
                 Ui.Button("Box_Copy", commands.CopyBoxes, "Box_CopyNote"), Ui.Button("Box_Paste", () => commands.PasteBoxes(false), "Box_PasteNote"), Ui.Button("Box_PasteOver", () => commands.PasteBoxes(true), "Box_PasteOverNote")),
             Ui.Wrap(Ui.Field("Box_Scope", scope), _boxes), _boxTools);
@@ -91,22 +75,6 @@ public sealed class FrameEditView : ContentControl
         0 => b with { X1 = change(b.X1) }, 1 => b with { Y1 = change(b.Y1) }, 2 => b with { X2 = change(b.X2) }, _ => b with { Y2 = change(b.Y2) },
     };
 
-    private static void BindMix(AnimCommands commands, NumberBox box, Func<(int Source, int Below), int> get, Func<(int Source, int Below), int, (int Source, int Below)> set)
-    {
-        // 欄に入ってから出るまでの変更は、1回で元に戻せる。
-        var step = new object();
-        box.GotKeyboardFocus += (_, _) => step = new object();
-        box.Entered += v => Change(_ => v);
-        box.Stepped += d => Change(v => Math.Clamp(v + d, 0, 256));
-
-        void Change(Func<int, int> change) => commands.Change(e =>
-        {
-            var now = (e.Mix.Source, e.Mix.Below);
-            var (source, below) = set(now, change(get(now)));
-            return e with { Blend = $"AS{source}D{below}" };
-        }, step);
-    }
-
     private void Refresh()
     {
         _isShowing = true;
@@ -119,11 +87,6 @@ public sealed class FrameEditView : ContentControl
         _y.Show(Same(anims, e => e.Y));
         _time.Show(Same(anims, e => e.Time));
         (_flipX.IsChecked, _flipY.IsChecked, _loop.IsChecked) = (frame?.Element.FlipX == true, frame?.Element.FlipY == true, frame?.IsLoopStart == true);
-        var blend = frame?.Element.Blend.ToUpperInvariant() ?? "";
-        _blend.SelectedIndex = Array.IndexOf(Blends, blend) is >= 0 and var at ? at : 4;
-        _source.Show(Same(anims, e => e.Mix.Source));
-        _below.Show(Same(anims, e => e.Mix.Below));
-        _mix.Visibility = _blend.SelectedIndex == 4 ? Visibility.Visible : Visibility.Collapsed;
         var box = anims?.CurrentBox;
         _boxTools.IsEnabled = _hasTarget();
         foreach (var input in _box) input.IsEnabled = box is not null;

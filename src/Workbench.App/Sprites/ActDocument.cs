@@ -6,6 +6,8 @@ namespace Workbench.App.Sprites;
 /// <summary>編集中のACT1つ。pal1〜pal12 のいくつかが同じファイルを指す時は、同じ実体を使う。</summary>
 public sealed class ActDocument : IHistoried, ITurned
 {
+    private readonly int _number;
+    private SpritePalette _colors;
     private const int MaxSteps = 1000;
     private readonly List<(SpritePalette Colors, long Turn)> _undo = [], _redo = [];
     private SpritePalette? _saved;
@@ -13,7 +15,12 @@ public sealed class ActDocument : IHistoried, ITurned
     private string? _lastStep;
     private (DateTime, long) _stamp;
 
-    private ActDocument(string path, SpritePalette colors) => (Path, Colors, History) = (path, colors, new(colors));
+    private ActDocument(string path, SpritePalette colors) => (Path, _colors, History) = (path, colors, new(colors));
+
+    /// <summary>SFF第2版の中の pal1〜pal12。変更も、元に戻すのも、保存も、SFFの方がする。</summary>
+    public ActDocument(SpriteDocument inside, int number) : this(inside.Path, SpritePalette.Black) => (Inside, _number) = (inside, number);
+
+    public SpriteDocument? Inside { get; }
 
     public WorkHistory History { get; private set; }
     public void ReturnTo(HistoryEntry entry) => Apply((SpritePalette)entry.Load(), what: new("His_Returned", entry.TimeText));
@@ -34,11 +41,11 @@ public sealed class ActDocument : IHistoried, ITurned
     public static ActDocument Create(string path, SpritePalette colors) => new(path, colors);
 
     public string Path { get; }
-    public string Name => System.IO.Path.GetFileName(Path);
-    public SpritePalette Colors { get; private set; }
+    public string Name => Inside is null ? System.IO.Path.GetFileName(Path) : $"{PalettePlace.PlayerGroup},{_number}";
+    public SpritePalette Colors { get => Inside?.Player(_number) ?? _colors; private set => _colors = value; }
     /// <summary>まだファイルがない。</summary>
-    public bool IsNew => _saved is null;
-    public bool IsChanged => _saved is null || !_saved.IsSame(Colors);
+    public bool IsNew => Inside is null && _saved is null;
+    public bool IsChanged => Inside is null && (_saved is null || !_saved.IsSame(Colors));
     public bool CanUndo => _undo.Count > 0;
     public long? UndoTurn => _undo.Count > 0 ? _undo[^1].Turn : null;
     public long? RedoTurn => _redo.Count > 0 ? _redo[^1].Turn : null;
@@ -59,6 +66,7 @@ public sealed class ActDocument : IHistoried, ITurned
     public void Apply(SpritePalette next, string? step = null, Message? what = null)
     {
         if (next.IsSame(Colors)) return;
+        if (Inside is { } sprites) { sprites.SetPlayers([(_number, next)], what ?? Describe(Colors, next), step); return; }
         if (step is null || step != _lastStep) _undo.Add((Colors, Turns.Next()));
         if (_undo.Count > MaxSteps) _undo.RemoveAt(0);
         _redo.Clear();
@@ -70,7 +78,7 @@ public sealed class ActDocument : IHistoried, ITurned
     }
 
     /// <summary>次の変更は、別の1回分にする。</summary>
-    public void EndStep() => _lastStep = null;
+    public void EndStep() { _lastStep = null; Inside?.EndStep(); }
 
     public void Undo() => Move(_undo, _redo);
     public void Redo() => Move(_redo, _undo);
@@ -118,8 +126,8 @@ public sealed class ActDocument : IHistoried, ITurned
     }
 }
 
-/// <summary>DEFに書かれた pal1〜pal12 の1つ。</summary>
-/// <param name="File">DEFに書かれた名前。</param>
+/// <summary>pal1〜pal12 の1つ。SFF第1版ではDEFに書かれたACT、第2版ではSFFの中の色。</summary>
+/// <param name="File">DEFに書かれた名前か、SFFの中の番号。</param>
 /// <param name="Act">読めなければ null で、Problem に理由が入る。</param>
 public sealed record PaletteSlot(int Number, string File, ActDocument? Act, Message? Problem)
 {

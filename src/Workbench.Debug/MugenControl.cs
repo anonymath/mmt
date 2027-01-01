@@ -12,7 +12,7 @@ public sealed record ControlState(bool Paused, bool Fast, bool DebugText, bool D
 /// MUGENの Pause、ScrollLock、Ctrl+D、Ctrl+C、Ctrl+S と同じことを、キーを使わずに行う。
 /// 書き換えるのは、それらのキーでMUGEN自身が切り替える値、制限時間だけ。書き込みの権限は、最初に使う時まで求めない。
 /// </summary>
-public sealed class MugenControl : IDisposable
+public class MugenControl : IDisposable
 {
     private readonly int _pid;
     private readonly Lock _lock = new();
@@ -20,7 +20,9 @@ public sealed class MugenControl : IDisposable
     private bool _disposed;
     private Timer? _pace;
 
-    internal MugenControl(int pid) => _pid = pid;
+    private protected readonly MemoryView _memory;
+
+    internal MugenControl(int pid, MemoryView memory) => (_pid, _memory) = (pid, memory);
 
     /// <summary>一定の間隔で1フレームずつ進めている間。MUGENから見ると止まっている。</summary>
     public bool IsPacing { get { lock (_lock) return _pace is not null; } }
@@ -32,12 +34,12 @@ public sealed class MugenControl : IDisposable
     }
 
     /// <summary>今まさに止まっているか。遅い速度で進めている間は、止まっていない。</summary>
-    public bool IsPaused()
+    public virtual bool IsPaused()
     {
         lock (_lock)
         {
             var paused = new byte[1];
-            if (_pace is null) Use(_ => ReadProcessMemory(_handle, (nint)Paused, paused, 1, out var _));
+            if (_pace is null) Use(_ => ReadProcessMemory(_handle, (nint)_memory.Physical(Paused), paused, 1, out var _));
             return paused[0] != 0;
         }
     }
@@ -66,7 +68,7 @@ public sealed class MugenControl : IDisposable
         _pace = null;
     }
 
-    private void StepNow() => Use(_ =>
+    protected virtual void StepNow() => Use(_ =>
     {
         // 2つの値を同時に変えないと、止まらずに走り続けることがある。
         NtSuspendProcess(_handle);
@@ -81,16 +83,23 @@ public sealed class MugenControl : IDisposable
     public void SetKind(MatchSetup setup) => Use(game => { WriteInt(game + Game.Kind, setup.IsWatch ? 2 : 0); WriteInt(game + Game.MenuItem, setup.IsWatch ? 8 : 1); });
 
     /// <summary>引数で始めたMUGENを、試合が終わっても終わらせずに待たせる。</summary>
-    public MatchChain? Chain()
+    public virtual MatchChain? Chain()
     {
+        if (_memory.EngineName is not null) return null;
         MatchChain? chain = null;
         Use(_ => chain = MatchChain.Place(_handle));
         return chain;
     }
 
-    public void SetFast(bool on) => Use(game => WriteInt(game + Game.Fast, on ? 1 : 0));
+    public void SetFast(bool on) => Use(game =>
+    {
+        WriteInt(game + Game.Fast, on ? 1 : 0);
+        // 1.1b1 は、進みすぎた分だけ止まって待つ。数を0にすると、時計に合わせ直す。
+        if (!on && _memory.IsWide) Write(Mugen11View.PaceFrames, new byte[8]);
+    });
 
-    public void SetBoxes(bool on) => Use(game => WriteInt(game + Game.Boxes, on ? 1 : 0));
+    /// <summary>1.1b1 の 1 は細い枠だけで、縮めた窓では見えない。2 の塗りを使う。</summary>
+    public void SetBoxes(bool on) => Use(game => WriteInt(game + Game.Boxes, !on ? 0 : _memory.IsWide ? 2 : 1));
 
     /// <param name="slot">文字を出す相手の Slot。</param>
     public void SetDebugText(bool on, int slot) => Use(game =>
@@ -101,7 +110,7 @@ public sealed class MugenControl : IDisposable
     });
 
     /// <summary>試合中でなければ何もしない。</summary>
-    private void Use(Action<uint> action)
+    protected virtual void Use(Action<uint> action)
     {
         lock (_lock)
         {
@@ -112,16 +121,16 @@ public sealed class MugenControl : IDisposable
                 if (_handle == 0) throw new Win32Exception();
             }
             var pointer = new byte[4];
-            if (!ReadProcessMemory(_handle, (nint)GamePointer, pointer, 4, out _) || BitConverter.ToUInt32(pointer) is not (> 0 and var game)) return;
+            if (!ReadProcessMemory(_handle, (nint)_memory.Physical(GamePointer), pointer, 4, out _) || BitConverter.ToUInt32(pointer) is not (> 0 and var game)) return;
             action(game);
         }
     }
 
-    private void WriteByte(uint address, byte value) => Write(address, [value]);
-    private void WriteInt(uint address, int value) => Write(address, BitConverter.GetBytes(value));
+    private void WriteByte(uint address, byte value) => Write(_memory.Physical(address), [value]);
+    private void WriteInt(uint address, int value) => Write(_memory.Physical(address), BitConverter.GetBytes(value));
 
     /// <summary>MUGENが終わる途中では失敗するが、もう書く意味がないので構わない。</summary>
-    private void Write(uint address, byte[] data) => WriteProcessMemory(_handle, (nint)address, data, data.Length, out _);
+    protected virtual void Write(uint address, byte[] data) { if (address != 0) WriteProcessMemory(_handle, (nint)address, data, data.Length, out _); }
 
     public void Dispose()
     {

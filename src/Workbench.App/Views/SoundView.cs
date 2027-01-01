@@ -17,18 +17,24 @@ namespace Workbench.App.Views;
 /// <summary>「音声」の画面。一覧、波形、使っている場所、点検の4つの欄。</summary>
 public sealed partial class SoundView
 {
-    private sealed class Row(Sound sound, string note, string length, Brush color)
+    private sealed class Row(Sound sound, string label, string note, string length, Brush color)
     {
         public Sound Sound => sound;
         public string Name => sound.ToString();
         public string Note => note;
+        public string Label => label;
+        public Visibility HasLabel => label.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+        public Visibility HasNote => note.Length > 0 || label.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
         public string Length => length;
         public Brush Color => color;
-        public bool IsSame(Row o) => ReferenceEquals(sound, o.Sound) && note == o.Note && length == o.Length && color == o.Color;
+        public bool IsSame(Row o) => ReferenceEquals(sound, o.Sound) && label == o.Label && note == o.Note && length == o.Length && color == o.Color;
     }
 
     private readonly CodeWorkspace _code;
     private readonly Action<string> _go;
+    private readonly AppSettings _settings;
+    private readonly Action _save;
+    private readonly LabelBox _label = Ui.Id(new LabelBox(), "SoundLabel");
     private readonly SpriteListView.Rows _list = Ui.Id(new SpriteListView.Rows { SelectionMode = SelectionMode.Extended, BorderThickness = default, Background = Brushes.Transparent, HorizontalContentAlignment = HorizontalAlignment.Stretch }, "SoundList");
     private readonly ListBox _used = Lines("SoundUses"), _checks = Lines("SoundChecks");
     private readonly TextBlock _count = Ui.Plain("SoundCount"), _info = Ui.Plain("SoundInfo"), _usedNote = Ui.Plain("SoundUsedNote"), _cutNote = Ui.Plain("SoundCut");
@@ -42,6 +48,7 @@ public sealed partial class SoundView
     /// <summary>鳴らしている所の始まりと長さ (秒)。</summary>
     private (double From, double Length) _played;
     private SoundDocument? _doc;
+    private IReadOnlyList<Sound> _before = [];
     private CharacterMap? _map;
     private List<Row> _rows = [];
     private List<SoundUse> _uses = [];
@@ -49,9 +56,9 @@ public sealed partial class SoundView
     /// <summary>コピーした音。ほかのキャラにも貼れる。</summary>
     private List<Sound> _copied = [];
 
-    public SoundView(CodeWorkspace code, Action<string> go)
+    public SoundView(CodeWorkspace code, Action<string> go, AppSettings settings, Action save)
     {
-        (_code, _go) = (code, go);
+        (_code, _go, _settings, _save) = (code, go, settings, save);
         ScrollViewer.SetHorizontalScrollBarVisibility(_list, ScrollBarVisibility.Disabled);
         _list.ItemTemplate = Ui.Template(() =>
         {
@@ -63,7 +70,14 @@ public sealed partial class SoundView
             var name = Side(nameof(Row.Name), 84, Dock.Left);
             name.SetBinding(TextBlock.ForegroundProperty, new Binding(nameof(Row.Color)) { Mode = BindingMode.OneWay });
             row.AppendChild(name);
-            row.AppendChild(Ui.TextCell(nameof(Row.Note), brush: "SubFore"));
+            var texts = new FrameworkElementFactory(typeof(StackPanel));
+            foreach (var (path, shown, brush) in new[] { (nameof(Row.Label), nameof(Row.HasLabel), "Fore"), (nameof(Row.Note), nameof(Row.HasNote), "SubFore") })
+            {
+                var text = Ui.TextCell(path, brush: brush);
+                text.SetBinding(UIElement.VisibilityProperty, new Binding(shown) { Mode = BindingMode.OneWay });
+                texts.AppendChild(text);
+            }
+            row.AppendChild(texts);
             return row;
         });
         var style = new Style(typeof(ListBoxItem), (Style)Application.Current.Resources["ListItem"]);
@@ -83,6 +97,7 @@ public sealed partial class SoundView
         {
             if (e.Key == Key.Space) { if (_player is null) Play(); else Stop(); }
             else if (e.Key == Key.Delete) Delete();
+            else if (e.Key == Key.F2) _label.Edit();
             else if (Keyboard.Modifiers == ModifierKeys.Control && e.Key is (Key.X or Key.C or Key.V or Key.A)) (e.Key switch { Key.X => (Action)Cut, Key.C => Copy, Key.V => Paste, _ => SelectAll })();
             else return;
             e.Handled = true;
@@ -106,7 +121,17 @@ public sealed partial class SoundView
             box.Entered += n => Renumber(box, n);
             box.Stepped += by => { if (int.TryParse(box.Text, out var n)) Renumber(box, Math.Max(0, n + by)); };
         }
-        var bottom = Ui.Stack(Ui.Wrap(_play, Ui.Button("Snd_Stop", Stop), Ui.Field("Snd_Volume", _volume), Ui.Field("Snd_Number", _group, _number)), Ui.Wrap(_erase, _split, _convert, _join, _tidy, _sort), Ui.Wrap(_add, _replace, _export, _delete));
+        _label.SetBinding(FrameworkElement.ToolTipProperty, Loc.Bind("Snd_LabelNote"));
+        _label.Entered += label =>
+        {
+            if (_doc?.Current is not { } sound || _code.Current is not { } character) return;
+            var labels = LabelsOf(character);
+            if (label.Length > 0) labels[KeyOf(sound)] = label; else labels.Remove(KeyOf(sound));
+            Keep(character, labels);
+            // 一覧を作り直すので、ほかの行を押して決めた時は、その行が選ばれた後にする。
+            _list.Dispatcher.BeginInvoke(Show);
+        };
+        var bottom = Ui.Stack(Ui.Wrap(_play, Ui.Button("Snd_Stop", Stop), Ui.Field("Snd_Volume", _volume), Ui.Field("Snd_Number", _group, _number), Ui.Field("Label", _label)), Ui.Wrap(_erase, _split, _convert, _join, _tidy, _sort), Ui.Wrap(_add, _replace, _export, _delete));
         DockPanel.SetDock(bottom, Dock.Bottom);
         Wave = Ui.Fill(new DockPanel { Margin = new Thickness(10, 8, 10, 4) }, Top(_info), Top(_cutNote), bottom, _wave);
         Ui.Id(_wave, "SoundWave");
@@ -123,7 +148,7 @@ public sealed partial class SoundView
         foreach (var item in new object[]
         {
             Ui.Item("Edit_Cut", Cut, "Ctrl+X"), Ui.Item("Edit_Copy", Copy, "Ctrl+C"), paste, over, Ui.Item("Snd_Delete", Delete, "Del"),
-            new Separator(), Ui.Item("Spr_SelectAll", SelectAll, "Ctrl+A"), Ui.Item("Spr_SelectGroup", SelectGroup),
+            new Separator(), Ui.Item("Label_Edit", _label.Edit, "F2"), Ui.Item("Spr_SelectAll", SelectAll, "Ctrl+A"), Ui.Item("Spr_SelectGroup", SelectGroup),
             new Separator(), As("Snd_Play", Play, _play), As("Snd_Join", Join, _join), As("Snd_Convert", Convert, _convert), As("Snd_Tidy", Tidy, _tidy), As("Snd_Sort", Sort, _sort),
             new Separator(), As("Snd_Add", Add, _add), As("Snd_Replace", Replace, _replace), As("Snd_Export", Export, _export),
         }) _list.ContextMenu.Items.Add(item);
@@ -168,12 +193,43 @@ public sealed partial class SoundView
             if (_doc is not null) _doc.Changed -= OnChanged;
             _doc = _code.Current?.Sounds;
             if (_doc is not null) _doc.Changed += OnChanged;
+            _before = _doc?.Items ?? [];
         }
         if (_map != _code.Map) (_map, _uses) = (_code.Map, _code.Map?.Sounds() ?? []);
         Show();
     }
 
-    private void OnChanged() { Stop(); Show(); }
+    private void OnChanged() { Stop(); MoveLabels(); Show(); }
+
+    // ---- ラベル ----
+
+    private static string KeyOf(Sound s) => $"{s.Group},{s.Number}";
+
+    private Dictionary<string, string> LabelsOf(OpenCharacter character) => new(_settings.SoundLabels.FirstOrDefault(l => CodeWorkspace.Same(l.Key, character.DefPath)).Value ?? []);
+
+    private void Keep(OpenCharacter character, Dictionary<string, string> labels)
+    {
+        var key = _settings.SoundLabels.Keys.FirstOrDefault(k => CodeWorkspace.Same(k, character.DefPath)) ?? character.DefPath;
+        if (labels.Count > 0) _settings.SoundLabels[key] = labels; else _settings.SoundLabels.Remove(key);
+        _save();
+    }
+
+    /// <summary>番号が変わった音に、ラベルを付いて行かせる。元に戻した時も同じ。</summary>
+    // shortcut: 消した音のラベルは番号に残る (元に戻せば出る)。同じ番号に別の音を足すと引き継ぐので、困る時は足す側で消す。
+    private void MoveLabels()
+    {
+        var (before, now) = (_before, _doc?.Items ?? []);
+        _before = now;
+        if (_code.Current is not { } character || character.Sounds != _doc || LabelsOf(character) is not { Count: > 0 } old) return;
+        var was = before.ToLookup(s => s.Data);
+        var moved = now.Where(s => was[s.Data].Any() && was[s.Data].All(b => KeyOf(b) != KeyOf(s))).Select(s => (From: KeyOf(was[s.Data].First()), To: KeyOf(s))).ToList();
+        if (moved.Count == 0) return;
+        var labels = new Dictionary<string, string>(old);
+        var left = now.Select(KeyOf).ToHashSet();
+        foreach (var (from, _) in moved) if (!left.Contains(from)) labels.Remove(from);
+        foreach (var (from, to) in moved) if (old.TryGetValue(from, out var label)) labels[to] = label; else labels.Remove(to);
+        Keep(character, labels);
+    }
 
     // ---- 見せる ----
 
@@ -195,10 +251,11 @@ public sealed partial class SoundView
         var wide = _uses.Where(u => u is { Group: not null, Number: null }).GroupBy(u => u.Group!.Value).ToDictionary(g => g.Key, g => g.First());
         SoundUse? UseOf(Sound s) => exact.GetValueOrDefault((s.Group, s.Number)) ?? wide.GetValueOrDefault(s.Group);
         string NameOf(CodePlace place) => place.State is { } n ? $"{n} {_map?.State(n)?.Name}" : "";
+        var labels = _code.Current is { } owner ? LabelsOf(owner) : [];
         var rows = items.Select(s =>
         {
             var use = UseOf(s);
-            return new Row(s, IsKnockOut(s) ? Loc.Current["Snd_KnockOut"] : use is null ? "" : NameOf(use.Place), s.Wave is { } w ? $"{w.Seconds:0.00}s" : "", Brush(!s.IsReadable || second.Contains(s) ? "Red" : use is null && !IsKnockOut(s) && _map is not null ? "SubFore" : "Fore"));
+            return new Row(s, labels.GetValueOrDefault(KeyOf(s), ""), IsKnockOut(s) ? Loc.Current["Snd_KnockOut"] : use is null ? "" : NameOf(use.Place), s.Wave is { } w ? $"{w.Seconds:0.00}s" : "", Brush(!s.IsReadable || second.Contains(s) ? "Red" : use is null && !IsKnockOut(s) && _map is not null ? "SubFore" : "Fore"));
         }).ToList();
         if (rows.Count != _rows.Count || !rows.Zip(_rows).All(p => p.First.IsSame(p.Second))) _list.ItemsSource = _rows = rows;
         if (_doc is not null && !_list.SelectedItems.Cast<Row>().Select(r => _rows.IndexOf(r)).ToHashSet().SetEquals(_doc.Selected))
@@ -234,6 +291,8 @@ public sealed partial class SoundView
         (_group.IsEnabled, _number.IsEnabled) = (sound is not null, sound is not null);
         _group.Show(sound?.Group);
         _number.Show(sound?.Number);
+        _label.Show(sound is not null && _code.Current is { } owner ? LabelsOf(owner).GetValueOrDefault(KeyOf(sound), "") : "");
+        _label.IsEnabled = sound is not null;
         _wave.Show(wave);
         _info.Text = sound is null ? "" : wave is null ? Loc.Current["Snd_NotWave"]
             : Loc.Current.Format("Snd_Info", sound, wave.Rate, wave.Bits, Loc.Current[wave.Channels == 1 ? "Snd_Mono" : "Snd_Stereo"], wave.Seconds.ToString("0.00"), (sound.Data.Length / 1024.0).ToString("0.0"));

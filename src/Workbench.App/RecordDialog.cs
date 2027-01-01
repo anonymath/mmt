@@ -30,6 +30,7 @@ internal static class RecordDialog
                 choose.SetBinding(ContentControl.ContentProperty, Loc.Bind("Rec_Choose" + kind));
                 choose.SetBinding(FrameworkElement.ToolTipProperty, Loc.Bind("Rec_About" + kind));
                 ToolTipService.SetShowDuration(choose, 60_000);
+                if (kind == RecordingMode.Values) Allow(choose, match.CanRebuild);
                 choose.Checked += (_, _) => mode = kind;
                 body.Children.Add(choose);
             }
@@ -38,6 +39,15 @@ internal static class RecordDialog
         var window = Ui.Dialog(isStart ? "Rec_StartTitle" : "Rec_StopTitle", body, isStart ? "Rec_StartOk" : "Rec_StopOk", () => { answer = mode; return true; }, 520, 0, owner, "Settings_Cancel");
         Show(window, match, fromGame, owner);
         return answer;
+    }
+
+    /// <summary>「再現式」を、できないMUGENでは選べないようにする。</summary>
+    internal static void Allow(ContentControl rebuild, bool can)
+    {
+        if (rebuild.IsEnabled == can) return;
+        rebuild.IsEnabled = can;
+        rebuild.SetBinding(ContentControl.ContentProperty, Loc.Bind(can ? "Rec_ChooseValues" : "Rec_ValuesOff"));
+        ToolTipService.SetShowOnDisabled(rebuild, true);
     }
 
     /// <summary>記録の合計が上限を超えそうな時に、続けるかをたずねる。</summary>

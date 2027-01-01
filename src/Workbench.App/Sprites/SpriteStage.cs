@@ -125,6 +125,8 @@ public sealed class SpriteStage : FrameworkElement
     public Action<int, int, DrawStep>? Drawn { get; set; }
     /// <summary>描く道具を使っている時に、動かさずに右クリックした絵の点。</summary>
     public event Action<int, int>? RightPicked;
+    /// <summary>枠の上で、動かさずに右ボタンを離した。</summary>
+    public event Action<(BoxKind, int)>? BoxMenu;
     /// <summary>方向キー。</summary>
     public event Action<int, int>? Nudged;
     public event Action? DeletePressed;
@@ -248,6 +250,14 @@ public sealed class SpriteStage : FrameworkElement
     private static Rect AreaOf(AirBox b, double zoom, Point origin) => new(origin.X + b.Left * zoom, origin.Y + b.Top * zoom, (b.Right - b.Left) * zoom, (b.Bottom - b.Top) * zoom);
     private static Point[] Corners(Rect r) => [r.TopLeft, r.TopRight, r.BottomLeft, r.BottomRight];
 
+    /// <summary>その点にある枠。重なっている時は、選んでいるもの、次に小さいもの。</summary>
+    private (BoxKind Kind, int Index, AirBox Box)? HitAt(Point at)
+    {
+        var (zoom, origin) = (_look.Zoom, Origin);
+        var hit = Boxes.Where(b => Rect.Inflate(AreaOf(b.Box, zoom, origin), 3, 3).Contains(at)).OrderBy(b => (b.Kind, b.Index) == SelectedBox ? 0 : 1).ThenBy(b => (long)(b.Box.Right - b.Box.Left) * (b.Box.Bottom - b.Box.Top)).FirstOrDefault();
+        return hit.Box is null ? null : hit;
+    }
+
     protected override void OnMouseDown(MouseButtonEventArgs e)
     {
         Focus();
@@ -265,9 +275,7 @@ public sealed class SpriteStage : FrameworkElement
                 _corner = Array.FindIndex(Corners(AreaOf(box, zoom, origin)), c => Math.Abs(c.X - _from.X) <= HandleSize && Math.Abs(c.Y - _from.Y) <= HandleSize);
                 if (_corner >= 0) { _boxFrom = box; Start(Drag.Corner); e.Handled = true; return; }
             }
-            // 重なっている時は、小さい方を選ぶ。
-            var hit = Boxes.Where(b => Rect.Inflate(AreaOf(b.Box, zoom, origin), 3, 3).Contains(_from)).OrderBy(b => (b.Kind, b.Index) == SelectedBox ? 0 : 1).ThenBy(b => (long)(b.Box.Right - b.Box.Left) * (b.Box.Bottom - b.Box.Top)).FirstOrDefault();
-            if (hit.Box is not null)
+            if (HitAt(_from) is { } hit)
             {
                 BoxPicked?.Invoke((hit.Kind, hit.Index), isMore);
                 if (isMore) { e.Handled = true; return; }
@@ -350,6 +358,7 @@ public sealed class SpriteStage : FrameworkElement
         var at = e.GetPosition(this);
         if (drag == Drag.Draw) Drawn?.Invoke(0, 0, DrawStep.Last);
         else if (drag == Drag.Pan && e.ChangedButton == MouseButton.Right && Drawn is not null && (at - _from).Length < 3 && PointAt(at) is { } right) RightPicked?.Invoke(right.X, right.Y);
+        else if (drag == Drag.Pan && e.ChangedButton == MouseButton.Right && Drawn is null && (at - _from).Length < 3 && HitAt(at) is { } boxed) BoxMenu?.Invoke((boxed.Kind, boxed.Index));
         else if (drag == Drag.Picture && _moved != default) PictureMoved?.Invoke(_moved.X, _moved.Y, true);
         else if (drag == Drag.NewBox) { if (box is not null && box.Left < box.Right && box.Top < box.Bottom) BoxDrawn?.Invoke(new(box.Left, box.Top, box.Right, box.Bottom)); }
         else if (drag == Drag.Box) { if (_moved != default) BoxMoved?.Invoke(_moved.X, _moved.Y); }

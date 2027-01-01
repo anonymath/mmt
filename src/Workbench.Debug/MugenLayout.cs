@@ -1,5 +1,13 @@
 namespace Workbench.Debug;
 
+/// <summary>MUGENの中の処理の場所。</summary>
+/// <param name="RunSpecialStates">-3 -2 -1 番のステートを実行する。引数は 実体、ステート番号。</param>
+/// <param name="AfterRunCurrentState">現在のステートを実行する処理からの戻り先。</param>
+/// <param name="TriggerAt">コントローラーの中の、トリガーの場所。</param>
+/// <param name="Print">画面のデバッグ表示へ1件書く。警告は必ずここを通る。</param>
+/// <param name="Present">描き終えた1枚を窓に出す。試合だけでなく、タイトルやキャラセレクトでも、1枚ごとに必ずここを通る。</param>
+internal sealed record EngineCode(uint Start, int Size, uint RunSpecialStates, uint RunSpecialStatesEnd, uint[] AfterRunCurrentState, uint TestTriggers, uint Execute, int TriggerAt, uint Print, uint Present, uint DoneMarks = 0);
+
 /// <summary>
 /// WinMUGEN内部の値の位置。検証キャラに既知の値を入れて実測した (m0/tools)。
 /// 版ごとに異なるため、exeのSHA-256が一致したときだけ使う。
@@ -27,26 +35,8 @@ internal static class WinMugenLayout
     /// <summary>1バイトの切替。StepOnce を立てると、そのフレームの終わりに自分で消えて Paused が立つ (ScrollLock と同じ)。</summary>
     public const uint Paused = 0x4B6A81, StepOnce = 0x4B5524;
 
-    /// <summary>MUGENの中の処理の場所。Ghidraと実測で確かめた (m0/tools/diagnose.py)。</summary>
-    public static class Code
-    {
-        public const uint Start = 0x401000;
-        public const int Size = 0x9D000;
-
-        /// <summary>-3 -2 -1 番のステートを実行する。引数は 実体、ステート番号。</summary>
-        public const uint RunSpecialStates = 0x47F7D0, RunSpecialStatesEnd = 0x47F8B0;
-
-        public const uint TestTriggers = 0x47A810, Execute = 0x46E750;
-
-        /// <summary>画面のデバッグ表示へ1件書く (表示先、書式、値...)。警告は必ずここを通る。</summary>
-        public const uint Print = 0x4131F0;
-
-        /// <summary>描き終えた1枚を窓に出す。試合だけでなく、タイトルやキャラセレクトでも、1枚ごとに必ずここを通る。</summary>
-        public const uint Present = 0x4174E0;
-
-        /// <summary>現在のステートを実行する処理 (0x47F3E0) からの戻り先。</summary>
-        public static readonly uint[] AfterRunCurrentState = [0x441522, 0x44156E];
-    }
+    /// <summary>Ghidraと実測で確かめた (m0/tools/diagnose.py)。Print のあとに呼び出し元が積む値は、表示先、書式、値...。</summary>
+    public static readonly EngineCode Code = new(0x401000, 0x9D000, 0x47F7D0, 0x47F8B0, [0x441522, 0x44156E], 0x47A810, 0x46E750, 0, 0x4131F0, 0x4174E0);
 
     /// <summary>引数で始めた試合の道筋 (m0/tools/try_again.py)。Options は引数を読み取った結果のスタックでの位置、Players はその中の、キャラごとの指定の位置。</summary>
     public static class Quick

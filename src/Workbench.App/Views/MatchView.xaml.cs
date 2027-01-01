@@ -55,7 +55,8 @@ public partial class MatchView : UserControl
         WatchRecording.Content = Loc.Current[_match.IsRecording ? "Replay_StopAndWatch" : "Replay_WatchLast"];
         WatchRecording.IsEnabled = last;
         _showing = true;
-        if (!Recording.IsDropDownOpen) Recording.SelectedIndex = (int)_settings.Recording;
+        RecordDialog.Allow(Rebuild, _match.CanRebuild);
+        if (!Recording.IsDropDownOpen) Recording.SelectedIndex = (int)_match.Usable(_settings.Recording);
         AutoRecord.IsChecked = _settings.AutoRecord;
         _showing = false;
         var (idle, on) = (_match.State == MatchState.Idle, _match.RecordingOn);

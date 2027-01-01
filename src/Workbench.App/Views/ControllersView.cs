@@ -19,6 +19,7 @@ public sealed class ControllersView : DockPanel
         System.Windows.Automation.AutomationProperties.SetAutomationId(_list, "ControllerList");
         _filter.TextChanged += (_, _) => Show();
         Loc.Current.PropertyChanged += (_, _) => Show();
+        Words.Changed += Show;
         _list.PreviewMouseLeftButtonUp += (_, e) => { if (e.OriginalSource is FrameworkElement { DataContext: Word word }) view.Active.Insert(word); };
         _list.KeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Enter && _list.SelectedItem is Word word) view.Active.Insert(word); };
         _list.DisplayMemberPath = nameof(Word.Name);
@@ -32,6 +33,6 @@ public sealed class ControllersView : DockPanel
         style.Setters.Add(new Setter(ToolTipProperty, new System.Windows.Data.Binding(language switch { "ja" => nameof(Word.Japanese), "zh-Hans" => nameof(Word.Chinese), _ => nameof(Word.English) })));
         _list.ItemContainerStyle = style;
         // 名前だけでなく、説明の言葉でも探せる。
-        _list.ItemsSource = Words.Controllers.Values.Where(w => w.Name.Contains(word, StringComparison.OrdinalIgnoreCase) || w.Text(language).Contains(word, StringComparison.OrdinalIgnoreCase)).OrderBy(w => w.Name).ToList();
+        _list.ItemsSource = Words.Current.Controllers.Values.Where(w => w.Name.Contains(word, StringComparison.OrdinalIgnoreCase) || w.Text(language).Contains(word, StringComparison.OrdinalIgnoreCase)).OrderBy(w => w.Name).ToList();
     }
 }
