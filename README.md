@@ -4,16 +4,17 @@
 
 ## 日本語
 
-M.U.G.E.N (WinMUGEN 2002.04.14、1.1b1) と IKEMEN GO のキャラを作る・直す・試すためのWindows用ツールです。今の版は **Ver0.8** です。
+M.U.G.E.N (WinMUGEN 2002.04.14、1.1b1) と IKEMEN GO のキャラを作る・直す・試すためのWindows用ツールです。今の版は **Ver0.85** です。
 
 ![MMT](src/Workbench.App/manual/img/ja_spr.png)
 
 ### できること
 
 - 新しいキャラを一から作成
-- 定義、演出、ステート (CNS、ZSS)、コマンドの編集
+- 定義、OP＆ED、ステート (CNS、ZSS)、コマンドの編集
 - スプライト (SFF)、パレット (ACT)、アニメ (AIR)、音声 (SND) の編集
 - 対戦の設定、クイックVS、連続対戦
+- キャラセレクト画面の整理
 - 試合のデバッグ、記録、リプレイ
 - MUGENが落ちた時のエラー解析
 
@@ -28,6 +29,30 @@ M.U.G.E.N (WinMUGEN 2002.04.14、1.1b1) と IKEMEN GO のキャラを作る・�
 64ビット版のWindowsで動きます (Windows 11で確認)。.NETのインストールは不要です。設定や記録は `MMT.exe` の横の `data` フォルダーに入ります。詳しくは「ヘルプ」→「取扱説明書」で。
 
 ### 更新履歴
+
+#### Ver0.85での変更点
+
+追加したもの
+
+- デバッグに「キャラセレクト画面を整理する」。マスへ引いて登録、並べ替え、空きにする、ステージ・音楽・オーダーの設定、フォルダー単位か全キャラの自動登録ができます。保存する前の `select.def` はバックアップに残ります
+- デバッグから `mugen.cfg` (IKEMEN GOでは `main.lua`) を開くボタン
+- スプライトのルーペに、範囲の指定と拡大率の変更
+- スプライトとアニメのグリッド線
+- 変数やヘルパーの使用場所の一覧
+- 音声のループとPanの試し聞き、前後の無音の切りつめ、音の高低 (freqmul) の変換
+- 欄の並びを最初に戻すボタン
+
+変えたもの
+
+- スプライトのツール、レイヤー、ルーペを独立した欄に
+- スプライトとアニメの一覧を表にし、番号や軸をその場で書き換えられるように。一覧の小さい絵はなくしました
+- 欄は左ボタンで移動、右ボタンで結合するように
+- 「演出」を「OP＆ED」に改名し、音声の隣に
+- デバッグとリプレイを上のバーの右端に。「MUGENを起動」などは「試合」メニューに移しました
+
+直したもの
+
+- `select.def` がUTF-8の時、日本語の名前のフォルダーのキャラが登録済みと見なされない
 
 #### Ver0.8での変更点
 
@@ -83,16 +108,17 @@ dotnet build src/Workbench.App -c Release
 
 ## English
 
-A Windows tool for making, fixing and testing characters for M.U.G.E.N (WinMUGEN 2002.04.14 and 1.1b1) and IKEMEN GO. The current version is **Ver0.8**.
+A Windows tool for making, fixing and testing characters for M.U.G.E.N (WinMUGEN 2002.04.14 and 1.1b1) and IKEMEN GO. The current version is **Ver0.85**.
 
 ![MMT](src/Workbench.App/manual/img/en_spr.png)
 
 ### Features
 
 - Create a new character from nothing
-- Edit definitions, effects, states (CNS, ZSS) and commands
+- Edit definitions, OP & ED, states (CNS, ZSS) and commands
 - Edit sprites (SFF), palettes (ACT), animations (AIR) and sounds (SND)
 - Match setup, Quick VS and consecutive matches
+- Organize the character select screen
 - Match debugging, recording and replay
 - Error analysis when MUGEN crashes
 
@@ -107,6 +133,30 @@ Every feature works with WinMUGEN. With 1.1b1 and IKEMEN GO, reconstruction reco
 Runs on 64-bit Windows (checked on Windows 11). No .NET installation is needed. Settings and recordings are kept in the `data` folder next to `MMT.exe`. See Help in the menu for the manual.
 
 ### Changes
+
+#### Changes in Ver0.85
+
+Added
+
+- Organize the character select screen, on the Debug screen: register by dragging onto cells, reorder, empty cells, set stage, music and order, and add characters automatically by folder or all at once. The previous `select.def` is kept in the backups
+- A button on the Debug screen that opens `mugen.cfg` (`main.lua` for IKEMEN GO)
+- The sprite magnifier can stay on an area you pick, and its magnification can be changed
+- Grid lines for sprites and animations
+- A list of the places where variables and helpers are used
+- Sounds: loop and pan preview, trimming silence at both ends, and pitch (freqmul) conversion
+- A button that resets the panel layout
+
+Changed
+
+- Sprite tools, layers and the magnifier are now separate panels
+- The sprite and animation lists are now tables, and numbers and axes can be edited in place. The small pictures in the lists were removed
+- Drag panels with the left button to move them, and with the right button to join them
+- Scenes is now called OP & ED and sits next to Sounds
+- Debug and Replay are at the right end of the top bar. Launch M.U.G.E.N and similar buttons moved to the Match menu
+
+Fixed
+
+- With a UTF-8 `select.def`, characters in folders with Japanese names were not recognized as registered
 
 #### Changes in Ver0.8
 
@@ -162,16 +212,17 @@ dotnet build src/Workbench.App -c Release
 
 ## 简体中文
 
-用于制作、修改和测试 M.U.G.E.N（WinMUGEN 2002.04.14、1.1b1）和 IKEMEN GO 角色的 Windows 工具。当前版本为 **Ver0.8**。
+用于制作、修改和测试 M.U.G.E.N（WinMUGEN 2002.04.14、1.1b1）和 IKEMEN GO 角色的 Windows 工具。当前版本为 **Ver0.85**。
 
 ![MMT](src/Workbench.App/manual/img/zh-Hans_spr.png)
 
 ### 功能
 
 - 从零开始新建角色
-- 编辑定义、演出、状态（CNS、ZSS）和指令
+- 编辑定义、OP＆ED、状态（CNS、ZSS）和指令
 - 编辑精灵图 (SFF)、调色板 (ACT)、动画 (AIR) 和声音 (SND)
 - 对战设置、快速对战和连续对战
+- 整理角色选择画面
 - 对战的调试、记录和回放
 - MUGEN 崩溃时的错误分析
 
@@ -186,6 +237,30 @@ dotnet build src/Workbench.App -c Release
 可在 64 位 Windows 上运行（已在 Windows 11 上确认），无需安装 .NET。设置和记录保存在 `MMT.exe` 旁边的 `data` 文件夹中。说明书请见菜单中的“帮助”。
 
 ### 更新记录
+
+#### Ver0.85 的更改
+
+新增
+
+- 调试画面新增“整理角色选择画面”：可拖动到格子登记、排序、清空，设置场景、音乐和顺序，并可按文件夹或全部角色自动登记。保存前的 `select.def` 会保留在备份中
+- 在调试画面打开 `mugen.cfg`（IKEMEN GO 为 `main.lua`）的按钮
+- 精灵图的放大镜可以指定范围并更改倍率
+- 精灵图和动画的网格线
+- 变量和 Helper 的使用位置列表
+- 声音的循环和 Pan 试听、裁剪前后的静音、音高 (freqmul) 转换
+- 还原面板布局的按钮
+
+更改
+
+- 精灵图的工具、叠加和放大镜成为独立的面板
+- 精灵图和动画的列表改为表格，可以直接修改编号和轴。列表中的小图已取消
+- 用左键拖动移动面板，用右键拖动合并面板
+- “剧情”改名为“OP＆ED”，并移到声音旁边
+- 调试和回放移到上方栏的最右边。“启动 M.U.G.E.N”等移到“对战”菜单
+
+修复
+
+- `select.def` 为 UTF-8 时，日文名称文件夹中的角色不会被识别为已登记
 
 #### Ver0.8 的更改
 

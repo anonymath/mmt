@@ -44,6 +44,17 @@
   MMTを終了してから、新しいzipの中身を同じフォルダーに上書きします。
   data フォルダーはzipに入っていないので、設定はそのまま残ります。
 
+■ Ver0.85での変更点
+  ・デバッグに「キャラセレクト画面を整理する」と、mugen.cfg (main.lua) を開く
+    ボタンを加えました。
+  ・スプライトのツール、レイヤー、ルーペを独立した欄にし、ルーペの範囲と拡大率を
+    変えられるようにしました。
+  ・スプライトとアニメの一覧を、その場で書き換えられる表にしました。
+  ・グリッド線、変数の使用場所の一覧、音声の試し聞きと変換を加えました。
+  ・欄は左ボタンで移動、右ボタンで結合するようにしました。
+  ・「演出」を「OP＆ED」に改名し、上のバーの並びを変えました。
+    「MUGENを起動」などは「試合」メニューにあります。
+
 ■ Ver0.8での変更点
   ・M.U.G.E.N 1.1b1 と IKEMEN GO、SFF第2版、ZSSに対応しました。
   ・アニメと音声のラベル、判定枠の右クリックメニュー、透過の欄を加えました。
@@ -99,6 +110,18 @@
   Close MMT, then extract the new zip over the same folder. The zip has no
   data folder, so your settings are kept.
 
+* Changes in Ver0.85
+  - The Debug screen can organize the character select screen and open
+    mugen.cfg (main.lua).
+  - Sprite tools, layers and the magnifier are separate panels, and the
+    magnifier's area and magnification can be changed.
+  - The sprite and animation lists are tables that can be edited in place.
+  - Added grid lines, a list of where variables are used, and sound preview and
+    conversion.
+  - Drag panels with the left button to move them, the right button to join them.
+  - Scenes is now called OP & ED, and the top bar was rearranged. Launch
+    M.U.G.E.N and similar buttons are in the Match menu.
+
 * Changes in Ver0.8
   - Added support for M.U.G.E.N 1.1b1, IKEMEN GO, SFF v2 and ZSS.
   - Added labels for animations and sounds, a right-click menu for collision
@@ -149,6 +172,14 @@
 ■ 更新到新版本
   关闭 MMT 后，把新zip的内容覆盖到同一文件夹。
   zip中没有 data 文件夹，因此设置会保留。
+
+■ Ver0.85 的更改
+  ・调试画面可以整理角色选择画面，并可打开 mugen.cfg (main.lua)。
+  ・精灵图的工具、叠加和放大镜成为独立的面板，放大镜可以更改范围和倍率。
+  ・精灵图和动画的列表改为可以直接修改的表格。
+  ・新增网格线、变量使用位置列表、声音的试听和转换。
+  ・用左键拖动移动面板，用右键拖动合并面板。
+  ・“剧情”改名为“OP＆ED”，并调整了上方栏的顺序。“启动 M.U.G.E.N”等在“对战”菜单中。
 
 ■ Ver0.8 的更改
   ・支持 M.U.G.E.N 1.1b1、IKEMEN GO、SFF 第 2 版和 ZSS。
