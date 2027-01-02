@@ -108,6 +108,29 @@ public sealed class AnimCommands(VisualContext visual)
     }
 
     public void Change(Func<AirElement, AirElement> change, object? step = null) => Frames(change, step);
+
+    /// <summary>選び方に関係なく、このコマだけを変える。</summary>
+    public void ChangeAt(int frame, Func<AirElement, AirElement> change)
+    {
+        if (Doc is { Current: { } a } d && frame < a.Frames.Count) d.Edit(b => b.Set(frame, change(a.Frames[frame].Element)));
+    }
+
+    /// <summary>コマを、判定ごと、この場所へ動かす。前か後ろにはみ出す時は、端まで。</summary>
+    public void MoveFrame(int from, int to)
+    {
+        if (Doc is not { Current: { } a } d || from >= a.Frames.Count) return;
+        to = Math.Clamp(to, 0, a.Frames.Count - 1);
+        d.Edit(b =>
+        {
+            for (var i = from; i < to; i++) b.SwapWithNext(i);
+            for (var i = from; i > to; i--) b.SwapWithNext(i - 1);
+        }, to);
+    }
+
+    /// <summary>今のコマが置いてある所を見せる。</summary>
+    public event Action? PlaceAsked;
+    public void ShowPlace() => PlaceAsked?.Invoke();
+
     public void Move(int dx, int dy)
     {
         if (dx == 0 && dy == 0 || Doc is not { Frame: not null } d) return;

@@ -293,15 +293,14 @@ public sealed class AirDocument
         return true;
     }
 
-    /// <summary>選んだアニメの番号を、この番号から順に付け直す。</summary>
-    public void Renumber(int first) => Renumber((k, _) => first + k);
-
-    /// <param name="numberOf">選んだ中の何番目かと、今の番号から、新しい番号を決める。</param>
-    public void Renumber(Func<int, int, int> numberOf)
+    /// <summary>アニメの番号を付け直す。</summary>
+    /// <param name="numberOf">何番目かと、今の番号から、新しい番号を決める。</param>
+    /// <param name="targets">付け直すアニメ。決めなければ、選んだもの。</param>
+    public void Renumber(Func<int, int, int> numberOf, int[]? targets = null)
     {
         Refresh();
         if (Current is null || File.IsReadOnly) return;
-        var changes = Chosen.Select((i, k) => (Action: Actions[i], Number: numberOf(k, Actions[i].Number))).Where(c => c.Number != c.Action.Number).ToList();
+        var changes = (targets ?? Chosen).Where(i => i < Actions.Count).Select((i, k) => (Action: Actions[i], Number: numberOf(k, Actions[i].Number))).Where(c => c.Number != c.Action.Number).ToList();
         if (changes.Count == 0) return;
         var document = File.Document;
         _isEditing = true;

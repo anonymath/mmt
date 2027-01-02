@@ -21,7 +21,8 @@ public sealed class FrameEditView : ContentControl
     public FrameEditView(VisualContext visual, AnimCommands commands)
     {
         (_visual, Focusable) = (visual, false);
-        BindSprite(commands, _group, _number);
+        Bind(commands, _group, e => e.Group, (e, v) => e with { Group = v });
+        Bind(commands, _number, e => e.Number, (e, v) => e with { Number = v });
         Bind(commands, _x, e => e.X, (e, v) => e with { X = v });
         Bind(commands, _y, e => e.Y, (e, v) => e with { Y = v });
         Bind(commands, _time, e => e.Time, (e, v) => e with { Time = v });
@@ -41,7 +42,7 @@ public sealed class FrameEditView : ContentControl
         _hasTarget = () => commands.HasTarget;
         commands.ScopeChanged += Refresh;
         _body = Ui.Stack(
-            Ui.Wrap(Ui.Field("Air_Sprite", _group, _number), Ui.Field("Air_Place", _x, _y), Ui.Field("Air_Length", _time), _flipX, _flipY, _loop),
+            Ui.Wrap(Ui.Field("Air_Sprite", _group, _number), Ui.Field("Air_Place", _x, _y), Ui.Field("Air_Length", _time), _flipX, _flipY, _loop, Ui.Button("Air_ShowPlace", commands.ShowPlace, "Air_ShowPlaceNote")),
             Ui.Wrap(Ui.Button("Air_AddAttack", () => commands.AddBox(BoxKind.Attack)), Ui.Button("Air_AddHurt", () => commands.AddBox(BoxKind.Hurt)), Ui.Button("Air_CopyBefore", commands.CopyFromBefore), Ui.Button("Air_CopyAll", commands.CopyToAll, "Air_CopyAllNote"),
                 Ui.Button("Box_Copy", commands.CopyBoxes, "Box_CopyNote"), Ui.Button("Box_Paste", () => commands.PasteBoxes(false), "Box_PasteNote"), Ui.Button("Box_PasteOver", () => commands.PasteBoxes(true), "Box_PasteOverNote")),
             Ui.Wrap(Ui.Field("Box_Scope", scope), _boxes), _boxTools);
@@ -57,13 +58,6 @@ public sealed class FrameEditView : ContentControl
     {
         box.Entered += v => commands.Change(e => set(e, v));
         box.Stepped += d => commands.Change(e => set(e, Math.Clamp(get(e) + d, box.Minimum, box.Maximum)));
-    }
-
-    /// <summary>選んだコマの絵を、グループと番号で決める欄にする。</summary>
-    internal static void BindSprite(AnimCommands commands, NumberBox group, NumberBox number)
-    {
-        Bind(commands, group, e => e.Group, (e, v) => e with { Group = v });
-        Bind(commands, number, e => e.Number, (e, v) => e with { Number = v });
     }
 
     /// <summary>選んだコマで同じ値なら、その値。違えば null。</summary>

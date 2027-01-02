@@ -27,8 +27,8 @@ public sealed class PaletteAdjustView : ContentControl
     private (int H, int S, int V) _one;
     private bool _isShowing, _wasMany;
 
-    /// <param name="isBelowGrid">256色の表のすぐ下に置く。狭いので、色を変えるつまみを先に出す。</param>
-    public PaletteAdjustView(PaletteSession session, bool isBelowGrid = false)
+    /// <param name="isSlidersFirst">狭い欄に置くので、色を変えるつまみを先に出す。</param>
+    public PaletteAdjustView(PaletteSession session, bool isSlidersFirst = false)
     {
         (_session, Focusable) = (session, false);
         _swatch.SetResourceReference(Border.BorderBrushProperty, "Line");
@@ -55,7 +55,7 @@ public sealed class PaletteAdjustView : ContentControl
         _chosen.Margin = default;
         var parts = Ui.Stack(Ui.Section("Pal_Parts"), _parts, Ui.Wrap(Ui.Button("Pal_SelectUsed", session.ChooseUsed), Ui.Button("Pal_SelectAll", session.ChooseAll), Ui.Button("Pal_NamePart", NamePart, "Pal_NamePartNote")));
         var file = Ui.Stack(Ui.Section("Pal_File"), Ui.Wrap(Ui.Button("Pal_Import", session.Import, "Pal_ImportNote"), Ui.Button("Pal_Export", session.Export, "Pal_ExportNote")));
-        UIElement[] order = isBelowGrid ? [_edits, parts, file] : [parts, _edits, file];
+        UIElement[] order = isSlidersFirst ? [_edits, parts, file] : [parts, _edits, file];
         _body = Ui.Stack([Ui.Fill(top, _swatch, _code, _chosen), .. order]);
         _body.Margin = new Thickness(10, 8, 8, 10);
         Content = Ui.Scroll(_body);

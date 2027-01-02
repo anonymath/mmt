@@ -100,13 +100,25 @@ public sealed class SceneFiles(string engineFolder, IReadOnlyList<string> folder
         return null;
     }
 
+    /// <summary>今の画面パックの、キャラセレクト。</summary>
+    internal SelectScreen? Screen()
+    {
+        string In(params string[] names) => Path.Combine([engineFolder, .. names]);
+        // IKEMENは save/config.ini、1.0より前は save/config.json に書く。
+        var motif = In("save", "config.ini") is var ini && File.Exists(ini) ? Value(ini, "config", "motif")
+            : In("save", "config.json") is var json && File.Exists(json) ? Regex.Match(File.ReadAllText(json), @"""Motif""\s*:\s*""([^""]*)""") is { Success: true } m ? m.Groups[1].Value : null
+            : In("data", "mugen.cfg") is var cfg && File.Exists(cfg) ? Value(cfg, "options", "motif") : null;
+        if (Place(engineFolder, motif ?? "data/system.def") is not { } system || Value(system, "files", "select") is not { } wanted || Beside(system, wanted, engineFolder) is not { } select) return null;
+        int Count(string key, int usual) => int.TryParse(Value(system, "select info", key), out var n) && n is > 0 and <= 1000 ? n : usual;
+        return new(select, Count("columns", 5), Count("rows", 2));
+    }
+
     /// <summary>今の画面パックに登録してあるキャラのDEF。</summary>
     internal IEnumerable<string> Registered()
     {
-        var motif = Value(Path.Combine(engineFolder, "data", "mugen.cfg"), "options", "motif") ?? "data/system.def";
-        if (Place(engineFolder, motif) is not { } system || Value(system, "files", "select") is not { } wanted || Beside(system, wanted, engineFolder) is not { } select) yield break;
+        if (Screen()?.Path is not { } select) yield break;
         var inside = false;
-        foreach (var line in File.ReadAllLines(select, EngineText.Ansi))
+        foreach (var line in CharacterFiles.Split(TextFile.Decode(File.ReadAllBytes(select))))
         {
             if (CharacterFiles.SectionOf(line) is { } section) inside = section.Trim() == "characters";
             else if (inside && line.Split(';')[0].Split(',')[0].Trim() is { Length: > 0 } name

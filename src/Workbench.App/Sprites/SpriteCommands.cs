@@ -386,15 +386,6 @@ public sealed class SpriteCommands(VisualContext visual)
         d.Apply(items);
     }
 
-    /// <summary>選んだ絵の番号を、先頭の番号から順に付け直す。</summary>
-    public void NumberFrom(int first)
-    {
-        if (Doc is not { } d) return;
-        var items = d.Items.ToList();
-        foreach (var i in d.Selected) items[i] = items[i] with { Number = Short(first++) };
-        d.Apply(items);
-    }
-
     // ---- 色 ----
 
     private SpritePalette? Before()

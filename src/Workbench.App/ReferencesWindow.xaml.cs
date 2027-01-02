@@ -17,6 +17,7 @@ public partial class ReferencesWindow : Window
     public ReferencesWindow(CodeWorkspace code, ReferenceKind kind, string number, Action? open = null)
     {
         InitializeComponent();
+        PlaceRow.Prepare(List);
         (_code, _open) = (code, open);
         code.MapChanged += Refresh;
         Closed += (_, _) => code.MapChanged -= Refresh;
@@ -39,7 +40,7 @@ public partial class ReferencesWindow : Window
         var turn = ++_search;
         var found = await Task.Run(() => map.References(kind, first, second));
         if (turn != _search) return; // あとから打った番号の結果を、前の番号の結果で消さない
-        List.ItemsSource = found.ConvertAll(p => new PlaceRow(p));
+        List.ItemsSource = PlaceRow.List(found);
         Count.Text = Loc.Current.Format("Code_Found", found.Count);
     }
 
@@ -50,5 +51,5 @@ public partial class ReferencesWindow : Window
     }
 
     private void OnChanged(object sender, RoutedEventArgs e) => Refresh();
-    private void OnSelect(object sender, SelectionChangedEventArgs e) { if (List.SelectedItem is PlaceRow row) { _open?.Invoke(); _code.GoToNamed(row.Place.File, row.Place.Line, focus: false); } }
+    private void OnSelect(object sender, SelectionChangedEventArgs e) { if (List.SelectedItem is PlaceRow { Place: { } place }) { _open?.Invoke(); _code.GoToNamed(place.File, place.Line, focus: false); } }
 }

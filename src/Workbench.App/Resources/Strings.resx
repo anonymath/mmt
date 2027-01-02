@@ -38,7 +38,6 @@
   <data name="Panel_DefChecks" xml:space="preserve"><value>Checks</value></data>
   <data name="Panel_Sprites" xml:space="preserve"><value>Sprites</value></data>
   <data name="Panel_Preview" xml:space="preserve"><value>Sprite</value></data>
-  <data name="Panel_Numbers" xml:space="preserve"><value>Number and axis</value></data>
   <data name="Panel_Palettes" xml:space="preserve"><value>Palette list</value></data>
   <data name="Panel_Adjust" xml:space="preserve"><value>Adjust colors</value></data>
   <data name="Panel_Colors" xml:space="preserve"><value>256 colors</value></data>
@@ -507,7 +506,7 @@ Save them?</value></data>
   <data name="Refs_Sound" xml:space="preserve"><value>Sound</value></data>
   <data name="Refs_Note" xml:space="preserve"><value>Finds only numbers written as digits. Numbers made by a formula are not found.</value></data>
   <data name="Status_Code" xml:space="preserve"><value>Line {0}, column {1}</value></data>
-  <data name="Panel_Sprite" xml:space="preserve"><value>Sprite being edited</value></data>
+  <data name="Panel_Sprite" xml:space="preserve"><value>Canvas</value></data>
   <data name="Panel_SpriteList" xml:space="preserve"><value>Sprites</value></data>
   <data name="Visual_None" xml:space="preserve"><value>Open a character to see it here.</value></data>
   <data name="Visual_Missing" xml:space="preserve"><value>A file named in the DEF was not found: {0}</value></data>
@@ -515,7 +514,6 @@ Save them?</value></data>
   <data name="Visual_NotSprites" xml:space="preserve"><value>{0} cannot be read as an SFF.</value></data>
   <data name="Stage_Axis" xml:space="preserve"><value>Axis lines</value></data>
   <data name="Stage_Onion" xml:space="preserve"><value>Onion skin</value></data>
-  <data name="Stage_Loupe" xml:space="preserve"><value>Magnifier</value></data>
   <data name="Stage_Back" xml:space="preserve"><value>Background color</value></data>
   <data name="Stage_BackPicture" xml:space="preserve"><value>Background picture</value></data>
   <data name="Stage_Center" xml:space="preserve"><value>Recentre</value></data>
@@ -527,12 +525,10 @@ Save them?</value></data>
   <data name="Spr_Act" xml:space="preserve"><value>Colors of {0}</value></data>
   <data name="Spr_Group" xml:space="preserve"><value>Group</value></data>
   <data name="Spr_Number" xml:space="preserve"><value>Number</value></data>
-  <data name="Spr_NumberNote" xml:space="preserve"><value>Numbers the selected sprites in order from the value you type. The arrow keys raise or lower all of them by the same amount.</value></data>
-  <data name="Spr_Axis" xml:space="preserve"><value>Axis</value></data>
+  <data name="Spr_NumberNote" xml:space="preserve"><value>With several selected, they are numbered in order from the value you type.</value></data>
   <data name="Spr_X" xml:space="preserve"><value>X</value></data>
   <data name="Spr_Y" xml:space="preserve"><value>Y</value></data>
   <data name="Spr_AxisQuick" xml:space="preserve"><value>Put the axis here</value></data>
-  <data name="Spr_Size" xml:space="preserve"><value>Size {0}×{1}   {2} selected</value></data>
   <data name="Spr_Broken" xml:space="preserve"><value>This picture is damaged and cannot be read</value></data>
   <data name="Spr_Tidy" xml:space="preserve"><value>Organise</value></data>
   <data name="Spr_Import" xml:space="preserve"><value>Import from a character</value></data>
@@ -641,7 +637,7 @@ Save them?</value></data>
   <data name="Air_DeleteFrame" xml:space="preserve"><value>Delete frame</value></data>
   <data name="Air_Earlier" xml:space="preserve"><value>Earlier</value></data>
   <data name="Air_Later" xml:space="preserve"><value>Later</value></data>
-  <data name="Air_FrameNote" xml:space="preserve"><value>Double-click to select its picture in the sprite list</value></data>
+  <data name="Air_FrameNote" xml:space="preserve"><value>Click a number in the selected row to edit it. Double-click to select its picture in the sprite list</value></data>
   <data name="Air_Sprite" xml:space="preserve"><value>Sprite</value></data>
   <data name="Air_Place" xml:space="preserve"><value>Offset</value></data>
   <data name="Air_Length" xml:space="preserve"><value>Time</value></data>
@@ -947,7 +943,7 @@ Save them?</value></data>
 Convert them to uncompressed WAV first.</value></data>
   <data name="Snd_Converted" xml:space="preserve"><value>Converted to 16-bit so M.U.G.E.N can read them: {0}</value></data>
   <data name="Snd_ConfirmOverwrite" xml:space="preserve"><value>{0} files with the same name already exist. Overwrite them?</value></data>
-  <data name="Screen_story" xml:space="preserve"><value>Scenes</value></data>
+  <data name="Screen_story" xml:space="preserve"><value>OP &amp; ED</value></data>
   <data name="Panel_Story" xml:space="preserve"><value>Opening and ending</value></data>
   <data name="Panel_Scene" xml:space="preserve"><value>Selected scene</value></data>
   <data name="Panel_StoryText" xml:space="preserve"><value>Text</value></data>
@@ -1073,7 +1069,6 @@ Character files, settings and unsaved changes are not erased.</value></data>
   <data name="Store_KeptToo" xml:space="preserve"><value>Recordings marked Keep are erased too.</value></data>
   <data name="Store_Left" xml:space="preserve"><value>{0} items are in use and could not be erased.</value></data>
   <data name="Store_Limit" xml:space="preserve"><value>Limit</value></data>
-  <data name="Spr_Layers" xml:space="preserve"><value>Layers</value></data>
   <data name="Over_Note" xml:space="preserve"><value>Top is in front. % is opacity</value></data>
   <data name="Over_Current" xml:space="preserve"><value>Sprite being edited</value></data>
   <data name="Over_CurrentFrame" xml:space="preserve"><value>Frame being edited</value></data>
@@ -1128,7 +1123,6 @@ Character files, settings and unsaved changes are not erased.</value></data>
   <data name="His_Palette" xml:space="preserve"><value>Changed the colors of {0}: {1}</value></data>
   <data name="His_Colors" xml:space="preserve"><value>Changed {0} colors</value></data>
   <data name="Code_FindBar" xml:space="preserve"><value>Show or hide the row with find, replace and state following</value></data>
-  <data name="Panel_Menu" xml:space="preserve"><value>Panels to show</value></data>
   <data name="Panel_Hide" xml:space="preserve"><value>Hide this panel</value></data>
   <data name="Panel_Show" xml:space="preserve"><value>Show this hidden panel where it was</value></data>
   <data name="Panel_Reset" xml:space="preserve"><value>Reset the panels of this screen</value></data>
@@ -1185,11 +1179,9 @@ Character files, settings and unsaved changes are not erased.</value></data>
   <data name="Color_ResetAll" xml:space="preserve"><value>Reset all</value></data>
   <data name="Color_Sample" xml:space="preserve"><value>Sample</value></data>
   <data name="Color_Note" xml:space="preserve"><value>Changes appear on every screen right away, and Cancel undoes them. Each mode keeps its own colors. The border and title bar colors need Windows 11.</value></data>
-  <data name="Air_SpriteNumber" xml:space="preserve"><value>Sprite</value></data>
-  <data name="Air_SpriteNumberNote" xml:space="preserve"><value>Group and number. Type and press Enter to change the sprite of the selected frames. The up and down keys step by one.</value></data>
   <data name="Tab_Left" xml:space="preserve"><value>Move left</value></data>
   <data name="Tab_Right" xml:space="preserve"><value>Move right</value></data>
-  <data name="Tab_Reset" xml:space="preserve"><value>Reset the order</value></data>
+  <data name="Tab_Reset" xml:space="preserve"><value>Reset the tab order</value></data>
   <data name="Panel_Back" xml:space="preserve"><value>Put back</value></data>
   <data name="Enc_932" xml:space="preserve"><value>Shift_JIS (Japanese)</value></data>
   <data name="Enc_936" xml:space="preserve"><value>GBK (Simplified Chinese)</value></data>
@@ -1477,7 +1469,7 @@ The SFF was not changed.</value></data>
   <data name="Air_Sort" xml:space="preserve"><value>Sort by number</value></data>
   <data name="Air_SortNote" xml:space="preserve"><value>Sorts the actions in the AIR by number. Comments right above an action move with it.</value></data>
   <data name="Look_More" xml:space="preserve"><value>View</value></data>
-  <data name="Look_MoreNote" xml:space="preserve"><value>Line style, placement of the background picture, transparent color, transparency, and saving the view</value></data>
+  <data name="Look_MoreNote" xml:space="preserve"><value>Line style, grid, placement of the background picture, transparent color, transparency, and saving the view</value></data>
   <data name="Line_Solid" xml:space="preserve"><value>Axis: solid line</value></data>
   <data name="Line_Dash" xml:space="preserve"><value>Axis: dashed line</value></data>
   <data name="Line_Floor" xml:space="preserve"><value>Axis: ground only</value></data>
@@ -1499,14 +1491,14 @@ The SFF was not changed.</value></data>
   <data name="Snd_Split" xml:space="preserve"><value>Split at mark</value></data>
   <data name="Snd_SplitNote" xml:space="preserve"><value>The part after the mark becomes a new sound at the next free number in the group</value></data>
   <data name="Snd_Convert" xml:space="preserve"><value>Convert…</value></data>
-  <data name="Snd_ConvertNote" xml:space="preserve"><value>Changes the sample rate, bit depth, channels and volume of the selected sounds</value></data>
+  <data name="Snd_ConvertNote" xml:space="preserve"><value>Changes the sample rate, bit depth, channels, volume and pitch (freqmul) of the selected sounds</value></data>
   <data name="Snd_SameRate" xml:space="preserve"><value>Unchanged</value></data>
   <data name="Snd_Rate" xml:space="preserve"><value>Sample rate</value></data>
   <data name="Snd_ToByte" xml:space="preserve"><value>8-bit</value></data>
   <data name="Snd_ToMono" xml:space="preserve"><value>Mono</value></data>
   <data name="Snd_ChangeVolume" xml:space="preserve"><value>Volume (%)</value></data>
   <data name="Snd_ConvertSize" xml:space="preserve"><value>{0} selected sounds: {1} KB → {2} KB</value></data>
-  <data name="Snd_ConvertWhy" xml:space="preserve"><value>For voices, 22050 Hz, 8-bit mono is usually enough. Sounds are never converted to a finer format, so they do not grow.</value></data>
+  <data name="Snd_ConvertWhy" xml:space="preserve"><value>For voices, 22050 Hz, 8-bit mono is usually enough. Sounds are never converted to a finer format. A larger freqmul makes the sound higher and shorter, a smaller one lower and longer.</value></data>
   <data name="Snd_Join" xml:space="preserve"><value>Join</value></data>
   <data name="Snd_JoinNote" xml:space="preserve"><value>Joins the selected sounds in list order under the number of the first. The others are removed from the list.</value></data>
   <data name="Snd_JoinDifferent" xml:space="preserve"><value>Only sounds with the same rate, bit depth and channels can be joined. Use Convert first to match them.</value></data>
@@ -1677,13 +1669,86 @@ The author is Japanese. The English and Chinese text was produced by AI, and its
   <data name="Snd_LabelNote" xml:space="preserve"><value>SND files have no place for names, so labels are kept in MMT settings. They follow the sound when you renumber it. Press Enter to apply.</value></data>
   <data name="Box_Title" xml:space="preserve"><value>Boxes</value></data>
   <data name="Frames_No" xml:space="preserve"><value>No.</value></data>
-  <data name="Frames_Place" xml:space="preserve"><value>Sprite no.
-Position</value></data>
+  <data name="Blend_Short" xml:space="preserve"><value>Sprite {0} / Background {1}</value></data>
+  <data name="Panel_ShowOne" xml:space="preserve"><value>Show {0}</value></data>
+  <data name="Tab_Layout" xml:space="preserve"><value>Reset the panels in this tab</value></data>
+  <data name="Anims_Count" xml:space="preserve"><value>Elem</value></data>
+  <data name="Anims_Length" xml:space="preserve"><value>Total F</value></data>
+  <data name="Air_Renumber" xml:space="preserve"><value>Change number</value></data>
+  <data name="Frames_Group" xml:space="preserve"><value>Sprite
+group</value></data>
+  <data name="Frames_Sprite" xml:space="preserve"><value>Sprite
+no.</value></data>
+  <data name="Frames_X" xml:space="preserve"><value>Offset
+X</value></data>
+  <data name="Frames_Y" xml:space="preserve"><value>Offset
+Y</value></data>
   <data name="Frames_Time" xml:space="preserve"><value>Time
 (F)</value></data>
-  <data name="Frames_Attack" xml:space="preserve"><value>Attack
-boxes</value></data>
-  <data name="Frames_Hurt" xml:space="preserve"><value>Hit
-boxes</value></data>
-  <data name="Blend_Short" xml:space="preserve"><value>Sprite {0} / Background {1}</value></data>
+  <data name="Frames_Boxes" xml:space="preserve"><value>Boxes
+atk/hit</value></data>
+  <data name="Frames_NoNote" xml:space="preserve"><value>Where to move this frame. 0 or less is the top; more than the number of frames is the bottom.</value></data>
+  <data name="Air_Flip" xml:space="preserve"><value>Flip</value></data>
+  <data name="Air_ShowPlace" xml:space="preserve"><value>Go to position</value></data>
+  <data name="Air_ShowPlaceNote" xml:space="preserve"><value>Scrolls the view so that this frame is in the middle. The file does not change.</value></data>
+  <data name="Look_Grid" xml:space="preserve"><value>Pixel grid (shown at 300% or more)</value></data>
+  <data name="Look_GridDepth" xml:space="preserve"><value>Grid opacity</value></data>
+  <data name="Use_Set" xml:space="preserve"><value>Set</value></data>
+  <data name="Use_Test" xml:space="preserve"><value>Trigger conditions</value></data>
+  <data name="Use_Read" xml:space="preserve"><value>Used as a value</value></data>
+  <data name="Use_Helper" xml:space="preserve"><value>Helper</value></data>
+  <data name="Panel_Tools" xml:space="preserve"><value>Tools</value></data>
+  <data name="Spr_Regive" xml:space="preserve"><value>Change group</value></data>
+  <data name="Spr_ChangeX" xml:space="preserve"><value>Change X</value></data>
+  <data name="Spr_ChangeY" xml:space="preserve"><value>Change Y</value></data>
+  <data name="Snd_Loop" xml:space="preserve"><value>Loop</value></data>
+  <data name="Snd_LoopNote" xml:space="preserve"><value>Repeats until you stop it. If part of the wave is selected, only that part repeats.</value></data>
+  <data name="Snd_Pan" xml:space="preserve"><value>Pan</value></data>
+  <data name="Snd_PanNote" xml:space="preserve"><value>Tries how the sound is heard from the left or right. The sound data does not change. Double-click to return to the center.</value></data>
+  <data name="Snd_Trim" xml:space="preserve"><value>Trim silence</value></data>
+  <data name="Snd_TrimNote" xml:space="preserve"><value>Removes the silence at the start and end of the selected sounds. Silence in the middle is kept.</value></data>
+  <data name="Snd_NoSilence" xml:space="preserve"><value>There was no silence to trim at the start or end.</value></data>
+  <data name="Snd_Freqmul" xml:space="preserve"><value>freqmul</value></data>
+  <data name="Snd_Preview" xml:space="preserve"><value>Preview</value></data>
+  <data name="Snd_PreviewNote" xml:space="preserve"><value>Plays the sound as it would be after converting. Nothing is changed yet.</value></data>
+  <data name="Panel_Layers" xml:space="preserve"><value>Layers</value></data>
+  <data name="Panel_Loupe" xml:space="preserve"><value>Magnifier</value></data>
+  <data name="Over_On" xml:space="preserve"><value>Overlay other sprites</value></data>
+  <data name="Loupe_Pick" xml:space="preserve"><value>Pick an area</value></data>
+  <data name="Loupe_PickNote" xml:space="preserve"><value>Check this, then drag on the canvas to frame an area. The magnifier stays on that area</value></data>
+  <data name="Loupe_Follow" xml:space="preserve"><value>Follow the mouse</value></data>
+  <data name="Loupe_Less" xml:space="preserve"><value>Lower magnification</value></data>
+  <data name="Loupe_More" xml:space="preserve"><value>Raise magnification</value></data>
+  <data name="Match_OpenConfig" xml:space="preserve"><value>Open {0}</value></data>
+  <data name="Match_ConfigBusy" xml:space="preserve"><value>The game is running. Close it first, then open this file</value></data>
+  <data name="Match_NoConfig" xml:space="preserve"><value>File not found: {0}</value></data>
+  <data name="Sel_Title" xml:space="preserve"><value>Organize the character select screen</value></data>
+  <data name="Sel_Screen" xml:space="preserve"><value>Character select screen</value></data>
+  <data name="Sel_All" xml:space="preserve"><value>All characters</value></data>
+  <data name="Sel_Count" xml:space="preserve"><value>{0}</value></data>
+  <data name="Sel_Registered" xml:space="preserve"><value>Registered</value></data>
+  <data name="Sel_Auto" xml:space="preserve"><value>Add automatically…</value></data>
+  <data name="Sel_AutoTitle" xml:space="preserve"><value>Add automatically</value></data>
+  <data name="Sel_AutoAsk" xml:space="preserve"><value>Choose the folders to add</value></data>
+  <data name="Sel_AutoDo" xml:space="preserve"><value>Add</value></data>
+  <data name="Sel_AutoNone" xml:space="preserve"><value>Characters in the chosen folders go into the empty cells</value></data>
+  <data name="Sel_AutoNote" xml:space="preserve"><value>{0} will go into empty cells ({1} already registered will be skipped)</value></data>
+  <data name="Sel_AutoLeft" xml:space="preserve"><value>There are not enough cells for {0} of them</value></data>
+  <data name="Sel_Clear" xml:space="preserve"><value>Empty</value></data>
+  <data name="Sel_ClearNote" xml:space="preserve"><value>Empties the chosen cells (Del). Character files are not deleted</value></data>
+  <data name="Sel_Stage" xml:space="preserve"><value>Stage</value></data>
+  <data name="Sel_Music" xml:space="preserve"><value>Music</value></data>
+  <data name="Sel_Order" xml:space="preserve"><value>Order</value></data>
+  <data name="Sel_OrderNote" xml:space="preserve"><value>Arcade mode group. Lower numbers appear first</value></data>
+  <data name="Sel_None" xml:space="preserve"><value>Not set</value></data>
+  <data name="Sel_Random" xml:space="preserve"><value>Random</value></data>
+  <data name="Sel_Blank" xml:space="preserve"><value>Empty cell</value></data>
+  <data name="Sel_Many" xml:space="preserve"><value>{0} cells chosen</value></data>
+  <data name="Sel_Status" xml:space="preserve"><value>Cells {0}  Registered {1}  Empty {2}</value></data>
+  <data name="Sel_Missing" xml:space="preserve"><value>File not found {0}</value></data>
+  <data name="Sel_Over" xml:space="preserve"><value>Off the screen {0}</value></data>
+  <data name="Sel_Full" xml:space="preserve"><value>There is no empty cell. Empty one first</value></data>
+  <data name="Sel_NotFound" xml:space="preserve"><value>[Characters] in select.def was not found for the current screenpack</value></data>
+  <data name="Sel_CannotEncode" xml:space="preserve"><value>“{0}” cannot be written to a select.def in {1}. Rename that folder or leave it out</value></data>
+  <data name="Spr_Size" xml:space="preserve"><value>Size</value></data>
 </root>

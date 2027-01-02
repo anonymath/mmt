@@ -11,6 +11,6 @@
             <TextBlock x:Name="Count" Style="{StaticResource Sub}" VerticalAlignment="Center" AutomationProperties.AutomationId="ReferenceCount" />
         </WrapPanel>
         <TextBlock DockPanel.Dock="Bottom" Text="{l:T Refs_Note}" Style="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,8,0,0" />
-        <ListBox x:Name="List" SelectionChanged="OnSelect" DisplayMemberPath="Title" AutomationProperties.AutomationId="References" />
+        <ListBox x:Name="List" SelectionChanged="OnSelect" AutomationProperties.AutomationId="References" />
     </DockPanel>
 </Window>

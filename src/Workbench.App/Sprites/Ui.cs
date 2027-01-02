@@ -111,10 +111,11 @@ internal static class Ui
         return combo;
     }
 
-    public static MenuItem Item(string key, Action press, string shortcut = "")
+    public static MenuItem Item(string key, Action press, string shortcut = "", string? note = null)
     {
         var item = new MenuItem { InputGestureText = shortcut };
         item.SetBinding(HeaderedItemsControl.HeaderProperty, Loc.Bind(key));
+        if (note is not null) item.SetBinding(FrameworkElement.ToolTipProperty, Loc.Bind(note));
         item.Click += (_, _) => press();
         return item;
     }

@@ -290,15 +290,20 @@
                     <DockPanel>
                         <TextBlock DockPanel.Dock="Right" Text="{TemplateBinding InputGestureText}" Foreground="{StaticResource Faint}" Margin="18,0,0,0" x:Name="Gesture" />
                         <TextBlock DockPanel.Dock="Right" Text="✓" Foreground="{StaticResource Accent}" Margin="18,0,0,0" x:Name="Tick" Visibility="Collapsed" />
+                        <TextBlock DockPanel.Dock="Right" Text="▸" Margin="18,0,0,0" x:Name="More" Visibility="Collapsed" />
                         <ContentPresenter ContentSource="Header" RecognizesAccessKey="False" />
                     </DockPanel>
-                    <Popup IsOpen="{Binding IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}}" AllowsTransparency="True" Focusable="False" HorizontalOffset="-9" VerticalOffset="3">
+                    <Popup x:Name="Sub" IsOpen="{Binding IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}}" AllowsTransparency="True" Focusable="False" HorizontalOffset="-9" VerticalOffset="3">
                         <Border Background="{StaticResource PanelBack}" BorderBrush="{StaticResource Line}" BorderThickness="1" Padding="2" MinWidth="160"><ItemsPresenter /></Border>
                     </Popup>
                 </Grid>
             </Border>
             <ControlTemplate.Triggers>
                 <Trigger Property="IsChecked" Value="True"><Setter TargetName="Tick" Property="Visibility" Value="Visible" /></Trigger>
+                <Trigger Property="Role" Value="SubmenuHeader">
+                    <Setter TargetName="More" Property="Visibility" Value="Visible" />
+                    <Setter TargetName="Sub" Property="Placement" Value="Right" /><Setter TargetName="Sub" Property="HorizontalOffset" Value="9" /><Setter TargetName="Sub" Property="VerticalOffset" Value="-6" />
+                </Trigger>
                 <Trigger Property="InputGestureText" Value=""><Setter TargetName="Gesture" Property="Visibility" Value="Collapsed" /></Trigger>
                 <Trigger Property="IsHighlighted" Value="True"><Setter TargetName="B" Property="Background" Value="{StaticResource Selected}" /><Setter Property="Foreground" Value="{StaticResource Fore}" /></Trigger>
                 <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".45" /></Trigger>

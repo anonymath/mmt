@@ -73,14 +73,16 @@ public sealed class OverlayPanel : DockPanel
     private readonly NumberBox _percent = Ui.Id(new NumberBox { Minimum = 0, Maximum = 100, Width = 40 }, "OverlayPercent");
     private readonly Button _up, _down, _remove;
     private bool _isShowing;
+    private readonly bool _isPane;
 
     /// <param name="describe">一覧に出す名前と、今その絵が出ているか。</param>
     /// <param name="chosen">一覧で選んでいる絵かコマの番号。</param>
     /// <param name="changed">描き直す。その中で Show を呼ぶ。</param>
-    public OverlayPanel(Overlays overlays, string addChosen, Func<Overlay, (string, bool)> describe, Func<IEnumerable<(int, int)>> chosen, Action changed)
+    /// <param name="isPane">独立した欄に置く。重ねていない間も消さない。</param>
+    public OverlayPanel(Overlays overlays, string addChosen, Func<Overlay, (string, bool)> describe, Func<IEnumerable<(int, int)>> chosen, Action changed, bool isPane = false)
     {
-        (_overlays, _describe, _changed) = (overlays, describe, changed);
-        (Width, Margin, Visibility) = (234, new Thickness(8, 6, 8, 2), Visibility.Collapsed);
+        (_overlays, _describe, _changed, _isPane) = (overlays, describe, changed, isPane);
+        (Width, Margin) = (isPane ? double.NaN : 234, new Thickness(8, 6, 8, 2));
         _up = Ui.Mark("↑", "Over_Front", () => Move(-1));
         _down = Ui.Mark("↓", "Over_Back", () => Move(1));
         _remove = Ui.Mark("×", "Over_Remove", () => { if (Selected is { } o) { overlays.Remove(o); Rebuild(null); } });
@@ -154,8 +156,9 @@ public sealed class OverlayPanel : DockPanel
     /// <summary>編集中の絵が変わったので、名前と濃さを出し直す。</summary>
     public void Show()
     {
-        Visibility = _overlays.IsOn ? Visibility.Visible : Visibility.Collapsed;
-        if (!_overlays.IsOn) return;
+        Opacity = _overlays.IsOn ? 1 : .5; // 使えなくすると、一覧の背景が白くなる
+        Visibility = _isPane || _overlays.IsOn ? Visibility.Visible : Visibility.Collapsed;
+        if (Visibility != Visibility.Visible) return;
         foreach (ListBoxItem item in _list.Items)
         {
             var o = (Overlay)item.Tag;

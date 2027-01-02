@@ -5,13 +5,6 @@ using Workbench.Formats;
 
 namespace Workbench.App;
 
-/// <summary>一覧に出す、コードの中の1か所。</summary>
-internal sealed record PlaceRow(CodePlace Place)
-{
-    public string Title => $"{Loc.Current.Format("Err_Place", Place.File, Place.Line)}   {(Place.State is { } s ? $"[{s}]   " : "")}{Place.Text}";
-    public override string ToString() => Title;
-}
-
 /// <summary>キャラが使っている変数と、その場所、付けた名前。</summary>
 public partial class UsedVariablesWindow : Window
 {
@@ -31,6 +24,7 @@ public partial class UsedVariablesWindow : Window
     public UsedVariablesWindow(CodeWorkspace code, AppSettings settings, Action save)
     {
         InitializeComponent();
+        PlaceRow.Prepare(Places);
         (_code, _settings, _save, _def) = (code, settings, save, code.Current!.DefPath);
         code.MapChanged += Refresh;
         Closed += (_, _) => code.MapChanged -= Refresh;
@@ -51,7 +45,7 @@ public partial class UsedVariablesWindow : Window
         var rows = _uses.ConvertAll(u => new Row(u, names?.GetValueOrDefault(u.Name)));
         List.ItemsSource = rows;
         List.SelectedItem = rows.Find(r => r.Use.Name == select) ?? rows.FirstOrDefault();
-        Places.ItemsSource = (List.SelectedItem as Row)?.Use.Places.ConvertAll(p => new PlaceRow(p));
+        Places.ItemsSource = List.SelectedItem is Row now ? PlaceRow.List(now.Use.Places) : null;
         _isShowing = false;
         VarName.Text = (List.SelectedItem as Row)?.Name ?? "";
         VarName.IsEnabled = List.SelectedItem is not null;
@@ -86,7 +80,7 @@ public partial class UsedVariablesWindow : Window
     }
 
     private void OnSelect(object sender, SelectionChangedEventArgs e) { if (!_isShowing) Show((List.SelectedItem as Row)?.Use.Name); }
-    private void OnPlace(object sender, SelectionChangedEventArgs e) { if (!_isShowing && Places.SelectedItem is PlaceRow row) _code.GoToNamed(row.Place.File, row.Place.Line, focus: false); }
+    private void OnPlace(object sender, SelectionChangedEventArgs e) { if (!_isShowing && Places.SelectedItem is PlaceRow { Place: { } place }) _code.GoToNamed(place.File, place.Line, focus: false); }
     private void OnNamed(object sender, KeyboardFocusChangedEventArgs e) => SaveName();
     private void OnNameKey(object sender, KeyEventArgs e) { if (e.Key == Key.Enter) SaveName(); }
     private void OnClose(object sender, RoutedEventArgs e) => Close();

@@ -11,7 +11,12 @@ public sealed record CharacterPart(string File, string? Path, bool IsShared);
 /// <param name="IsIgnored">同じ番号を先に読むため、使われない。</param>
 public sealed record StateEntry(int Number, string File, int Line, int LastLine, string Type, string Name, bool IsIgnored);
 
-public sealed record CodePlace(string File, int Line, int? State, string Text);
+/// <summary>番号や変数の使い方。ステートコントローラーで決める所、トリガーの条件、ほかの値の計算に使う所。</summary>
+public enum PlaceUse { Set, Test, Read }
+
+/// <param name="Use">コードでなければ null。</param>
+/// <param name="Helper">同じコントローラーの条件に IsHelper があれば、その番号。番号が書かれていなければ空。なければ null。</param>
+public sealed record CodePlace(string File, int Line, int? State, string Text, PlaceUse? Use = null, string? Helper = null);
 
 public sealed record VariableUse(string Kind, int Number, List<CodePlace> Places)
 {
@@ -26,7 +31,7 @@ public enum ReferenceKind { State, Anim, Sound, Sprite }
 /// <summary>1キャラのコードの見取り図。作ったあとは変わらないので、画面のスレッドからそのまま読める。</summary>
 public sealed partial class CharacterMap
 {
-    private const int MaxText = 200;
+    private const int MaxText = 1000;
 
     public CharacterFiles Files { get; }
     public List<CharacterPart> Parts { get; }
@@ -99,37 +104,47 @@ public sealed partial class CharacterMap
     public StateEntry? StateAt(string file, int line)
         => States.Where(s => s.File.Equals(file, StringComparison.OrdinalIgnoreCase) && s.Line <= line).MaxBy(s => s.Line);
 
-    private IEnumerable<(string File, int Line, int? State, string? Type, string Key, string Value)> Items()
+    private IEnumerable<(string File, CnsBlock Block, int Line, string? Type, string Key, string Value)> Items()
     {
         foreach (var file in Files.StateFiles())
             foreach (var block in Files.Blocks(file))
             {
                 var type = block.IsStatedef ? null : block.Value("type")?.ToLowerInvariant();
-                foreach (var i in block.Items) yield return (file, i.Line, block.State, type, i.Key, i.Value);
+                foreach (var i in block.Items) yield return (file, block, i.Line, type, i.Key, i.Value);
             }
     }
 
-    private CodePlace Place(string file, int line, int? state)
+    private CodePlace Place(string file, int line, CnsBlock? block = null, PlaceUse? use = null)
     {
         var text = Files.Lines(file)[line - 1].Trim();
-        return new(file, line, state, text.Length > MaxText ? text[..MaxText] : text);
+        return new(file, line, block?.State, text.Length > MaxText ? text[..MaxText] : text, use, block is null ? null : HelperOf(block));
+    }
+
+    private static bool IsTrigger(string key) => key.StartsWith("trigger", StringComparison.Ordinal);
+
+    // shortcut: 条件の書き方だけを見る。!(IsHelper(1) || …) のように括弧ごと否定したものは、ヘルパーと数えてしまう。
+    private static string? HelperOf(CnsBlock block)
+    {
+        var found = block.Items.Where(i => IsTrigger(i.Key)).SelectMany(i => HelperTest().Matches(i.Value)).Select(m => m.Groups[1].Value.Trim()).Distinct().ToList();
+        return found.Count == 0 ? null : string.Join(", ", found.Where(n => n.Length > 0));
     }
 
     /// <summary>自分の変数を使っている場所。相手やターゲットの変数は数えない。</summary>
     public List<VariableUse> Variables()
     {
         var found = new Dictionary<(string, int), List<CodePlace>>();
-        foreach (var (file, line, state, type, key, value) in Items())
+        foreach (var (file, block, line, type, key, value) in Items())
         {
-            var used = new HashSet<(string, int)>();
-            if (type is "varset" or "varadd" or "parentvarset" or "parentvaradd" or "varrandom" && (key is "v" or "fv") && int.TryParse(value, out var direct)) used.Add((key == "v" ? "var" : "fvar", direct));
+            var used = new HashSet<(string, int, PlaceUse)>();
+            if (type is "varset" or "varadd" or "parentvarset" or "parentvaradd" or "varrandom" && (key is "v" or "fv") && int.TryParse(value, out var direct)) used.Add((key == "v" ? "var" : "fvar", direct, PlaceUse.Set));
             foreach (var text in new[] { key, value })
                 foreach (Match m in Variable().Matches(text))
-                    if (!m.Groups[1].Success && int.TryParse(m.Groups[3].Value, out var n)) used.Add((m.Groups[2].Value.ToLowerInvariant(), n));
-            foreach (var u in used)
+                    if (!m.Groups[1].Success && int.TryParse(m.Groups[3].Value, out var n))
+                        used.Add((m.Groups[2].Value.ToLowerInvariant(), n, (object)text == key || text.AsSpan(m.Index + m.Length).TrimStart().StartsWith(":=") ? PlaceUse.Set : IsTrigger(key) ? PlaceUse.Test : PlaceUse.Read));
+            foreach (var (kind, number, use) in used)
             {
-                if (!found.TryGetValue(u, out var places)) found[u] = places = [];
-                places.Add(Place(file, line, state));
+                if (!found.TryGetValue((kind, number), out var places)) found[(kind, number)] = places = [];
+                places.Add(Place(file, line, block, use));
             }
         }
         string[] order = ["var", "fvar", "sysvar", "sysfvar"];
@@ -140,7 +155,7 @@ public sealed partial class CharacterMap
     public List<SoundUse> Sounds()
     {
         List<SoundUse> found = [];
-        foreach (var (file, line, state, type, key, value) in Items())
+        foreach (var (file, block, line, type, key, value) in Items())
         {
             var isPlay = type == "playsnd" && key == "value";
             if (!isPlay && key is not ("hitsound" or "guardsound" or "sound")) continue;
@@ -151,7 +166,7 @@ public sealed partial class CharacterMap
             for (var i = 0; i < parts.Length && at < 0; i++)
                 if (parts[i] == '(') depth++; else if (parts[i] == ')') depth--; else if (parts[i] == ',' && depth == 0) at = i;
             int? Number(string s) => int.TryParse(s, out var n) ? n : null;
-            found.Add(new(Place(file, line, state), Number(at < 0 ? parts : parts[..at]), at < 0 ? 0 : Number(parts[(at + 1)..])));
+            found.Add(new(Place(file, line, block, PlaceUse.Set), Number(at < 0 ? parts : parts[..at]), at < 0 ? 0 : Number(parts[(at + 1)..])));
         }
         return found;
     }
@@ -165,16 +180,19 @@ public sealed partial class CharacterMap
             if (Files.Named("anim") is not { } air) return found;
             var lines = Files.Lines(air);
             for (var i = 0; i < lines.Length; i++)
-                if (Picture().Match(lines[i]) is { Success: true } m && Same(m.Groups[1].Value, number) && (second is null || Same(m.Groups[2].Value, second.Value))) found.Add(Place(air, i + 1, null));
+                if (Picture().Match(lines[i]) is { Success: true } m && Same(m.Groups[1].Value, number) && (second is null || Same(m.Groups[2].Value, second.Value))) found.Add(Place(air, i + 1));
             return found;
         }
-        foreach (var (file, line, state, type, key, value) in Items())
+        foreach (var (file, block, line, type, key, value) in Items())
+        {
+            var isSet = kind == ReferenceKind.Sound || (kind == ReferenceKind.State ? IsStateNumber(type, key) : IsAnimNumber(type, key) || key is "sparkno" or "guard.sparkno");
             if (kind switch
             {
                 ReferenceKind.State => IsStateNumber(type, key) ? HasNumber(value, number) : Compares(StateTest(), value, number),
                 ReferenceKind.Anim => IsAnimNumber(type, key) ? HasNumber(value, number) : key is "sparkno" or "guard.sparkno" ? value.StartsWith('S') && HasNumber(value[1..], number) : Compares(AnimTest(), value, number) || AnimExists().Matches(value).Any(m => Same(m.Groups[1].Value, number)),
                 _ => (type == "playsnd" && key == "value" || key is "hitsound" or "guardsound" or "sound") && Sound().Match(value) is { Success: true } s && Same(s.Groups[1].Value, number) && (second is null || Same(s.Groups[2].Value, second.Value)),
-            }) found.Add(Place(file, line, state));
+            }) found.Add(Place(file, line, block, isSet ? PlaceUse.Set : IsTrigger(key) ? PlaceUse.Test : PlaceUse.Read));
+        }
         return found;
     }
 
@@ -192,6 +210,8 @@ public sealed partial class CharacterMap
     [GeneratedRegex(@"^([\w.()]+\s*=|\[[^\]]*\]\s*$)")] private static partial Regex CodeLine();
     [GeneratedRegex(@"^\s*name\s*=\s*""([^""]*)""", Any)] private static partial Regex CommandName();
     [GeneratedRegex(@"(\b(?:enemy|enemynear|target|partner|playerid)\s*(?:\([^()]*\))?\s*,\s*)?\b((?:sys)?f?var)\s*\(\s*(\d+)\s*\)", Any)] private static partial Regex Variable();
+    // コンマの後ろは root, IsHelper のような相手の条件。! と = 0 は、ヘルパーでない時。
+    [GeneratedRegex(@"\bishelper\b(?<![!,]\s*ishelper)(?:\s*\(([^()]*)\))?(?!\s*=\s*0\b)(?!\s*\()", Any)] private static partial Regex HelperTest();
     [GeneratedRegex(@"\b((?:prev|p2)?stateno)\s*(?:!?=|[<>]=?)\s*(?:[\[(]\s*(?=-?\d+\s*,))?(-?\d+)\b(?:\s*,\s*(-?\d+)\s*[\])])?", Any)] private static partial Regex StateTest();
     [GeneratedRegex(@"\b(anim)\s*(?:!?=|[<>]=?)\s*(?:[\[(]\s*(?=-?\d+\s*,))?(-?\d+)\b(?:\s*,\s*(-?\d+)\s*[\])])?", Any)] private static partial Regex AnimTest();
     [GeneratedRegex(@"\b(?:self)?animexist\s*\(\s*(\d+)\s*\)", Any)] private static partial Regex AnimExists();

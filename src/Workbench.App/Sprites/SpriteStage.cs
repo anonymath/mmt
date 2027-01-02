@@ -55,6 +55,12 @@ public sealed class StageLook
     /// <summary>コマの加算や減算を、見た目に出す。</summary>
     public bool ShowsBlend { get; set; } = true;
     public bool ShowAxis { get; set; } = true;
+    /// <summary>1点ごとの線。</summary>
+    public bool ShowGrid { get; set; }
+    /// <summary>線の濃さ。百分率。</summary>
+    public int GridPercent { get; set; } = 20;
+    /// <summary>これより小さいと、線で絵が埋まる。</summary>
+    public const double GridZoom = 3;
     public double Zoom { get; set; } = 2;
     public Vector Shift { get; set; }
     /// <summary>軸から上にこの高さが収まる拡大率にする。利用者が拡大率か位置を変えたら null に戻す。</summary>
@@ -82,7 +88,6 @@ public sealed class SpriteStage : FrameworkElement
     private AirBox? _boxFrom, _boxNow;
     private int _corner;
     private (int X, int Y) _moved;
-    private Point? _mouse;
     private (double Height, double Room) _fitted;
 
     public SpriteStage(StageLook look)
@@ -92,7 +97,6 @@ public sealed class SpriteStage : FrameworkElement
         look.Changed += InvalidateVisual;
         // スペースキーが、さっき押した道具や印ではなく、軸の移動に効くようにする。
         MouseEnter += (_, _) => { if (Drawn is not null && Keyboard.FocusedElement is not System.Windows.Controls.Primitives.TextBoxBase) Focus(); };
-        MouseLeave += (_, _) => { _mouse = null; if (HasLoupe) InvalidateVisual(); };
     }
 
     /// <summary>奥から順。</summary>
@@ -105,7 +109,12 @@ public sealed class SpriteStage : FrameworkElement
     public Func<(BoxKind, int), bool> MovesToo { get; set; } = _ => false;
     public BoxFill Fill { get; set; }
     public bool CanMovePicture { get; set; }
-    public bool HasLoupe { get; set; }
+    /// <summary>最後にマウスがあった所。軸から数える。</summary>
+    public Point Spot { get; private set; }
+    /// <summary>ルーペで見ている範囲。軸から数える。点線で囲む。</summary>
+    public Rect? Marked { get; set; }
+    /// <summary>描き直したか、マウスが動いた。</summary>
+    public event Action? Seen;
 
     /// <summary>絵を引っぱった量。最後だけ true。</summary>
     public event Action<int, int, bool>? PictureMoved;
@@ -139,16 +148,25 @@ public sealed class SpriteStage : FrameworkElement
     {
         Fit();
         Paint(dc);
-        if (HasLoupe && _mouse is { } m) DrawLoupe(dc, m);
+        if (Marked is { } m) dc.DrawRectangle(null, new Pen(Brushes.White, 1) { DashStyle = DashStyles.Dash }, new Rect(Origin + (Vector)m.TopLeft * _look.Zoom, Origin + (Vector)m.BottomRight * _look.Zoom));
+        Seen?.Invoke();
     }
 
     private void Paint(DrawingContext dc)
     {
         dc.DrawRectangle(Frozen(new SolidColorBrush(_look.Back)), null, new Rect(RenderSize));
-        DrawScene(dc, _look.Zoom, Origin);
+        DrawScene(dc, _look.Zoom, Origin, RenderSize);
     }
 
-    /// <summary>今の見え方を画像にする。ルーペは入れない。</summary>
+    /// <summary>同じものを、ルーペの欄に描く。</summary>
+    /// <param name="middle">真ん中に出す所。軸から数える。</param>
+    public void PaintLoupe(DrawingContext dc, Size room, double zoom, Point middle)
+    {
+        dc.DrawRectangle(Frozen(new SolidColorBrush(_look.Back)), null, new Rect(room));
+        DrawScene(dc, zoom, new Point(room.Width / 2, room.Height / 2) - (Vector)middle * zoom, room);
+    }
+
+    /// <summary>今の見え方を画像にする。ルーペの範囲の線は入れない。</summary>
     public BitmapSource Snapshot()
     {
         var (w, h) = (Math.Max(1, (int)ActualWidth), Math.Max(1, (int)ActualHeight));
@@ -178,7 +196,7 @@ public sealed class SpriteStage : FrameworkElement
         return made;
     }
 
-    private void DrawPicture(DrawingContext dc, BitmapSource picture, double zoom, Point origin)
+    private void DrawPicture(DrawingContext dc, BitmapSource picture, double zoom, Point origin, Size room)
     {
         var size = _look.IsHalf ? zoom / 2 : zoom;
         var (w, h) = (picture.PixelWidth * size, picture.PixelHeight * size);
@@ -187,23 +205,29 @@ public sealed class SpriteStage : FrameworkElement
         if (_look.Way != BackWay.Tile) { dc.DrawImage(picture, area); return; }
         var brush = new ImageBrush(picture) { TileMode = TileMode.Tile, ViewportUnits = BrushMappingMode.Absolute, Viewport = area };
         RenderOptions.SetBitmapScalingMode(brush, BitmapScalingMode.NearestNeighbor);
-        dc.DrawRectangle(brush, null, new Rect(RenderSize));
+        dc.DrawRectangle(brush, null, new Rect(room));
     }
 
-    private void DrawLoupe(DrawingContext dc, Point at)
+    private void DrawGrid(DrawingContext dc, double zoom, Point origin, Size room)
     {
-        const double Radius = 80, Power = 4;
-        var center = new Point(at.X + (at.X > ActualWidth / 2 ? -110 : 110), Math.Clamp(at.Y, Radius + 4, Math.Max(Radius + 4, ActualHeight - Radius - 4)));
-        dc.DrawEllipse(Frozen(new SolidColorBrush(_look.Back)), new Pen(Brushes.White, 3), center, Radius, Radius);
-        dc.PushClip(new EllipseGeometry(center, Radius, Radius));
-        var scale = _look.Zoom * Power;
-        DrawScene(dc, scale, center - (at - Origin) * Power);
-        dc.Pop();
+        // 背景に沈まない方の色。
+        var color = _look.Back.R * .3 + _look.Back.G * .59 + _look.Back.B * .11 > 140 ? Colors.Black : Colors.White;
+        color.A = (byte)(_look.GridPercent * 255 / 100);
+        // 交わる所が濃くならないよう、1つの形にして描く。
+        var lines = new StreamGeometry();
+        using (var to = lines.Open())
+        {
+            void Line(Point a, Point b) { to.BeginFigure(a, false, false); to.LineTo(b, true, false); }
+            for (var x = Math.Floor(origin.X % zoom) + .5; x < room.Width; x += zoom) Line(new(x, 0), new(x, room.Height));
+            for (var y = Math.Floor(origin.Y % zoom) + .5; y < room.Height; y += zoom) Line(new(0, y), new(room.Width, y));
+        }
+        lines.Freeze();
+        dc.DrawGeometry(null, Frozen(new Pen(new SolidColorBrush(color), 1)), lines);
     }
 
-    private void DrawScene(DrawingContext dc, double zoom, Point origin)
+    private void DrawScene(DrawingContext dc, double zoom, Point origin, Size room)
     {
-        if (_look is { Picture: { } back, IsFront: false }) DrawPicture(dc, back, zoom, origin);
+        if (_look is { Picture: { } back, IsFront: false }) DrawPicture(dc, back, zoom, origin, room);
         foreach (var layer in Layers)
         {
             dc.PushOpacity(layer.Opacity);
@@ -214,12 +238,13 @@ public sealed class SpriteStage : FrameworkElement
             dc.Pop();
             dc.Pop();
         }
-        if (_look is { Picture: { } front, IsFront: true }) DrawPicture(dc, Front(front), zoom, origin);
+        if (_look is { Picture: { } front, IsFront: true }) DrawPicture(dc, Front(front), zoom, origin, room);
+        if (_look.ShowGrid && zoom >= StageLook.GridZoom) DrawGrid(dc, zoom, origin, room);
         if (_look.ShowAxis)
         {
             var (pen, isShort) = (_look.Line == AxisLine.Dash ? DashPen : AxisPen, _look.Line == AxisLine.Mark);
-            if (_look.Line != AxisLine.Floor) dc.DrawLine(pen, new Point(origin.X + .5, isShort ? origin.Y - 10 : 0), new Point(origin.X + .5, isShort ? origin.Y + 11 : ActualHeight));
-            dc.DrawLine(pen, new Point(isShort ? origin.X - 10 : 0, origin.Y + .5), new Point(isShort ? origin.X + 11 : ActualWidth, origin.Y + .5));
+            if (_look.Line != AxisLine.Floor) dc.DrawLine(pen, new Point(origin.X + .5, isShort ? origin.Y - 10 : 0), new Point(origin.X + .5, isShort ? origin.Y + 11 : room.Height));
+            dc.DrawLine(pen, new Point(isShort ? origin.X - 10 : 0, origin.Y + .5), new Point(isShort ? origin.X + 11 : room.Width, origin.Y + .5));
         }
         foreach (var (kind, index, box) in Boxes)
         {
@@ -315,11 +340,17 @@ public sealed class SpriteStage : FrameworkElement
         CaptureMouse();
     }
 
+    protected override void OnQueryCursor(QueryCursorEventArgs e)
+    {
+        base.OnQueryCursor(e);
+        if (BoxDrawn is not null) (e.Cursor, e.Handled) = (Cursors.Cross, true);
+    }
+
     protected override void OnMouseMove(MouseEventArgs e)
     {
         var at = e.GetPosition(this);
-        _mouse = at;
-        if (HasLoupe) InvalidateVisual();
+        Spot = (Point)((at - Origin) / _look.Zoom);
+        Seen?.Invoke();
         if (_drag == Drag.None) return;
         var way = at - _from;
         if (_drag == Drag.Pick) { if (PointAt(at) is { } point) PointPicked?.Invoke(point.X, point.Y, false); return; }
@@ -391,6 +422,16 @@ public sealed class SpriteStage : FrameworkElement
     {
         ZoomBy(e.Delta > 0 ? 1 : -1, e.GetPosition(this));
         e.Handled = true;
+    }
+
+    /// <summary>今の絵の真ん中が、欄の真ん中に来るように見る。</summary>
+    /// <param name="place">絵がない時に見る所。軸から数える。</param>
+    public void GoTo(Point place)
+    {
+        var at = Main is { } m ? MatrixOf(m, _look.Zoom, Origin).Transform(new Point(m.Picture.PixelWidth / 2.0 - m.AxisX, m.Picture.PixelHeight / 2.0 - m.AxisY)) : Origin + (Vector)place * _look.Zoom;
+        _look.FitHeight = null;
+        _look.Shift += new Point(ActualWidth / 2, ActualHeight / 2) - at;
+        _look.Notify();
     }
 
     public void ZoomBy(int steps, Point? around = null)

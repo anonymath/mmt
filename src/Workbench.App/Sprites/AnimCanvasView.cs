@@ -68,6 +68,7 @@ public sealed class AnimCanvasView : DockPanel
         _stage.PastePressed += () => commands.PasteBoxes(false);
         _stage.MovesToo = b => !_isPlaying && visual.Anims is { Box: not null } anims && (commands.Scope != BoxScope.Picked || anims.Picked.Contains(b));
         commands.ScopeChanged += Refresh;
+        commands.PlaceAsked += () => { if (visual.Anims?.Frame is { Element: var e }) _stage.GoTo(new(e.X, e.Y)); };
         _stage.BoxChanged += box => commands.ChangeBox(_ => box);
         _stage.Nudged += (dx, dy) => { if (visual.Anims?.Box is null) commands.Move(dx, dy); else commands.MoveBoxes(dx, dy); };
         _stage.DeletePressed += () => { if (visual.Anims?.Box is null) commands.DeleteFrames(); else commands.DeleteBox(); };

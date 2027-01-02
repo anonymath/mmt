@@ -40,8 +40,10 @@ public sealed partial class SoundView
     private readonly TextBlock _count = Ui.Plain("SoundCount"), _info = Ui.Plain("SoundInfo"), _usedNote = Ui.Plain("SoundUsedNote"), _cutNote = Ui.Plain("SoundCut");
     private readonly NumberBox _group = Ui.Id(new NumberBox { Maximum = int.MaxValue }, "SoundGroup"), _number = Ui.Id(new NumberBox { Maximum = int.MaxValue }, "SoundNumber");
     private readonly Slider _volume = Ui.Id(new Slider { Width = 110, Maximum = 1, Value = .6, SmallChange = .05, LargeChange = .2, VerticalAlignment = VerticalAlignment.Center, Margin = Ui.Gap }, "SoundVolume");
+    private readonly Slider _pan = Ui.Id(new Slider { Width = 90, Minimum = -100, Maximum = 100, TickFrequency = 10, IsSnapToTickEnabled = true, SmallChange = 10, LargeChange = 50, AutoToolTipPlacement = System.Windows.Controls.Primitives.AutoToolTipPlacement.TopLeft, VerticalAlignment = VerticalAlignment.Center }, "SoundPan");
+    private readonly CheckBox _loop;
     private readonly WavePicture _wave = new() { Margin = new Thickness(0, 4, 0, 6) };
-    private readonly Button _add, _replace, _export, _delete, _play, _erase, _split, _convert, _join, _tidy, _sort;
+    private readonly Button _add, _replace, _export, _delete, _play, _erase, _split, _trim, _convert, _join, _tidy, _sort;
     private readonly DispatcherTimer _timer = new(DispatcherPriority.Render) { Interval = TimeSpan.FromMilliseconds(30) };
     private readonly Stopwatch _clock = new();
     private SoundPlayer? _player;
@@ -114,7 +116,15 @@ public sealed partial class SoundView
 
         (_add, _replace, _export, _delete) = (Ui.Lead(Ui.Button("Snd_Add", Add, "Snd_AddNote")), Ui.Button("Snd_Replace", Replace, "Snd_ReplaceNote"), Ui.Button("Snd_Export", Export), Ui.Button("Snd_Delete", Delete));
         _play = Ui.Lead(Ui.Button("Snd_Play", Play, "Snd_PlayNote"));
-        (_erase, _split) = (Ui.Button("Snd_Erase", Erase, "Snd_EraseNote"), Ui.Button("Snd_Split", Split, "Snd_SplitNote"));
+        void Again() { if (_player is not null) Play(); }
+        _loop = Ui.Check("Snd_Loop", false, _ => Again(), "Snd_LoopNote");
+        var again = Later(Again);
+        _volume.ValueChanged += (_, _) => again();
+        _pan.ValueChanged += (_, _) => again();
+        _pan.MouseDoubleClick += (_, _) => _pan.Value = 0;
+        var pan = Ui.Field("Snd_Pan", _pan);
+        pan.SetBinding(FrameworkElement.ToolTipProperty, Loc.Bind("Snd_PanNote"));
+        (_erase, _split, _trim) = (Ui.Button("Snd_Erase", Erase, "Snd_EraseNote"), Ui.Button("Snd_Split", Split, "Snd_SplitNote"), Ui.Button("Snd_Trim", Trim, "Snd_TrimNote"));
         (_convert, _join, _tidy, _sort) = (Ui.Button("Snd_Convert", Convert, "Snd_ConvertNote"), Ui.Button("Snd_Join", Join, "Snd_JoinNote"), Ui.Button("Snd_Tidy", Tidy, "Snd_TidyNote"), Ui.Button("Snd_Sort", Sort));
         foreach (var box in new[] { _group, _number })
         {
@@ -131,7 +141,7 @@ public sealed partial class SoundView
             // 一覧を作り直すので、ほかの行を押して決めた時は、その行が選ばれた後にする。
             _list.Dispatcher.BeginInvoke(Show);
         };
-        var bottom = Ui.Stack(Ui.Wrap(_play, Ui.Button("Snd_Stop", Stop), Ui.Field("Snd_Volume", _volume), Ui.Field("Snd_Number", _group, _number), Ui.Field("Label", _label)), Ui.Wrap(_erase, _split, _convert, _join, _tidy, _sort), Ui.Wrap(_add, _replace, _export, _delete));
+        var bottom = Ui.Stack(Ui.Wrap(_play, Ui.Button("Snd_Stop", Stop), _loop, Ui.Field("Snd_Volume", _volume), pan, Ui.Field("Snd_Number", _group, _number), Ui.Field("Label", _label)), Ui.Wrap(_erase, _split, _trim, _convert, _join, _tidy, _sort), Ui.Wrap(_add, _replace, _export, _delete));
         DockPanel.SetDock(bottom, Dock.Bottom);
         Wave = Ui.Fill(new DockPanel { Margin = new Thickness(10, 8, 10, 4) }, Top(_info), Top(_cutNote), bottom, _wave);
         Ui.Id(_wave, "SoundWave");
@@ -139,7 +149,7 @@ public sealed partial class SoundView
         _wave.Chosen += () => { Stop(); ShowCut(); };
         Used = Ui.Fill(new DockPanel { Margin = new Thickness(6) }, Top(_usedNote), _used);
         Checks = _checks;
-        _timer.Tick += (_, _) => { if (_doc?.Current?.Wave is { } wave && _clock.Elapsed.TotalSeconds < _played.Length) _wave.Position = (_played.From + _clock.Elapsed.TotalSeconds) / wave.Seconds; else Stop(); };
+        _timer.Tick += (_, _) => { if (_doc?.Current?.Wave is { } wave && (_loop.IsChecked == true || _clock.Elapsed.TotalSeconds < _played.Length)) _wave.Position = (_played.From + _clock.Elapsed.TotalSeconds % _played.Length) / wave.Seconds; else Stop(); };
 
         _list.ContextMenu = new ContextMenu();
         List<(MenuItem Item, Button Same)> same = [];
@@ -149,7 +159,7 @@ public sealed partial class SoundView
         {
             Ui.Item("Edit_Cut", Cut, "Ctrl+X"), Ui.Item("Edit_Copy", Copy, "Ctrl+C"), paste, over, Ui.Item("Snd_Delete", Delete, "Del"),
             new Separator(), Ui.Item("Label_Edit", _label.Edit, "F2"), Ui.Item("Spr_SelectAll", SelectAll, "Ctrl+A"), Ui.Item("Spr_SelectGroup", SelectGroup),
-            new Separator(), As("Snd_Play", Play, _play), As("Snd_Join", Join, _join), As("Snd_Convert", Convert, _convert), As("Snd_Tidy", Tidy, _tidy), As("Snd_Sort", Sort, _sort),
+            new Separator(), As("Snd_Play", Play, _play), As("Snd_Join", Join, _join), As("Snd_Trim", Trim, _trim), As("Snd_Convert", Convert, _convert), As("Snd_Tidy", Tidy, _tidy), As("Snd_Sort", Sort, _sort),
             new Separator(), As("Snd_Add", Add, _add), As("Snd_Replace", Replace, _replace), As("Snd_Export", Export, _export),
         }) _list.ContextMenu.Items.Add(item);
         // 今できないものは、下のボタンと同じく押せなくする。
@@ -167,6 +177,14 @@ public sealed partial class SoundView
     public FrameworkElement Wave { get; }
     public FrameworkElement Used { get; }
     public FrameworkElement Checks { get; }
+
+    /// <summary>続けて呼ばれたら、落ち着いてから1回だけ動かす。</summary>
+    private static Action Later(Action act)
+    {
+        var timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(150) };
+        timer.Tick += (_, _) => { timer.Stop(); act(); };
+        return () => { timer.Stop(); timer.Start(); };
+    }
 
     private static Brush Brush(string key) => (Brush)Application.Current.Resources[key];
     private static T Top<T>(T item) where T : UIElement { DockPanel.SetDock(item, Dock.Top); return item; }
@@ -302,7 +320,7 @@ public sealed partial class SoundView
         _usedNote.Text = sound is null || _map is null ? "" : !IsFirst(sound) ? Loc.Current.Format("Snd_Second", sound) : uses.Count > 0 ? Loc.Current.Format("Snd_UsedCount", uses.Count) : Loc.Current[IsKnockOut(sound) ? "Snd_KnockOutNote" : "Snd_NotUsed"];
         foreach (var u in uses)
         {
-            var item = Line($"{u.Place.State} {(u.Place.State is { } n ? _map?.State(n)?.Name : "")}\n{u.Place.File}:{u.Place.Line}   {u.Place.Text}", "Fore", () => Open(u.Place));
+            var item = Line($"{PlaceRow.Where(u.Place)}  {(u.Place.State is { } n ? _map?.State(n)?.Name : "")}".TrimEnd() + $"\n{u.Place.Text}", u.Place.Helper is null ? "Fore" : "Run", () => Open(u.Place));
             _used.Items.Add(item);
         }
     }
@@ -314,7 +332,7 @@ public sealed partial class SoundView
         string At(int frame) => (frame / (double)wave!.Rate).ToString("0.000");
         _cutNote.Text = wave is null ? "" : _wave.Range is { } r ? Loc.Current.Format("Snd_Range", At(r.From), At(r.To), At(r.To - r.From)) : _wave.Mark is { } m ? Loc.Current.Format("Snd_Mark", At(m)) : Loc.Current["Snd_WaveNote"];
         (_erase.IsEnabled, _split.IsEnabled) = (wave is not null && _wave.Range is { } all && all != (0, wave.Length), wave is not null && _wave.Mark is > 0 and var mark && mark < wave.Length);
-        (_convert.IsEnabled, _join.IsEnabled, _tidy.IsEnabled, _sort.IsEnabled) = (wave is not null, chosen > 1, chosen > 1, _doc?.Items.Count > 1);
+        (_convert.IsEnabled, _trim.IsEnabled, _join.IsEnabled, _tidy.IsEnabled, _sort.IsEnabled) = (wave is not null, wave is not null, chosen > 1, chosen > 1, _doc?.Items.Count > 1);
     }
 
     private void Open(CodePlace place)
@@ -334,18 +352,24 @@ public sealed partial class SoundView
 
     private void Play()
     {
-        Stop();
-        if (_doc?.Current?.Wave is not { Length: > 0 } wave) return;
+        if (_doc?.Current?.Wave is not { Length: > 0 } wave) { Stop(); return; }
         var (from, to) = _wave.Range ?? (_wave.Mark is { } mark && mark < wave.Length ? mark : 0, wave.Length);
+        if (!Play(wave.Part(from, to))) return;
         _played = (from / (double)wave.Rate, (to - from) / (double)wave.Rate);
-        try
-        {
-            _player = new SoundPlayer(new MemoryStream(wave.Part(from, to).To16(_volume.Value).ToFile()));
-            _player.Play();
-        }
-        catch (Exception e) when (e is InvalidOperationException or IOException) { _player = null; VisualContext.Say("Snd_CannotPlay", e.Message); return; }
         _clock.Restart();
         _timer.Start();
+    }
+
+    private bool Play(Wave wave)
+    {
+        Stop();
+        try
+        {
+            _player = new SoundPlayer(new MemoryStream(wave.To16(_volume.Value, _pan.Value / 100).ToFile()));
+            if (_loop.IsChecked == true) _player.PlayLooping(); else _player.Play();
+            return true;
+        }
+        catch (Exception e) when (e is InvalidOperationException or IOException) { _player = null; VisualContext.Say("Snd_CannotPlay", e.Message); return false; }
     }
 
     private void Stop()
@@ -378,6 +402,16 @@ public sealed partial class SoundView
     }
 
     private void Erase() { if (_doc?.Current?.Wave is { } wave && _wave.Range is { } r && r != (0, wave.Length)) Put(wave.Without(r.From, r.To)); }
+
+    /// <summary>選んだ音の、前と後ろの無音を除く。</summary>
+    private void Trim()
+    {
+        if (_doc is not { Selected.Length: > 0 } doc) return;
+        var items = doc.Items.ToList();
+        foreach (var i in doc.Selected)
+            if (items[i] is { Wave: { IsPlain: true } wave } s && wave.Trimmed() is var next && next.Length < wave.Length) items[i] = new(s.Group, s.Number, next.ToFile());
+        if (items.SequenceEqual(doc.Items)) VisualContext.Say("Snd_NoSilence"); else doc.Apply(items, doc.Selected, doc.CurrentIndex);
+    }
 
     /// <summary>印の後ろを、同じグループの空いている番号の、新しい音にする。</summary>
     private void Split()
@@ -430,7 +464,7 @@ public sealed partial class SoundView
         if (!items.SequenceEqual(doc.Items)) doc.Apply(items, [items.IndexOf(now)], items.IndexOf(now));
     }
 
-    /// <summary>選んだ音の大きさを減らす、または音量を変える。</summary>
+    /// <summary>選んだ音の大きさを減らす、または音量や高さを変える。</summary>
     private void Convert()
     {
         if (_doc is not { Selected.Length: > 0 } doc) return;
@@ -440,10 +474,11 @@ public sealed partial class SoundView
         var (volume, note, percent) = (Ui.Id(new NumberBox { Minimum = 1, Maximum = 1000 }, "ConvertVolume"), Ui.Plain("ConvertSize"), 100);
         List<Sound> made = [];
         CheckBox? isByte = null, isMono = null;
+        var freqmul = new SliderBox("Snd_Freqmul", 25, 400, 100, 100, 5);
         void Make()
         {
             if (isMono is null) return;
-            made = [.. doc.Selected.Select(i => doc.Items[i]).Select(s => s.Wave is { IsPlain: true } w && w.Convert(rates[rate.SelectedIndex], isByte!.IsChecked == true, isMono.IsChecked == true, percent / 100.0) is var next && !ReferenceEquals(next, w) ? new(s.Group, s.Number, next.ToFile()) : s)];
+            made = [.. doc.Selected.Select(i => doc.Items[i]).Select(s => s.Wave is { IsPlain: true } w && w.Convert(rates[rate.SelectedIndex], isByte!.IsChecked == true, isMono.IsChecked == true, percent / 100.0, freqmul.Value / 100.0) is var next && !ReferenceEquals(next, w) ? new(s.Group, s.Number, next.ToFile()) : s)];
             note.Text = Loc.Current.Format("Snd_ConvertSize", made.Count, (doc.Selected.Sum(i => (long)doc.Items[i].Data.Length) / 1024.0).ToString("0.0"), (made.Sum(s => (long)s.Data.Length) / 1024.0).ToString("0.0"));
         }
         (isByte, isMono) = (Ui.Check("Snd_ToByte", true, _ => Make()), Ui.Check("Snd_ToMono", true, _ => Make()));
@@ -452,15 +487,20 @@ public sealed partial class SoundView
         volume.Entered += SetVolume;
         volume.Stepped += by => SetVolume(percent + by * 10);
         SetVolume(100);
+        // たくさん選んでいると作るのに時間がかかるので、つまみが落ち着いてから。
+        freqmul.Moved += Later(Make);
+        void Preview() { Make(); if (made[Math.Max(0, Array.IndexOf(doc.Selected, doc.CurrentIndex))].Wave is { Length: > 0 } wave) Play(wave); }
         var why = Ui.Plain();
         why.SetBinding(TextBlock.TextProperty, Loc.Bind("Snd_ConvertWhy"));
-        Ui.Dialog("Snd_Convert", Ui.Stack(Ui.Wrap(Ui.Field("Snd_Rate", rate), isByte, isMono, Ui.Field("Snd_ChangeVolume", volume)), note, why), "Spr_Apply", () =>
+        Ui.Dialog("Snd_Convert", Ui.Stack(Ui.Wrap(Ui.Field("Snd_Rate", rate), isByte, isMono, Ui.Field("Snd_ChangeVolume", volume)), freqmul, Ui.Wrap(Ui.Button("Snd_Preview", Preview, "Snd_PreviewNote"), Ui.Button("Snd_Stop", Stop)), note, why), "Spr_Apply", () =>
         {
+            Make();
             var items = doc.Items.ToList();
             foreach (var (i, s) in doc.Selected.Zip(made)) items[i] = s;
             if (!items.SequenceEqual(doc.Items)) doc.Apply(items, doc.Selected, doc.CurrentIndex);
             return true;
-        }, 560, 240, Wave).ShowDialog();
+        }, 560, 320, Wave).ShowDialog();
+        Stop();
     }
 
     private static string[] Dropped(DragEventArgs e) => e.Data.GetData(DataFormats.FileDrop) is string[] files ? [.. files.Where(f => Path.GetExtension(f).Equals(".wav", StringComparison.OrdinalIgnoreCase)).Order(StringComparer.OrdinalIgnoreCase)] : [];

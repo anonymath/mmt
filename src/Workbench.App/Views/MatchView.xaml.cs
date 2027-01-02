@@ -1,8 +1,11 @@
+using System.Diagnostics;
+using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using Workbench.App.Sprites;
+using Workbench.Debug;
 
 namespace Workbench.App.Views;
 
@@ -14,13 +17,14 @@ public partial class MatchView : UserControl
     private readonly AppSettings _settings;
     private readonly Action<RecordingMode> _record;
     private readonly Action<bool> _auto;
-    private readonly Action _launch, _again, _showError, _choose, _toggle;
+    private readonly Action _launch, _again, _showError, _choose, _toggle, _arrange;
+    private readonly Func<MugenInstall?> _install;
 
-    public MatchView(MatchHost match, AppSettings settings, Action<bool> auto, Action launch, Action again, Action showError, Action choose, Action<RecordingMode> record, Action toggle)
+    public MatchView(MatchHost match, AppSettings settings, Action<bool> auto, Action launch, Action again, Action showError, Action choose, Action<RecordingMode> record, Action toggle, Func<MugenInstall?> install, Action arrange)
     {
         InitializeComponent();
         (_match, _launch, _again, _showError, _choose) = (match, launch, again, showError, choose);
-        (_settings, _auto, _record, _toggle) = (settings, auto, record, toggle);
+        (_settings, _auto, _record, _toggle, _install, _arrange) = (settings, auto, record, toggle, install, arrange);
         _match.Changed += () => { if (this.IsSeen()) Refresh(); };
         IsVisibleChanged += (_, _) => { if (IsVisible) Refresh(); };
         Shortcuts.Current.PropertyChanged += (_, _) => Refresh();
@@ -35,6 +39,12 @@ public partial class MatchView : UserControl
         Launch.IsEnabled = _match.State == MatchState.Idle && _match.CanStart;
         Again.IsEnabled = _match.State == MatchState.Idle && _match.CanRepeat;
         End.IsEnabled = _match.State != MatchState.Idle;
+        var install = _install();
+        ArrangeSelect.IsEnabled = install is not null;
+        // 起動した時にしか読まれないので、起動中は開かせない。
+        Config.IsEnabled = install is not null && _match.State == MatchState.Idle;
+        Config.Content = Loc.Current.Format("Match_OpenConfig", Path.GetFileName(install?.ConfigPath) ?? "mugen.cfg");
+        Config.ToolTip = _match.State == MatchState.Idle ? install?.ConfigPath : Loc.Current["Match_ConfigBusy"];
         Badge.Visibility = running ? Visibility.Visible : Visibility.Collapsed;
         var failed = running && _match.Message is not null;
         Badge.Background = (Brush)FindResource(failed ? "Red" : _match.IsPaused ? "Run" : "Green");
@@ -109,5 +119,17 @@ public partial class MatchView : UserControl
     private void OnLaunch(object sender, RoutedEventArgs e) => _launch();
     private void OnAgain(object sender, RoutedEventArgs e) => _again();
     private void OnShowError(object sender, RoutedEventArgs e) => _showError();
+    private void OnArrange(object sender, RoutedEventArgs e) => _arrange();
+
+    private void OnConfig(object sender, RoutedEventArgs e)
+    {
+        if (_install() is not { } install) return;
+        // このツールを通さずに起動したゲームもある。
+        if (install.IsRunning()) { App.ShowProblem(new Message("Match_ConfigBusy")); return; }
+        if (!File.Exists(install.ConfigPath)) { App.ShowProblem(new Message("Match_NoConfig", install.ConfigPath)); return; }
+        // 関連付けで開くと、.lua は実行されることがある。
+        Process.Start(Path.Combine(Environment.SystemDirectory, "notepad.exe"), [install.ConfigPath]);
+    }
+
     private void OnEnd(object sender, RoutedEventArgs e) => _match.Stop();
 }

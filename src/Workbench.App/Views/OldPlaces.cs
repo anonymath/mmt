@@ -5,6 +5,15 @@ namespace Workbench.App.Views;
 /// <summary>β5までの設定にある別の窓と、並べた画面を、ツールの中のウインドウに置き換える。</summary>
 internal static class OldPlaces
 {
+    /// <summary>前の版の並びを動かさずに使っていたら、今の最初の並びにする。動かしてあれば、そのまま残す。</summary>
+    public static void Renew(AppSettings settings)
+    {
+        var isOld = settings.Panels.GetValueOrDefault("spr")?.Tree?.Names.Contains("spr/Panel_Numbers") == true;
+        // コマンドの並びは、今も同じ並びに動かせるので、Ver0.8までの控えだと分かる時だけ。
+        foreach (var (screen, titles) in new[] { ("spr", isOld ? "SpriteList Numbers Sprite SpritePalette Angle" : "SpriteList Angle Tools Sprite SpritePalette Adjust"), (isOld ? "cmd" : "", "Commands Input CommandText Priority Conditions") })
+            if (settings.Panels.GetValueOrDefault(screen) is { Tree: { } tree } layout && tree.Names.SequenceEqual(titles.Split(' ').Select(t => Docks.IdOf(screen, "Panel_" + t)))) layout.Tree = null;
+    }
+
     public static List<FloatPlace> Adopt(AppSettings settings, FrameworkElement area)
     {
         List<FloatPlace> floats = [];

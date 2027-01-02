@@ -12,7 +12,7 @@
 <a href="#start">Getting started</a>
 <a href="#window">Finding your way around</a>
 <a href="#def">Definition</a>
-<a href="#story">Scenes</a>
+<a href="#story">OP &amp; ED</a>
 <a href="#spr">Sprites</a>
 <a href="#pal">Palettes</a>
 <a href="#air">Animations</a>
@@ -64,21 +64,21 @@
 <li>In <b>States</b> and <b>Commands</b>, add moves. <b>Insert template</b> has starting points for projectiles, throws and more</li>
 <li><b>Sounds</b> is empty. Add voices and effects there. Hit sounds come from M.U.G.E.N itself</li>
 </ul>
-<p class="note">MMT does not add anything to <code>select.def</code>. To show the character on the M.U.G.E.N select screen, add a line with its folder name under <code>[Characters]</code>. It is also not listed in Quick VS while its list is set to <b>From select.def</b> or <b>My own list</b>.</p>
+<p class="note">Making a character does not add anything to <code>select.def</code>. To show it on the M.U.G.E.N select screen, register it with <a href="#select">Organize the character select screen</a> on the Debug screen. It is also not listed in Quick VS while its list is set to <b>From select.def</b> or <b>My own list</b>.</p>
 </section>
 <section>
 <h2 id="window">Finding your way around</h2>
 <p>Use the row of buttons at the top to switch screens. The editing screens and the match screens look at the same character, so you can move back and forth as you work.</p>
-<p id="taborder">Drag a button sideways to change the order. You can also right-click it and choose <b>Move left</b> or <b>Move right</b>. <b>Reset the order</b> brings the first order back. The order is kept for next time.</p>
+<p id="taborder">Drag a button sideways to change the order. You can also right-click it and choose <b>Move left</b> or <b>Move right</b>. <b>Reset the tab order</b> brings the first order back. The order is kept for next time. <b>Debug</b> and <b>Replay</b> always stay at the right end.</p>
 <div class="wide"><table><thead><tr><th>Screen</th><th>What it does</th></tr></thead><tbody>
 <tr><td><b>Definition</b></td><td>Name, files and palettes of the character (DEF)</td></tr>
-<tr><td><b>Scenes</b></td><td>Opening and ending</td></tr>
 <tr><td><b>Sprites</b></td><td>Add pictures, set axes and numbers (SFF)</td></tr>
 <tr><td><b>Palettes</b></td><td>Make and adjust colors (ACT)</td></tr>
 <tr><td><b>Animations</b></td><td>Frames, boxes and timing (AIR)</td></tr>
 <tr><td><b>States</b></td><td>Edit the code (CNS, ST)</td></tr>
 <tr><td><b>Commands</b></td><td>Inputs and the conditions of each move (CMD)</td></tr>
 <tr><td><b>Sounds</b></td><td>Add and replace sounds (SND)</td></tr>
+<tr><td><b>OP &amp; ED</b></td><td>Opening and ending</td></tr>
 <tr><td><b>Match Setup</b></td><td>Quick VS and automatic matches</td></tr>
 <tr><td><b>Debug</b></td><td>Run a match and watch its values</td></tr>
 <tr><td><b>Replay</b></td><td>Watch recorded matches</td></tr>
@@ -118,7 +118,7 @@
 <h3 id="history">Work history</h3>
 <p>Press <b>History</b> or <code>Ctrl+H</code> to list the work done in the screen you are using. Choose a point and press <b>Go back to this</b> to return to it. Going back is recorded too, so you can always return.</p>
 <ul>
-<li>Each file has its own history. It works for sprites, palettes, animations, states, commands, sounds, definitions and scenes</li>
+<li>Each file has its own history. It works for sprites, palettes, animations, states, commands, sounds, definitions, and OP &amp; ED</li>
 <li>The history is kept after you close the app. Work from earlier sessions shows its date. For the current session, up to 1000 steps are listed for each file</li>
 <li>Set how much to keep in <b>Settings</b>, in the limit for <b>Work history</b>. It starts at 100 MB, and the oldest history is erased first. <b>Erase</b> removes all of it</li>
 <li><b>Earlier saved versions</b> are the earlier contents of this file in the backups. You can go back to them from the same list</li>
@@ -126,22 +126,23 @@
 <h3 id="panels">Moving and hiding panels, and turning them into windows</h3>
 <p>On every screen you can put panels such as the state list or the controllers where you like, and keep only the ones you use.</p>
 <ul>
-<li id="movepanel"><b>Move</b>: drag a panel's heading. The panel comes loose at once and follows the pointer. Near a place where it can go, the other panels move aside to show the result. Release when you like what you see<ul><li>Near the <b>left, right, top or bottom edge</b> of another panel: it goes beside that panel</li><li>In the <b>middle</b> or on the <b>heading</b> of another panel: that panel is colored, and the two are stacked as tabs</li><li>At the <b>outer edge</b> of MMT: it fills that whole side of the screen</li><li>While holding <b><code>Ctrl</code></b>: it does not go anywhere, and stays a window when you release</li><li>Dragging with the <b>right mouse button</b>: the panel only comes loose and never joins anything. The same goes for dragging a window by its heading</li><li>To cancel, press <code>Esc</code> while dragging. Everything returns to where it was</li></ul></li>
-<li><b>Turn into a window</b>: hold <code>Ctrl</code> while you drag and release, or press <b>⧉</b> in the heading. The panel becomes its own window. It can also sit on top of the match picture</li>
-<li><b>Hide</b>: press <b>×</b> at the right end of the heading. Bring it back with the button at the bottom of the screen, such as <b>＋ States</b>, or with <b>View</b> → <b>Panels to show</b></li>
+<li id="movepanel"><b>Move</b>: drag a panel's heading with the <b>right mouse button</b>. The panel comes loose at once and follows the pointer. Near a place where it can go, the other panels move aside to show the result. Release when you like what you see<ul><li>Near the <b>left, right, top or bottom edge</b> of another panel: it goes beside that panel</li><li>In the <b>middle</b> or on the <b>heading</b> of another panel: that panel is colored, and the two are stacked as tabs</li><li>At the <b>outer edge</b> of MMT: it fills that whole side of the screen</li><li>While holding <b><code>Ctrl</code></b>: it does not go anywhere, and becomes a window when you release</li><li>To cancel, press <code>Esc</code> while dragging. Everything returns to where it was</li></ul></li>
+<li><b>Turn into a window</b>: <b>hold the left mouse button</b> on the heading for about 0.7 seconds, or press <b>⧉</b> in the heading. The panel becomes its own window. Keep holding to drag it where you want it. It can also sit on top of the match picture</li>
+<li><b>Hide</b>: press <b>×</b> at the right end of the heading. Bring it back with the button at the bottom of the screen, such as <b>＋ States</b>, or with an item such as <b>Show States</b> in the <b>View</b> menu. The menu lists the hidden panels of every screen</li>
 <li><b>Resize</b>: point between two panels and the border lights up. Drag it to change the width or height</li>
-<li><b>Put on another screen</b>: turn the panel into a window, switch screens, then drag its heading into place. The button at the bottom of its own screen, such as <b>⧉ Variables</b>, or <b>×</b> on the panel puts it back</li>
-<li id="resetlayout"><b>Start over</b>: <b>View</b> → <b>Reset the layout of this screen</b> returns the panels of the current screen to their original places. <b>Reset the whole layout</b> does it for every screen at once, including windows, split code panels and the order of the screen buttons. Unsaved edits are kept</li>
+<li><b>Use with another screen</b>: turn the panel into a window, then switch screens. The button at the bottom of its own screen, such as <b>⧉ Variables</b>, or <b>×</b> on the window puts it back</li>
+<li id="resetlayout"><b>Start over</b>: press <b>↺</b> at the right end of the screen buttons to return the panels of the current screen to their original places, including hidden ones and those in windows. To reset a screen you are not looking at, right-click its button and choose <b>Reset the panels in this tab</b>. <b>View</b> → <b>Reset the whole layout</b> does it for every screen at once, including windows, split code panels and the order of the screen buttons. Unsaved edits are kept</li>
 </ul>
 <h3 id="floats">Separate windows</h3>
 <p>You can place these windows outside MMT or on another monitor. A window placed inside MMT moves with it. A window that extends past the edge, even slightly, stays where it is when you move MMT. Both are hidden while MMT is minimized.</p>
 <ul>
-<li>Drag the heading to move a window and drag its edge to resize it. Release the heading over another panel or window to combine them. To leave the window on top of something, hold <code>Ctrl</code> while you move it</li>
-<li>Press the <b>pin</b> button to keep a window in front of the others. Press it again to release it. While it is pinned, moving the window over another panel does not combine them</li>
+<li>Drag the heading with the <b>left button</b> to move a window, and drag its edge to resize it. The left button never combines windows, wherever you release</li>
+<li>Drag the heading with the <b>right button</b> and release it over another window to combine the two. Windows combine only with other windows. They cannot be dragged back into the MMT screen</li>
+<li>Press the <b>pin</b> button to keep a window in front of the others. Press it again to release it. While it is pinned, dragging with the right button does not combine it either</li>
 <li>Press <b>−</b> to put a window away. The button at the bottom of MMT brings it back</li>
 <li>Press <b>×</b> to return all of its panels to where they were. <b>View</b> → <b>Put every window and moved panel back where it was</b> returns everything at once</li>
 <li>Press <b>⧉</b> at the right end of the screen buttons to turn the current screen's panels, laid out as they are, into one window. Use this to see two screens at once</li>
-<li>Each state file can have its own window. Hold <code>Ctrl</code> and drag out <b>a row of the state list</b> or <b>a file tab</b>, or double-click the tab. A file opened in two places is still one text, so a change in one shows in the other at once</li>
+<li>Each state file can have its own window. Hold the left button for about 0.7 seconds on <b>a row of the state list</b> or <b>a file tab</b>, or double-click the tab. A file opened in two places is still one text, so a change in one shows in the other at once</li>
 </ul>
 <p>Each screen remembers its panels and windows for next time. A file's window comes back only if its character is open when MMT starts.</p>
 <h3 id="settings">Settings</h3>
@@ -193,8 +194,8 @@
 <p class="note">M.U.G.E.N reads a file name only up to the first space, so do not use spaces in file names.</p>
 </section>
 <section>
-<h2 id="story">Scenes</h2>
-<img src="img/en_story.png" alt="The Scenes screen" loading="lazy">
+<h2 id="story">OP &amp; ED</h2>
+<img src="img/en_story.png" alt="The OP &amp; ED screen" loading="lazy">
 <p>Edit the opening and ending, scene by scene. Choose which one to edit at the top left. If the character has none yet, press <b>Create it</b>.</p>
 <ul>
 <li>Press <b>Play</b> or drag the slider to preview. Click the band below to jump to a scene</li>
@@ -209,27 +210,28 @@
 <p>Add the character's pictures and set their numbers and axes. You can also redraw them and change their colors here.</p>
 <h3>Adding pictures</h3>
 <ul>
-<li><b>Add at the end</b> or <b>Insert here</b> lets you choose PNG, BMP or PCX images, as many as you like at once. Images with too many colors are reduced automatically</li>
-<li><b>Import from a character</b> brings in whole groups from another character's SFF, along with the animations that use them if you want</li>
+<li>Open <b>Images</b> in the <b>Sprites</b> menu or the list's right-click menu. <b>Add at the end</b> or <b>Insert here</b> lets you choose PNG, BMP or PCX images, as many as you like at once. Images with too many colors are reduced automatically</li>
+<li><b>Import from a character</b>, under <b>Organise</b> in the same menu, brings in whole groups from another character's SFF, along with the animations that use them if you want</li>
 <li><b>Replace picture</b> changes only the picture and keeps the number and axis</li>
 <li>MMT warns you first when inserting may break colors: when colors missing from the palette will be replaced with the nearest ones, when the new sprites will not take the pal1-pal12 colors in a match, or when sprites already in the file will change how they take them. You can turn this off under <b>Sprites</b> in <b>Settings</b></li>
 </ul>
 <h3>Axes and numbers</h3>
 <ul>
 <li>Drag the picture or use the arrow keys to move the axis. Hold <code>Shift</code> to move 10 pixels at a time</li>
-<li>Select several sprites in the list to change them together. Numbers are given in order from the one you type</li>
+<li>In the sprite list, click the <b>Group</b>, <b>Number</b>, <b>X</b> or <b>Y</b> of the selected row again to edit it in place. X and Y are the axis position. Press <code>Enter</code> to accept or <code>Esc</code> to cancel</li>
+<li>To change several selected sprites together, right-click the list and choose <b>Change group</b>, <b>Change number</b>, <b>Change X</b> or <b>Change Y</b>. Numbers are given in order from the one you type. <b>Put the axis here</b> moves the axis to a corner, the middle of an edge or the center</li>
 <li>Use the mouse wheel to zoom, and drag an empty area to move the view</li>
 <li>In the lists of sprites, animations, frames and sounds, hold the button and drag to select every row you pass. Hold <code>Ctrl</code> while dragging to add to the selection</li>
 </ul>
 <h3 id="shape">Changing the shape</h3>
 <ul>
-<li><b>Rotate left</b>, <b>Rotate right</b>, <b>Add border</b> and <b>Resize</b> under <b>Shape</b> on the right work on every sprite selected in the list. The axis is adjusted too. They are also under <b>Shape</b> in the list's right-click menu</li>
+<li><b>Rotate left</b>, <b>Rotate right</b>, <b>Add border</b>, <b>Resize</b> and others under <b>Shape</b> in the list's right-click menu work on every selected sprite. The axis is adjusted too. The common ones are also in the <b>Tools</b> panel</li>
 <li>The <b>Add border</b> window shows the size of the empty border now and how it will look. The solid line is the edge now, the dashed line is the edge after adding, and the dotted line is the visible part</li>
 <li><b>Export at one size</b> saves the selected sprites as images that share one size and axis position. Use it to redraw a whole set in another program. The sprites in the SFF do not change</li>
 </ul>
 <h3>Drawing</h3>
 <ul>
-<li>Choose <b>Pen</b>, <b>Rectangle</b> or <b>Fill</b> and press on the picture. The color is the one selected under <b>Palette</b> on the right. Number 0 draws transparent</li>
+<li>In the <b>Tools</b> panel, choose <b>Pen</b>, <b>Rectangle</b> or <b>Fill</b> and press on the picture. The color is the one selected under <b>Palette</b> on the right. Number 0 draws transparent</li>
 <li><b>Pick color</b>, or a right-click, selects the color at that spot. Drag with the right button to move the view</li>
 <li>With <b>Draw on linked sprites too</b> ticked, other numbers that use the same picture change as well. When it is off, only this number becomes a separate picture. It may then hold its own colors and stop changing with pal1-12, so check the note in the Palette panel afterwards</li>
 <li>Hold <code>Space</code> and drag to move the axis without leaving the drawing tool</li>
@@ -240,21 +242,24 @@
 <li>Under <b>Palette</b> on the right, choose <b>Colors to change</b>: the colors stored in the SFF, or an ACT such as <b>pal1</b>. The number of sprites that will change is shown below</li>
 <li>In a match, sprites recolored by pal1-12 appear in the ACT colors. To change what you see in a match, choose the ACT</li>
 <li>For a sprite that holds its own colors, the SFF colors are always the ones that change</li>
-<li>Colors are changed in the same way as on the <a href="#pal">Palettes</a> screen</li>
+<li>Change the colors in <b>Adjust colors</b> below it, in the same way as on the <a href="#pal">Palettes</a> screen</li>
 </ul>
 <h3 id="angle">Turning and resizing (AngleDraw)</h3>
 <ol>
-<li>Under <b>AngleDraw</b> at the lower right, set the angle and the width and height scales. The shape is the same as the one M.U.G.E.N draws with AngleDraw.</li>
+<li>Under <b>AngleDraw</b> at the lower left, set the angle and the width and height scales. The shape is the same as the one M.U.G.E.N draws with AngleDraw.</li>
 <li>To keep that shape in the SFF, press <b>Add as new sprite</b> or <b>Replace this sprite</b>. The axis is adjusted too, and the colors do not change.</li>
 <li>Otherwise press <b>Reset</b>.</li>
 </ol>
 <p>If several sprites are selected in the list, all of them get the same shape. New sprites take free numbers in the same group.</p>
 <h3>Layers</h3>
-<p>Tick <b>Layers</b> to overlay any number of other sprites. <b>+ Prev</b> and <b>+ Next</b> add neighbours, and <b>+ Selected</b> adds what is selected in the list. Use ↑ and ↓ to change the order, and the slider to set opacity. This only changes the view and is never written to a file.</p>
+<p>In the <b>Layers</b> panel, tick <b>Overlay other sprites</b> to overlay any number of other sprites. <b>+ Prev</b> and <b>+ Next</b> add neighbours, and <b>+ Selected</b> adds what is selected in the list. Use ↑ and ↓ to change the order, and the slider to set opacity. This only changes the view and is never written to a file.</p>
+<h3>Magnifier</h3>
+<p>The <b>Magnifier</b> panel enlarges the spot under the mouse on the canvas. Change the magnification with <b>−</b> and <b>＋</b>, or with the wheel over the magnifier. To stay on one place, tick <b>Pick an area</b> and drag a frame on the canvas. <b>Follow the mouse</b> goes back.</p>
 <h3 id="look">Changing the view</h3>
-<p><b>View</b> above the picture sets the style of the axis lines, the placement of the background picture, and how the transparent color and transparency are shown. Hold <code>Shift</code> and drag with the right button to move the background picture. <b>Save this view as an image</b> saves exactly what you see. The Animations screen has the same menu. None of this changes the character's files.</p>
+<p><b>View</b> in the <b>Tools</b> panel sets the style of the axis lines, the grid, the placement of the background picture, and how the transparent color and transparency are shown. Hold <code>Shift</code> and drag with the right button to move the background picture. <b>Save this view as an image</b> saves exactly what you see. The Animations screen has the same menu. None of this changes the character's files.</p>
+<p><b>Pixel grid</b> draws a faint line around every pixel at 300% or more. Choose 10 to 100% in <b>Grid opacity</b>. Sprites and Animations share this setting, and Palettes has its own.</p>
 <h3>Shared colors</h3>
-<p>A sprite marked <b>Share</b> uses the colors of the sprite before it. Sprites labelled <b>Recolored by pal1-12</b> are the ones that change with the chosen palette.</p>
+<p>In the sprite list, ● next to the size means the sprite holds its own colors, and ＝ means it is a copy of an earlier picture. A sprite with neither is shared and uses the colors of the sprite before it. Point at a row to see this explained. Sprites described as <b>Recolored by pal1-12</b> are the ones that change with the chosen palette.</p>
 <h3 id="csv">Exporting and rebuilding with CSV</h3>
 <ol>
 <li>Right-click the list and choose <b>Export all with CSV</b>. You get a PNG of every sprite and a table of numbers, axes and palettes.</li>
@@ -301,16 +306,18 @@
 <ol>
 <li>In <b>Sprites</b> on the right, select the sprites in order.</li>
 <li>Press <b>Add</b> on the left to make an animation from them.</li>
-<li>Type the animation number in <b>Number</b>, and set the <b>Time</b> of each frame. 1 is 1/60 of a second and -1 means stay forever.</li>
+<li>Change <b>Number</b> in the list to the animation number, and set the <b>Time</b> of each frame. 1 is 1/60 of a second and -1 means stay forever.</li>
 <li>Press <b>Play</b> to check it.</li>
 </ol>
 <ul>
+<li>Click <b>Number</b> or <b>Label</b> in the selected row to edit it in place. Press <code>Enter</code> or click elsewhere to apply, or <code>Esc</code> to cancel. <b>Elem</b> is the number of frames, and <b>Total F</b> is their total time (∞ if the last frame stays forever)</li>
 <li>You can select several animations in the list. Right-click for cut, copy, paste, duplicate, renumber and more. Copied animations can be pasted into another character. A number already in use becomes the next free one</li>
 <li><b>Paste over (keep numbers)</b> replaces only the frames and keeps the number and name</li>
-<li>Type in <b>Label</b> and press <code>Enter</code> to name an animation (<code>F2</code> moves to the box). The label is written to the comment above the animation in the AIR file. SND files have no place for names, so <b>Label</b> on the Sounds screen is kept in the MMT settings</li>
+<li><b>Label</b> is the name of the animation (<code>F2</code> edits it too). It is written to the comment above the animation in the AIR file. SND files have no place for names, so <b>Label</b> on the Sounds screen is kept in the MMT settings</li>
 </ul>
-<h3>Changing the sprite of a frame</h3>
-<p>Select a frame, type the group and number in <b>Sprite</b> below the frame list and press <code>Enter</code>. The up and down keys step by one. With several frames selected, all of them change. If the SFF has no such sprite, the picture of the frame is empty.</p>
+<h3>Changing the numbers of a frame</h3>
+<p>The numbers in the frame list can be edited the same way: click one in the selected row. Sprite group, sprite number, X, Y and time are separate. Changing <b>No.</b> moves the frame there. 0 or less is the top, and more than the number of frames is the bottom. Boxes are shown as attack/hit. To change several frames at once, use the <b>Frame &amp; boxes</b> panel. If the SFF has no such sprite, the picture of the frame is empty.</p>
+<p><b>Go to position</b> scrolls the view so that the sprite of the frame is in the middle. The file does not change.</p>
 <h3>Making it translucent</h3>
 <p>In the <b>Transparency</b> panel, set <b>Sprite share</b> and <b>Background share</b> from 0 to 256. The picture changes as you type, or as you use the up and down keys or the wheel inside the box. 256 and 0 is the normal look. Add and subtract are in the <b>Type</b> list. The frame list also shows the transparency of each frame.</p>
 <h3>Boxes</h3>
@@ -329,7 +336,7 @@
 <h3>Checking AngleDraw</h3>
 <p>Change <b>Angle</b>, <b>Width scale</b> and <b>Height scale</b> above the picture to see the current frame in that shape. Nothing is written to the file. To make a sprite of that shape, use the <a href="#angle">Sprites</a> screen.</p>
 <h3>Checking and exporting</h3>
-<p><b>Check required</b> looks for missing animations that M.U.G.E.N always uses, such as standing and getting hit. <b>Save as GIF</b> exports the animation as an image.</p>
+<p><b>Check required</b> in the <b>Animations</b> menu looks for missing animations that M.U.G.E.N always uses, such as standing and getting hit. <b>Save as GIF</b> exports the animation as an image.</p>
 </section>
 <section>
 <h2 id="code">States</h2>
@@ -346,8 +353,8 @@
 <h3>Tools</h3>
 <div class="wide"><table><thead><tr><th>Button</th><th>What it does</th></tr></thead><tbody>
 <tr><td><b>Insert template</b></td><td>Inserts an attack, projectile, throw and more. You can save your own templates too</td></tr>
-<tr><td><b>Variables in use</b></td><td>Shows used and free variables, and lets you name them</td></tr>
-<tr><td><b>Find references</b></td><td>Finds where a state, animation, sprite or sound number is used</td></tr>
+<tr><td><b>Variables in use</b></td><td>Shows used and free variables, and lets you name them. Places are grouped into set, trigger conditions, and used as a value</td></tr>
+<tr><td><b>Find references</b></td><td>Finds where a state, animation, sprite or sound number is used. <code>[def 200]</code> is the state number. Yellow rows have <code>IsHelper</code> in their triggers, so a helper uses them</td></tr>
 <tr><td><b>Edit PalFX</b></td><td>Builds color effects while you watch the result</td></tr>
 <tr><td><b>Build a throw</b></td><td>Makes a throw by placing the opponent frame by frame</td></tr>
 </tbody></table></div>
@@ -380,6 +387,11 @@
 <li>You can also add WAV files by dropping them on the list</li>
 <li>Right-click the list for cut, copy, paste and more. Copied sounds can be pasted into another character. <b>Paste over (keep numbers)</b> replaces only the sound</li>
 </ul>
+<h3 id="listen">Listening</h3>
+<ul>
+<li>With <b>Loop</b> ticked, the sound repeats until you press <b>Stop</b>. If part of the wave is selected, only that part repeats</li>
+<li>The <b>Pan</b> slider lets you hear the sound from the left or right. Double-click it to return to the center. This is only a test and does not change the sound data</li>
+</ul>
 <h3 id="wave">Cutting and splitting</h3>
 <ol>
 <li>Drag on the wave to select a part. The wheel zooms, dragging with the right button scrolls, and a double-click plays.</li>
@@ -388,7 +400,9 @@
 </ol>
 <h3 id="sndconv">Converting and organising</h3>
 <ul>
-<li><b>Convert</b> changes the sample rate, bit depth, channels and volume of any number of sounds, and shows how much smaller they become</li>
+<li><b>Trim silence</b> removes the nearly inaudible parts at the start and end of the selected sounds. Silence in the middle is kept</li>
+<li><b>Convert</b> changes the sample rate, bit depth, channels, volume and pitch of any number of sounds, and shows how their size changes</li>
+<li><b>freqmul</b> in <b>Convert</b> works like the <code>freqmul</code> of PlaySnd: 2 doubles the pitch and halves the length, 0.5 halves the pitch and doubles the length. <b>Preview</b> lets you hear the result before changing anything</li>
 <li><b>Join</b> puts the selected sounds together in list order</li>
 <li><b>Renumber</b> numbers the selected sounds in order within each group. Numbers written in states do not change, so update them yourself</li>
 <li>With several sounds selected, <b>Replace</b> uses the files in name order from the top</li>
@@ -399,11 +413,25 @@
 <h2 id="run">Match Setup</h2>
 <img src="img/en_run.png" alt="The Match Setup screen" loading="lazy">
 <h3>Starting normally</h3>
-<p><b>Launch M.U.G.E.N</b> starts at the usual title screen, where you choose a mode and characters. The match appears inside MMT. Click the picture to control it with the keyboard, and click elsewhere to return to MMT.</p>
+<p><b>Launch M.U.G.E.N</b> (also in the <b>Match</b> menu at the top) starts at the usual title screen, where you choose a mode and characters. The match appears inside MMT. Click the picture to control it with the keyboard, and click elsewhere to return to MMT.</p>
 <h3>Quick VS</h3>
 <p>Choose the characters, colors, AI, stage and so on, then press <b>Start with these settings</b> to go straight into a match. <b>Teams</b> also offers tag matches. Use <b>Save as</b> to keep setups you use often.</p>
 <p>When every player is set to <b>AI</b>, the match runs as M.U.G.E.N's <b>WATCH</b> mode. If a person controls any player, it runs as <b>VS MODE</b>. At first, every player is AI and uses color 1.</p>
-<p><b>Save &amp; Rematch</b> saves all changes, restarts M.U.G.E.N and begins the same match again.</p>
+<p><b>Save &amp; Rematch</b> in the <b>Match</b> menu at the top saves all changes, restarts M.U.G.E.N and begins the same match again.</p>
+<h3>Open the game's settings file</h3>
+<p><b>Open mugen.cfg</b> (<b>Open main.lua</b> for IKEMEN GO) opens it in Notepad. Changes only take effect when the game is started again, so the button cannot be pressed while the game is running.</p>
+<h3 id="select">Organize the character select screen</h3>
+<p><b>Organize the character select screen</b> shows the characters in <code>chars</code> on the left and the cells of the select screen on the right. <code>select.def</code> does not change until you press <b>Save</b>. The previous <code>select.def</code> is kept in the <a href="#backup">backups</a>. If you save while the game is running, restart the game to see the change.</p>
+<ul>
+<li>Register: drag a character from the left onto a cell. Double-click it to use an empty cell. A character that is already registered moves to that cell instead of appearing twice</li>
+<li>Reorder: drag a cell onto another cell to swap them</li>
+<li>Take off: choose cells and press <b>Empty</b> or <code>Del</code>. Character files are not deleted</li>
+<li>Choose several: click with <code>Ctrl</code> or <code>Shift</code>, or frame them with the right button. <code>Ctrl</code>+<code>A</code> chooses all</li>
+<li>Set the <b>Stage</b>, <b>Music</b> and <b>Order</b> of the chosen cells at the bottom</li>
+<li>A red × is a registered character whose file was not found</li>
+<li>Change the size of the cells with <b>−</b> and <b>＋</b>, or <code>Ctrl</code> and the wheel</li>
+</ul>
+<p>With <b>Add automatically…</b>, tick folders to put all their characters into the empty cells. Tick <b>All characters</b> for everything in <code>chars</code>. Characters already registered are skipped.</p>
 <h3>Character list</h3>
 <p><b>Character list</b> decides what the lists show.</p>
 <ul>

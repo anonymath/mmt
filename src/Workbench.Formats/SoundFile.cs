@@ -55,13 +55,15 @@ public sealed record Wave(int Tag, bool IsExtended, int Channels, int Rate, int 
 
     /// <summary>16bitにした写し。</summary>
     /// <param name="volume">音量を掛ける。</param>
-    public Wave To16(double volume = 1)
+    /// <param name="pan">-1 で左だけ、1 で右だけ。0 でなければ2チャンネルになる。</param>
+    public Wave To16(double volume = 1, double pan = 0)
     {
         // shortcut: 3つ目より後ろのチャンネルは捨てる。5.1chの声が欠ける時は、混ぜるように変える。
-        var channels = Math.Min(Channels, 2);
+        var channels = pan != 0 ? 2 : Math.Min(Channels, 2);
+        double[] gain = [volume * Math.Min(1, 1 - pan), volume * Math.Min(1, 1 + pan)];
         var bytes = new byte[Length * channels * 2];
         for (var i = 0; i < Length; i++)
-            for (var c = 0; c < channels; c++) BinaryPrimitives.WriteInt16LittleEndian(bytes.AsSpan((i * channels + c) * 2), (short)Math.Clamp(Math.Round(At(i, c) * volume * 32768), short.MinValue, short.MaxValue));
+            for (var c = 0; c < channels; c++) BinaryPrimitives.WriteInt16LittleEndian(bytes.AsSpan((i * channels + c) * 2), (short)Math.Clamp(Math.Round(At(i, Math.Min(c, Channels - 1)) * gain[c] * 32768), short.MinValue, short.MaxValue));
         return new(1, false, channels, Rate, 16, bytes);
     }
 
@@ -87,30 +89,57 @@ public sealed record Wave(int Tag, bool IsExtended, int Channels, int Rate, int 
     /// <summary>値を読める形式か。</summary>
     public bool IsPlain => Tag is 1 or 3;
 
+    /// <summary>前と後ろの、ほとんど聞こえない所を除く。全部がそうなら、そのまま。</summary>
+    // shortcut: 聞こえないとみなす大きさは1%で決め打ち。録音の雑音が残って困るなら、選べるようにする。
+    public Wave Trimmed()
+    {
+        bool IsQuiet(int i) { for (var c = 0; c < Channels; c++) if (Math.Abs(At(i, c)) > .01) return false; return true; }
+        var (from, to) = (0, Length);
+        while (from < to && IsQuiet(from)) from++;
+        while (to > from && IsQuiet(to - 1)) to--;
+        return from == to ? this : Part(from, to);
+    }
+
     /// <summary>大きさを減らす。元より細かくはしない。</summary>
     /// <param name="rate">これより低い音は、そのままの周波数にする。</param>
-    public Wave Convert(int rate, bool isByte, bool isMono, double volume)
+    /// <param name="freqmul">PlaySndのfreqmulと同じ。大きいほど高く、短くなる。</param>
+    public Wave Convert(int rate, bool isByte, bool isMono, double volume, double freqmul = 1)
     {
         rate = Math.Min(rate, Rate);
         var (channels, bits) = (isMono ? 1 : Math.Min(Channels, 2), isByte || Bits == 8 ? 8 : 16);
-        if (volume == 1 && IsReadable && (rate, channels, bits) == (Rate, Channels, Bits)) return this;
-        var length = Length == 0 ? 0 : Math.Max(1, (int)((long)Length * rate / Rate));
+        // 早送りや遅回しをした時の周波数。
+        var played = (int)Math.Clamp(Math.Round(Rate * freqmul), 1, int.MaxValue);
+        if (volume == 1 && played == Rate && IsReadable && (rate, channels, bits) == (Rate, Channels, Bits)) return this;
+        var length = Length == 0 ? 0 : Math.Max(1, (int)((long)Length * rate / played));
         var bytes = new byte[length * channels * bits / 8];
         for (var i = 0; i < length; i++)
         {
             // 間引くだけだと雑音が乗るので、まとめる分の平均にする。
-            var (from, to) = ((int)((long)i * Rate / rate), (int)Math.Min(Length, Math.Max((long)i * Rate / rate + 1, (i + 1L) * Rate / rate)));
+            var (from, to) = ((int)((long)i * played / rate), (int)Math.Min(Length, Math.Max((long)i * played / rate + 1, (i + 1L) * played / rate)));
             for (var c = 0; c < channels; c++)
             {
-                var sum = 0.0;
-                for (var k = from; k < to; k++)
-                    if (isMono) for (var s = 0; s < Channels; s++) sum += At(k, s) / Channels; else sum += At(k, c);
-                var value = sum / (to - from) * volume;
+                var value = 0.0;
+                // 半端な倍率で平均にすると、まとめる数がばらついて濁るので、前後の間を取る。
+                if (played != Rate && played < rate * 2L)
+                {
+                    var part = (double)((long)i * played % rate) / rate;
+                    value = Mixed(from, c) * (1 - part) + Mixed(Math.Min(from + 1, Length - 1), c) * part;
+                }
+                else for (var k = from; k < to; k++) value += Mixed(k, c) / (to - from);
+                value *= volume;
                 if (bits == 8) bytes[i * channels + c] = (byte)Math.Clamp(Math.Round(value * 128) + 128, 0, 255);
                 else BinaryPrimitives.WriteInt16LittleEndian(bytes.AsSpan((i * channels + c) * 2), (short)Math.Clamp(Math.Round(value * 32768), short.MinValue, short.MaxValue));
             }
         }
         return new(1, false, channels, rate, bits, bytes);
+
+        double Mixed(int k, int c)
+        {
+            if (!isMono) return At(k, c);
+            var sum = 0.0;
+            for (var s = 0; s < Channels; s++) sum += At(k, s) / Channels;
+            return sum;
+        }
     }
 
     /// <summary>波形を描くための、横に分けた区切りごとの一番下と上。</summary>

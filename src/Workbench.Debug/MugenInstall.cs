@@ -21,6 +21,9 @@ public sealed record MatchSetup(PlayerSetup P1, PlayerSetup P2, string Stage, in
     internal int? Ticks => Time is not { } seconds ? null : seconds == 0 ? -1 : seconds * 60 + 59;
 }
 
+/// <param name="Path">select.def の場所。</param>
+public sealed record SelectScreen(string Path, int Columns, int Rows);
+
 /// <summary>登録されたMUGENのフォルダー。読み取りだけを行う。</summary>
 public sealed partial class MugenInstall(string exePath)
 {
@@ -30,6 +33,20 @@ public sealed partial class MugenInstall(string exePath)
 
     /// <summary>chars の中のキャラ。chars からの相対パスで返す。</summary>
     public List<string> Characters() => Definitions("chars", CommandLine());
+
+    /// <summary>起動した時にだけ読まれる、設定のファイル。</summary>
+    public string ConfigPath => IsIkemen ? Path.Combine(Folder, "external", "script", "main.lua") : Path.Combine(Folder, "data", "mugen.cfg");
+
+    /// <summary>このフォルダーのゲームが動いているか。</summary>
+    public bool IsRunning() => System.Diagnostics.Process.GetProcessesByName(Path.GetFileNameWithoutExtension(ExePath)).Any(p =>
+    {
+        using (p)
+            try { return string.Equals(p.MainModule?.FileName, Path.GetFullPath(ExePath), StringComparison.OrdinalIgnoreCase); }
+            catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException) { return false; } // 終わる所か、見る許しがない
+    });
+
+    /// <summary>今の画面パックのキャラセレクト。select.def が見つからなければ null。</summary>
+    public SelectScreen? SelectScreen() => new SceneFiles(Folder, []).Screen();
 
     /// <summary>select.def に書いてあるキャラを、書いてある順に。</summary>
     public List<string> RegisteredCharacters() => [.. new SceneFiles(Folder, []).Registered().Select(f => Path.GetRelativePath(Path.Combine(Folder, "chars"), f).Replace('\\', '/')).Distinct(StringComparer.OrdinalIgnoreCase)];

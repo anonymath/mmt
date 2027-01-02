@@ -9,6 +9,6 @@
             <TextBox x:Name="VarName" Width="200" HorizontalAlignment="Left" LostKeyboardFocus="OnNamed" KeyDown="OnNameKey" AutomationProperties.AutomationId="VariableName" />
         </DockPanel>
         <ListBox x:Name="List" DockPanel.Dock="Left" Width="250" Margin="0,0,12,0" DisplayMemberPath="Title" SelectionChanged="OnSelect" AutomationProperties.AutomationId="UsedVariables" />
-        <ListBox x:Name="Places" SelectionChanged="OnPlace" DisplayMemberPath="Title" AutomationProperties.AutomationId="VariablePlaces" />
+        <ListBox x:Name="Places" SelectionChanged="OnPlace" AutomationProperties.AutomationId="VariablePlaces" />
     </DockPanel>
 </Window>

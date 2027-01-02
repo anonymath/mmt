@@ -29,6 +29,7 @@ public partial class MainWindow : Window
     // 開くまで作らない。
     private readonly Lazy<DefView> _def;
     private readonly Lazy<CommandView> _commands;
+    private readonly Lazy<SpriteCanvasView> _canvas;
     private readonly Lazy<SoundView> _sounds;
     private readonly Lazy<StoryView> _story;
     private readonly LeagueRunner _league;
@@ -67,6 +68,7 @@ public partial class MainWindow : Window
         (_palettes, _spriteColors) = (new PaletteSession(_visual, settings, SaveSettings), new PaletteSession(_visual, settings, SaveSettings, followsSprite: true));
         _def = new(() => new DefView(_code, _visual, _palettes));
         _commands = new(() => new CommandView(_code, Go));
+        _canvas = new(() => new SpriteCanvasView(_visual, _spriteCommands, _settings.SpriteLayers, _spriteColors, _angle));
         _sounds = new(() => new SoundView(_code, Go, _settings, SaveSettings));
         _story = new(() => new StoryView(_code));
         _match.SetConditions(settings.Conditions.Where(c => c.Enabled));
@@ -115,23 +117,20 @@ public partial class MainWindow : Window
                 Area.Content = view;
                 OnShown(screen.Id);
             };
-            ScreenButtons.Children.Add(button);
             _screens[screen.Id] = new(button, view);
-            var item = new MenuItem();
-            item.SetBinding(HeaderedItemsControl.HeaderProperty, Loc.Bind("Screen_" + screen.Id));
-            item.Click += (_, _) => Switch(screen.Id);
-            ViewMenu.Items.Add(item);
+            if (screen.Id is "dbg" or "rep")
+            {
+                button.ContextMenu = new ContextMenu { Items = { Ui.Id(Ui.Item("Tab_Layout", () => _docks.Reset(screen.Id)), "Tab_Layout") } };
+                RightButtons.Children.Add(button);
+                continue;
+            }
+            ScreenButtons.Children.Add(button);
             LetMove(button, screen.Id);
         }
         ArrangeTabs(settings.ScreenOrder);
-        ViewMenu.Items.Add(new Separator());
+        ViewMenu.SubmenuOpened += (_, _) => ListHidden();
         ViewMenu.Items.Add(Ui.Id(Ui.Item("Pane_Window", () => FloatScreen(_current)), "Pane_Window"));
         ViewMenu.Items.Add(Ui.Id(Ui.Item("Pane_AllBack", _docks.BackAll), "Pane_AllBack"));
-        var panels = Ui.Id(new MenuItem(), "Panel_Menu");
-        panels.SetBinding(HeaderedItemsControl.HeaderProperty, Loc.Bind("Panel_Menu"));
-        panels.Items.Add(new MenuItem());
-        panels.SubmenuOpened += (_, _) => _screens[_front].View.FillMenu(panels);
-        ViewMenu.Items.Add(panels);
         ViewMenu.Items.Add(Ui.Id(Ui.Item("Layout_Reset", () => _docks.Reset(_front)), "Layout_Reset"));
         ViewMenu.Items.Add(Ui.Id(Ui.Item("Layout_ResetAll", ResetLayout), "Layout_ResetAll"));
         ViewMenu.Items.Add(new Separator());
@@ -141,6 +140,9 @@ public partial class MainWindow : Window
         var detach = Ui.Mark("⧉", "Pane_Window", () => FloatScreen(_current));
         detach.Margin = new Thickness(0, 2, 0, 2);
         ScreenButtons.Children.Add(detach);
+        var reset = Ui.Id(Ui.Mark("↺", "Tab_Layout", () => _docks.Reset(_current)), "Tab_Layout");
+        reset.Margin = new Thickness(6, 2, 0, 2);
+        ScreenButtons.Children.Add(reset);
         _match.Changed += ShowStatus;
         _match.Changed += HoldRecordKey;
         SourceInitialized += (_, _) => HwndSource.FromHwnd(new WindowInteropHelper(this).Handle).AddHook(OnRecordKey);
@@ -206,6 +208,7 @@ public partial class MainWindow : Window
     // ---- 画面のボタンの並べ替え ----
 
     private List<RadioButton> Tabs => [.. ScreenButtons.Children.OfType<RadioButton>()];
+    /// <summary>左に並ぶ画面。デバッグとリプレイは右端に決まっていて、入らない。</summary>
     private List<string> TabOrder => Tabs.ConvertAll(b => (string)b.Tag);
 
     /// <summary>引くか、右クリックのメニューで並べ替えられるようにする。</summary>
@@ -232,9 +235,25 @@ public partial class MainWindow : Window
             KeepTabs();
         }
         var (left, right) = (Ui.Id(Ui.Item("Tab_Left", () => Step(-1)), "Tab_Left"), Ui.Id(Ui.Item("Tab_Right", () => Step(1)), "Tab_Right"));
-        var menu = new ContextMenu { Items = { left, right, new Separator(), Ui.Id(Ui.Item("Tab_Reset", () => { ArrangeTabs([]); KeepTabs(); }), "Tab_Reset") } };
+        var menu = new ContextMenu { Items = { left, right, new Separator(), Ui.Id(Ui.Item("Tab_Layout", () => _docks.Reset(id)), "Tab_Layout"), Ui.Id(Ui.Item("Tab_Reset", () => { ArrangeTabs([]); KeepTabs(); }), "Tab_Reset") } };
         menu.Opened += (_, _) => (left.IsEnabled, right.IsEnabled) = (TabOrder[0] != id, TabOrder[^1] != id);
         button.ContextMenu = menu;
+    }
+
+    /// <summary>「表示」のメニューの先頭に、どの画面で消した欄も並べる。見ている画面の分が先。</summary>
+    private void ListHidden()
+    {
+        while (ViewMenu.Items[0] is FrameworkElement { Tag: nameof(ListHidden) }) ViewMenu.Items.RemoveAt(0);
+        var at = 0;
+        foreach (var screen in TabOrder.Union(_screens.Keys).OrderBy(s => s != _current))
+            foreach (var title in _screens[screen].View.Hidden)
+            {
+                var text = string.Format(Loc.Current["Panel_ShowOne"], Loc.Current[title]) + (screen == _current ? "" : $" ({Loc.Current["Screen_" + screen]})");
+                var item = Ui.Id(new MenuItem { Header = text, Tag = nameof(ListHidden) }, "ShowOne_" + Docks.IdOf(screen, title));
+                item.Click += (_, _) => { _docks.Reveal(Docks.IdOf(screen, title)); Switch(screen); };
+                ViewMenu.Items.Insert(at++, item);
+            }
+        if (at > 0) ViewMenu.Items.Insert(at, new Separator { Tag = nameof(ListHidden) });
     }
 
     /// <summary>全部の画面の欄とウインドウ、画面のボタンの並びを、最初の状態にする。</summary>
@@ -249,23 +268,21 @@ public partial class MainWindow : Window
 
     private void KeepTabs()
     {
-        _settings.ScreenOrder = TabOrder.SequenceEqual(ScreenDef.All.Select(s => s.Id)) ? [] : TabOrder;
+        _settings.ScreenOrder = TabOrder.SequenceEqual(ScreenDef.All.Select(s => s.Id).Where(TabOrder.Contains)) ? [] : TabOrder;
         SaveSettings();
     }
 
-    /// <summary>ボタンと「表示」のメニューを、この順に並べる。書いていない画面は後ろに置く。</summary>
+    /// <summary>ボタンを、この順に並べる。書いていない画面は後ろに置く。</summary>
     private void ArrangeTabs(IReadOnlyList<string> order)
     {
-        var ids = order.Concat(ScreenDef.All.Select(s => s.Id)).Where(_screens.ContainsKey).Distinct().ToList();
+        var ids = order.Concat(ScreenDef.All.Select(s => s.Id)).Where(TabOrder.Contains).Distinct().ToList();
         for (var to = 0; to < ids.Count; to++)
         {
             var from = TabOrder.IndexOf(ids[to]);
             if (from == to) continue;
-            var (button, item) = (ScreenButtons.Children[from], ViewMenu.Items[from]);
+            var button = ScreenButtons.Children[from];
             ScreenButtons.Children.RemoveAt(from);
             ScreenButtons.Children.Insert(to, button);
-            ViewMenu.Items.RemoveAt(from);
-            ViewMenu.Items.Insert(to, item);
         }
     }
 
@@ -379,7 +396,7 @@ public partial class MainWindow : Window
         "Panel_States" => _states,
         "Panel_Controllers" => new ControllersView(_codeView),
         "Panel_Problems" => new ProblemsView(_code, _codeView, _settings, SaveSettings, _visual),
-        "Panel_Match" => new MatchView(_match, _settings, AutoRecord, Launch, Repeat, () => Go("err"), () => Go("rep"), Record, ToggleRecording),
+        "Panel_Match" => new MatchView(_match, _settings, AutoRecord, Launch, Repeat, () => Go("err"), () => Go("rep"), Record, ToggleRecording, () => Install, () => { if (Install is { } install && SelectWindow.Show(install, _settings, this)) _quickVs.FindCharacters(); }),
         "Panel_Lists" => new ListsView(_match, ValuesOf(screen), _settings, SaveSettings),
         "Panel_Variables" => new VariablesView(_match, ValuesOf(screen), _settings, SaveSettings, NameOfVariable),
         "Panel_MatchLog" => new MatchLogView(_match.Log),
@@ -394,8 +411,10 @@ public partial class MainWindow : Window
         "Panel_Location" => new ErrorPlaceView(_match.Errors, RepeatPrecisely, WatchBefore, OpenCause),
         "Panel_Before" => new ErrorBeforeView(_match.Errors),
         "Panel_Cause" => new ErrorCodeView(_match.Errors),
-        "Panel_Numbers" => new SpriteInfoView(_visual, _spriteCommands),
-        "Panel_Sprite" => new SpriteCanvasView(_visual, _spriteCommands, _settings.SpriteLayers, _spriteColors, _angle),
+        "Panel_Sprite" => _canvas.Value,
+        "Panel_Tools" => _canvas.Value.Tools,
+        "Panel_Layers" => _canvas.Value.LayerPanel,
+        "Panel_Loupe" => _canvas.Value.Loupe,
         "Panel_SpritePalette" => new SpritePaletteView(_spriteColors),
         "Panel_Angle" => new AngleView(_visual, _spriteCommands, _angle),
         "Panel_SpriteList" => new SharedPanel(_spriteList),
@@ -424,7 +443,7 @@ public partial class MainWindow : Window
         "Panel_CommandText" => _commands.Value.Text,
         "Panel_Palettes" => new PaletteListView(_palettes),
         "Panel_Preview" => new PalettePreview(_palettes),
-        "Panel_Adjust" => new PaletteAdjustView(_palettes),
+        "Panel_Adjust" => screen == "spr" ? new PaletteAdjustView(_spriteColors, isSlidersFirst: true) : new PaletteAdjustView(_palettes),
         "Panel_Colors" => new PaletteGridView(_palettes),
         "Panel_Others" => new ErrorDetailView(_match.Errors),
         _ => null,
@@ -691,7 +710,7 @@ public partial class MainWindow : Window
 
     private void ShowStatus()
     {
-        LaunchItem.IsEnabled = LaunchButton.IsEnabled = _match.State == MatchState.Idle;
+        LaunchItem.IsEnabled = _match.State == MatchState.Idle;
         AgainItem.IsEnabled = _match.State == MatchState.Idle && _match.CanRepeat;
         EndItem.IsEnabled = _match.State != MatchState.Idle;
         FrameStatus.Text = _match.Snapshot is { } g

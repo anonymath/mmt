@@ -9,7 +9,7 @@ using Microsoft.Win32;
 
 namespace Workbench.App.Sprites;
 
-/// <summary>選んだ絵を大きく見て、軸を合わせ、点を描く欄。</summary>
+/// <summary>選んだ絵を大きく見て、軸を合わせ、点を描く欄。道具は別の欄に出す。</summary>
 public sealed class SpriteCanvasView : DockPanel
 {
     private enum Tool { Move, Pen, Box, Fill, Pick }
@@ -33,17 +33,20 @@ public sealed class SpriteCanvasView : DockPanel
         (_visual, _overlays, _commands, _colors, _angle) = (visual, overlays, commands, colors, angle);
         _stage = Ui.Id(new SpriteStage(visual.Look) { CanMovePicture = true }, "SpriteStage");
         var bar = Ui.Wrap(
-            Ui.Check("Spr_Layers", overlays.IsOn, on => { _overlays.IsOn = on; Refresh(); }, "Over_Note"), Ui.Check("Stage_Loupe", false, on => _stage.HasLoupe = on),
-            Ui.Button("Spr_Crop", commands.Crop, "Spr_CropNote"), Ui.Id(Ui.Button("Spr_Pad", () => PadView.Show(visual, commands, this), "Spr_PadNote"), "Stage_Pad"), Ui.Button("Spr_FlipX", () => commands.Flip(false)), Ui.Button("Spr_FlipY", () => commands.Flip(true)),
+            Ui.Button("Spr_Crop", commands.Crop, "Spr_CropNote"), Ui.Button("Spr_Pad", () => PadView.Show(visual, commands, this), "Spr_PadNote"), Ui.Button("Spr_FlipX", () => commands.Flip(false)), Ui.Button("Spr_FlipY", () => commands.Flip(true)),
             Ui.Button("Spr_TurnLeft", () => commands.Rotate(false)), Ui.Button("Spr_TurnRight", () => commands.Rotate(true)));
         foreach (var item in LookBar(visual, _stage)) bar.Children.Add(item);
         bar.Margin = new Thickness(8, 0, 2, 0);
         var tools = DrawBar();
         _note.Margin = new Thickness(8, 0, 8, 6);
-        foreach (var top in new FrameworkElement[] { tools, bar, _note }) { SetDock(top, Dock.Top); Children.Add(top); }
-        _panel = new OverlayPanel(_overlays, "Over_AddSprites", Describe, () => visual.Sprites is { } doc ? doc.Selected.Select(i => ((int)doc.Items[i].Group, (int)doc.Items[i].Number)) : [], () => Refresh());
-        SetDock(_panel, Dock.Right);
-        Ui.Fill(this, _panel, _stage);
+        Tools = Ui.Scroll(Ui.Stack(tools, bar, _note));
+        _panel = new OverlayPanel(_overlays, "Over_AddSprites", Describe, () => visual.Sprites is { } doc ? doc.Selected.Select(i => ((int)doc.Items[i].Group, (int)doc.Items[i].Number)) : [], () => Refresh(), isPane: true);
+        var on = Ui.Check("Over_On", overlays.IsOn, isOn => { _overlays.IsOn = isOn; Refresh(); }, "Over_Note");
+        on.Margin = new Thickness(8, 8, 8, 0);
+        SetDock(on, Dock.Top);
+        LayerPanel = Ui.Fill(new DockPanel(), on, _panel);
+        Loupe = new LoupeView(_stage);
+        Children.Add(_stage);
         _stage.RightPicked += (x, y) => PickColor(x, y);
         colors.SelectionChanged += ShowInk;
         colors.Changed += ShowInk;
@@ -59,6 +62,11 @@ public sealed class SpriteCanvasView : DockPanel
         ShowInk();
         Refresh();
     }
+
+    /// <summary>描く道具と、絵の形、見え方のボタン。</summary>
+    public FrameworkElement Tools { get; }
+    public FrameworkElement LayerPanel { get; }
+    public LoupeView Loupe { get; }
 
     // ---- 描く ----
 
@@ -199,6 +207,19 @@ public sealed class SpriteCanvasView : DockPanel
         }
         foreach (var line in Enum.GetValues<AxisLine>()) Add("Line_" + line, () => look.ShowAxis && look.Line == line, () => (look.Line, look.ShowAxis) = (line, !look.ShowAxis || look.Line != line));
         menu.Items.Add(new Separator());
+        Add("Look_Grid", () => look.ShowGrid, () => look.ShowGrid = !look.ShowGrid);
+        var depth = Ui.Id(Ui.Item("Look_GridDepth", () => { }), "Look_GridDepth");
+        for (var percent = 10; percent <= 100; percent += 10)
+        {
+            var value = percent;
+            // 絵を見ながら選び直せるよう、押しても閉じない。
+            var item = Ui.Id(new MenuItem { Header = $"{value}%", StaysOpenOnClick = true }, "Look_Grid" + value);
+            item.Click += (_, _) => { (look.GridPercent, look.ShowGrid) = (value, true); look.Notify(); Mark(); };
+            marks.Add((item, () => look.GridPercent == value));
+            depth.Items.Add(item);
+        }
+        menu.Items.Add(depth);
+        menu.Items.Add(new Separator());
         foreach (var way in Enum.GetValues<BackWay>()) Add("Back_" + way, () => look.Way == way, () => (look.Way, look.PictureShift) = (way, default));
         Add("Back_Half", () => look.IsHalf, () => look.IsHalf = !look.IsHalf);
         Add("Back_Front", () => look.IsFront, () => look.IsFront = !look.IsFront);
@@ -209,10 +230,11 @@ public sealed class SpriteCanvasView : DockPanel
         menu.Items.Add(new Separator());
         menu.Items.Add(Ui.Item("Look_Save", () => SaveView(stage)));
         // 開くたびに、もう一方の画面で変えた分も合わせる。
-        menu.Opened += (_, _) =>
+        menu.Opened += (_, _) => Mark();
+        void Mark()
         {
             foreach (var (item, isOn) in marks) { item.IsChecked = isOn(); if (AutomationProperties.GetAutomationId(item).StartsWith("Back_", StringComparison.Ordinal)) item.IsEnabled = look.Picture is not null; }
-        };
+        }
         var button = Ui.Button("Look_More", () => { }, "Look_MoreNote");
         button.ContextMenu = menu;
         button.Click += (_, _) => (menu.PlacementTarget, menu.Placement, menu.IsOpen) = (button, System.Windows.Controls.Primitives.PlacementMode.Bottom, true);

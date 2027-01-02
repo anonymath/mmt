@@ -384,7 +384,7 @@ public sealed class Docks(Window owner, FrameworkElement area, Panel stored, App
         public Vector Grab;
         /// <summary>一覧などから新しく出した欄。</summary>
         public string? New;
-        /// <summary>右ボタンで引いている。どこにも結合しない。</summary>
+        /// <summary>左ボタンで引いている。どこにも結合しない。</summary>
         public bool IsAlone;
         /// <summary>やめた時に、元へ戻す。</summary>
         public required Action Undo;
@@ -398,7 +398,13 @@ public sealed class Docks(Window owner, FrameworkElement area, Panel stored, App
     /// <summary>置いた後の空き。</summary>
     private readonly Border _room = new() { CornerRadius = new CornerRadius(5), BorderThickness = new Thickness(2) };
 
-    /// <summary>見出しや一覧の行を引いて、欄を動かせるようにする。右ボタンで引いた時は、どこにも結合しない。</summary>
+    /// <summary>左ボタンを押し続けて、ウインドウにするまでの時間。</summary>
+    private static readonly TimeSpan Hold = TimeSpan.FromSeconds(.7);
+
+    /// <summary>
+    /// 見出しや一覧の行を引いて、欄を動かせるようにする。結合するのは右ボタンだけ。
+    /// 欄を左ボタンで離すのは、うっかりを避けるため、押し続けた時だけ。
+    /// </summary>
     /// <param name="idOf">押した所の欄。動かせない所なら null。</param>
     /// <param name="holder">引き始めるまで、マウスを受け取るもの。</param>
     /// <param name="window">ウインドウごと動かす時の、そのウインドウ。</param>
@@ -408,37 +414,52 @@ public sealed class Docks(Window owner, FrameworkElement area, Panel stored, App
         string? id = null;
         Point start = default;
         var by = MouseButton.Left;
+        var hold = new System.Windows.Threading.DispatcherTimer { Interval = Hold };
+        hold.Tick += (_, _) =>
+        {
+            hold.Stop();
+            if (id is not null && Mouse.LeftButton == MouseButtonState.Pressed) Pull(Mouse.GetPosition(area));
+        };
 
         from.PreviewMouseDown += (_, e) =>
         {
             if (e.ChangedButton is not (MouseButton.Left or MouseButton.Right)) return;
+            hold.Stop();
             by = e.ChangedButton;
             id = window is not null && UnderButton(e.OriginalSource as DependencyObject, from) ? null : idOf((DependencyObject)e.OriginalSource);
             start = Pointer(e);
             // すばやく引くと、最初の動きでもう見出しの外にいる。中のボタンや行は、そのまま押せる。
-            if (id is not null) Mouse.Capture(holder, CaptureMode.SubTree);
+            if (id is null) return;
+            Mouse.Capture(holder, CaptureMode.SubTree);
+            if (window is null && by == MouseButton.Left) hold.Start();
         };
         holder.PreviewMouseMove += (_, e) =>
         {
             if (id is null) return;
             if ((by == MouseButton.Left ? e.LeftButton : e.RightButton) != MouseButtonState.Pressed) { id = null; return; }
             var at = Pointer(e);
-            if ((at - start).Length < 6) return;
-            var what = id;
-            id = null;
+            if (hold.IsEnabled || (at - start).Length < 6) return;
             e.Handled = true;
-            // 見出しは切り離すと作り直されるので、動かない作業場所でマウスを受け取る。
-            if (!Mouse.Capture(area)) return;
-            Begin(what, window, start, by == MouseButton.Right);
-            Listen(true);
-            Hover(at);
+            Pull(at);
         };
         holder.PreviewMouseUp += (_, e) =>
         {
             if (e.ChangedButton != by) return;
+            hold.Stop();
             id = null;
             if (Mouse.Captured == holder && (by == MouseButton.Right || holder is not System.Windows.Controls.Primitives.ButtonBase)) holder.ReleaseMouseCapture();
         };
+
+        void Pull(Point at)
+        {
+            var what = id!;
+            id = null;
+            // 見出しは切り離すと作り直されるので、動かない作業場所でマウスを受け取る。
+            if (!Mouse.Capture(area)) return;
+            Begin(what, window, start, by == MouseButton.Left);
+            Listen(true);
+            Hover(at);
+        }
 
         static bool UnderButton(DependencyObject? at, DependencyObject top)
         {
@@ -466,7 +487,7 @@ public sealed class Docks(Window owner, FrameworkElement area, Panel stored, App
     private void OnUp(object sender, MouseButtonEventArgs e)
     {
         e.Handled = true; // 右ボタンを放した時のメニューも出さない
-        if (e.ChangedButton != (_moving is { IsAlone: true } ? MouseButton.Right : MouseButton.Left)) return;
+        if (e.ChangedButton != (_moving is { IsAlone: true } ? MouseButton.Left : MouseButton.Right)) return;
         Hover(Pointer(e), Keyboard.Modifiers == ModifierKeys.Control);
         Drop();
     }
@@ -486,6 +507,8 @@ public sealed class Docks(Window owner, FrameworkElement area, Panel stored, App
     public void Begin(string id, FloatWindow? window, Point at, bool isAlone = false)
     {
         Cancel();
+        // ウインドウにしたものは、ウインドウどうしでだけ結合する。画面の欄は、画面の中だけ。
+        var isFloating = window is not null || FloatOf(id) is not null;
         if (window is not null)
         {
             var place = window.Place = window.Shown();
@@ -523,9 +546,9 @@ public sealed class Docks(Window owner, FrameworkElement area, Panel stored, App
         if (!moved.IsVisible) { moved.ShowActivated = false; moved.Show(); moved.Follow(); }
         moved.Raise();
         owner.UpdateLayout();
-        foreach (var other in _floats.Where(f => f != moved && !f.IsStored).OrderBy(f => f.IsPinned).Reverse())
+        if (isFloating) foreach (var other in _floats.Where(f => f != moved && !f.IsStored).OrderBy(f => f.IsPinned).Reverse())
             _moving.Hosts.Add((other.Splits, new Rect(area.PointFromScreen(other.PointToScreen(new Point())), other.RenderSize), Read(other.Splits)));
-        if (_roots.Values.FirstOrDefault(r => r.IsVisible) is { } root) _moving.Hosts.Add((root, BoundsOf(root), Read(root)));
+        else if (_roots.Values.FirstOrDefault(r => r.IsVisible) is { } root) _moving.Hosts.Add((root, BoundsOf(root), Read(root)));
 
         List<(TabPane, Rect, double)> Read(Splits splits) => [.. PanesOf(splits).Where(p => p.IsVisible).Select(p => (p, BoundsOf(p), p.HeadHeight))];
     }
@@ -730,6 +753,7 @@ public sealed class Docks(Window owner, FrameworkElement area, Panel stored, App
     public void Restore()
     {
         settings.Floats ??= OldPlaces.Adopt(settings, area);
+        OldPlaces.Renew(settings);
         HashSet<string> placed = [];
         bool Takes(string id) => id.IndexOf('/') > 0 && _roots.ContainsKey(ScreenOf(id)) && (IsFile(id) || ScreenDef.All.Any(s => s.Id == ScreenOf(id) && s.Columns.Any(c => c.Panels.Any(p => p.Title == TitleOf(id)))))
             && !LayoutOf(ScreenOf(id)).Hidden.Contains(TitleOf(id)) && canShow(id) && placed.Add(id);

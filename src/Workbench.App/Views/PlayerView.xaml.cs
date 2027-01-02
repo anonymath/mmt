@@ -170,15 +170,16 @@ public partial class PlayerView : UserControl
         if (_shown == key) Picture.Source = picture;
     }
 
-    private static BitmapSource? Load(MugenInstall install, string character, int color)
+    /// <param name="isSmall">キャラセレクトに並ぶ、小さい絵。自分の色があれば、その色で出す。</param>
+    internal static BitmapSource? Load(MugenInstall install, string character, int color, bool isSmall = false)
     {
         try
         {
             var files = new CharacterFiles(Path.Combine(install.Folder, "chars", character), Path.Combine(install.Folder, "data"));
             if (files.Named("sprite") is not { } name || files.Find(name) is not { } path) return null;
-            if (SpriteFile.ReadOne(path, color, (0, 0), (9000, 0)) is not { } sprite) return null;
+            if (SpriteFile.ReadOne(path, color, isSmall ? [(9000, 0)] : [(0, 0), (9000, 0)]) is not { } sprite) return null;
             var colors = sprite.Palette;
-            if (colors.Place is null && files.Named($"pal{color}") is { } act && files.Find(act) is { } actPath) colors = SpritePalette.FromAct(File.ReadAllBytes(actPath));
+            if (colors.Place is null && !(isSmall && !sprite.IsShared) && files.Named($"pal{color}") is { } act && files.Find(act) is { } actPath) colors = SpritePalette.FromAct(File.ReadAllBytes(actPath));
             return Pictures.Of(sprite.Image, colors);
         }
         // 絵が出ないだけで、対戦は始められる。

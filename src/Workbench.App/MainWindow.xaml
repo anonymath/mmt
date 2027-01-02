@@ -12,6 +12,7 @@
             <MenuItem Header="{l:T Menu_Match}">
                 <MenuItem x:Name="LaunchItem" Header="{l:T Match_Launch}" Click="OnLaunch" />
                 <MenuItem Header="{l:T Tool_QuickVs}" Click="OnQuickVs" />
+                <MenuItem Header="{l:T Tool_SaveRematch}" ToolTip="{l:T Tool_SaveRematchNote}" Click="OnSaveRematch" />
                 <MenuItem x:Name="AgainItem" Header="{l:T Match_Again}" Click="OnAgain" />
                 <MenuItem x:Name="EndItem" Header="{l:T Match_Stop}" Click="OnEnd" />
             </MenuItem>
@@ -22,9 +23,7 @@
         <Border DockPanel.Dock="Top" Background="{StaticResource PanelBack}" BorderBrush="{StaticResource Line}" BorderThickness="0,1" Padding="12,5,6,5">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top" Margin="0,2">
-                    <Button x:Name="LaunchButton" Style="{StaticResource Main}" Content="{l:T Match_Launch}" Click="OnLaunch" />
-                    <Button Content="{l:T Tool_QuickVs}" Click="OnQuickVs" />
-                    <Button x:Name="SaveRematch" Content="{l:T Tool_SaveRematch}" ToolTip="{l:T Tool_SaveRematchNote}" Click="OnSaveRematch" />
+                    <StackPanel x:Name="RightButtons" Orientation="Horizontal" />
                     <Button x:Name="ThemeButton" Click="OnTheme" Margin="6,0,6,0" AutomationProperties.AutomationId="ThemeButton" />
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Top" Margin="0,2">

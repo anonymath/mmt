@@ -133,8 +133,7 @@ public sealed class SpritePaletteView : DockPanel
         var grid = PaletteGridView.Menu(Ui.Id(new PaletteGrid(session, 16) { Height = 16 * 13, Margin = new Thickness(0, 0, 0, 2) }, "SpritePaletteGrid"), session);
         var head = Ui.Stack(Ui.Field("Pal_Target", _target), _note, grid);
         head.Margin = new Thickness(10, 6, 8, 0);
-        SetDock(head, Dock.Top);
-        Ui.Fill(this, head, new PaletteAdjustView(session, isBelowGrid: true));
+        Children.Add(Ui.Scroll(head));
         _target.SelectionChanged += (_, _) => { if (!_isShowing) session.Visual.UseAct((string?)((ComboBoxItem?)_target.SelectedItem)?.Tag); };
         session.Changed += Show;
         Loc.Current.PropertyChanged += (_, _) => Show();
@@ -157,7 +156,7 @@ public sealed class SpritePaletteView : DockPanel
         _isShowing = false;
         var isReplaced = _session.Sample is { } s && visual.Sprites!.ShowsAct(s);
         _target.IsEnabled = isReplaced && slots.Count > 0;
-        _note.Text = _session.Sample is null ? "" : _session.Sample.Image.IsTrueColor ? Loc.Current["Spr_TrueColor"] : Loc.Current.Format("Pal_SharedCount", _session.SharedCount) + (act is null && slots.Count > 0 ? "\n" + Loc.Current[isReplaced ? "Pal_InMatch" : "Pal_FixedSprite"] : "");
+        _note.Text = _session.Sample is null ? "" : (_session.Sample.Palette.Place is { } place ? Loc.Current.Format("Spr_PaletteNo", place.Group, place.Number) + "\n" : "") + ( _session.Sample.Image.IsTrueColor ? Loc.Current["Spr_TrueColor"] : Loc.Current.Format("Pal_SharedCount", _session.SharedCount) + (act is null && slots.Count > 0 ? "\n" + Loc.Current[isReplaced ? "Pal_InMatch" : "Pal_FixedSprite"] : ""));
     }
 }
 

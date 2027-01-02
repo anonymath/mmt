@@ -31,20 +31,8 @@ public sealed class ScreenView : DockPanel
     private IEnumerable<string> Titles => _screen.Columns.SelectMany(c => c.Panels).Select(p => p.Title);
     private bool IsHidden(string title) => _settings.Panels.GetValueOrDefault(_screen.Id)?.Hidden.Contains(title) == true;
 
-    /// <summary>欄を出すかどうかの印と、並びを最初に戻す項目。</summary>
-    public void FillMenu(ItemsControl menu)
-    {
-        menu.Items.Clear();
-        foreach (var title in Titles)
-        {
-            var (id, isOut) = (Docks.IdOf(_screen.Id, title), _docks.IsOut(Docks.IdOf(_screen.Id, title)));
-            var item = Ui.Id(Ui.Item(title, () => { if (isOut) _docks.Back(id); else if (IsHidden(title)) _docks.Reveal(id); else _docks.Hide(id); }), "Toggle_" + title);
-            (item.IsChecked, item.InputGestureText) = (!IsHidden(title), isOut ? "⧉" : "");
-            menu.Items.Add(item);
-        }
-        menu.Items.Add(new Separator());
-        menu.Items.Add(Ui.Id(Ui.Item("Panel_Reset", () => _docks.Reset(_screen.Id)), "Panel_Reset"));
-    }
+    /// <summary>消してある欄。</summary>
+    public IEnumerable<string> Hidden => Titles.Where(IsHidden);
 
     /// <summary>置き場所が変わった後に呼ぶ。</summary>
     public void Refresh()
