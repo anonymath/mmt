@@ -44,7 +44,7 @@
   MMTを終了してから、新しいzipの中身を同じフォルダーに上書きします。
   data フォルダーはzipに入っていないので、設定はそのまま残ります。
 
-■ Ver0.8
+■ Ver0.8での変更点
   ・M.U.G.E.N 1.1b1 と IKEMEN GO、SFF第2版、ZSSに対応しました。
   ・アニメと音声のラベル、判定枠の右クリックメニュー、透過の欄を加えました。
   ・使えない記録方式を選べないようにしました。
@@ -52,7 +52,7 @@
     AIRの [Begin Action 40] の最後の行の時間 -1 を 3 にすると直ります。
   ・再現式で記録している間、MUGENの動きが時々重くなるのを直しました。
 
-■ Ver0.5
+■ Ver0.5での変更点
   ・最初の公開版です。
 
 
@@ -99,7 +99,7 @@
   Close MMT, then extract the new zip over the same folder. The zip has no
   data folder, so your settings are kept.
 
-* Ver0.8
+* Changes in Ver0.8
   - Added support for M.U.G.E.N 1.1b1, IKEMEN GO, SFF v2 and ZSS.
   - Added labels for animations and sounds, a right-click menu for collision
     boxes, and a Transparency panel.
@@ -108,7 +108,7 @@
     change the time -1 in the last line of [Begin Action 40] in the AIR to 3.
   - Fixed M.U.G.E.N slowing down at times during reconstruction recording.
 
-* Ver0.5
+* Changes in Ver0.5
   - First public release.
 
 
@@ -150,7 +150,7 @@
   关闭 MMT 后，把新zip的内容覆盖到同一文件夹。
   zip中没有 data 文件夹，因此设置会保留。
 
-■ Ver0.8
+■ Ver0.8 的更改
   ・支持 M.U.G.E.N 1.1b1、IKEMEN GO、SFF 第 2 版和 ZSS。
   ・新增动画和声音的标签、判定框的右键菜单、半透明面板。
   ・不能再选择无法使用的录制方式。
@@ -158,5 +158,5 @@
     [Begin Action 40] 最后一行的时间 -1 改为 3 即可修复。
   ・修复了使用重现式录制时 M.U.G.E.N 有时变慢的问题。
 
-■ Ver0.5
+■ Ver0.5 的更改
   ・首个公开版本。

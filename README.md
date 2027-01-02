@@ -29,7 +29,7 @@ M.U.G.E.N (WinMUGEN 2002.04.14、1.1b1) と IKEMEN GO のキャラを作る・�
 
 ### 更新履歴
 
-#### Ver0.8
+#### Ver0.8での変更点
 
 追加したもの
 
@@ -53,7 +53,7 @@ M.U.G.E.N (WinMUGEN 2002.04.14、1.1b1) と IKEMEN GO のキャラを作る・�
 - 長い吹き出しが画面からはみ出す
 - 再現式で記録している間、MUGENの動きが時々重くなる
 
-#### Ver0.5
+#### Ver0.5での変更点
 
 - 最初の公開版
 
@@ -108,7 +108,7 @@ Runs on 64-bit Windows (checked on Windows 11). No .NET installation is needed. 
 
 ### Changes
 
-#### Ver0.8
+#### Changes in Ver0.8
 
 Added
 
@@ -132,7 +132,7 @@ Fixed
 - Long tooltips ran off the screen
 - M.U.G.E.N slowed down at times during reconstruction recording
 
-#### Ver0.5
+#### Changes in Ver0.5
 
 - First public release
 
@@ -187,7 +187,7 @@ dotnet build src/Workbench.App -c Release
 
 ### 更新记录
 
-#### Ver0.8
+#### Ver0.8 的更改
 
 新增
 
@@ -211,7 +211,7 @@ dotnet build src/Workbench.App -c Release
 - 较长的提示会超出画面
 - 使用重现式录制时，M.U.G.E.N 有时会变慢
 
-#### Ver0.5
+#### Ver0.5 的更改
 
 - 首个公开版本
 
