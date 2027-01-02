@@ -55,6 +55,7 @@ public sealed class AnimListView : DockPanel
             return row;
         });
         var style = new Style(typeof(ListBoxItem), (Style)Application.Current.Resources["ListItem"]);
+        style.Setters.Add(new Setter(Control.PaddingProperty, default(Thickness))); // 線を隣の行とつなぐ
         style.Setters.Add(new Setter(ToolTipProperty, new Binding(nameof(Row.Title))));
         style.Setters.Add(new Setter(System.Windows.Automation.AutomationProperties.NameProperty, new Binding(nameof(Row.Title))));
         _list.ItemContainerStyle = style;

@@ -53,9 +53,7 @@ internal static class Table
     /// <param name="below">最初の列の右で、ほかの列の下に出す値。</param>
     public static FrameworkElementFactory Row(Column[] columns, string? below = null)
     {
-        // 行の余白の分を広げて、線を隣の行とつなぐ。
         var row = new FrameworkElementFactory(typeof(Border));
-        row.SetValue(FrameworkElement.MarginProperty, new Thickness(-8, -3, -8, -3));
         row.SetValue(Border.BorderBrushProperty, Edge);
         row.SetValue(Border.BorderThicknessProperty, new Thickness(1, 0, 1, 1));
         var cells = new FrameworkElementFactory(typeof(DockPanel));

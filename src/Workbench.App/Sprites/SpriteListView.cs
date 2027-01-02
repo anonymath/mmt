@@ -151,6 +151,7 @@ public sealed class SpriteListView : DockPanel
         ScrollViewer.SetHorizontalScrollBarVisibility(_list, ScrollBarVisibility.Disabled);
         _list.ItemTemplate = Ui.Template(() => Table.Row(Columns));
         var style = new Style(typeof(ListBoxItem), (Style)Application.Current.Resources["ListItem"]);
+        style.Setters.Add(new Setter(Control.PaddingProperty, default(Thickness))); // 線を隣の行とつなぐ
         style.Setters.Add(new Setter(ToolTipProperty, new Binding(nameof(Row.Note)) { Mode = BindingMode.OneWay }));
         style.Setters.Add(new Setter(System.Windows.Automation.AutomationProperties.NameProperty, new Binding(nameof(Row.Number)) { Mode = BindingMode.OneWay }));
         _list.ItemContainerStyle = style;

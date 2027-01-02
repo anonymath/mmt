@@ -51,6 +51,7 @@ public sealed class FramesView : DockPanel
         ScrollViewer.SetHorizontalScrollBarVisibility(_list, ScrollBarVisibility.Disabled);
         _list.ItemTemplate = Ui.Template(() => Table.Row(Columns, nameof(Row.Blend)));
         var style = new Style(typeof(ListBoxItem), (Style)Application.Current.Resources["ListItem"]);
+        style.Setters.Add(new Setter(Control.PaddingProperty, default(Thickness))); // 線を隣の行とつなぐ
         style.Setters.Add(new Setter(ToolTipProperty, Loc.Current["Air_FrameNote"]));
         style.Setters.Add(new Setter(System.Windows.Automation.AutomationProperties.NameProperty, new Binding { Converter = new ToText() }));
         _list.ItemContainerStyle = style;
